@@ -20,7 +20,6 @@ import com.dadaxon.aienglishacademy.domain.ChainState
 import com.dadaxon.aienglishacademy.domain.DayChain
 import com.dadaxon.aienglishacademy.domain.buildChain
 import com.dadaxon.aienglishacademy.domain.buildDayTasks
-import com.dadaxon.aienglishacademy.domain.chainAudit
 import com.dadaxon.aienglishacademy.domain.computeAllocation
 import com.dadaxon.aienglishacademy.domain.lessonSequence
 import com.dadaxon.aienglishacademy.domain.nextDayId
@@ -84,15 +83,16 @@ class LearningPathFragment : Fragment() {
         // `SectionBanner` bilan bir xil joy (`currentSectionInfo` ma'lumoti).
         SectionBannerUi.show(this, b.bannerBox)
 
-        /* Umumiy xo'r: nechta kun yakunlangan. */
+        /* Shu darajada nechta kun yakunlangan (boshqa darajalar kunlari sanalmaydi). */
+        val doneHere = days.count { it.id in d.path.completedDays }
         b.rows.addView(
             Rows.statRow(
                 ctx,
                 Rows.statTile(
                     ctx,
-                    "${d.path.completedDays.size}/${days.size}",
+                    "$doneHere/${days.size}",
                     getString(R.string.path_completed),
-                    getString(R.string.path_summary, d.path.completedDays.size, days.size),
+                    getString(R.string.path_summary, doneHere, days.size),
                 ),
                 Rows.statTile(ctx, level, getString(R.string.settings_level_current)),
                 Rows.statTile(ctx, d.settings.targetLevel, getString(R.string.settings_level_target)),
@@ -106,6 +106,8 @@ class LearningPathFragment : Fragment() {
                 setOnClickListener { findNavController().navigate(R.id.sectionsFragment) }
             },
         )
+
+        if (level == com.dadaxon.aienglishacademy.data.Levels.A0) LetterLessonFragment.addCards(this, b.rows)
 
         /* ---- darslar KETMA-KETLIGI (zanjir kartasi) ----
            Namunaviy ilova dars tartibini `assets/hardcoded_sessions/` ichidagi
@@ -151,35 +153,17 @@ class LearningPathFragment : Fragment() {
         val ctx = requireContext()
         b.rows.addView(Rows.sectionTitle(ctx, getString(R.string.path_chain_title)))
         b.rows.addView(Rows.small(ctx, getString(R.string.path_chain_hint)))
-        val chains = days.map { day ->
-            buildChain(
+        days.forEachIndexed { i, day ->
+            val chain = buildChain(
                 day = day,
                 exerciseIdsBySkill = day.sections.associate { sec ->
                     sec.skill to exerciseIdsFor(bundle, sec.skill, sec.itemIds)
                 },
-                dayIndex = days.indexOf(day),
+                dayIndex = i,
                 isCurrent = day.id == currentDayId,
                 isDone = completedDays.contains(day.id),
-            ).also { b.rows.addView(chainCard(ctx, it)) }
-        }
-        // Ketma-ketlik auditi — BUTUN zanjir bo'yicha BIR marta (veb
-        // `LearningPath.tsx::ChainOverview` bilan bir xil joy va bir xil son).
-        // Raqamlar ixtira EMAS: `chainAudit` kontentdan hisoblaydi.
-        val audit = chainAudit(chains) { id -> container().content.findExercise(id)?.kind }
-        if (audit.rotationSteps > 0 || audit.reinforcement > 0) {
-            b.rows.addView(
-                Rows.small(
-                    ctx,
-                    getString(
-                        R.string.path_chain_audit,
-                        audit.rotationSteps,
-                        audit.reinforcement,
-                        audit.sameNeighbours,
-                        audit.unavoidable,
-                        audit.minGap,
-                    ),
-                ),
             )
+            b.rows.addView(chainCard(ctx, chain))
         }
     }
 
@@ -244,12 +228,6 @@ class LearningPathFragment : Fragment() {
             col.addView(Rows.small(ctx, label))
         }
 
-        // Ketma-ketlik auditi kun kartasida EMAS — butun zanjir bo'yicha bir
-        // marta chiziladi (`addChainCard` oxiri), veb `ChainOverview` bilan
-        // bir xil. Shunda "bir xil tur qo'shni" soni har kun uchun 17 deb
-        // takrorlanmaydi va yagona turli bo'lim (lug'at testi majburiy
-        // qo'shni) alohida sanaladi.
-
         card.addView(col)
         Motion.stepIn(card, enter = true)
         return card
@@ -269,9 +247,10 @@ class LearningPathFragment : Fragment() {
         val done = d.path.completedDays.contains(day.id)
         val isCurrent = day.id == currentDayId
 
-        val testPassed = day.sectionTest?.let { d.path.passedTests[it.id] }
+        val test = day.sectionTest
+        val testScore = test?.let { d.path.passedTests[it.id] }
         val trailing = when {
-            testPassed != null -> "✓ " + testPassed
+            test != null && testScore != null -> (if (testScore >= test.passScore) "✓ " else "") + testScore
             done -> getString(R.string.path_completed)
             isCurrent -> getString(R.string.path_current)
             else -> null

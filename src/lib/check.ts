@@ -43,10 +43,58 @@ export function normalize(value: string): string {
  * Talab: "to'g'ri javob nuqta, vergul, qo'shimcha bo'shliq yoki apostrof
  * tufayli noto'g'ri deb belgilanmasin". Shuning uchun qo'shimcha ravishda
  * apostrofsiz ko'rinishi ham qabul qilinadi ("doesnt" ≈ "doesn't").
+ * Inglizcha qisqartma va to'liq shakl ham bitta javob: "We're" = "We are".
+ *
+ * @param a mashqdagi qabul qilinadigan javob
+ * @param b o'quvchi yozgani
  */
 export function looseEquals(a: string, b: string): boolean {
-  if (norm(a) === norm(b)) return true
-  return norm(a).replace(/'/g, '') === norm(b).replace(/'/g, '')
+  const [expected, given] = [norm(a), norm(b)]
+  if (expected === given || expected.replace(/'/g, '') === given.replace(/'/g, '')) return true
+  return readings(fullForm(given)).includes(fullForm(expected))
+}
+
+/** Yordamchi have/had/be dan keyin keladigan sifatdosh ("I've been", "you'd told"). */
+const PARTICIPLE =
+  '(?:(?:not|just|already|never|ever|always|also) )?(?:got|been|done|gone|seen|had|made|taken|given|written|read|left|lost|known|met|' +
+  'bought|told|said|slept|found|come|become|eaten|spent|sent|built|kept|heard|felt|paid|put|cut|begun|broken|chosen|forgotten|grown|' +
+  'spoken|thought|brought|caught|taught|won|worn|[a-z]+ed)\\b'
+const SHORT_IS = '(he|she|it|that|there|here|what|where|who|how|when)'
+
+/** Bitta ma'nosi bor qisqartmalar. Ot ma'nosidagi have qisqarmaydi: "She's long hair" ≠ "She has long hair". */
+const FULL_FORMS: readonly (readonly [RegExp, string])[] = [
+  [/\b(do|does|did|is|are|was|were|have|has|had|could|should|would|must|need)n'?t\b/g, '$1 not'],
+  [/\b(?:cannot|can'?t)\b/g, 'can not'],
+  [/\bwon'?t\b/g, 'will not'],
+  [/\bi'?m\b/g, 'i am'],
+  [/\b([a-z]+)'re\b/g, '$1 are'],
+  [/\b([a-z]+)'ll\b/g, '$1 will'],
+  [new RegExp(`\\b([a-z]+)'ve (?=${PARTICIPLE})`, 'g'), '$1 have '],
+  [new RegExp(`\\b${SHORT_IS}'s (?=(?:not )?(?:got|been)\\b)`, 'g'), '$1 has '],
+  [new RegExp(`\\b${SHORT_IS}'s (?!${PARTICIPLE})`, 'g'), '$1 is '],
+  [new RegExp(`\\b([a-z]+)'d (?!better\\b|${PARTICIPLE})`, 'g'), '$1 would '],
+  [/\b([a-z]+)'d (?=better\b)/g, '$1 had '],
+]
+
+function fullForm(text: string): string {
+  return FULL_FORMS.reduce((s, [short, full]) => s.replace(short, full), text)
+}
+
+const STARTS_WITH_PARTICIPLE = new RegExp(`^${PARTICIPLE}`)
+
+/**
+ * Ikki xil o'qiladigan qisqartma ("It's estimated" = is/has, "you'd told" = had/would, "My name's") —
+ * o'quvchi yozganining hamma o'qilishi. Uzun matnda variantlar portlab ketmasligi uchun 4 tagacha.
+ */
+function readings(text: string): string[] {
+  if ((text.match(/'[sd] /g)?.length ?? 0) > 4) return [text]
+  const m = /\b([a-z]+)'([sd]) /.exec(text)
+  if (!m) return [text]
+  const head = text.slice(0, m.index) + m[1]
+  const tail = text.slice(m.index + m[0].length)
+  const participle = STARTS_WITH_PARTICIPLE.test(tail)
+  const words = m[2] === 'd' ? ["'d", ' had', ' would'] : participle ? ["'s", ' is', ' has'] : ["'s", ' is']
+  return readings(tail).flatMap((rest) => words.map((w) => `${head}${w} ${rest}`))
 }
 
 const norm = normalize
@@ -109,23 +157,36 @@ function checkChoice(exercise: Extract<Exercise, { kind: 'multiple-choice' }>, a
   }
 }
 
-const TFNG_LABEL: Record<'true' | 'false' | 'notgiven', string> = {
+type TfngAnswer = 'true' | 'false' | 'notgiven'
+
+const TFNG_LABEL: Record<TfngAnswer, string> = {
   true: 'True',
   false: 'False',
   notgiven: 'Not Given',
 }
+const RULE_LABEL: Record<TfngAnswer, string> = { ...TFNG_LABEL, true: 'Töğri', false: 'Notöğri' }
+
+/**
+ * Manba matni yo'q da'vo (masalan, grammatik qoida haqida): «matnda yo'q» degan
+ * uchinchi javob ma'nosiz, shuning uchun ikki javob beriladi. O'qish va
+ * tinglashda manba matn yoki audioning o'zi, u yerda uch javob qoladi.
+ */
+export function isRuleJudgement(ex: Exercise): boolean {
+  return ex.kind === 'true-false-notgiven' && !ex.passageId && !ex.passageExcerpt && ex.skill !== 'reading' && ex.skill !== 'listening'
+}
 
 function checkTfng(exercise: Extract<Exercise, { kind: 'true-false-notgiven' }>, answer: unknown): CheckResult {
-  const given = String(answer ?? '') as 'true' | 'false' | 'notgiven'
+  const given = String(answer ?? '') as TfngAnswer
+  const label = isRuleJudgement(exercise) ? RULE_LABEL : TFNG_LABEL
   const correct = given === exercise.answer
   let why = exercise.explanationUz
   if (!correct) {
-    why = `Töğri javob — ${TFNG_LABEL[exercise.answer]}. ${exercise.explanationUz}`
+    why = `Töğri javob — ${label[exercise.answer]}. ${exercise.explanationUz}`
     if (exercise.evidence) why += ` Matndagi asos: “${exercise.evidence}”.`
   } else if (exercise.evidence) {
     why += ` Matndagi asos: “${exercise.evidence}”.`
   }
-  return { correct, given: TFNG_LABEL[given] ?? '', expected: TFNG_LABEL[exercise.answer], whyUz: why, partial: correct ? 1 : 0 }
+  return { correct, given: label[given] ?? '', expected: label[exercise.answer], whyUz: why, partial: correct ? 1 : 0 }
 }
 
 /** Bir nechta javob: to'plam aniq teng bo'lsa to'g'ri; ortiqcha tanlov ballni kamaytiradi. */

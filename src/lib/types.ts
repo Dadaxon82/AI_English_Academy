@@ -295,6 +295,13 @@ export interface GameState {
   chestsWeeks: string[]
   /** So'nggi o'qilgan liga tablasi (offline — oxirgi snapshot). */
   league: LeagueSnapshot | null
+  /* --- dars hodisalari (`learningEvents.ts`) --- */
+  /** Hodisa hisobni oxirgi o'zgartirgan payt: ikki nusxadan yangisini tanlash uchun. */
+  changedAt: number
+  /** Hisoblangan hodisalar (ID → vaqti): qayta yuborilgani ikkinchi marta sanalmaydi. */
+  events: Record<string, number>
+  /** Shu paytgacha bo'lgan hodisalar hisoblangan (`events` qisqartirilganda siljiydi). */
+  eventsFloor: number
 }
 
 export interface AppData {
@@ -342,7 +349,26 @@ export interface AppData {
    */
   selfAssessment: Record<string, { score: number; at: number }>
   timer: TimerState
+  /**
+   * Boshlangan harf darslari: qadam va variantlar tartibi. Faqat shu qurilmada
+   * saqlanadi; natijalar `attempts` va `passedTests` orqali sinxronlanadi.
+   */
+  letters: Record<string, LetterRun>
   updatedAt: number
+}
+
+/** Harf darsining bitta urinishi. Tartib urinish boshida bir marta aralashtiriladi. */
+export interface LetterRun {
+  attemptId: string
+  part: 'book' | 'practice' | 'test' | 'result'
+  /** Qism ichidagi qadam raqami. */
+  step: number
+  /** Savol ID → variant ID lari ekrandagi tartibda. */
+  order: Record<string, string[]>
+  /** Oxirgi hodisa raqami. */
+  seq: number
+  /** Ochiq tiklanish mashqi: nechanchi savol. `null` — mashq ochiq emas. */
+  recovery: number | null
 }
 
 /** O'yin holatining boshlang'ichi — `day` buguniga qo'yiladi. */
@@ -367,6 +393,9 @@ export function emptyGame(day = todayKey()): GameState {
     perfectLessonsTotal: 0,
     chestsWeeks: [],
     league: null,
+    changedAt: 0,
+    events: {},
+    eventsFloor: 0,
   }
 }
 
@@ -399,6 +428,7 @@ export function emptyData(userId: string): AppData {
     selfAssessment: {},
     profileName: '',
     timer: { elapsedSec: 0, startedAt: null, sessionId: null, skill: null, updatedAt: Date.now() },
+    letters: {},
     updatedAt: Date.now(),
   }
 }

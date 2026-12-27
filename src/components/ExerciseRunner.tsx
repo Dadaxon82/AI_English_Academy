@@ -24,6 +24,7 @@ import { useStore } from '../lib/storeContext'
 import { Chip, InfoBanner } from './ui'
 import { GameIcon } from './icons'
 import { MascotExerciseFeedback, MascotFigure } from './Mascot'
+import QuestionSource from './QuestionSource'
 import { choiceCount, choiceValue, initialAnswer, isAnswerEmpty, kindLabel, promptOf, toggleIndex } from './exercise/helpers'
 import { AnswerInput, SpeakIcon } from './exercise/inputs'
 import { CHUNKY_GO, CHUNKY_NO, CHUNKY_OFF } from './chunky'
@@ -67,8 +68,10 @@ export interface ExerciseRunProps {
    * boshlab progress ustida "N TA KETMA-KET TO'G'RI" yoziladi va chiziq oltin rangga o'tadi.
    */
   streak?: number
-  /** Sarlavha ostida qo'shimcha kontekst (matn / audio tugmasi). */
+  /** Sarlavha ostida qo'shimcha kontekst (matn / audio tugmasi). Berilmasa savol o'z manbasini ko'rsatadi. */
   context?: ReactNode
+  /** `true` — savol matni yoki audiosi sahifaning o'zida turibdi (O'qish, Tinglash): takrorlanmaydi. */
+  sourceOnPage?: boolean
   /** Tanlov variantlari rasmlari (emoji) — berilsa variantlar rasmli kartalar bo'ladi. */
   optionIcons?: string[]
   /** `true` — "O‘tkazib yuborish" tugmasi (xato javob sifatida hisoblanadi, to‘g‘ri javob ko‘rsatiladi). */
@@ -89,6 +92,7 @@ export default function ExerciseRunner({
   badgeTone = 'new',
   streak = 0,
   context,
+  sourceOnPage = false,
   optionIcons,
   skippable = false,
 }: ExerciseRunProps) {
@@ -308,14 +312,14 @@ export default function ExerciseRunner({
             </>
           ) : (
             <>
-              {kindLabel(exercise.kind)} · qiyinlik {exercise.difficulty}
+              {kindLabel(exercise)} · qiyinlik {exercise.difficulty}
             </>
           )}
         </p>
         <h2 className="text-xl sm:text-2xl font-extrabold leading-tight">{exercise.instructionUz}</h2>
       </div>
 
-      {context}
+      {context ?? (sourceOnPage ? null : <QuestionSource exercise={exercise} />)}
 
       {/* Video short (Memrise uslubi): avval tomoşa, subtitr — javobdan keyin */}
       {exercise.kind === 'multiple-choice' && exercise.shortId && <ExerciseShort shortId={exercise.shortId} revealed={state === 'answered'} />}

@@ -16,6 +16,8 @@ import MistakeGames from '../components/MistakeGames'
 import type { LessonStep } from '../lib/lessons'
 import { TIMED_SECONDS, buildMistakeLesson, unresolvedMistakes } from '../lib/mistakes'
 import { checkAnswer } from '../lib/check'
+import { isFreeAttempt } from '../lib/learningEvents'
+import { letterQuestion } from '../lib/letterLesson'
 import { skillLabelUz } from '../lib/planning'
 import type { AttemptRecord, AttemptSource } from '../lib/types'
 import type { Skill } from '../content/types'
@@ -57,21 +59,22 @@ export default function ErrorLog() {
     const plan = buildReviewPlan(mistakes, data.srs, vocabPool, Date.now(), (v) => vocabQuizExercise(v, quizOptions(v, vocabPool)))
     setGame({ steps: plan.steps, timed: false, srs: true })
   }
+  /** Harf darsining namunasi va bepul tiklanish mashqi xato hisoblanmaydi. */
+  const wrong = useMemo(() => data.attempts.filter((a) => !a.correct && !isFreeAttempt(a)), [data.attempts])
   const errors = useMemo(() => {
     const cutoff = range === 'all' ? 0 : now - (range === '7' ? 7 : 30) * 86_400_000
-    return data.attempts
-      .filter((a) => !a.correct)
+    return wrong
       .filter((a) => (skill === 'all' ? true : a.skill === skill))
       .filter((a) => (source === 'all' ? true : a.source === source))
       .filter((a) => a.at >= cutoff)
       .filter((a) => (q.trim() ? a.exerciseId.toLowerCase().includes(q.trim().toLowerCase()) : true))
       .sort((a, b) => b.at - a.at)
-  }, [data.attempts, skill, source, range, q, now])
+  }, [wrong, skill, source, range, q, now])
 
   /** Takrorlanadigan xatolar: bir xil mashqda 2+ marta xato. */
   const repeated = useMemo(() => {
     const map = new Map<string, AttemptRecord[]>()
-    for (const a of data.attempts.filter((x) => !x.correct)) {
+    for (const a of wrong) {
       const list = map.get(a.exerciseId) ?? []
       list.push(a)
       map.set(a.exerciseId, list)
@@ -80,9 +83,9 @@ export default function ErrorLog() {
       .filter(([, list]) => list.length >= 2)
       .sort((a, b) => b[1].length - a[1].length)
       .slice(0, 12)
-  }, [data.attempts])
+  }, [wrong])
 
-  const totalErrors = data.attempts.filter((a) => !a.correct).length
+  const totalErrors = wrong.length
 
   if (game) {
     return (
@@ -150,21 +153,23 @@ export default function ErrorLog() {
           <div className="grid gap-2">
             {repeated.map(([exId, list]) => {
               const ex = findExercise(exId)
+              const letter = letterQuestion(exId)
+              const to = letter?.to ?? (ex && pathForSkill(ex.skill))
               return (
                 <div key={exId} className="rounded-xl border p-3 grid gap-1.5">
                   <div className="flex flex-wrap items-center gap-2 text-xs">
                     <Chip tone="bad">{list.length} marta</Chip>
-                    <Chip>{skillLabelUz(list[0]!.skill)}</Chip>
+                    <Chip>{letter ? 'Alifbo' : skillLabelUz(list[0]!.skill)}</Chip>
                     <Chip>{list[0]!.level}</Chip>
                     <span className="muted font-mono text-[11px]">{exId}</span>
                     <span className="flex-1" />
-                    {ex && (
-                      <Link to={pathForSkill(ex.skill)} className="text-xs font-semibold text-[var(--accent)]">
+                    {to && (
+                      <Link to={to} className="text-xs font-semibold text-[var(--accent)]">
                         Maşq qiliş →
                       </Link>
                     )}
                   </div>
-                  {ex && <p className="text-sm">{ex.instructionUz}</p>}
+                  {(ex || letter) && <p className="text-sm">{letter?.promptUz ?? ex?.instructionUz}</p>}
                   {list[0] && <WrongPair exerciseId={exId} attempt={list[0]} />}
                 </div>
               )
@@ -222,7 +227,7 @@ export default function ErrorLog() {
             {errors.slice(0, 200).map((a) => (
               <div key={a.id} className="rounded-xl border p-3 grid gap-1.5">
                 <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <Chip>{skillLabelUz(a.skill)}</Chip>
+                  <Chip>{letterQuestion(a.exerciseId) ? 'Alifbo' : skillLabelUz(a.skill)}</Chip>
                   <Chip>{a.level}</Chip>
                   <Chip>{a.difficulty}/5</Chip>
                   <Chip tone={a.source === 'mock_exam' ? 'brand' : 'default'}>{sourceLabelUz(a.source)}</Chip>
@@ -244,7 +249,7 @@ export default function ErrorLog() {
 
 function WrongPair({ exerciseId, attempt }: { exerciseId: string; attempt: AttemptRecord }) {
   const ex = findExercise(exerciseId)
-  const result = ex ? checkAnswer(ex, attempt.answerGiven) : null
+  const expected = letterQuestion(exerciseId)?.expected ?? (ex ? checkAnswer(ex, attempt.answerGiven).expected : undefined)
   return (
     <div className="grid sm:grid-cols-2 gap-2 text-sm">
       <div className="rounded-lg bg-[var(--panel-2)] p-2.5">
@@ -253,16 +258,15 @@ function WrongPair({ exerciseId, attempt }: { exerciseId: string; attempt: Attem
       </div>
       <div className="rounded-lg bg-[var(--panel-2)] p-2.5">
         <div className="text-[10px] muted font-semibold uppercase">Töğri javob</div>
-        <div className="text-[var(--ok)] break-words">{result?.expected ?? '—'}</div>
+        <div className="text-[var(--ok)] break-words">{expected ?? '—'}</div>
       </div>
     </div>
   )
 }
 
 function Explain({ exerciseId }: { exerciseId: string }) {
-  const ex = findExercise(exerciseId)
-  if (!ex?.explanationUz) return null
-  return <InfoBanner tone="muted">{ex.explanationUz}</InfoBanner>
+  const why = letterQuestion(exerciseId)?.whyUz ?? findExercise(exerciseId)?.explanationUz
+  return why ? <InfoBanner tone="muted">{why}</InfoBanner> : null
 }
 
 function ExportButtons({ rows }: { rows: AttemptRecord[] }) {

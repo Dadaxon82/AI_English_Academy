@@ -141,6 +141,9 @@ class SupabaseClient(
          */
         const val WEEKLY_XP = "weekly_xp"
 
+        /** Dars mukofoti bir marta berilgani (`0011_learning_rewards.sql`) — faqat o'qiladi, server yozadi. */
+        const val LEARNING_REWARDS = "learning_rewards"
+
         /** `profiles` — hisob qatori (`display_name` ligaga kerak). */
         const val PROFILES = "profiles"
 
@@ -213,7 +216,8 @@ class SupabaseClient(
             "Content-Type" to "application/json",
             "Prefer" to "return=minimal,resolution=merge-duplicates",
         )
-        val body = if (rows.size == 1) gson.toJson(rows[0]) else gson.toJson(rows)
+        // Qatordagi bo'sh (`null`) qiymat ataylab yozilgan: ustunni tozalash shu bilan aytiladi.
+        val body = if (rows.size == 1) rows[0].toString() else rows.joinToString(",", "[", "]")
         val resp = transport.request("POST", url, headers, body)
         return parseRows(resp)
     }

@@ -221,6 +221,8 @@ fun remixExercise(ex: Exercise, lastGiven: String = ""): Exercise? {
                 id = id, kind = Kinds.SHORT_ANSWER, instructionUz = "Variantlarsiz — javobni eslab yozing.",
                 level = ex.level, skill = ex.skill, explanationUz = ex.explanationUz, difficulty = ex.difficulty, tags = tags,
                 question = ex.question, accepted = listOf(answer), maxWords = maxOf(3, n),
+                // Matnga tayangan savol manbasini yo'qotmasin (`ExerciseFragment.showSource`).
+                passageId = ex.passageId,
             )
         }
         Kinds.TRANSLATION -> {

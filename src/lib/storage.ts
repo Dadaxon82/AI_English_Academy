@@ -10,6 +10,7 @@
 
 import { del, get, keys, set } from 'idb-keyval'
 import { normalizeGame } from './game'
+import { eventsOf } from './learningEvents'
 import type { AppData } from './types'
 import { APP_DATA_VERSION, clampDailyMinutes, emptyData, nearestXpGoal } from './types'
 
@@ -121,6 +122,8 @@ export function migrate(raw: AppData): AppData {
   next.settings.xpGoalXp = nearestXpGoal(next.settings.xpGoalXp)
   // O'yin qatlami keyin qo'shildi: eski saqlanganmada `game` maydoni YO'Q.
   next.game = normalizeGame(raw.game)
+  // Eski versiya saqlagan holat: shu qurilmada bor dars javoblari XP ga allaqachon kirgan.
+  if (raw.game && !raw.game.events) next.game.eventsFloor = Math.max(next.game.eventsFloor, ...eventsOf(next.attempts).map((e) => e.at))
   // `onboardedAt` keyin qo'shilgan: diagnostikasi yoki mashq tarixi bor eski
   // foydalanuvchi onboarding'dan o'tgan hisoblanadi (banner qayta chiqmasin).
   const legacy = raw as Partial<AppData>
@@ -191,10 +194,17 @@ export async function enqueue(userId: string, item: Omit<QueueItem, 'tries'>): P
  * bir xil qoida: kalit takrorlansa eskisi olib tashlanib, yangisi oxirga).
  * `enqueue` har yozuvda butun navbatni o'qib-yozardi — ~900 ta yozuvda
  * ~1800 ta IndexedDB amali va O(n²) qidiruv.
+ *
+ * `settled` — serverda hozirning o'zida shunday turgan yozuvlar. Ularning
+ * navbatdagi eski nusxasi olib tashlanadi: yuborilsa serverni ortga qaytarardi.
  */
-export async function enqueueMany(userId: string, items: Omit<QueueItem, 'tries'>[]): Promise<QueueItem[]> {
+export async function enqueueMany(
+  userId: string,
+  items: Omit<QueueItem, 'tries'>[],
+  settled: Pick<QueueItem, 'table' | 'op' | 'payload'>[] = [],
+): Promise<QueueItem[]> {
   const q = await loadQueue(userId)
-  if (items.length === 0) return q
+  if (items.length === 0 && (settled.length === 0 || q.length === 0)) return q
   const keyOf = (x: { table: string; op: string; payload: unknown }) => {
     const k = dedupeKey(x.table, x.payload)
     return k === null ? null : `${x.table}|${x.op}|${k}`
@@ -212,9 +222,10 @@ export async function enqueueMany(userId: string, items: Omit<QueueItem, 'tries'
       fresh.push(entry)
     }
   }
+  const gone = new Set(settled.map(keyOf))
   const kept = q.filter((x) => {
     const k = keyOf(x)
-    return k === null || !pos.has(k)
+    return k === null || !(pos.has(k) || gone.has(k))
   })
   const next = [...kept, ...fresh]
   await idbSet(QUEUE_KEY(userId), next)

@@ -31,7 +31,7 @@ fun certificateInfo(
     examLevel: (String) -> String?,
 ): CertificateInfo {
     val done = days.count { it.id in data.path.completedDays }
-    val atts = data.attempts.filter { it.level == level }
+    val atts = LearningEvents.withoutLetterEvents(data.attempts).filter { it.level == level }
     val correct = atts.count { it.correct }
     val mine = claims.filter { it.level == level }
     return CertificateInfo(

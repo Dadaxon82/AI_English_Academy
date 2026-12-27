@@ -113,7 +113,7 @@ export default function Login({ onAuth, authState }: { onAuth: (s: AuthState) =>
             <p className="text-lg sm:text-xl leading-snug muted max-w-md">
               Ingliz tili — özbek tilida, öyin şaklida.
               <br />
-              CEFR yöli: A1 dan C1 gaça.
+              CEFR yöli: A0 dan C1 gaça.
             </p>
             <button type="button" onClick={startFree} className={`${CHUNKY} ${CHUNKY_GO} px-7 py-3.5 text-base @xl:text-lg mt-1 whitespace-nowrap`}>
               Bepul boşlaş

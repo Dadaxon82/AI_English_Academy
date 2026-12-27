@@ -10,6 +10,7 @@
 import { canDoFor } from '../content/canDo'
 import type { CefrLevel, DailyPlanDay } from '../content/types'
 import { canDoEvidence } from './canDoEvidence'
+import { withoutLetterEvents } from './learningEvents'
 import type { AppData } from './types'
 
 export const CERTIFICATE_DISCLAIMER_UZ =
@@ -39,7 +40,7 @@ export function certificateInfo(
   examLevel: (examId: string) => CefrLevel | null,
 ): CertificateInfo {
   const done = days.filter((d) => data.path.completedDays.includes(d.id)).length
-  const atts = data.attempts.filter((a) => a.level === level)
+  const atts = withoutLetterEvents(data.attempts).filter((a) => a.level === level)
   const correct = atts.filter((a) => a.correct).length
   const claims = canDoFor(level)
   return {

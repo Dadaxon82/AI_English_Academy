@@ -21,8 +21,9 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
+        app:navigationIconTint="?attr/colorOnPrimary"
         app:title="@string/app_name"
-        app:titleTextColor="@color/white">
+        app:titleTextColor="?attr/colorOnPrimary">
 
         <LinearLayout
             android:id="@+id/syncPill"
@@ -53,7 +54,7 @@
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:text="@string/sync_idle"
-                android:textColor="@color/white"
+                android:textColor="?attr/colorOnPrimary"
                 android:textSize="11sp" />
         </LinearLayout>
     </com.google.android.material.appbar.MaterialToolbar>

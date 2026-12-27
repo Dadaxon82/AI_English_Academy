@@ -10,6 +10,7 @@ import { useSearchParams } from 'react-router-dom'
 import { BarChart, Button, Card, Chip, EmptyState, InfoBanner, LoadingBlock, ProgressRing, StatTile } from '../components/ui'
 import { useStore } from '../lib/storeContext'
 import { lastNDays } from '../lib/selectors'
+import { isWordSrs } from '../lib/learningEvents'
 import { levelLabel, PROMOTION_THRESHOLD, MIN_EVIDENCE_PER_SKILL } from '../lib/skillScoring'
 import { skillLabelUz, daysUntil } from '../lib/planning'
 import { speakingScore } from '../lib/analyze'
@@ -362,7 +363,7 @@ function ExportProgress() {
     exportedAt: new Date().toISOString(),
     settings: data.settings,
     xp: data.xp,
-    learned: Object.values(data.srs).filter((s) => s.learnedAt !== null).length,
+    learned: Object.entries(data.srs).filter(([id, s]) => isWordSrs(id) && s.learnedAt !== null).length,
     activity: data.activity,
     skillEvidence: evidence,
     promotion,

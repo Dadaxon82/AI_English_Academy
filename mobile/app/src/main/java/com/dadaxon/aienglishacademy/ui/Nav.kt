@@ -64,6 +64,7 @@ object Nav {
         R.id.writingFragment,
         R.id.speakingFragment,
         R.id.errorLogFragment,
+        R.id.letterLessonFragment,
     )
 
     fun args(vararg pairs: Pair<String, Any?>): Bundle {

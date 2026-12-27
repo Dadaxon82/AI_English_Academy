@@ -110,7 +110,7 @@ class WritingFragment : Fragment() {
     }
 
     private fun renderTask(t: WritingTask, ctx: Context) {
-        b.writingTitle.text = t.promptEn.ifBlank { getString(R.string.writing_title) }
+        b.writingTitle.setText(R.string.writing_title)
         b.writingSubtitle.text = getString(R.string.writing_task_meta, t.level, t.minWords, t.maxWords, t.minutes)
         b.writingMascot.setMood(MascotView.Mood.HAPPY)
 

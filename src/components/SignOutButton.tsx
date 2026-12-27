@@ -60,7 +60,7 @@ export default function SignOutButton({ compact = false }: { compact?: boolean }
               <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11" />
             </svg>
           )}
-          <span className="hidden sm:inline">Çiqiş</span>
+          <span className="hidden md:inline">Çiqiş</span>
         </Button>
       ) : (
         <Button variant="secondary" busy={busy} onClick={() => void request()}>

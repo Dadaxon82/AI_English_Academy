@@ -244,7 +244,7 @@ export const reading: ReadingPassage = {
       id: 'b2-ex-r6-05',
       kind: 'true-false-notgiven',
       instructionUz: 'Matnda ma’lumot bölmasa, notgiven ni tanlang.',
-      explanationUz: 'Mirzaakbar aka soğayib ketgani yoki yöqligi aytilmagan.',
+      explanationUz: 'Matnda Mirzaakbar aka kasal bölgani aytilgan, hozir loyihani boşqarişda qatnaşişi haqida gap yöq.',
       difficulty: 3,
       tags: ['true false notgiven'],
       passageId: 'b2-r6-text-01',

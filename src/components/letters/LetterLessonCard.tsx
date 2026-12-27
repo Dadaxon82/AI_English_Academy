@@ -1,0 +1,50 @@
+/** O'quv yo'lidagi alifbo kartasi: A0 da ko'rinadi, hech bir kunni qulflamaydi. */
+import { Link } from 'react-router-dom'
+import { LETTER_LESSONS, type LetterLesson } from '../../content/a0/letters'
+import { useNow } from '../../lib/clock'
+import { dueSkills, letterDone } from '../../lib/letterLesson'
+import { useStore } from '../../lib/storeContext'
+import { chunkyGreen, chunkyPlain } from '../chunky'
+import { Card, Chip } from '../ui'
+
+function Row({ lesson }: { lesson: LetterLesson }) {
+  const { data } = useStore()
+  const run = data.letters[lesson.id]
+  const done = letterDone(data.path.passedTests, lesson.id)
+  const due = dueSkills(lesson, data.srs, data.attempts, useNow()).length
+  const action = due > 0 ? 'Takrorlaş' : run && run.part !== 'result' ? 'Davom ettiriş' : done || run ? 'Natijani köriş' : 'Boşlaş'
+  return (
+    <li className="flex flex-wrap items-center gap-3 rounded-2xl border-2 p-3 sm:p-4">
+      <span lang="en" aria-hidden className="grid place-items-center size-14 rounded-2xl bg-navy-50 text-2xl font-extrabold text-navy-700 dark:bg-navy-900/40 dark:text-navy-200">
+        {lesson.upper} {lesson.lower}
+      </span>
+      <div className="min-w-0 flex-1 grid gap-1">
+        <h3 className="font-extrabold">{lesson.titleUz}</h3>
+        <div className="flex flex-wrap gap-1.5">
+          <Chip>{lesson.minutesUz}</Chip>
+          {done && <Chip tone="ok">Yakunlangan</Chip>}
+          {due > 0 && <Chip tone="warn">Takrorlaş vaqti keldi</Chip>}
+        </div>
+      </div>
+      <Link to={`/alphabet/${lesson.id}`} className={done && due === 0 ? chunkyPlain : chunkyGreen} aria-label={`${lesson.titleUz}: ${action}`}>
+        {action}
+      </Link>
+    </li>
+  )
+}
+
+export default function LetterLessonCard() {
+  return (
+    <Card as="section" className="grid gap-3">
+      <div className="grid gap-1">
+        <h2 className="text-lg font-extrabold">Alifbo: harf va tovuş</h2>
+        <p className="text-sm muted">Harfni taniş, nomini eşitib ajratiş va söz boşidagi tovuşni topiş. Bu darslar tavsiya: oçiq kunlaringiz va natijalaringiz özgarmaydi.</p>
+      </div>
+      <ul className="grid gap-2">
+        {LETTER_LESSONS.map((l) => (
+          <Row key={l.id} lesson={l} />
+        ))}
+      </ul>
+    </Card>
+  )
+}

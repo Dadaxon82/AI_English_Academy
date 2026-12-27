@@ -96,13 +96,22 @@
             android:layout_marginTop="@dimen/gap_s"
             android:textStyle="bold" />
 
+        <!-- Savol manbasi: matnni ochish/yopish yoki audioni tinglash (`showSource`) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/exSource"
+            style="@style/Widget.Aea.Button.Outlined"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_m"
+            android:visibility="gone" />
+
         <!-- Matn / excerpt (o'qish-tinglash konteksti) -->
         <TextView
             android:id="@+id/exPassage"
             style="@style/Text.Aea.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/gap_m"
+            android:layout_marginTop="@dimen/gap_s"
             android:background="@drawable/bg_stat"
             android:padding="@dimen/gap_m"
             android:visibility="gone" />

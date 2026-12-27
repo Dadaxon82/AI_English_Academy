@@ -1,0 +1,231 @@
+/**
+ * A harfi darsi: kontent yaxlitligi va dars mantig'i (tartib, birinchi natija,
+ * dalillar, keyingi qadam, takrorlash).
+ */
+import { existsSync, readFileSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
+import { LETTER_AUDIO, LETTER_ITEM_PREFIX, LETTER_LESSONS, LETTER_SKILLS, allLetterItems, findLetterAudio, findLetterItem, lessonAudioIds, type LetterItem } from '../content/a0/letters'
+import { findExercise } from '../content'
+import { eventOf } from '../lib/learningEvents'
+import { answerRecord, completesTask, dueSkills, firstWrongOption, letterDone, letterQuestion, newAttemptId, newRun, nextPosition, optionLabel, optionsInOrder, practiceStepFor, practiceSummary, reshuffle, skillStates } from '../lib/letterLesson'
+import { reducer } from '../lib/reducer'
+import { emptyData, type AppData, type LetterRun } from '../lib/types'
+
+const lesson = LETTER_LESSONS[0]!
+/** Takrorlanadigan «tasodif»: testlar har safar bir xil. */
+const seeded = (seed: number) => () => {
+  seed = (seed * 16807) % 2147483647
+  return seed / 2147483647
+}
+const T0 = Date.now()
+
+/** Javob berish: hodisa reducerga ketadi, dars holati yangilanadi. */
+function answer(data: AppData, run: LetterRun, item: LetterItem, correct: boolean, mode: 'practice' | 'test' | 'review' = 'test', helped = false): { data: AppData; run: LetterRun } {
+  const optionId = correct ? item.answerId : item.options.find((o) => o.id !== item.answerId)!.id
+  const states = skillStates(lesson, data.attempts, run.attemptId)
+  const record = answerRecord({ lesson, run, item, optionId, mode, helped, secondsSpent: 3, at: T0 + run.seq, completes: mode === 'test' && completesTask(states, item.skill) ? 'task' : null })
+  return {
+    data: reducer(data, { type: 'letter-event', record, skill: item.skill }),
+    run: { ...run, seq: run.seq + 1, ...(mode === 'review' ? {} : nextPosition(lesson, run, states)) },
+  }
+}
+
+describe('kontent', () => {
+  const items = allLetterItems(lesson)
+
+  it('har savolda barqaror ID, bitta kalit, yordam va izoh bor', () => {
+    expect(new Set(items.map((i) => i.id)).size).toBe(items.length)
+    for (const i of items) {
+      expect(i.id.startsWith(LETTER_ITEM_PREFIX), i.id).toBe(true)
+      expect(i.id).not.toContain(':')
+      expect(i.options.map((o) => o.id), i.id).toEqual(i.options.map((_, n) => `o${n + 1}`))
+      expect(i.options.filter((o) => o.id === i.answerId), i.id).toHaveLength(1)
+      const labels = i.options.map(optionLabel)
+      expect(new Set(labels).size, `${i.id}: takror variant`).toBe(labels.length)
+      expect(labels.every(Boolean), i.id).toBe(true)
+      expect(i.hintUz.length, i.id).toBeGreaterThan(20)
+      expect(i.whyUz.length, i.id).toBeGreaterThan(15)
+      expect(findExercise(i.id), `${i.id} umumiy mashq bilan to'qnashdi`).toBeUndefined()
+    }
+  })
+
+  it('test savoli mashq yoki tiklanish savolining aynan o‘zi emas', () => {
+    const sig = (i: LetterItem) => [i.promptUz, i.audioId, ...i.options.map(optionLabel).sort()].join('|')
+    const test = lesson.test.flatMap((t) => t.items).map(sig)
+    const other = [...lesson.practice.flatMap((s) => (s.kind === 'item' ? [s.item] : [])), ...lesson.recovery].map(sig)
+    expect(new Set(test).size).toBe(test.length)
+    expect(test.filter((s) => other.includes(s))).toEqual([])
+  })
+
+  it('test to‘rt ko‘nikmani qamraydi, har biriga teng variantli zaxira savol bor', () => {
+    expect(lesson.test.map((t) => t.skill)).toEqual([...LETTER_SKILLS])
+    for (const t of lesson.test) {
+      expect(t.items.length).toBeGreaterThanOrEqual(3)
+      expect(t.items.every((i) => i.skill === t.skill)).toBe(true)
+      expect(new Set(t.items.map((i) => i.options.length)).size, t.skill).toBe(1)
+    }
+    expect(lesson.recovery.length).toBeGreaterThanOrEqual(3)
+    expect(lesson.recovery.length).toBeLessThanOrEqual(8)
+  })
+
+  it('savol matni javobni oshkor qilmaydi', () => {
+    for (const i of items) {
+      const key = i.options.find((o) => o.id === i.answerId)!
+      if (key.audioId && !key.text) expect(i.promptUz + i.hintUz.replace('/eɪ/', ''), i.id).not.toContain(findLetterAudio(key.audioId)!.ipa)
+    }
+    for (const t of lesson.test)
+      for (const i of t.items) {
+        if (i.audioId) expect(i.promptUz, i.id).not.toContain(findLetterAudio(i.audioId)!.transcript)
+        const key = i.options.find((o) => o.id === i.answerId)!.text
+        if (key) expect(`${lesson.moduleUz} ${lesson.headingUz} ${i.promptUz}`.split(/[^\p{L}\p{N}]+/u), i.id).not.toContain(key)
+      }
+  })
+
+  it('audio reyestri to‘liq: fayl, transkript, IPA, manba, huquq; nomi neytral', () => {
+    expect(new Set(LETTER_AUDIO.map((a) => a.id)).size).toBe(LETTER_AUDIO.length)
+    for (const a of LETTER_AUDIO) {
+      expect(a.src).toMatch(/^audio\/a0-p1-\d\d\.wav$/)
+      expect(existsSync(`public/${a.src}`), a.src).toBe(true)
+      expect(readFileSync(`public/${a.src}`).subarray(0, 4).toString(), a.src).toBe('RIFF')
+      for (const v of [a.transcript, a.ipa, a.source, a.rights, a.voiceLabelUz, a.offlineUz]) expect(v.length, a.id).toBeGreaterThan(0)
+    }
+    expect([...lessonAudioIds(lesson)].sort()).toEqual(LETTER_AUDIO.map((a) => a.id).sort())
+  })
+})
+
+describe('urinish va variantlar tartibi', () => {
+  it('tartib bir marta aralashadi, qayta ochilganda o‘zgarmaydi, kalit ID bo‘yicha qoladi', () => {
+    const orders = new Set<string>()
+    for (let s = 1; s <= 40; s++) {
+      const run = newRun(lesson, 'x', seeded(s))
+      const reopened = JSON.parse(JSON.stringify(run)) as LetterRun
+      for (const i of allLetterItems(lesson)) {
+        const shown = optionsInOrder(i, run)
+        expect(shown.map((o) => o.id).sort()).toEqual(i.options.map((o) => o.id))
+        expect(optionsInOrder(i, reopened)).toEqual(shown)
+        expect(shown.filter((o) => o.id === i.answerId)).toHaveLength(1)
+      }
+      orders.add(run.order[lesson.test[0]!.items[0]!.id]!.join())
+    }
+    expect(orders.size).toBe(6)
+  })
+
+  it('kontent o‘zgarib saqlangan ID topilmasa asl tartib ko‘rsatiladi', () => {
+    const item = lesson.recovery[0]!
+    const run = newRun(lesson, 'x')
+    expect(optionsInOrder(item, { ...run, order: { [item.id]: ['o1', 'o9'] } })).toEqual(item.options)
+    expect(optionsInOrder(item, { ...run, order: {} })).toEqual(item.options)
+  })
+
+  it('tiklanish mashqi boshqa savollar tartibini o‘zgartirmaydi', () => {
+    const run = newRun(lesson, 'x', seeded(5))
+    const again = reshuffle(run, lesson.recovery, seeded(9))
+    for (const i of allLetterItems(lesson)) if (!lesson.recovery.includes(i)) expect(again.order[i.id]).toEqual(run.order[i.id])
+  })
+
+  it('urinish ID si takrorlanmaydi va hodisa ID sini buzmaydi', () => {
+    const ids = Array.from({ length: 500 }, () => newAttemptId(T0))
+    expect(new Set(ids).size).toBe(500)
+    expect(ids.every((i) => /^[a-z0-9]{12,}$/.test(i))).toBe(true)
+  })
+})
+
+describe('dars yo‘li', () => {
+  it('darslik → mashq → test → natija', () => {
+    let run = newRun(lesson, 'x')
+    const none = skillStates(lesson, [], 'x')
+    const seen: string[] = []
+    for (let n = 0; n < 40 && run.part !== 'result'; n++) {
+      seen.push(run.part)
+      run = { ...run, ...nextPosition(lesson, run, none) }
+    }
+    expect(seen).toEqual([...lesson.book.map(() => 'book'), ...lesson.practice.map(() => 'practice'), ...lesson.test.map(() => 'test')])
+  })
+
+  it('to‘rtta mustaqil javob darsni yakunlaydi; mukofot belgisi faqat oxirgisida', () => {
+    let s = { data: emptyData('u'), run: { ...newRun(lesson, 'x'), part: 'test' as const, step: 0 } as LetterRun }
+    for (const t of lesson.test) {
+      expect(letterDone(s.data.path.passedTests, lesson.id)).toBe(false)
+      s = answer(s.data, s.run, t.items[0]!, true)
+    }
+    expect(s.run.part).toBe('result')
+    expect(letterDone(s.data.path.passedTests, lesson.id)).toBe(true)
+    expect(s.data.attempts.map((a) => eventOf(a)!.completes)).toEqual([null, null, null, 'task'])
+  })
+
+  it('birinchi natija keyingi savol bilan almashtirilmaydi, dars dalil yig‘ilganda yakunlanadi', () => {
+    let s = { data: emptyData('u'), run: { ...newRun(lesson, 'x'), part: 'test' as const, step: 0 } as LetterRun }
+    lesson.test.forEach((t, i) => {
+      s = answer(s.data, s.run, t.items[0]!, i !== 2)
+    })
+    let st = skillStates(lesson, s.data.attempts, 'x')
+    expect(st.map((x) => x.first)).toEqual(['independent', 'independent', 'wrong', 'independent'])
+    expect(st[2]).toMatchObject({ proven: false, next: lesson.test[2]!.items[1], last: lesson.test[2]!.items[0] })
+    expect(letterDone(s.data.path.passedTests, lesson.id)).toBe(false)
+
+    s = answer(s.data, { ...s.run, part: 'test', step: 2 }, st[2]!.next, true)
+    st = skillStates(lesson, s.data.attempts, 'x')
+    expect(st[2]).toMatchObject({ first: 'wrong', proven: true })
+    expect(s.run.part).toBe('result')
+    expect(letterDone(s.data.path.passedTests, lesson.id)).toBe(true)
+  })
+
+  it('ovozi ochilmay qoldirilgan savol «dalil yetarli emas» bo‘lib qoladi', () => {
+    let s = { data: emptyData('u'), run: { ...newRun(lesson, 'x'), part: 'test' as const, step: 0 } as LetterRun }
+    s = answer(s.data, s.run, lesson.test[0]!.items[0]!, true)
+    s.run = { ...s.run, ...nextPosition(lesson, s.run, skillStates(lesson, s.data.attempts, 'x')) }
+    expect(s.run.step).toBe(2)
+    expect(skillStates(lesson, s.data.attempts, 'x')[1]).toMatchObject({ first: 'none', proven: false, last: null })
+    expect(s.data.attempts).toHaveLength(1)
+  })
+
+  it('natijadan mashqqa qaytilganda faqat o‘sha ko‘nikma savollari beriladi', () => {
+    const answered = skillStates(lesson, [], 'x').map((x) => ({ ...x, first: 'wrong' as const }))
+    let run: LetterRun = { ...newRun(lesson, 'x'), part: 'practice', step: practiceStepFor(lesson, 'name') }
+    const skills: string[] = []
+    while (run.part === 'practice') {
+      const step = lesson.practice[run.step]!
+      if (step.kind === 'item') skills.push(step.item.skill)
+      run = { ...run, ...nextPosition(lesson, run, answered) }
+    }
+    expect(skills).toEqual(['name', 'name'])
+    expect(run.part).toBe('result')
+  })
+
+  it('mashqda birinchi xato eslab qolinadi, yakunlangach tozalanadi; hisob birinchi urinish bo‘yicha', () => {
+    const item = lesson.practice.flatMap((s) => (s.kind === 'item' && s.mode === 'practice' ? [s.item] : []))[0]!
+    const wrong = item.options.find((o) => o.id !== item.answerId)!.id
+    let s = { data: emptyData('u'), run: newRun(lesson, 'x') }
+    s = answer(s.data, s.run, item, false, 'practice')
+    expect(firstWrongOption(s.data.attempts, 'x', item)).toBe(wrong)
+    expect(firstWrongOption(s.data.attempts, 'boshqa', item)).toBeNull()
+    s = answer(s.data, s.run, item, true, 'practice', true)
+    expect(firstWrongOption(s.data.attempts, 'x', item)).toBeNull()
+    expect(s.data.attempts.map((a) => a.partial)).toEqual([0, 0.5])
+    expect(practiceSummary(lesson, s.data.attempts, 'x')).toEqual({ solved: 0, total: 5 })
+    s = answer(s.data, s.run, item, false, 'practice')
+    s = answer(s.data, s.run, item, false, 'practice')
+    expect(firstWrongOption(s.data.attempts, 'x', item)).toBeNull()
+  })
+})
+
+describe('takrorlash', () => {
+  it('xato ko‘nikma vaqti kelganda boshqa savol bilan chiqadi, to‘g‘ri javobdan keyin uzoqlashadi', () => {
+    let s = { data: emptyData('u'), run: newRun(lesson, 'x') }
+    s = answer(s.data, s.run, lesson.test[1]!.items[0]!, false)
+    expect(dueSkills(lesson, s.data.srs, s.data.attempts, T0)).toEqual([])
+    const later = T0 + 3 * 86_400_000
+    const due = dueSkills(lesson, s.data.srs, s.data.attempts, later)
+    expect(due.map((d) => [d.skill, d.item.id])).toEqual([['name', lesson.test[1]!.items[1]!.id]])
+    s = answer(s.data, s.run, due[0]!.item, true, 'review')
+    expect(dueSkills(lesson, s.data.srs, s.data.attempts, T0 + 1000)).toEqual([])
+  })
+})
+
+describe('xatolar daftari', () => {
+  it('harf savolining matni, to‘g‘ri javobi va darsi topiladi', () => {
+    const t3 = findLetterItem('a0-ex-p1-t3')!.item
+    expect(letterQuestion(t3.id)).toEqual({ promptUz: t3.promptUz, expected: '/æ/', whyUz: t3.whyUz, to: '/alphabet/a0-p1-letter-a' })
+    expect(letterQuestion('a1-ex-1')).toBeNull()
+  })
+})

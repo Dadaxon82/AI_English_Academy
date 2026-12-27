@@ -168,7 +168,8 @@ export function MascotExerciseFeedback({
         className="mt-0.5"
       />
       <div className="flex-1">
-        <strong className={correct ? 'text-[var(--ok)]' : 'text-[var(--bad)]'}>
+        {/* O'ngdagi «+N XP» uchun joy: tor ekranda matn ustiga tushmasin. */}
+        <strong className={`block ${xp ? 'pr-14' : ''} ${correct ? 'text-[var(--ok)]' : 'text-[var(--bad)]'}`}>
           {correct ? "Ofarin! Töğri topdingiz! 🌟" : "Xavotir olmang, harakatdan töxtamang! 💪"}
         </strong>
         {!correct && expected && (

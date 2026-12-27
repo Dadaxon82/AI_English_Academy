@@ -168,7 +168,7 @@ fun roleplayFixExercise(id: String): Exercise? {
     val corr = str(o.get("c"), 10_000) ?: return null
     val why = o.get("w")?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isString }?.asString ?: return null
     val level = str(o.get("l"), 4) ?: return null
-    if (level !in listOf(Levels.A1, Levels.A2, Levels.B1, Levels.B2, Levels.C1)) return null
+    if (level !in Levels.ALL) return null
     val answer = wordsOf(corr)
     if (answer.size < 2 || answer.size > ROLEPLAY_FIX_MAX_WORDS) return null
     return Exercise(

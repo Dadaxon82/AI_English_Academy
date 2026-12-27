@@ -8,6 +8,7 @@
  */
 
 import { CORE_SKILLS, CEFR_LEVELS, type CefrLevel, type CoreSkill } from '../content/types'
+import { skillLabelUz } from './planning'
 
 export interface SkillEvidence {
   skill: CoreSkill
@@ -104,7 +105,7 @@ export function evaluateLevelPromotion(
     reasonUz:
       ready.length >= SKILLS_REQUIRED_TO_PROMOTE
         ? 'Keyingi bosqiç hozirça oxirgi daraja.'
-        : `Daraja oşiriş uçun kamida ${SKILLS_REQUIRED_TO_PROMOTE} könikma böyiça dalil kerak. Hozirça ${ready.length} ta tayyor; zaif: ${weak.join(', ') || 'yöq'}. XP va kunlar soni darajani özgartirmaydi.`,
+        : `Daraja oşiriş uçun kamida ${SKILLS_REQUIRED_TO_PROMOTE} könikma böyiça dalil kerak. Hozirça ${ready.length} ta tayyor; hali yetarli emas: ${weak.map(skillLabelUz).join(', ') || 'yöq'}. XP va kunlar soni darajani özgartirmaydi.`,
   }
 }
 

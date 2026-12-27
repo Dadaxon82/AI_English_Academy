@@ -468,7 +468,7 @@ object GameLogic {
         "streak_days" -> streakDays
         "lessons_perfect" -> data.game.perfectLessonsTotal
         // Faqat o'zlashtirilgan so'zlar (`learnedAt` bor) sanaladi.
-        "words_learned" -> data.srs.values.count { it.learnedAt != null }
+        "words_learned" -> data.srs.count { (id, s) -> LearningEvents.isWordSrs(id) && s.learnedAt != null }
         "attempts_total" -> data.attempts.size
         "minutes_total" -> data.activity.values.sumOf { floor(it.seconds / 60.0).toInt() }
         else -> 0
@@ -658,7 +658,7 @@ object GameLogic {
         val to = from + 7 * DAY_MS
         var sum = 0
         for (a in data.attempts) {
-            if (a.at < from || a.at >= to) continue
+            if (a.at < from || a.at >= to || LearningEvents.isFreeAttempt(a)) continue
             sum += xpForAttempt(a.correct, a.difficulty, true)
         }
         return sum
@@ -807,6 +807,9 @@ object GameLogic {
             perfectLessonsTotal = raw.perfectLessonsTotal,
             chestsWeeks = raw.chestsWeeks.filter { it.isNotBlank() },
             league = raw.league,
+            changedAt = max(0L, raw.changedAt),
+            events = raw.events.filterKeys { it.isNotEmpty() },
+            eventsFloor = max(0L, raw.eventsFloor),
         )
         return clampGame(next)
     }
@@ -886,8 +889,12 @@ object GameLogic {
             chestsWeeks = raw.jStrList("chestsWeeks"),
             bet = raw.jBet("bet"),
             league = raw.jLeague("league", day, now),
+            changedAt = raw.jLong("changedAt") ?: 0L,
+            events = raw.jLongRecord("events"),
+            eventsFloor = raw.jLong("eventsFloor") ?: 0L,
         )
-        return normalizeGame(read, day, now)
+        val made = normalizeGame(read, day, now)
+        return if (raw.jObj("events") != null) made else LearningEvents.withLegacyFloor(made)
     }
 
     /** `YYYY-MM-DD` → UTC millisekundlar (veb `Date.parse(day+"T00:00:00Z")`). */
@@ -972,6 +979,12 @@ internal fun JsonObject.jQuests(key: String): List<QuestAward> =
     } ?: emptyList()
 
 /** `achievementLevels` va boshqa `string → son` xaritalari. */
+/** Hodisa → vaqt jadvali: son bo'lmagan qiymatlar tashlanadi. */
+internal fun JsonObject.jLongRecord(key: String): Map<String, Long> {
+    val o = jObj(key) ?: return emptyMap()
+    return o.keySet().mapNotNull { k -> o.jLong(k)?.let { k to it } }.toMap()
+}
+
 internal fun JsonObject.jIntRecord(key: String): Map<String, Int> {
     val o = jObj(key) ?: return emptyMap()
     val out = LinkedHashMap<String, Int>()

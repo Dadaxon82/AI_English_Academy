@@ -65,13 +65,16 @@ class AuthFragment : Fragment() {
         b.submitButton.setOnClickListener { submit() }
         b.guestButton.setOnClickListener { proceed() }
 
-        // Allaqachon sessiya bo'lsa (ilova qayta ochilganda) — Bekor qilish
-        // o'rniga darhol davom etamiz.
-        val sess = c.auth.session()
-        if (sess != null && !c.auth.isExpired()) {
-            b.authError.text = getString(R.string.auth_signed_in, sess.email ?: sess.userId)
-            b.authError.visibility = View.VISIBLE
+        // Hisobga kirilgan: ilova qayta ochilganda darhol davom etadi. Token muddati o'tgan
+        // bo'lsa ham to'xtatilmaydi: uni sinxron yangilaydi, darslar esa oflayn ham ochiq.
+        // Onboarding'dan «Orqaga» bilan kelinganda forma ko'rinadi (boshqa hisob tanlash mumkin).
+        val sess = c.auth.session() ?: return
+        if (findNavController().previousBackStackEntry == null) {
+            view.post { if (_b != null) proceed() }
+            return
         }
+        b.authError.text = getString(R.string.auth_signed_in, sess.email ?: sess.userId)
+        b.authError.visibility = View.VISIBLE
     }
 
     private fun setMode(register: Boolean) {
@@ -108,25 +111,25 @@ class AuthFragment : Fragment() {
                     else client.signIn(email, password)
                 }
             }
-            busy = false
-            b.submitButton.isEnabled = true
-            b.submitButton.setText(if (registering) R.string.auth_btn_register else R.string.auth_btn_login)
-
-            val r = res.getOrElse {
-                showAuthError(getString(R.string.error_generic))
-                return@launch
-            }
-            val s = r.session
+            val r = res.getOrNull()
+            val s = r?.session
             if (s == null) {
-                showAuthError(r.errorUz ?: getString(R.string.error_generic))
+                submitReady()
+                showAuthError(r?.errorUz ?: getString(R.string.error_generic))
                 return@launch
             }
             c.auth.save(s)
-            // Hisob almashdi — store'ni shu foydalanuvchi ma'lumotidan qayta
-            // yuklaymiz va mavjud mahalliy yozuvlarni navbatga qo'shamiz.
-            container().store.refresh()
-            proceed()
+            // Hisob almashdi — ekranga shu foydalanuvchining holati chiqadi. Yangi
+            // telefonda serverdagi natija kutiladi, tugma shu vaqtda ham band turadi.
+            c.store.signedIn()
+            if (_b != null) proceed()
         }
+    }
+
+    private fun submitReady() {
+        busy = false
+        b.submitButton.isEnabled = true
+        b.submitButton.setText(if (registering) R.string.auth_btn_register else R.string.auth_btn_login)
     }
 
     private fun showAuthError(msg: String) {

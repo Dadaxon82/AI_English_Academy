@@ -142,7 +142,13 @@ export const grammar: GrammarTopic = {
       tags: ['comparatives'],
       source: 'Qişloq şahardan tinçroq.',
       sourceLang: 'uz',
-      accepted: ['The village is quieter than the city', 'A village is quieter than a city', 'Village is quieter than the city', 'The countryside is quieter than the city'],
+      accepted: [
+        'The village is quieter than the city',
+        'A village is quieter than a city',
+        'Village is quieter than the city',
+        'The countryside is quieter than the city',
+        'The village is quieter than the town',
+      ],
     },
     {
       ...G,

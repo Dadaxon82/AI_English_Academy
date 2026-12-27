@@ -62,14 +62,15 @@ describe('sof yordamçilar', () => {
   })
 
   it('CEFR → Beginner/Intermediate/Advanced', () => {
+    expect(levelBucket('A0')).toBe('Beginner')
     expect(levelBucket('A1')).toBe('Beginner')
     expect(levelBucket('A2')).toBe('Beginner')
     expect(levelBucket('B2')).toBe('Intermediate')
     expect(levelBucket('C1')).toBe('Advanced')
     expect(levelBucket(null)).toBe('Belgilanmagan')
     expect(levelBucket('none')).toBe('Belgilanmagan')
-    expect(bucketLevels({ A1: 3, A2: 2, B1: 1, C1: 4, none: 5 })).toEqual([
-      { name: 'Beginner', value: 5 },
+    expect(bucketLevels({ A0: 6, A1: 3, A2: 2, B1: 1, C1: 4, none: 5 })).toEqual([
+      { name: 'Beginner', value: 11 },
       { name: 'Intermediate', value: 1 },
       { name: 'Advanced', value: 4 },
       { name: 'Belgilanmagan', value: 5 },

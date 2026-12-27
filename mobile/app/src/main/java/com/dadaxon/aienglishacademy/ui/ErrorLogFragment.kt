@@ -16,6 +16,7 @@ import com.dadaxon.aienglishacademy.data.Exercise
 import com.dadaxon.aienglishacademy.data.Skills
 import com.dadaxon.aienglishacademy.data.Source
 import com.dadaxon.aienglishacademy.databinding.FragmentShellBinding
+import com.dadaxon.aienglishacademy.domain.LearningEvents
 import com.dadaxon.aienglishacademy.domain.LessonStep
 import com.dadaxon.aienglishacademy.domain.MistakeModes
 import com.dadaxon.aienglishacademy.domain.buildMistakeLesson
@@ -68,7 +69,8 @@ class ErrorLogFragment : Fragment() {
         b.shellTitle.setText(R.string.errlog_title)
         b.shellSubtitle.setText(R.string.errlog_hint)
 
-        val wrong = runCatching { container().store.attempts().filter { !it.correct } }
+        // Harf darsining namunasi va bepul tiklanish mashqi xato hisoblanmaydi (veb bilan bir xil).
+        val wrong = runCatching { container().store.attempts().filter { !it.correct && !LearningEvents.isFreeAttempt(it) } }
             .getOrElse { emptyList() }
             .sortedByDescending { it.at }
 
@@ -204,6 +206,27 @@ class ErrorLogFragment : Fragment() {
 
     /** Bitta yozuv: ko'nikma · sana, berilgan/to'g'ri javob, izoh, qayta urinish. */
     private fun renderEntry(ctx: Context, a: AttemptRecord, df: SimpleDateFormat) {
+        val letters = container().content.letters()
+        val letter = letters.findItem(a.exerciseId)
+        if (letter != null) {
+            val (item, lesson) = letter
+            val key = item.options.first { it.id == item.answerId }
+            b.rows.addView(
+                Rows.row(
+                    ctx,
+                    getString(R.string.letters_badge) + " · " + df.format(Date(a.at)),
+                    item.promptUz + "\n" + getString(R.string.errlog_given, a.answerGiven) + "\n" +
+                        getString(R.string.errlog_expected, letters.optionLabel(key)),
+                ),
+            )
+            b.rows.addView(Rows.small(ctx, getString(R.string.ex_explanation) + ": " + item.whyUz))
+            b.rows.addView(
+                Rows.button(ctx, getString(R.string.letters_open, lesson.titleUz)).apply {
+                    setOnClickListener { Nav.open(this@ErrorLogFragment, R.id.letterLessonFragment, lesson.id, lesson.titleUz) }
+                },
+            )
+            return
+        }
         val ex: Exercise? = runCatching { container().content.findExercise(a.exerciseId) }.getOrNull()
 
         // `AttemptRecord`da to'g'ri javob saqlanmagan — u kontentdagi mashqdan

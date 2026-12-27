@@ -43,7 +43,7 @@ export interface SectionPlanEntry {
  * yozadi (yangi daraja qo'shilganda).
  */
 export const SECTION_PLAN: readonly SectionPlanEntry[] = [
-  { id: 'a0-1', level: 'A0', part: 1, dayNumbers: [1, 2, 3, 4], summaryUz: 'Noldan: salomlaşiş va alifbo, 0–20 sonlar, ranglar va narsalar, oila: “My name is…”, harflab aytiş, ko‘plik -s, “a / an”, “my / your / his / her”.' },
+  { id: 'a0-1', level: 'A0', part: 1, dayNumbers: [1, 2, 3, 4], summaryUz: 'Noldan: salomlaşiş va alifbo, 0–20 sonlar, ranglar va narsalar, oila: “My name is…”, harflab aytiş, köplik -s, “a / an”, “my / your / his / her”.' },
   { id: 'a0-2', level: 'A0', part: 2, dayNumbers: [5, 6, 7], summaryUz: 'Ovqat va içimliklar, hafta kunlari va vaqt, şahar va yozuvlar: “I like / I don’t like”, “on Monday”, “Where is…? — here / there”, “Stop. Open.”' },
   { id: 'a1-1', level: 'A1', part: 1, dayNumbers: [1, 2, 3, 4], summaryUz: 'Salomlaşiş, oila va egalik, kunlik tartib, uy va xonalar: “to be”, “have got”, Present Simple, “there is / are”.' },
   { id: 'a1-2', level: 'A1', part: 2, dayNumbers: [5, 6, 7], summaryUz: 'Ovqat va içimliklar, böş vaqt va rejalar, sayohat va yöl söraş: “some / any”, “can”, “going to”, “was / were”.' },

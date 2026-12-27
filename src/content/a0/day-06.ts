@@ -131,7 +131,16 @@ export const grammar: GrammarTopic = {
       tags: ['on day', 'translation'],
       source: 'Dökon yakşanba kuni yopiq.',
       sourceLang: 'uz',
-      accepted: ['The shop is closed on Sunday', 'The shop is closed on Sundays', 'The store is closed on Sunday'],
+      accepted: [
+        'The shop is closed on Sunday',
+        'The shop is closed on Sundays',
+        'The store is closed on Sunday',
+        'On Sunday the shop is closed',
+        'On Sundays the shop is closed',
+        'The store is closed on Sundays',
+        'On Sunday the store is closed',
+        'On Sundays the store is closed',
+      ],
     },
     {
       ...G,

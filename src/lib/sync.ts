@@ -15,6 +15,7 @@
 import { getSupabase, supabaseConfigured } from './supabase'
 import { enqueueMany, loadQueue, loadSynced, saveSynced, updateQueue, type QueueItem } from './storage'
 import { LEAGUE_BOARD_SIZE } from './gameConfig'
+import { isLearningEventId } from './learningEvents'
 import type { RemoteSnapshot } from './merge'
 import type { AppData } from './types'
 import { networkStatus, toQueueItems } from './syncQueue'
@@ -27,14 +28,21 @@ export * from './syncSupport'
 export * from './syncRows'
 
 /**
- * Navbatni serverga yuborish.
+ * Qatori hech qachon almashtirilmaydigan (faqat qo'shiladigan) jadvallar — mobil `SyncEngine.APPEND_ONLY`.
+ * Serverdagi holat o'qilmagan bo'lsa faqat shular yuboriladi: qolganlari (reja, sozlama, takrorlash)
+ * boshqa qurilmaning yangiroq natijasini bosib ketardi.
+ */
+export const APPEND_ONLY: ReadonlySet<string> = new Set(['exercise_attempts', 'writing_submissions', 'speaking_sessions', 'mock_exam_attempts'])
+
+/**
+ * Navbatni serverga yuborish (`only` — faqat shu jadvallar, qolgani navbatda kutadi).
  *
  * ESKI BUG: har chaqiruv faqat navbat boshidagi 80 ta yozuvni olardi, tugma esa
  * oldin butun ma'lumotni qayta navbatga qo'yib, tartibni tiklardi — natijada
  * har safar O'SHA 80 ta yuborilib, qolganlari (lug'at, kunlik faollik, yozish,
  * mock…) serverga hech qachon yetmasdi. Endi butun navbat bo'shatiladi.
  */
-export async function syncNow(userId: string, opts: { maxItems?: number } = {}): Promise<SyncResult> {
+export async function syncNow(userId: string, only?: ReadonlySet<string>): Promise<SyncResult> {
   const empty = { attempted: 0, done: 0, failed: 0, rejected: 0 }
   if (!supabaseConfigured) {
     return { ok: false, ...empty, reasonUz: 'Supabase sozlanmagan — ma’lumotlar qurilmada saqlanmoqda.' }
@@ -51,7 +59,7 @@ export async function syncNow(userId: string, opts: { maxItems?: number } = {}):
   }
 
   const queue = await loadQueue(userId)
-  const batch = queue.slice(0, opts.maxItems ?? queue.length)
+  const batch = only ? queue.filter((it) => only.has(it.table)) : queue
   const synced = await loadSynced(userId)
   let done = 0
   let rejected = 0
@@ -186,7 +194,7 @@ export async function syncNow(userId: string, opts: { maxItems?: number } = {}):
 
   await saveSynced(userId, synced)
   // Muvaffaqiyatsizlar navbatning oxiriga qo'yiladi (tartib saqlanadi).
-  await updateQueue(userId, [...queue.slice(batch.length), ...failures])
+  await updateQueue(userId, [...(only ? queue.filter((it) => !only.has(it.table)) : []), ...failures])
 
   const failed = failures.length
   const reasons: string[] = []
@@ -198,6 +206,16 @@ export async function syncNow(userId: string, opts: { maxItems?: number } = {}):
   return { ok: failed === 0 && rejected === 0, attempted: batch.length, done, failed, rejected, reasonUz: reasons.length ? reasons.join(' ') : null }
 }
 
+/** Serverda hali yo'q yoki eskirgan qatorlar. `queueAllData` nimani yuborishini hech narsa yozmasdan aytadi. */
+export async function pendingRows(data: AppData): Promise<string[]> {
+  const synced = await loadSynced(data.userId)
+  return toQueueItems(data).flatMap((it) => {
+    const k = fingerprintKey(it.table, it.payload)
+    const f = fingerprint(it.payload)
+    return k !== null && synced[k] === f ? [] : [`${k}=${f}`]
+  })
+}
+
 /**
  * Butun holatni navbatga qo'yish — lekin serverda allaqachon AYNAN shu
  * ko'rinishda bor yozuvlar (izi mos) qayta qo'yilmaydi.
@@ -205,10 +223,12 @@ export async function syncNow(userId: string, opts: { maxItems?: number } = {}):
 export async function queueAllData(data: AppData): Promise<number> {
   const all = toQueueItems(data)
   const synced = await loadSynced(data.userId)
-  const pending = all.filter((it) => {
+  const pending: typeof all = []
+  const settled: typeof all = []
+  for (const it of all) {
     const k = fingerprintKey(it.table, it.payload)
-    return k === null || synced[k] !== fingerprint(it.payload)
-  })
+    ;(k !== null && synced[k] === fingerprint(it.payload) ? settled : pending).push(it)
+  }
   // Endi holatda yo'q yozuvlar izini tozalaymiz (masalan 500 tadan eski urinishlar).
   const live = new Set(all.map((it) => fingerprintKey(it.table, it.payload)))
   const kept = Object.entries(synced).filter(([k]) => live.has(k))
@@ -217,6 +237,7 @@ export async function queueAllData(data: AppData): Promise<number> {
   await enqueueMany(
     data.userId,
     pending.map((it, i) => ({ ...it, id: `${it.table}:${stamp}:${i}` })),
+    settled,
   )
   return pending.length
 }
@@ -321,6 +342,13 @@ export async function pullRemote(userId: string): Promise<PullResult> {
     if ([settings, plan, attempts, vocabulary, activity, writing, speaking, mocks].some((r) => r.error)) return failRead
     const list = (v: unknown): Row[] => (Array.isArray(v) ? v.filter(isObj) : [])
     const ownWeeklyRows = list(ownWeekly.data)
+    // Dars mukofotlari: faqat dars yakuni yozilgan bo'lsa so'raladi. Jadval hali
+    // yo'q bo'lsa (`0011_learning_rewards.sql`) hisob qurilmadagi belgidan yuradi.
+    let rewardRows: Row[] = []
+    if (list(attempts.data).some((a) => typeof a.id === 'string' && isLearningEventId(a.id) && a.id.endsWith(':task'))) {
+      const res = await own('learning_rewards')
+      rewardRows = res.error ? [] : list(res.data)
+    }
     // Liga tablasini o'qish IKKINCHI QADAM: hafta va liga id'si yuqoridagi
     // o'qishdan keladi (boshqa qurilmada yuborilgan hafta ham shu yerda).
     // So'rov xato bo'lsa — `leagueRows` bo'sh qoladi: snapshotning eski qiymati
@@ -354,6 +382,7 @@ export async function pullRemote(userId: string): Promise<PullResult> {
         profile: isObj(profile.data) ? profile.data : null,
         leagueRows,
         ownWeekly: ownWeeklyRows,
+        rewards: rewardRows,
       }),
     }
   } catch {

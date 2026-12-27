@@ -68,6 +68,7 @@
     <string name="onb_step_of">%1$d-qadam / %2$d</string>
     <string name="exit_hint">Çiqiş uçun yana bir marta bosing.</string>
     <string name="onb_level_title">Hozirgi darajangiz</string>
+    <string name="onb_level_a0">A0 · noldan</string>
     <string name="onb_level_hint">Diagnostikadan söng bu baho avtomatik aniqlanadi.</string>
     <string name="onb_target_title">Qaysi darajaga çiqmoqçisiz?</string>
     <string name="onb_goal_title">Asosiy maqsadingiz</string>
@@ -78,7 +79,7 @@
     <string name="onb_minutes_title">Kuniga qança vaqt ajratasiz?</string>
     <string name="onb_minutes_hint">%1$d daqiqa — taqsimot şunga qarab özgaradi.</string>
     <string name="onb_theme_title">Interfeys mavzusi</string>
-    <string name="onb_theme_light">Yorug‘</string>
+    <string name="onb_theme_light">Yoruğ</string>
     <string name="onb_theme_dark">Tungi</string>
     <string name="onb_theme_system">Tizim bilan</string>
     <string name="onb_diag_title">Diagnostika — darajangizni aniqlaymiz</string>
@@ -86,13 +87,15 @@
     <string name="onb_diag_start">Diagnostikani boşlaş</string>
     <string name="onb_diag_skip">Ötkazib yuboriş</string>
     <string name="onb_diag_question">Savol %1$d / %2$d</string>
-    <string name="onb_diag_skipped">%1$d ta savol materialda öqilmadi — ular hisobgaolinmadi.</string>
+    <string name="onb_diag_skipped">%1$d ta savol materialda öqilmadi — ular hisobga olinmadi.</string>
     <string name="onb_diag_score">%1$d/%2$d töğri</string>
     <!-- Birinchi parametr — TAVSIYA etilgan daraja, ikkinchisi — kontenti bo'lgan
          (davom etiladigan) daraja. -->
     <string name="onb_diag_no_content">Tavsiya (%1$s) qayd etildi, ammo uning kontenti hozirça yuklanmagan — %2$s bosqiçida davom etasiz.</string>
     <string name="onb_diag_done">Diagnostika yakunlandi</string>
     <string name="onb_diag_result">Tavsiya etilgan daraja: %1$s</string>
+    <string name="onb_diag_none">Diagnostika ötkazilmadi</string>
+    <string name="onb_diag_none_note">%1$s darajasidan boşlaysiz. Keyin Sozlamalarda özgartirsa böladi.</string>
     <!-- Oxirgi `%` — FODIRA belgisi, shuning uchun `%%` deb yoziladi
          (aks holda `getString` UnknownFormatConversionException beradi). -->
     <string name="onb_diag_confidence">Işonç: %1$d%%</string>
@@ -153,8 +156,8 @@
     <string name="path_test_pass">Ötiş bali: %1$d</string>
     <string name="path_summary">%1$d/%2$d kun yakunlangan</string>
     <string name="path_mock">Mock imtihon</string>
-    <string name="path_day_complete_title">Kun yakunlandi 🎉</string>
-    <string name="path_day_complete_yes">Ha, kunni yakunlang deb belgilang</string>
+    <string name="path_day_complete_title">Kunni testsiz yakunlaysizmi?</string>
+    <string name="path_day_complete_yes">Kun testi hali topşirilmagan. Testsiz belgilasangiz, keyingi kun oçiladi, lekin könikma bahosiga dalil qöşilmaydi.</string>
 
     <!-- ============ Lug‘at ============ -->
     <string name="vocab_title">Luğat</string>
@@ -416,7 +419,14 @@
     <string name="ex_tf_notgiven">Not Given</string>
     <string name="ex_translation_hint">Tarjimani yozing.</string>
     <string name="ex_translation_give_up">Javobni körsatiş</string>
+    <string name="ex_shown_title">Javob körsatildi</string>
+    <string name="ex_shown_note">Bu maşq natijaga yozilmadi: XP ham, yurak ham özgarmadi.</string>
+    <string name="ex_test_pass">Test topşirildi: %1$d ≥ %2$d — kun yakunlandi, keyingi bosqiç oçildi.</string>
+    <string name="ex_test_fail">Test tugadi: %1$d &lt; %2$d — ötiş uçun yetarli emas. Bölimlarni qayta öqib, yana urining.</string>
     <string name="ex_explanation">Izoh</string>
+    <string name="ex_source_open">Matnni köriş</string>
+    <string name="ex_source_close">Matnni yopiş</string>
+    <string name="ex_source_listen">Audioni tinglaş</string>
     <string name="ex_expected">Töğri javob: %1$s</string>
     <string name="ex_level_up">Daraja tavsiyasi: %1$s</string>
     <string name="ex_unsupported">Bu maşq turi qöllab-quvvatlanmaydi.</string>
@@ -443,6 +453,9 @@
     <string name="sec_status_current">Joriy bölim</string>
     <string name="sec_status_locked">Qulflangan</string>
     <string name="sec_status_empty">Tayyorlanmoqda</string>
+    <string name="sec_status_optional">Ixtiyoriy</string>
+    <string name="sec_optional_line">Darajangizdan past bölim — majburiy emas. Asoslarni takrorlamoqçi bölsangiz, şu yerdan boşlang (%1$d / %2$d kun bajarilgan).</string>
+    <string name="sec_btn_start_here">%1$s dan boşlaş</string>
     <string name="sec_card_title">%1$s-bölim</string>
     <string name="sec_level_line">%1$s · %2$s</string>
     <string name="sec_done_line">✓ Barça %1$d kun yakunlangan</string>
@@ -471,7 +484,7 @@
     <string name="sec_banner_current">%1$s-bölim · %2$d-kun</string>
     <string name="sec_banner_alt">Joriy bölim</string>
     <string name="sec_banner_link">Bölimlar (A1.1 … C1.2)</string>
-    <string name="sec_link_all">Barça bölimlar (A1.1 … C1.2) →</string>
+    <string name="sec_link_all">Barça bölimlar (A0.1 … C1.2) →</string>
 
     <!-- ============ Hafta kunlari (qisqa) ============ -->
     <string name="wd_yak">Yak</string>
@@ -481,4 +494,98 @@
     <string name="wd_pay">Pay</string>
     <string name="wd_jum">Jum</string>
     <string name="wd_shan">Shan</string>
+<!-- Harf darslari (A0.1 Alifbo): veb `src/pages/LetterLesson.tsx` va `src/components/letters` bilan bir xil matn. -->
+    <string name="letters_title">Harf darsi</string>
+    <string name="letters_badge">Alifbo</string>
+    <string name="letters_open">%1$s: darsni oçiş</string>
+    <string name="letters_card_title">Alifbo: harf va tovuş</string>
+    <string name="letters_card_body">Harfni taniş, nomini eşitib ajratiş va söz boşidagi tovuşni topiş. Bu darslar tavsiya: oçiq kunlaringiz va natijalaringiz özgarmaydi.</string>
+    <string name="letters_action_start">Boşlaş</string>
+    <string name="letters_action_continue">Davom ettiriş</string>
+    <string name="letters_action_result">Natijani köriş</string>
+    <string name="letters_action_review">Takrorlaş</string>
+    <string name="letters_done">Yakunlangan</string>
+    <string name="letters_due">Takrorlaş vaqti keldi</string>
+    <string name="letters_due_body">Oldin xato bölgan %1$d ta könikma uçun yangi savol tayyor.</string>
+    <string name="letters_due_start">Takrorlaşni boşlaş</string>
+    <string name="letters_not_found">Bu harf darsi topilmadi</string>
+    <string name="letters_not_found_hint">Öquv yöliga qaytib, A0 darajasidagi alifbo darsini oçing.</string>
+    <string name="letters_part_book">Darslik</string>
+    <string name="letters_part_practice">Maşq daftari</string>
+    <string name="letters_part_test">Mavzu testi</string>
+    <string name="letters_part_result">Natija</string>
+    <string name="letters_part_now">Darsning hozirgi qismi: %1$s</string>
+    <string name="letters_progress">Dars jarayoni: %1$d / %2$d</string>
+    <string name="letters_hearts">Yuraklar: %1$d / %2$d</string>
+    <string name="letters_next">Davom etiş</string>
+    <string name="letters_back">Orqaga</string>
+    <string name="letters_badge_sample">Namuna</string>
+    <string name="letters_badge_practice">Maşq</string>
+    <string name="letters_badge_recovery">Tiklaniş maşqi</string>
+    <string name="letters_badge_recovery_n">Tiklaniş maşqi · %1$d/%2$d</string>
+    <string name="letters_note_sample">Bu namuna: xato uçun yurak kamaymaydi va ball yozilmaydi.</string>
+    <string name="letters_note_test">Testda yordam körsatilmaydi. Izohlar natija sahifasida.</string>
+    <string name="letters_note_recovery">Xato uçun yurak kamaymaydi. Maşq oxirida 1 ta yurak qaytadi.</string>
+    <string name="letters_listen">Tinglaş</string>
+    <string name="letters_name">Harf nomi</string>
+    <string name="letters_sound">Tovuş %1$s</string>
+    <string name="letters_sound_n">%1$d-tovuş</string>
+    <string name="letters_slow">Sekin tinglaş</string>
+    <string name="letters_clip_idle">tinglaş</string>
+    <string name="letters_clip_playing">pauza</string>
+    <string name="letters_clip_paused">davom ettiriş</string>
+    <string name="letters_clip_error">qayta uriniş</string>
+    <string name="letters_clip_failed">Yozuv oçilmadi. Tugmani qayta bosing. Bu yurak va natijaga ta’sir qilmaydi.</string>
+    <string name="letters_card_letter">%1$s harfi</string>
+    <string name="letters_goals">Dars maqsadi</string>
+    <string name="letters_minutes">Davomiyligi: %1$s.</string>
+    <string name="letters_picture">%1$s. Bosib, %2$s sözini tinglang</string>
+    <string name="letters_picture_hint">Rasmni bosing va sözni tinglang.</string>
+    <string name="letters_recall_note">Ovozingiz yozib olinmaydi va baholanmaydi. Mikrofon kerak emas.</string>
+    <string name="letters_peek">Darslikni qayta oçiş</string>
+    <string name="letters_peek_close">Darslikni yopiş</string>
+    <string name="letters_transcript">Matnini körsatiş</string>
+    <string name="letters_transcript_note"> · javob «yordam bilan» deb yoziladi</string>
+    <string name="letters_retry">Hali töğri emas. Yana bir urinib köring.</string>
+    <string name="letters_example">Yengilroq misol.</string>
+    <string name="letters_option_right">%1$s, töğri</string>
+    <string name="letters_option_wrong">%1$s, notöğri</string>
+    <string name="letters_mark_right">Töğri</string>
+    <string name="letters_mark_wrong">Notöğri</string>
+    <string name="letters_listen_first">Avval yozuvlarni oxirigaça tinglang: %1$d/%2$d</string>
+    <string name="letters_skip">Savolni qoldiriş</string>
+    <string name="letters_why_later">Izohi natija sahifasida.</string>
+    <string name="letters_canvas_clear">Yozuvni tozalaş</string>
+    <string name="letters_canvas_note">Xohlasangiz, kulrang harf ustidan yozib köring. Yozuv tekşirilmaydi va saqlanmaydi. Söng quyidan kiçik harfni tanlang.</string>
+    <string name="letters_bonus_recovery">Tiklaniş maşqi tugadi</string>
+    <string name="letters_bonus_task">Dars birinçi marta mustaqil yakunlandi</string>
+    <string name="letters_bonus_reviews">%1$d ta takrorlaş bajarildi</string>
+    <string name="letters_bonus_streak">Ketma-ket %1$d ta töğri javob</string>
+    <string name="letters_bonus_heart">: +1 yurak.</string>
+    <string name="letters_bonus_full">. Yuraklar töla.</string>
+    <string name="letters_gate_body">%1$d ta oson savoldan iborat bepul maşqni bajaring: oxirida 1 ta yurak qaytadi. Bu maşqda xato uçun yurak kamaymaydi.</string>
+    <string name="letters_gate_start">Tiklaniş maşqini boşlaş</string>
+    <string name="letters_gate_wait">Kutsangiz, %1$d daqiqadan keyin ham bitta yurak qaytadi.</string>
+    <string name="letters_gate_open">Darslik va audiolar hozir ham oçiq.</string>
+    <string name="letters_result_done">Dars yakunlandi</string>
+    <string name="letters_result_left">Yana %1$d ta könikma qoldi</string>
+    <string name="letters_result_done_body">Törttala könikmani mustaqil körsatdingiz.</string>
+    <string name="letters_result_left_body">Dars yakunlanişi uçun har könikmaga mustaqil töğri javob kerak.</string>
+    <string name="letters_result_practice">Maşq daftari, birinçi urinişda</string>
+    <string name="letters_result_test">Mavzu testi, birinçi natija</string>
+    <string name="letters_skill_independent">Mustaqil bajarildi</string>
+    <string name="letters_skill_helped">Yordam bilan bajarildi</string>
+    <string name="letters_skill_wrong">Hali bajarilmadi</string>
+    <string name="letters_skill_none">Dalil yetarli emas</string>
+    <string name="letters_first_helped">Birinçi natija: yordam bilan</string>
+    <string name="letters_first_wrong">Birinçi natija: xato</string>
+    <string name="letters_first_none">Birinçi natija: savol qoldirilgan</string>
+    <string name="letters_result_later">Boşqa savolda bajarildi</string>
+    <string name="letters_result_unheard">Bu savol baholanmadi: yozuv tinglanmagan.</string>
+    <string name="letters_result_another">Boşqa savol</string>
+    <string name="letters_result_answer">Savolga javob beriş</string>
+    <string name="letters_result_practice_again">Maşqqa qaytiş</string>
+    <string name="letters_restart">Darsni qaytadan boşlaş</string>
+    <string name="letters_to_path">Öquv yöliga qaytiş</string>
+    <string name="letters_result_note">Natija faqat şu darsga tegişli. U daraja yoki talaffuz sertifikati emas.</string>
 </resources>

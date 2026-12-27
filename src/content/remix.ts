@@ -91,6 +91,8 @@ export function remixExercise(ex: Exercise, lastGiven = ''): Exercise | null {
         question: ex.question,
         accepted: [answer],
         maxWords: Math.max(3, n),
+        // Matnga tayangan savol manbasini yo'qotmasin (`components/QuestionSource.tsx`).
+        ...(ex.passageId ? { passageId: ex.passageId } : {}),
         explanationUz: ex.explanationUz,
       }
     }

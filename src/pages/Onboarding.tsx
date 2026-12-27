@@ -121,7 +121,7 @@ function Basics({
   const loaded = new Set(LOADED_LEVELS)
   return (
     <Card className="grid gap-4">
-      <Field label="Hozirgi darajangiz" hint="Işonçsiz bölsangiz A1 ni tanlang — dastur diagnostika bilan tekşiradi.">
+      <Field group label="Hozirgi darajangiz" hint="Işonçsiz bölsangiz A1 ni tanlang — dastur diagnostika bilan tekşiradi.">
         <div className="flex flex-wrap gap-2">
           {CEFR_LEVELS.map((l) => (
             <button
@@ -138,7 +138,7 @@ function Basics({
           ))}
         </div>
       </Field>
-      <Field label="Qaysi darajaga yetmoqçisiz?">
+      <Field group label="Qaysi darajaga yetmoqçisiz?">
         <div className="flex flex-wrap gap-2">
           {CEFR_LEVELS.filter((l) => l !== 'A0').map((l) => (
             <button
@@ -153,7 +153,7 @@ function Basics({
           ))}
         </div>
       </Field>
-      <Field label="Asosiy könikmalar">
+      <Field group label="Asosiy könikmalar">
         <div className="flex flex-wrap gap-1.5">
           {['Reading', 'Listening', 'Writing', 'Speaking'].map((s) => (
             <Chip key={s} tone="brand">{s}</Chip>

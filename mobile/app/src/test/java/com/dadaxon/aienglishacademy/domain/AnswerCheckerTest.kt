@@ -5,6 +5,7 @@ import com.dadaxon.aienglishacademy.data.Kinds
 import com.dadaxon.aienglishacademy.data.Levels
 import com.dadaxon.aienglishacademy.data.Pair2
 import com.dadaxon.aienglishacademy.data.Skills
+import com.google.gson.Gson
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -341,6 +342,20 @@ class AnswerCheckerTest {
         assertTrue(looseEquals("TÖĞRI", "töğri"))
         assertFalse(looseEquals("isnt", "doesnt"))
         assertTrue(looseEquals("cafe", "café"))
+    }
+
+    /* ------------------------------ qisqartma = to'liq shakl ------------------------------ */
+
+    private class Spelling(val accepted: String = "", val given: String = "", val correct: Boolean = false)
+
+    /** Holatlar veb bilan umumiy: `src/test/contractions.test.ts` ham shu faylni o'qiydi. */
+    @Test
+    fun `qisqartma va toliq shakl bitta javob - veb bilan bir xil`() {
+        val text = javaClass.classLoader!!.getResource("contractions.json")!!.readText()
+        val cases = Gson().fromJson(text, Array<Spelling>::class.java)
+        assertTrue(cases.size > 30)
+        val wrong = cases.filter { looseEquals(it.accepted, it.given) != it.correct }
+        assertEquals("", wrong.joinToString("\n") { "«${it.accepted}» ← «${it.given}», kutilgan: ${it.correct}" })
     }
 
     /* ------------------------------ noto'g'ri tur / keyingi indeks ------------------------------ */

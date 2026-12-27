@@ -605,7 +605,7 @@
       "instructionUz": "Gapni ingliz tiliga tarjima qiling.",
       "explanationUz": "“… mumkin edi” — could have + V3.",
       "difficulty": 3,
-      "source": "Bu juda yomonroq bölişi mumkin edi.",
+      "source": "Bu ança yomonroq bölişi mumkin edi.",
       "sourceLang": "uz",
       "accepted": [
        "It could have been much worse",
@@ -1064,7 +1064,7 @@
       "instructionUz": "Gapni ingliz tiliga tarjima qiling.",
       "explanationUz": "“Qurbimiz yetmaydi” — can’t afford to.",
       "difficulty": 3,
-      "source": "Biz yangi maşina olişga qurbimiz yetmaydi.",
+      "source": "Bizning yangi maşina olişga qurbimiz yetmaydi.",
       "sourceLang": "uz",
       "accepted": [
        "We can’t afford to buy a new car",
@@ -1537,7 +1537,9 @@
        "This time tomorrow I will be taking my exam",
        "At this time tomorrow I will be taking an exam",
        "This time tomorrow I’ll be taking an exam",
-       "Tomorrow at this time I will be taking an exam"
+       "Tomorrow at this time I will be taking an exam",
+       "I will be taking an exam this time tomorrow",
+       "I will be taking an exam at this time tomorrow"
       ]
      },
      {
@@ -5055,7 +5057,9 @@
       "By the end of the year I will have written the book",
       "I will have written the book by the end of the year",
       "By the end of the year, I will have finished the book",
-      "By the end of the year I’ll have written the book"
+      "By the end of the year I’ll have written the book",
+      "I will have finished writing the book by the end of the year",
+      "I will have finished the book by the end of the year"
      ]
     },
     {
@@ -6252,7 +6256,7 @@
      "id": "b2-ex-r6-05",
      "kind": "true-false-notgiven",
      "instructionUz": "Matnda ma’lumot bölmasa, notgiven ni tanlang.",
-     "explanationUz": "Mirzaakbar aka soğayib ketgani yoki yöqligi aytilmagan.",
+     "explanationUz": "Matnda Mirzaakbar aka kasal bölgani aytilgan, hozir loyihani boşqarişda qatnaşişi haqida gap yöq.",
      "difficulty": 3,
      "tags": [
       "true false notgiven"
@@ -6448,7 +6452,7 @@
      "id": "b2-ex-r7-05",
      "kind": "true-false-notgiven",
      "instructionUz": "Matnda ma’lumot bölmasa, notgiven ni tanlang.",
-     "explanationUz": "Kamilaning akasi hozir nima qilişi aytilmagan.",
+     "explanationUz": "Kamila bolaligida akasi bilan film körgani aytilgan, akasi hozir qayerda yaşaşi aytilmagan.",
      "difficulty": 3,
      "tags": [
       "true false notgiven"
@@ -8828,7 +8832,7 @@
      "instructionUz": "Gapni ingliz tiliga tarjima qiling.",
      "explanationUz": "“… mumkin edi” — could have + V3.",
      "difficulty": 3,
-     "source": "Bu juda yomonroq bölişi mumkin edi.",
+     "source": "Bu ança yomonroq bölişi mumkin edi.",
      "sourceLang": "uz",
      "accepted": [
       "It could have been much worse",
@@ -9147,7 +9151,7 @@
      "instructionUz": "Gapni ingliz tiliga tarjima qiling.",
      "explanationUz": "“Qurbimiz yetmaydi” — can’t afford to.",
      "difficulty": 3,
-     "source": "Biz yangi maşina olişga qurbimiz yetmaydi.",
+     "source": "Bizning yangi maşina olişga qurbimiz yetmaydi.",
      "sourceLang": "uz",
      "accepted": [
       "We can’t afford to buy a new car",
@@ -9480,7 +9484,9 @@
       "This time tomorrow I will be taking my exam",
       "At this time tomorrow I will be taking an exam",
       "This time tomorrow I’ll be taking an exam",
-      "Tomorrow at this time I will be taking an exam"
+      "Tomorrow at this time I will be taking an exam",
+      "I will be taking an exam this time tomorrow",
+      "I will be taking an exam at this time tomorrow"
      ]
     },
     {

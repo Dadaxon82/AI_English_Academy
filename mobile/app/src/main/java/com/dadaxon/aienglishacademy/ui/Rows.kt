@@ -36,6 +36,9 @@ object Rows {
      */
     const val CONFIDENCE_FLOOR = 0.5
 
+    /** Shu kenglikdan (dp) boshlab to'rtta plitka bir qatorga sig'adi. */
+    private const val WIDE_SCREEN_DP = 600
+
     fun clear(host: ViewGroup) = host.removeAllViews()
 
     /** Kontent yo'qligini halol ko'rsatuvchi matn. */
@@ -91,13 +94,12 @@ object Rows {
         radius = ctx.resources.getDimension(R.dimen.card_radius)
         cardElevation = 0f
         strokeWidth = dp(ctx, 1)
-        setPadding(dp(ctx, 12), dp(ctx, 12), dp(ctx, 12), dp(ctx, 12))
+        // `setPadding` CardView'da ishlamaydi: matn karta chetiga yopishib qolardi.
+        setContentPadding(dp(ctx, 12), dp(ctx, 12), dp(ctx, 12), dp(ctx, 12))
         layoutParams = LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.WRAP_CONTENT,
         ).apply { topMargin = dp(ctx, 8) }
-        isClickable = true
-        isFocusable = true
     }
 
     /** Sarlavh + izoh + (ixtiyoriy) o'ng belgi bilan qator-karta. */
@@ -155,7 +157,7 @@ object Rows {
         val c = MaterialCardView(ctx).apply {
             radius = ctx.resources.getDimension(R.dimen.card_radius)
             cardElevation = 0f
-            setPadding(dp(ctx, 12), dp(ctx, 12), dp(ctx, 12), dp(ctx, 12))
+            setContentPadding(dp(ctx, 10), dp(ctx, 12), dp(ctx, 10), dp(ctx, 12))
         }
         val box = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
         box.addView(TextView(ctx).apply {
@@ -172,15 +174,26 @@ object Rows {
         return c
     }
 
-    /** Plitkalarni bir qatorga teng bo'lib joylash (Dashboard statistikasi). */
+    /**
+     * Plitkalarni bir qatorga teng bo'lib joylash (Dashboard statistikasi). Telefonda
+     * to'rtta plitka ikki qatorga bo'linadi: bir qatorda «74/200» ham o'rtasidan uzilib qolardi.
+     */
     fun statRow(ctx: Context, vararg tiles: View): LinearLayout = LinearLayout(ctx).apply {
-        orientation = LinearLayout.HORIZONTAL
         layoutParams = LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.WRAP_CONTENT,
-        ).apply { topMargin = dp(ctx, 8) }
+        )
+        if (tiles.size == 4 && resources.configuration.screenWidthDp < WIDE_SCREEN_DP) {
+            orientation = LinearLayout.VERTICAL
+            addView(statRow(ctx, tiles[0], tiles[1]))
+            addView(statRow(ctx, tiles[2], tiles[3]))
+            return@apply
+        }
+        orientation = LinearLayout.HORIZONTAL
+        (layoutParams as LinearLayout.LayoutParams).topMargin = dp(ctx, 8)
         for (t in tiles) {
-            t.layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
+            // Bo'yi qatordagi eng baland plitkaga tenglashadi.
+            t.layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f).apply {
                 marginStart = dp(ctx, 4)
                 marginEnd = dp(ctx, 4)
             }

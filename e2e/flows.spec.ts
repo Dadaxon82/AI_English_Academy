@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { answerSomething, disableHearts, expectClean, skipThroughLesson, waitPersist, watchErrors } from './helpers'
+import { answerSomething, disableHearts, expectClean, expectNoHorizontalScroll, skipThroughLesson, waitPersist, watchErrors } from './helpers'
 
 /**
  * 5 asosiy oqim. Har test toza brauzer kontekstida (bo'sh IndexedDB) —
@@ -191,6 +191,7 @@ test('«5 daqiqa»: dashboard → sessiya, suriş va tugmalar bilan baholaş', a
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
   await page.mouse.down()
   await page.mouse.move(box.x + box.width / 2 + box.width * 0.4, box.y + box.height / 2, { steps: 8 })
+  await expectNoHorizontalScroll(page) // karta surilganda sahifa surilmaydi
   await page.mouse.up()
   await expect(page.getByText(/^2 \/ \d+$/)).toBeVisible()
   await page.getByRole('button', { name: '← Yana' }).click()

@@ -1,7 +1,7 @@
 /**
  * Sahifa darajasidagi regressiyalar (haqiqiy komponentlar + store, soxta soat).
  */
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import type { ReactNode } from 'react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -9,6 +9,7 @@ import { aiRuntimeEnabled } from '../lib/ai'
 import { BET_COST_GEMS, BET_DAYS, BET_STREAK_DAYS, BET_WIN_GEMS } from '../lib/gameConfig'
 import { StoreProvider } from '../lib/store'
 import { useStore } from '../lib/storeContext'
+import { getBundle } from '../content'
 import { emptyData, emptyGame, todayKey } from '../lib/types'
 import MockExam from '../pages/MockExam'
 import Onboarding from '../pages/Onboarding'
@@ -122,6 +123,51 @@ describe('Mock imtihon — kundalik hisobga faqat oçiq turgan bölim vaqti yozi
   })
 })
 
+describe('Mock imtihon — xatolar tahlili', () => {
+  it('ESKI BUG: xato tanlangan «Not Given» örniga çiziqça çiqardi', async () => {
+    renderPage(<MockExam />)
+    await advance()
+    fireEvent.click(screen.getByRole('button', { name: 'Imtihonni boşlaş' }))
+    await advance()
+    const check = () => fireEvent.click(screen.getByRole('button', { name: /Tekşiriş/ }))
+    fireEvent.click(screen.getAllByRole('radio')[1]!) // 1-savol, töğri javob
+    check()
+    fireEvent.click(screen.getByRole('button', { name: /Keyingi maşq/ }))
+    fireEvent.click(screen.getByRole('radio', { name: /Not Given/ })) // 2-savol, kaliti True
+    check()
+    finishExam()
+    await advance()
+    expect(screen.getByText(/Sizning javobingiz:/)).toHaveTextContent('Sizning javobingiz: Not Given · Töğri: True')
+  })
+})
+
+describe('Yozma va oğzaki iş — hozirgi darajadan boşqa darajaniki ham tahlil qilinadi', () => {
+  it('A1 öquvçisi A0 topşiriğini bajarsa izoh çiqadi', async () => {
+    const seen: unknown[] = []
+    function Send() {
+      const { data, actions } = useStore()
+      return (
+        <button
+          type="button"
+          onClick={() => {
+            seen.push(data.settings.currentLevel)
+            seen.push(actions.addWriting(getBundle('A0').writing[0]!.id, 'Hello! My name is Dilnoza. I am from Samarkand.', 60, null).analysis)
+            seen.push(actions.addSpeaking({ taskId: getBundle('A0').speaking[0]!.id, transcript: null, engine: 'none', durationSec: 0, audioStored: false, textAnswer: 'My name is Dilnoza.' }).analysis)
+          }}
+        >
+          yuboriş
+        </button>
+      )
+    }
+    renderPage(<Send />)
+    await advance()
+    fireEvent.click(screen.getByRole('button', { name: 'yuboriş' }))
+    expect(seen[0]).toBe('A1')
+    expect(seen[1]).not.toBeNull()
+    expect(seen[2]).not.toBeNull()
+  })
+})
+
 describe('Yoziş — AI ulanmagan bölsa "AI" deb körsatilmaydi', () => {
   it('standart sozlamada (AI bayroği yoqiq, internet bor) tahlil "qoidaviy" deb yoziladi', async () => {
     renderPage(<Writing />)
@@ -213,6 +259,15 @@ describe('Onboarding — diagnostikani ötkazib yuboriş ham yakunlaş hisoblana
     fireEvent.click(screen.getByRole('button', { name: /Hozir ötkazmayman/ }))
     await advance()
     expect(screen.getByTestId('onboarded')).toHaveTextContent('yes')
+  })
+
+  it('ESKI BUG: izoh ustiga bosilsa daraja A0 ga özgarib ketardi', async () => {
+    renderPage(<Onboarding />)
+    await advance()
+    const current = screen.getByRole('group', { name: 'Hozirgi darajangiz' })
+    fireEvent.click(screen.getByText(/Işonçsiz bölsangiz/))
+    expect(within(current).getAllByRole('button', { pressed: true })).toHaveLength(1)
+    expect(within(current).getByRole('button', { pressed: true })).toHaveTextContent('A1')
   })
 })
 

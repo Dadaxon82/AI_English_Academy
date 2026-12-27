@@ -22,6 +22,8 @@ import type { Skill } from '../content/types'
 import { buildDayTasks, nextDayId, skillLabelUz } from '../lib/planning'
 import { pathLevel } from '../lib/sections'
 import { levelLabel } from '../lib/skillScoring'
+import { isFreeAttempt } from '../lib/learningEvents'
+import { letterQuestion } from '../lib/letterLesson'
 import { useStore } from '../lib/storeContext'
 import { lastNDays } from '../lib/selectors'
 import { todayKey } from '../lib/types'
@@ -94,7 +96,7 @@ export default function Dashboard() {
 
   const week = useMemo(() => lastNDays(data, 7), [data])
   const weekTotalSec = useMemo(() => week.reduce((a, d) => a + d.seconds, 0), [week])
-  const mistakes = useMemo(() => data.attempts.filter((a) => !a.correct).slice(-5).reverse(), [data.attempts])
+  const mistakes = useMemo(() => data.attempts.filter((a) => !a.correct && !isFreeAttempt(a)).slice(-5).reverse(), [data.attempts])
 
   const doneCount = tasks.filter((t) => t.done).length
   const remainingTask = tasks.find((t) => !t.done)
@@ -362,15 +364,16 @@ export default function Dashboard() {
         ) : (
           <ul className="grid gap-2">
             {mistakes.map((a) => {
-              const ex = findExercise(a.exerciseId)
+              const letter = letterQuestion(a.exerciseId)
+              const text = letter?.promptUz ?? findExercise(a.exerciseId)?.instructionUz
               return (
                 <li key={a.id} className="rounded-xl border-l-4 !border-l-[var(--bad)] bg-[var(--panel-2)] px-3.5 py-2.5 text-sm grid gap-1">
                   <div className="flex flex-wrap items-center gap-2 text-xs">
                     <Chip tone="bad">{a.exerciseId}</Chip>
-                    <Chip>{skillLabelUz(a.skill)}</Chip>
+                    <Chip>{letter ? 'Alifbo' : skillLabelUz(a.skill)}</Chip>
                     <span className="muted">{new Date(a.at).toLocaleString('uz')}</span>
                   </div>
-                  <p className="text-xs muted">{ex ? ex.instructionUz : `Maşq: ${a.exerciseId}`}</p>
+                  <p className="text-xs muted">{text ?? `Maşq: ${a.exerciseId}`}</p>
                   {a.answerGiven && (
                     <p className="text-xs">
                       Sizning javobingiz: <span className="line-through">{a.answerGiven.slice(0, 80)}</span>

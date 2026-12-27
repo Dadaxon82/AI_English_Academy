@@ -520,7 +520,7 @@ export const test: SectionTest = {
       instructionUz: 'Gapni ingliz tiliga tarjima qiling.',
       explanationUz: '“Uyda bölsa kerak” — dalil bilan taxmin: must be at home.',
       difficulty: 3,
-      source: 'Chiroq yoniq. U uyda bölsa kerak.',
+      source: 'Çiroq yoniq. U uyda bölsa kerak.',
       sourceLang: 'uz',
       accepted: [
         'The light is on. She must be at home',

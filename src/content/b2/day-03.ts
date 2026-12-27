@@ -534,7 +534,7 @@ export const test: SectionTest = {
       instructionUz: 'Gapni ingliz tiliga tarjima qiling.',
       explanationUz: '“… mumkin edi” — could have + V3.',
       difficulty: 3,
-      source: 'Bu juda yomonroq bölişi mumkin edi.',
+      source: 'Bu ança yomonroq bölişi mumkin edi.',
       sourceLang: 'uz',
       accepted: ['It could have been much worse', 'This could have been much worse', 'It could have been a lot worse', 'It could have been far worse'],
     },

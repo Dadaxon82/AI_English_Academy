@@ -13,13 +13,15 @@ package com.dadaxon.aienglishacademy.data
 
 /** CEFR darajalari (web: CEFR_LEVELS). */
 object Levels {
+    /** Noldan (Pre-A1). */
+    const val A0 = "A0"
     const val A1 = "A1"
     const val A2 = "A2"
     const val B1 = "B1"
     const val B2 = "B2"
     const val C1 = "C1"
 
-    val ALL = listOf(A1, A2, B1, B2, C1)
+    val ALL = listOf(A0, A1, A2, B1, B2, C1)
 
     fun next(current: String): String? = ALL.indexOf(current).takeIf { it in 0 until ALL.size - 1 }?.let { ALL[it + 1] }
 }
@@ -209,6 +211,12 @@ data class ListeningTask(
     val transcriptPolicy: String = "after-first-listen",
     val exercises: List<Exercise> = emptyList(),
 )
+
+/** Savol tayanadigan manba: o'qish matni yoki tinglash topshirig'i. Veb: `QuestionSourceItem`. */
+sealed class QuestionSource {
+    data class Passage(val item: ReadingPassage) : QuestionSource()
+    data class Audio(val item: ListeningTask) : QuestionSource()
+}
 
 /* --------------------------- Yozish / Gapirish ----------------------- */
 

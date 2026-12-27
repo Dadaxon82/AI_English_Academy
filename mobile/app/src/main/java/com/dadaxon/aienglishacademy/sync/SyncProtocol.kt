@@ -15,7 +15,10 @@ import com.google.gson.GsonBuilder
 import com.google.gson.JsonElement
 import com.google.gson.JsonNull
 import com.google.gson.JsonObject
+import java.math.BigDecimal
+import java.time.DateTimeException
 import java.time.Instant
+import java.time.OffsetDateTime
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -45,17 +48,19 @@ object IsoTime {
 
     fun of(millis: Long): String = FMT.format(Instant.ofEpochMilli(millis))
 
-    /** ISO/Postgres matnini milliskundiga; bo'lmasa yoki buzilsa `null`. */
+    /**
+     * ISO/Postgres matnini milliskundiga; bo'lmasa yoki buzilsa `null`.
+     *
+     * Server vaqtni siljish bilan qaytaradi (`…+00:00`). `Instant.parse` uni faqat
+     * Android 14 dan boshlab tushunadi, eskirog'ida esa har qatorni jimgina
+     * tashlab yuborardi — shuning uchun siljish `OffsetDateTime` bilan o'qiladi.
+     */
     fun parse(text: String?): Long? {
         if (text.isNullOrBlank()) return null
         return try {
-            Instant.parse(text).toEpochMilli()
-        } catch (err: Exception) {
-            try {
-                Instant.from(FMT.parse(text)).toEpochMilli()
-            } catch (err2: Exception) {
-                null
-            }
+            OffsetDateTime.parse(text).toInstant().toEpochMilli()
+        } catch (err: DateTimeException) {
+            null
         }
     }
 }
@@ -64,6 +69,8 @@ class SyncProtocol(
     private val store: LocalStore,
     private val gson: Gson = GsonBuilder().disableHtmlEscaping().create(),
 ) {
+    private val gsonNulls: Gson = gson.newBuilder().serializeNulls().create()
+
     private fun jsonToString(o: JsonObject): String = gson.toJson(o)
 
     private fun tree(v: Any?): JsonElement =
@@ -80,7 +87,9 @@ class SyncProtocol(
 
         items += QueueItemDraft(
             SupabaseClient.Tables.USER_SETTINGS, "upsert",
-            jsonToString(JsonObject().apply {
+            // Bo'sh sana ham yoziladi: yuborilmagan ustunni server o'zgartirmaydi va
+            // o'chirilgan imtihon sanasi keyingi o'qishda qaytib kelardi.
+            gsonNulls.toJson(JsonObject().apply {
                 put("user_id", uid)
                 // DB CHECK (30..240) bilan bir xil chegara: eski keshdagi 15–25
                 // daqiqa qiymati yozuvni abadiy rad ettirardi.
@@ -323,35 +332,51 @@ class SyncProtocol(
 
     fun fingerprint(payloadJson: String): String = hashString(payloadJson)
 
+    /**
+     * JSON mazmunining xeshi: kalitlar tartibi, `1` va `1.0` farqi va bo'sh
+     * (`null`) maydonlar e'tiborga olinmaydi — baza jsonb ni o'zicha qayta yozadi.
+     */
+    fun contentHash(el: JsonElement): String = hashString(StringBuilder().also { canonical(el, it) }.toString())
+
+    private fun canonical(el: JsonElement, out: StringBuilder) {
+        when {
+            el.isJsonObject -> {
+                out.append('{')
+                for ((k, v) in el.asJsonObject.entrySet().filter { !it.value.isJsonNull }.sortedBy { it.key }) {
+                    out.append(k).append(':')
+                    canonical(v, out)
+                    out.append(',')
+                }
+                out.append('}')
+            }
+            el.isJsonArray -> {
+                out.append('[')
+                for (v in el.asJsonArray) {
+                    canonical(v, out)
+                    out.append(',')
+                }
+                out.append(']')
+            }
+            el.isJsonPrimitive && el.asJsonPrimitive.isNumber -> out.append(BigDecimal(el.asString).stripTrailingZeros().toPlainString())
+            else -> out.append(el.toString())
+        }
+    }
+
     /** Veb `queueAllData`: butun holatni navbatga qo'yish (o'zgarmaganlar sizib). */
     fun queueAllData(data: AppData): Int {
         val all = toQueueItems(data)
         val synced = store.loadSynced(data.userId)
+        val stamp = System.currentTimeMillis()
         // Serverda allaqachon AYNAN shu ko'rinishda bor yozuvlar (izi mos)
         // qayta navbatga qo'yilmaydi.
-        val pending = all.filter {
-            val k = fingerprintKey(it.table, it.payloadJson)
-            k == null || synced[k] != fingerprint(it.payloadJson)
-        }
+        val (settled, pending) = all.mapIndexed { i, it ->
+            QueueItem(id = "${it.table}:$stamp:$i", table = it.table, op = it.op, payload = it.payloadJson, at = it.at, tries = 0)
+        }.partition { row -> fingerprintKey(row.table, row.payload)?.let { synced[it] == fingerprint(row.payload) } ?: false }
         // Endi holatda yo'q yozuvlar izini tozalaymiz (masalan 500 tadan eski urinishlar).
         val live = all.mapNotNull { fingerprintKey(it.table, it.payloadJson) }.toHashSet()
         val kept = synced.entries.filter { live.contains(it.key) }
         if (kept.size != synced.size) store.saveSynced(data.userId, kept.associate { it.key to it.value })
-        val stamp = System.currentTimeMillis()
-        val uid = data.userId
-        store.enqueueMany(
-            uid,
-            pending.mapIndexed { i, it ->
-                QueueItem(
-                    id = "${it.table}:$stamp:$i",
-                    table = it.table,
-                    op = it.op,
-                    payload = it.payloadJson,
-                    at = it.at,
-                    tries = 0,
-                )
-            },
-        )
+        store.enqueueMany(data.userId, pending, settled)
         return pending.size
     }
 

@@ -27,6 +27,10 @@ export const server = {
   calls: [] as { table: string; op: 'upsert' | 'select' | 'delete'; rows: number }[],
   /** true — har so'rov tarmoq xatosi bilan qaytadi */
   network: false,
+  /** Sekin tarmoq: har yozish shuncha millisekund kutadi. */
+  slowMs: 0,
+  /** true — o'qish xato qaytaradi, yozish esa ishlaydi. */
+  failRead: false,
   /** Qatorni rad etish (SQLSTATE kodi yoki kod+matn) — null bo'lsa qabul */
   failRow: null as ((table: string, row: Row) => string | DbFault | null) | null,
   /**
@@ -48,6 +52,8 @@ export const server = {
     this.tables = new Map()
     this.calls = []
     this.network = false
+    this.slowMs = 0
+    this.failRead = false
     this.failRow = null
     this.missingTables = []
     this.missingColumns = {}
@@ -95,7 +101,7 @@ function select(table: string) {
     ): Promise<A | B> {
       server.calls.push({ table, op: 'select', rows: 0 })
       const rows = server.rows(table)
-      const res = server.network
+      const res = server.network || server.failRead
         ? { data: null, error: networkError }
         : server.missingTables.includes(table)
           ? { data: null, error: missingTableError(table, 'select') }
@@ -144,6 +150,7 @@ export const client = {
       upsert: async (values: Row | Row[]): Promise<{ error: DbError | null }> => {
         const rows = Array.isArray(values) ? values : [values]
         server.calls.push({ table, op: 'upsert', rows: rows.length })
+        if (server.slowMs) await new Promise((ok) => setTimeout(ok, server.slowMs))
         if (server.network) return { error: networkError }
         if (server.missingTables.includes(table)) return { error: missingTableError(table, 'upsert') }
         for (const r of rows) {

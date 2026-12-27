@@ -252,7 +252,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <div className="min-h-dvh flex flex-col">
       {/* ---------- HEADER ---------- */}
       <header className="sticky top-0 z-30 backdrop-blur bg-[var(--bg)]/90 border-b">
-        <div className="mx-auto max-w-6xl px-2 sm:px-5 h-14 flex items-center gap-1.5 sm:gap-3">
+        <div className="mx-auto max-w-6xl px-2 sm:px-5 h-14 flex items-center gap-1 sm:gap-2 lg:gap-3">
           <NavLink to="/dashboard" className="flex items-center gap-2.5 shrink-0 group">
             <MascotAvatar size="sm" alt="AI English Academy qahramoni" className="transition-transform group-hover:scale-105 shadow-sm" />
             <span className="hidden sm:block font-bold tracking-tight">
@@ -270,7 +270,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <span className="tabular-nums">
               {doneMin}/{plannedMinutes} daq
             </span>
-            <span className="w-24 h-1.5 rounded-full bg-[var(--border)] overflow-hidden">
+            <span className="hidden lg:block w-24 h-1.5 rounded-full bg-[var(--border)] overflow-hidden">
               <span
                 className="block h-full bg-navy-600 dark:bg-navy-400 transition-[width] duration-500"
                 style={{ width: `${Math.min(100, dayProgress.ratio * 100)}%` }}

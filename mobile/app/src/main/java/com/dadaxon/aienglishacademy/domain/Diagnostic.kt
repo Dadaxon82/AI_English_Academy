@@ -61,6 +61,14 @@ fun diagnose(exerciseResults: Map<String, Boolean>): DiagnosticOutcome {
         if (h.toDouble() / ids.size >= 2.0 / 3.0) confidentBands += 1
     }
 
+    // Birorta savol ham topilmasa — noldan (A0, Pre-A1) boshlash aniq tavsiya.
+    if (hits.values.all { it == 0 }) {
+        return DiagnosticOutcome(
+            level = "A0",
+            confidence = 1.0,
+            labelUz = "Diagnostika natijasi: A0 — noldan boşlaymiz (alifbo, sonlar, eng kerakli sözlar).",
+        )
+    }
     val confidence = round2(confidentBands.toDouble() / DIAGNOSTIC_ORDER.size)
     if (reached == null) {
         return DiagnosticOutcome(

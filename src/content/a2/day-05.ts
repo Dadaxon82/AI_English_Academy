@@ -143,7 +143,13 @@ export const grammar: GrammarTopic = {
       tags: ['just'],
       source: 'Biz hozirgina aeroportga yetib keldik.',
       sourceLang: 'uz',
-      accepted: ['We have just arrived at the airport', 'We’ve just arrived at the airport', "We've just arrived at the airport"],
+      accepted: [
+        'We have just arrived at the airport',
+        'We’ve just arrived at the airport',
+        "We've just arrived at the airport",
+        'We have just got to the airport',
+        'We have just reached the airport',
+      ],
     },
     {
       ...G,
@@ -155,7 +161,13 @@ export const grammar: GrammarTopic = {
       tags: ['never'],
       source: 'My grandmother has never flown on a plane.',
       sourceLang: 'en',
-      accepted: ['Buvim heç qaçon samolyotda uçmagan', 'Mening buvim heç qaçon samolyotda uçmagan'],
+      accepted: [
+        'Buvim heç qaçon samolyotda uçmagan',
+        'Mening buvim heç qaçon samolyotda uçmagan',
+        'Buvim samolyotda heç qaçon uçmagan',
+        'Mening buvim samolyotda heç qaçon uçmagan',
+        'Bibim heç qaçon samolyotda uçmagan',
+      ],
     },
   ],
   commonMistakes: [
@@ -241,7 +253,7 @@ export const reading: ReadingPassage = {
       id: 'a2-ex-r5-05',
       kind: 'true-false-notgiven',
       instructionUz: 'Matnda bu haqda ma’lumot bormi?',
-      explanationUz: 'Laylo neçta til bilişi aytilmagan — notgiven.',
+      explanationUz: 'Matnda Laylo Turkiyaga borgani aytilgan, turk tilini bilişi haqida gap yöq — Not Given.',
       difficulty: 3,
       tags: ['true false notgiven'],
       passageId: 'a2-r5-text-01',

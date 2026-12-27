@@ -16,6 +16,7 @@
 
 import { getBundle } from '../content'
 import { normalizeGame } from './game'
+import { eventsOf, finishesTask, gameChangedAt, letterDoneKey, mergeLedgers, type Ledger } from './learningEvents'
 import type { SrsState } from './srs'
 import type { AppData, AttemptRecord, BadgeAward, DayActivity, GameState, LeagueRow, LeagueSnapshot, MockExamAttempt, SpeakingSession, UserSettings, WritingSubmission } from './types'
 import { HISTORY_LIMITS, nearestXpGoal } from './types'
@@ -42,6 +43,8 @@ export interface RemoteSnapshot {
   league?: { weekStart: string; leagueId: string; entries: LeagueRow[] } | null
   /** `profiles.display_name` — liga uchun (o'qiladi, yozilmaydi). */
   profileName?: string
+  /** Server bir marta bergan dars mukofotlari: darsID → hodisa ID si (`0011_learning_rewards.sql`). */
+  rewards?: Record<string, string>
 }
 
 /** Qurilmada hali hech qanday o'quv izi yo'q (yangi qurilma yoki chiqishdan keyin). */
@@ -78,9 +81,10 @@ function pickSrs(local: SrsState, remote: SrsState): SrsState {
  * hisoblanadi, shuning uchun qoidalar "bir tomon yutadi" emas, MAYDON BO'YICHA:
  *  - gem, freeze, xatosiz darslar, questlar sanog'i, achivement darajasi —
  *    MAKSIMUM (takror sanalmaydi, chunki har bir sovg'a marta belgilangan);
- *  - yurak — `heartsAt` QAYSI TARAFFDA KECH BO'LSA O'SHA SON; tiklanish soati
- *    eng kech `heartsAt` dan davom etadi (ikki qurilma bir tiklanishni IKKI
- *    marta sanamasligi uchun);
+ *  - yurak — oxirgi o'zgarishi (`gameChangedAt`) KECHROQ bo'lgan tarafning soni
+ *    va tiklanish soati (ikki qurilma bir tiklanishni IKKI marta sanamasligi
+ *    uchun). Yangi qurilmada (`pristine`) hali hech narsa bo'lmagani uchun
+ *    serverdagi son olinadi: aks holda qayta kirish yuraklarni to'ldirib qo'yardi;
  *  - kunlik hisoblar (`today`, `questsDay`) — `today.day` kechroq bo'lgan tara;
  *  - `frozenDays`, `chestsWeeks`, `questsDone` — BIRLASHMA (kalit bo'yicha);
  *  - liga snapshoti — eng yangi `at`;
@@ -88,11 +92,11 @@ function pickSrs(local: SrsState, remote: SrsState): SrsState {
  *    ma'nosi yo'q).
  * Qayta-qaeta birlashtirilsa natija O'WGARMAYDI (idempotent).
  */
-export function mergeGame(local: GameState, remoteRaw: GameState | undefined | null): GameState {
+export function mergeGame(local: GameState, remoteRaw: GameState | undefined | null, pristine = false): GameState {
   if (!remoteRaw) return local
   const r = normalizeGame(remoteRaw, local.today.day)
-  const heartsNewer = r.heartsAt > local.heartsAt
-  const remoteDayNewer = r.today.day > local.today.day
+  const heartsFrom = heartsSide(local, r, pristine)
+  const remoteDayNewer = todaySide(local, r, pristine) === r
   const questsDone = [...r.questsDone]
   const qSeen = new Set(questsDone.map((q) => q.id))
   for (const q of local.questsDone) if (!qSeen.has(q.id)) questsDone.push(q)
@@ -103,8 +107,8 @@ export function mergeGame(local: GameState, remoteRaw: GameState | undefined | n
   const bet = !local.bet ? r.bet : !r.bet ? local.bet : r.bet.startDay > local.bet.startDay ? r.bet : local.bet
   return {
     ...local,
-    hearts: heartsNewer ? r.hearts : local.hearts,
-    heartsAt: Math.max(local.heartsAt, r.heartsAt),
+    hearts: heartsFrom.hearts,
+    heartsAt: heartsFrom.heartsAt,
     practiceReviews: Math.max(local.practiceReviews, r.practiceReviews),
     gems: Math.max(local.gems, r.gems),
     freezes: Math.max(local.freezes, r.freezes),
@@ -121,6 +125,16 @@ export function mergeGame(local: GameState, remoteRaw: GameState | undefined | n
     chestsWeeks: [...new Set([...local.chestsWeeks, ...r.chestsWeeks])],
     league: validLeague(r.league) ?? (!local.league ? null : local.league.at >= (r.league?.at ?? 0) ? local.league : r.league),
   }
+}
+
+/** Yurak hisobi olinadigan nusxa. */
+function heartsSide(local: GameState, r: GameState, pristine: boolean): GameState {
+  return pristine || gameChangedAt(r) > gameChangedAt(local) ? r : local
+}
+
+/** Kunlik hisob olinadigan nusxa: kechroq kun, yangi qurilmada bir xil kun ham serverdan. */
+function todaySide(local: GameState, r: GameState, pristine: boolean): GameState {
+  return r.today.day > local.today.day || (pristine && r.today.day === local.today.day) ? r : local
 }
 
 /** Liga snapshoti HAQIQIY jadvalmi (bo'sh bo'lmasa) — aks holda null. */
@@ -190,16 +204,40 @@ export function mergeRemote(local: AppData, remote: RemoteSnapshot): AppData {
   const ro = remote.plan?.onboardedAt ?? null
   const onboardedAt = local.onboardedAt === null ? ro : ro === null ? local.onboardedAt : Math.min(local.onboardedAt, ro)
 
+  const attempts = unionById(local.attempts, remote.attempts, (a) => a.at, HISTORY_LIMITS.attempts)
+  const remoteXp = remote.plan?.xp ?? 0
+  const remoteGame = remote.plan?.game ? normalizeGame(remote.plan.game, local.game.today.day) : null
+  let xp = Math.max(local.xp, remoteXp)
+  let game = mergeGame(local.game, remoteGame, pristine)
+  // Harf darslari hodisalari: ikki qurilmada bajarilgan javoblar bir martadan hisoblanadi.
+  const events = eventsOf(attempts)
+  if (events.length > 0 || Object.keys({ ...local.game.events, ...remoteGame?.events }).length > 0) {
+    const mine: Ledger = { game: local.game, xp: local.xp, passedTests: local.path.passedTests }
+    const theirs: Ledger = remoteGame ? { game: remoteGame, xp: remoteXp, passedTests: rp?.passedTests ?? {} } : mine
+    const from = (g: GameState) => (g === remoteGame ? theirs : mine)
+    const out = mergeLedgers({
+      merged: game,
+      hearts: from(heartsSide(local.game, theirs.game, pristine)),
+      today: from(todaySide(local.game, theirs.game, pristine)),
+      xp: remoteXp > local.xp ? theirs : mine,
+      events,
+      rewards: remote.rewards ?? {},
+    })
+    game = out.game
+    xp = out.xp
+    for (const e of events) if (finishesTask(e, false)) passedTests[letterDoneKey(e.taskId)] = 100
+  }
+
   return {
     ...local,
     settings,
     srs,
     activity,
-    attempts: unionById(local.attempts, remote.attempts, (a) => a.at, HISTORY_LIMITS.attempts),
+    attempts,
     writing: unionById(local.writing, remote.writing, (w) => w.createdAt, HISTORY_LIMITS.writing),
     speaking: unionById(local.speaking, remote.speaking, (s) => s.createdAt, HISTORY_LIMITS.speaking),
     mockAttempts: unionById(local.mockAttempts, remote.mockAttempts, (m) => m.completedAt, HISTORY_LIMITS.mockAttempts),
-    xp: Math.max(local.xp, remote.plan?.xp ?? 0),
+    xp,
     path: { completedDays, passedTests, currentDayId },
     diagnostic,
     onboardedAt,
@@ -208,7 +246,7 @@ export function mergeRemote(local: AppData, remote: RemoteSnapshot): AppData {
     // Profil nomi faqat serverdan o'qiladi (`profiles.display_name`); bo'sh
     // kelsa lokal qiymat saqlanadi — ism ixtir qilinmaydi.
     profileName: remote.profileName ? remote.profileName : local.profileName,
-    game: applyLeagueSnapshot(mergeGame(local.game, remote.plan?.game), remote.league, local.userId),
+    game: applyLeagueSnapshot(game, remote.league, local.userId),
   }
 }
 

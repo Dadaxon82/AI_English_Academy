@@ -174,7 +174,7 @@ class ProgressFragment : Fragment() {
         addUsage()
 
         /* ---- so'zlar statistikasi ---- */
-        val srs = d.srs.values.toList()
+        val srs = com.dadaxon.aienglishacademy.domain.LearningEvents.wordSrs(d.srs)
         b.rows.addView(Rows.sectionTitle(ctx, getString(R.string.progress_words_title)))
         b.rows.addView(
             Rows.statRow(
@@ -248,11 +248,7 @@ class ProgressFragment : Fragment() {
         for (st in items) {
             val cur = d.selfAssessment[st.id]?.score
             val card = Rows.card(ctx)
-            val box = LinearLayout(ctx).apply {
-                orientation = LinearLayout.VERTICAL
-                val p = Rows.dp(ctx, 12)
-                setPadding(p, p, p, p)
-            }
+            val box = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
             box.addView(Rows.body(ctx, st.textUz))
             val row = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL }
             for (score in 1..5) {

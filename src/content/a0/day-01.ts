@@ -467,7 +467,7 @@ export const test: SectionTest = {
       ...G,
       id: 'a0-ex-t1-03',
       kind: 'multiple-choice',
-      instructionUz: 'Alifboda qaysi harf yöq joyda?',
+      instructionUz: 'Alifbo tartibida tuşib qolgan harfni tanlang.',
       explanationUz: 'K, L, M, N.',
       difficulty: 1,
       question: 'K, L, ___, N',

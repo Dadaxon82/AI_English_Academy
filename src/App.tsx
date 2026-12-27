@@ -31,6 +31,7 @@ const Progress = lazy(() => import('./pages/Progress'))
 const Settings = lazy(() => import('./pages/Settings'))
 const LanguageHome = lazy(() => import('./pages/LanguageHome'))
 const StepLesson = lazy(() => import('./pages/StepLesson'))
+const LetterLesson = lazy(() => import('./pages/LetterLesson'))
 const QuickSession = lazy(() => import('./pages/QuickSession'))
 const Dialogues = lazy(() => import('./pages/Dialogues'))
 const Community = lazy(() => import('./pages/Community'))
@@ -109,6 +110,7 @@ function Shell({
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/path" element={<LearningPath />} />
               <Route path="/lesson/:dayId/:skill" element={<StepLesson />} />
+              <Route path="/alphabet/:lessonId" element={<LetterLesson />} />
               <Route path="/sections" element={<Sections />} />
               <Route path="/vocabulary" element={<Vocabulary />} />
               <Route path="/quick" element={<QuickSession />} />

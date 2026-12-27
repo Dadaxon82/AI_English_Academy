@@ -32,10 +32,11 @@ fun jumpPlan(
     sectionId: String,
     path: LearningPath,
     daysOf: (String) -> List<DailyPlanDay>,
+    fromLevel: String? = null,
 ): JumpPlan =
     JumpPlan(
-        exercises = jumpTestExercises(sectionId, path, daysOf),
-        skippedDays = skippedDaysFor(sectionId, path, daysOf).size,
+        exercises = jumpTestExercises(sectionId, path, daysOf, fromLevel),
+        skippedDays = skippedDaysFor(sectionId, path, daysOf, fromLevel).size,
     )
 
 /**

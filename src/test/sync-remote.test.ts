@@ -114,6 +114,17 @@ describe('syncNow — bitta sinxron butun navbatni yuboradi', () => {
     expect(server.rows('user_settings')[0]?.daily_minutes).toBe(120)
   })
 
+  it('holat serverdagidek bölib qaytsa, navbatdagi eski nusxa serverni ortga qaytarmaydi', async () => {
+    const mine = { ...emptyData(UID), xp: 300 }
+    await queueAllData(mine)
+    await syncNow(UID)
+    await queueAllData(emptyData(UID)) // «Maʼlumotni öçiriş» yoki eski holat
+    await queueAllData(mine) // serverdan qayta tiklandi
+    await syncNow(UID)
+    expect(server.rows('learning_plans')[0]?.plan).toMatchObject({ xp: 300 })
+    expect(await loadQueue(UID)).toHaveLength(0)
+  })
+
   it('bitta yaroqsiz qator butun bölakni yiqitmaydi — faqat özi rad etiladi', async () => {
     server.failRow = (table, r) => (table === 'exercise_attempts' && r.id === 'att-7' ? '23514' : null)
     const data = withAttempts(emptyData(UID), 30)

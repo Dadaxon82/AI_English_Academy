@@ -37,21 +37,21 @@ class SectionJumpLogicTest {
     @Test
     fun testToPlamiOchilishPaytidaHisoblanadiVaTartibiOzgarmaydi() {
         val path = AppData().path
-        val plan = jumpPlan("a1-2", path, ::daysOf)
-        assertEquals(listOf(1, 2, 3, 4), skippedDaysFor("a1-2", path, ::daysOf).map { it.dayNumber })
+        val plan = jumpPlan("a1-2", path, ::daysOf, "A1")
+        assertEquals(listOf(1, 2, 3, 4), skippedDaysFor("a1-2", path, ::daysOf, "A1").map { it.dayNumber })
         assertEquals(plan.skippedDays, 4)
-        assertEquals(plan.exercises.size, jumpTestExercises("a1-2", path, ::daysOf).size)
+        assertEquals(plan.exercises.size, jumpTestExercises("a1-2", path, ::daysOf, "A1").size)
         // Tartib QAYTA TARTIBLANMAYDI (baholash testi): id'lar shu ketma-ketlikda.
         assertEquals(plan.exercises.map { it.id }, jumpExerciseIds(plan.exercises))
         // Natija yozilgach (kunlar ochilgach) qayta hisob bo'sh bo'ladi —
         // shuning uchun yuqoridagi qotirish MUHIM (veb izohi).
         val after = applySectionJump(AppData(), "a1-2", 100, ::daysOf)
-        assertEquals(0, jumpPlan("a1-2", after.path, ::daysOf).exercises.size)
+        assertEquals(0, jumpPlan("a1-2", after.path, ::daysOf, "A1").exercises.size)
     }
 
     @Test
     fun ballToqriJavoblarBoyichaFoizBoLadi() {
-        val ex = jumpTestExercises("a1-2", AppData().path, ::daysOf)
+        val ex = jumpTestExercises("a1-2", AppData().path, ::daysOf, "A1")
         val ids = ex.map { it.id }
         val all = ids.associateWith { out(true) }
         assertEquals("hammasi töğri — 100", 100, jumpScore(ex, all))
@@ -66,9 +66,9 @@ class SectionJumpLogicTest {
     @Test
     fun xatosizVaChegaraHisoblashi() {
         // Aniq yaxlitlash: 2 ta savol — 1 to'g'ri = 50%; 3 ta savol — 1 to'g'ri = 33%.
-        val two = jumpTestExercises("a1-2", AppData().path, ::daysOf).take(2)
+        val two = jumpTestExercises("a1-2", AppData().path, ::daysOf, "A1").take(2)
         assertEquals(50, jumpScore(two, mapOf(two[0].id to out(true), two[1].id to out(false))))
-        val three = jumpTestExercises("a1-2", AppData().path, ::daysOf).take(3)
+        val three = jumpTestExercises("a1-2", AppData().path, ::daysOf, "A1").take(3)
         assertEquals(33, jumpScore(three, mapOf(three[0].id to out(true))))
         assertTrue("33% ötiş emas", !jumpPassed(33))
         assertTrue("80% ötiş", jumpPassed(JUMP_PASS_SCORE))
@@ -76,13 +76,13 @@ class SectionJumpLogicTest {
 
     @Test
     fun qismanHissaBallgaQoshiladi() {
-        val one = jumpTestExercises("a1-2", AppData().path, ::daysOf).take(1)
+        val one = jumpTestExercises("a1-2", AppData().path, ::daysOf, "A1").take(1)
         assertEquals(50, jumpScore(one, mapOf(one[0].id to out(false, partial = 0.5))))
     }
 
     @Test
     fun javobsizSavolNolsanadiVaBoLuvchiSavollarSoni() {
-        val ex = jumpTestExercises("a1-2", AppData().path, ::daysOf)
+        val ex = jumpTestExercises("a1-2", AppData().path, ::daysOf, "A1")
         assertEquals(0, jumpScore(ex, emptyMap()))
         // Bitta javob, bo'luvchi — HAMMA savollar (veb `total = exercises.length`).
         assertEquals(
@@ -94,9 +94,9 @@ class SectionJumpLogicTest {
 
     @Test
     fun harBirSavolBIRMartaSanaladi() {
-        val ex = jumpTestExercises("a1-2", AppData().path, ::daysOf)
+        val ex = jumpTestExercises("a1-2", AppData().path, ::daysOf, "A1")
         val first = ex.take(2)
-        // `jumpOutcomes` — MAP (mashq id'i bo'yicha): pleyer mashqni qayta
+        // `testOutcomes` — MAP (mashq id'i bo'yicha): pleyer mashqni qayta
         // ko'rsatsaham takror sanalmaydi (kalit takrorlansa qayta yoziladi).
         val m = LinkedHashMap<String, CheckOutcome>()
         m[first[0].id] = out(false)

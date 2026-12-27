@@ -157,7 +157,14 @@ export const grammar: GrammarTopic = {
       tags: ['much'],
       source: 'Don’t put too much salt in the soup.',
       sourceLang: 'en',
-      accepted: ['Şörvaga juda köp tuz solmang', 'Şörvaga ortiqça tuz solmang', 'Şörvaga köp tuz solmang'],
+      accepted: [
+        'Şörvaga juda köp tuz solmang',
+        'Şörvaga ortiqça tuz solmang',
+        'Şörvaga köp tuz solmang',
+        'Şörvaga juda köp tuz qöşmang',
+        'Şörvaga köp tuz qöşmang',
+        'Şörvaga haddan taşqari köp tuz solmang',
+      ],
     },
   ],
   commonMistakes: [
@@ -509,7 +516,7 @@ export const test: SectionTest = {
       difficulty: 2,
       source: 'Bizga neçta tuxum kerak?',
       sourceLang: 'uz',
-      accepted: ['How many eggs do we need', 'How many eggs we need'],
+      accepted: ['How many eggs do we need'],
     },
     {
       ...G,

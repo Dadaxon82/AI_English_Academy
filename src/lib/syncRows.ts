@@ -27,6 +27,8 @@ export interface RemoteRows {
   leagueRows?: Row[]
   /** O'z `weekly_xp` qatorlarimiz (so'nggi haftalar) — liga snapshoti uchun. */
   ownWeekly?: Row[]
+  /** `learning_rewards` qatorlari: server bir martadan bergan dars mukofotlari. */
+  rewards?: Row[]
 }
 
 /** `weekly_xp` qatorini o'qib, liga tablasi qatoriga aylantiradi. */
@@ -114,7 +116,11 @@ export function planFromRow(r: Row | null): RemoteSnapshot['plan'] {
   // O'yin qatlami — `normalizeGame` har bir sonni chegaralaydi (serverdagi
   // jsonb tashqi ma'lumot: ishonchli holatga keltirilmasa `game.ts`ning
   // hisoblashlari buziladi).
-  if (isObj(p.game)) out.game = normalizeGame(p.game as Partial<GameState>)
+  if (isObj(p.game)) {
+    out.game = normalizeGame(p.game as Partial<GameState>)
+    // Rejani eski mijoz yozgan bo'lsa, satr yozilgan paytgacha bo'lgan dars hodisalari hisoblangan.
+    if (!isObj(p.game.events)) out.game.eventsFloor = Math.max(out.game.eventsFloor, time(r.updated_at) ?? 0)
+  }
   // O'z-o'zini baholash — faqat 1..5 butun baho va son vaqt qabul qilinadi.
   if (isObj(p.selfAssessment)) {
     const sa: NonNullable<typeof out.selfAssessment> = {}
@@ -279,6 +285,9 @@ export function rowsToSnapshot(rows: RemoteRows): RemoteSnapshot {
     // saqlanadi, son ixtir qilinmaydi.
     league: buildLeagueRead(rows),
     profileName: str(rows.profile?.display_name)?.slice(0, 60) ?? '',
+    rewards: Object.fromEntries(
+      (rows.rewards ?? []).flatMap((r) => (str(r.task_id) && str(r.event_id) ? [[str(r.task_id)!, str(r.event_id)!]] : [])),
+    ),
   }
 }
 

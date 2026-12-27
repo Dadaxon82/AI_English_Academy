@@ -148,7 +148,15 @@ export const grammar: GrammarTopic = {
       tags: ['childhood'],
       source: 'Bolaligimda biz qişloqda yaşardik.',
       sourceLang: 'uz',
-      accepted: ['When I was a child we lived in a village', 'When I was a child, we lived in a village', 'We lived in a village when I was a child'],
+      accepted: [
+        'When I was a child we lived in a village',
+        'When I was a child, we lived in a village',
+        'We lived in a village when I was a child',
+        'When I was a child we used to live in a village',
+        'We used to live in a village when I was a child',
+        'In my childhood we lived in a village',
+        'In my childhood we used to live in a village',
+      ],
     },
     {
       ...G,

@@ -38,8 +38,26 @@ class ContentRepositoryTest {
         // 5 YANGI mashq turi qo'shildi, 211 → 246). Son fayldan oladi.
         assertEquals(246, info.exercises)
         assertTrue(info.bytes > 0)
-        // A2 kontenti `7df8def` da eksport qilingan (manifest: A1, A2) — test o'shanda yangilanmagan edi.
-        assertEquals(listOf(Levels.A1, Levels.A2), r.levels())
+        assertEquals(Levels.ALL, r.levels())
+    }
+
+    @Test
+    fun `matnga yoki audioga tayangan har savolning manbasi bor`() {
+        val r = repo()
+        val linked = r.levels().flatMap { r.allExercises(it) }.filter { !it.passageId.isNullOrEmpty() }
+        assertTrue(linked.size > 300)
+        for (e in linked) {
+            val size = when (val found = r.findQuestionSource(e.passageId!!)) {
+                is QuestionSource.Passage -> found.item.paragraphs.size
+                is QuestionSource.Audio -> found.item.audio.transcript.size
+                null -> 0
+            }
+            assertTrue(e.id, size > 0)
+        }
+        assertNull(r.findQuestionSource("yo'q-matn"))
+        // A1 kun testi: «2-kun matniga asoslanib…» savolining matni ham, suhbati ham topiladi.
+        assertTrue(r.findQuestionSource("a1-r2-text-01") is QuestionSource.Passage)
+        assertTrue((r.findQuestionSource("a1-l2-audio-01") as QuestionSource.Audio).item.audio.fileAvailable)
     }
 
     @Test
@@ -180,8 +198,8 @@ class ContentRepositoryTest {
     @Test
     fun `yo'q daraja bo'sh to'plam qaytaradi`() {
         val r = repo()
-        val b = r.bundle("C1")
-        assertEquals("C1", b.level)
+        val b = r.bundle("C2")
+        assertEquals("C2", b.level)
         assertTrue(b.days.isEmpty())
         assertTrue(b.vocab.isEmpty())
     }

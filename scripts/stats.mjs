@@ -84,7 +84,10 @@ const END = '<!-- STATS:END -->'
 
 const levels = await contentStats()
 const content = contentBlock(levels)
-const readme = readFileSync(README, 'utf8')
+// Windows'da fayl CRLF bilan olinadi: solishtirish uchun LF ga keltiriladi, yozishda asl holi saqlanadi.
+const raw = readFileSync(README, 'utf8')
+const crlf = raw.includes('\r\n')
+const readme = raw.replaceAll('\r\n', '\n')
 const i = readme.indexOf(START)
 const j = readme.indexOf(END)
 if (i < 0 || j < 0) {
@@ -113,6 +116,7 @@ _Avtomatik o‘lchandi (\`npm run stats\`, ${date}). Qo‘lda tahrirlamang._
 
 ${content}
 `
-writeFileSync(README, readme.slice(0, i) + block + readme.slice(j), 'utf8')
+const updated = readme.slice(0, i) + block + readme.slice(j)
+writeFileSync(README, crlf ? updated.replaceAll('\n', '\r\n') : updated, 'utf8')
 console.log(block)
 if (t.passed !== t.tests) process.exit(1)

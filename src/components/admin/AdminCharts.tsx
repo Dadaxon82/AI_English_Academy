@@ -67,7 +67,7 @@ export function LevelsChart({ levels }: { levels: AdminStats['levels'] }) {
           </BarChart>
         </ResponsiveContainer>
       </div>
-      <p className="text-[11px] muted">Beginner — A1–A2, Intermediate — B1–B2, Advanced — C1. Belgilanmagan — daraja hali tanlanmagan.</p>
+      <p className="text-[11px] muted">Beginner — A0–A2, Intermediate — B1–B2, Advanced — C1. Belgilanmagan — daraja hali tanlanmagan.</p>
     </figure>
   )
 }

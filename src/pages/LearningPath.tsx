@@ -27,13 +27,14 @@ import { LOADED_LEVELS, findExercise, getBundle, vocabQuizExercise } from '../co
 import type { LevelBundle } from '../content'
 import { CEFR_LEVELS, type CefrLevel, type DailyPlanDay, type DaySection, type Skill, type VocabularyItem } from '../content/types'
 import type { CheckResult } from '../lib/check'
-import { buildChain, chainAudit, exerciseIdsForSection } from '../lib/lessonChain'
+import { buildChain, exerciseIdsForSection } from '../lib/lessonChain'
 import { buildPathLayout, focalNode } from '../lib/pathMap'
 import { pathMilestoneSpecs, pathLevel } from '../lib/sections'
 import { stepDoneChecker, stepScoreReader } from '../lib/stepProgress'
 import { buildWorld, loadPathView, savePathView, type PathView } from '../lib/world3d'
 import { skillLabelUz } from '../lib/planning'
 import { useStore } from '../lib/storeContext'
+import LetterLessonCard from '../components/letters/LetterLessonCard'
 import { currentElapsed, formatDuration } from '../lib/timer'
 import { todayKey } from '../lib/types'
 import type { AppData } from '../lib/types'
@@ -184,8 +185,6 @@ export default function LearningPath() {
     : focus?.id ?? null
 
   const stepsTotal = chains.reduce((a, c) => a + c.steps.length, 0)
-  const kindsOf = (id: string) => findExercise(id)?.kind
-  const audit = chainAudit(chains, kindsOf)
 
   if (!ready) return <LoadingBlock label="Öquv yöli yuklanmoqda…" />
 
@@ -281,6 +280,8 @@ export default function LearningPath() {
           {shownLevel} — joriy darajangizdan ({pLevel}) past. Barça kunlar oçiq: takrorlaş uçun istalgan darsni boşlang.
         </InfoBanner>
       )}
+
+      {shownLevel === 'A0' && <LetterLessonCard />}
 
       {/* ---------- Yo'l xaritasi (Duolingo uslubida, yilonsimon) ---------- */}
       <Card as="section" className="grid gap-3">
@@ -394,10 +395,6 @@ export default function LearningPath() {
           Har tanga — bitta bölim, kubok belgisi — kun yakuniy testi. Tangani bosing — öşa bölim darsi oçiladi;
           yakunlangaç ball tanga ustida körinadi. Oltin — bajarilgan, yaşil — oçiq, kulrang — qulflangan. Sandiq — kun
           yarmi, marra bayroği — keyingi bölim oçiladigan joy.
-        </p>
-        <p className="text-[11px] muted">
-          Zanjir böyiça: {audit.rotationSteps} maşq qadami (+{audit.reinforcement} takrorlaş) · bir xil tur
-          qöşni: {audit.sameNeighbours} (majburiy: {audit.unavoidable}) · eng qisqa tur masofasi: {audit.minGap}
         </p>
           </>
         )}

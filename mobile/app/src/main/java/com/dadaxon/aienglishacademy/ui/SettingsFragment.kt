@@ -8,9 +8,11 @@ import android.widget.LinearLayout
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import com.dadaxon.aienglishacademy.R
 import com.dadaxon.aienglishacademy.MainActivity
 import com.dadaxon.aienglishacademy.container
+import com.dadaxon.aienglishacademy.data.Levels
 import com.dadaxon.aienglishacademy.data.Session
 import com.dadaxon.aienglishacademy.data.THEME_DARK
 import com.dadaxon.aienglishacademy.data.THEME_LIGHT
@@ -26,6 +28,7 @@ import com.google.android.material.button.MaterialButtonToggleGroup
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.slider.Slider
 import com.google.android.material.textfield.TextInputEditText
+import kotlinx.coroutines.launch
 import java.util.Calendar
 
 /**
@@ -37,8 +40,8 @@ import java.util.Calendar
  * reja avtomatik moslashadi), taqsimot (hisoblanadi, qo'ldan o'rnatilmaydi —
  * vebda ham shunday), mavzu, AI tahlili, hisob/chiqish va versiya.
  *
- * Chiqishdan oldin `flushSave()` + `syncNow()` chaqiriladi: yuborilmagan
- * navbat yo'qolmasin (veb: `logout` da `flushSync()`).
+ * Chiqish — `AppStore.signOut()`: avval navbat yuboriladi, keyin sessiya yopiladi
+ * (veb: `SignOutButton.tsx`).
  */
 class SettingsFragment : Fragment() {
 
@@ -102,12 +105,12 @@ class SettingsFragment : Fragment() {
         b.rows.addView(Rows.sectionTitle(ctx, getString(R.string.settings_level_title)))
         val available = runCatching { c.content.levels() }.getOrElse { emptyList() }
         b.rows.addView(Rows.small(ctx, getString(R.string.settings_level_current)))
-        b.rows.addView(levelToggle(st.currentLevel, available) { level ->
+        b.rows.addView(levelToggle(Levels.ALL, st.currentLevel, available) { level ->
             patch { it.copy(currentLevel = level) }
             c.store.dispatch(StoreAction.LevelSet(level))
         })
         b.rows.addView(Rows.small(ctx, getString(R.string.settings_level_target)))
-        b.rows.addView(levelToggle(st.targetLevel, available) { level ->
+        b.rows.addView(levelToggle(Levels.ALL - Levels.A0, st.targetLevel, available) { level ->
             patch { it.copy(targetLevel = level) }
         })
 
@@ -166,20 +169,19 @@ class SettingsFragment : Fragment() {
             // Material 1.9.0: property emas, setter orqali.
             setSelectionRequired(true)
         }
-        // Kalitlar bazasi (`strings.xml`) ekran bo'limlariga ajratilgan va
-        // "Yorug'/Tungi/Tizim" alohida kalitlari yo'q — mavjud
-        // `settings_theme_title` tagiga texnik nom qo'shiladi (ixtira emas).
-        for ((key, tag) in listOf(
-            THEME_LIGHT to "light",
-            THEME_DARK to "dark",
-            THEME_SYSTEM to "system",
+        // Yorliqlar onboarding'dagi bilan bir xil (yorug', tungi, tizim bilan).
+        for ((key, label) in listOf(
+            THEME_LIGHT to R.string.onb_theme_light,
+            THEME_DARK to R.string.onb_theme_dark,
+            THEME_SYSTEM to R.string.onb_theme_system,
         )) {
             val btn = com.google.android.material.button.MaterialButton(
                 ctx, null, com.google.android.material.R.attr.materialButtonOutlinedStyle,
             ).apply {
-                text = "${getString(R.string.settings_theme_title)} · $tag"
+                setText(label)
                 id = View.generateViewId()
-                this.tag = key
+                tag = key
+                evenWidth(this)
             }
             themeGroup.addView(btn)
         }
@@ -351,6 +353,8 @@ class SettingsFragment : Fragment() {
         /* ---- kunlik XP maqsadi ---- */
         b.rows.addView(Rows.small(ctx, getString(R.string.settings_xp_goal_title)))
         val goalGroup = MaterialButtonToggleGroup(ctx).apply {
+            // Beshta yozuv yonma-yon 360 dp ekranga sig'maydi: oxirgi uchtasi chetda qolardi.
+            orientation = LinearLayout.VERTICAL
             isSingleSelection = true
             setSelectionRequired(true)
         }
@@ -359,6 +363,9 @@ class SettingsFragment : Fragment() {
                 ctx, null, com.google.android.material.R.attr.materialButtonOutlinedStyle,
             ).apply {
                 text = getString(R.string.settings_xp_goal_row, tier.titleUz, tier.xp)
+                insetTop = 0
+                insetBottom = 0
+                layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
                 id = View.generateViewId()
                 tag = tier.xp
             }
@@ -475,20 +482,29 @@ class SettingsFragment : Fragment() {
         render()
     }
 
+    /** Guruhdagi tugmalar eni teng bo'linadi: aks holda 360 dp ekranda oxirgilari chetga chiqib, ko'rinmay qolardi. */
+    private fun evenWidth(btn: com.google.android.material.button.MaterialButton) {
+        btn.minWidth = 0
+        btn.minimumWidth = 0
+        btn.setPadding(0, btn.paddingTop, 0, btn.paddingBottom)
+        btn.layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+    }
+
     /** Daraja tanlash tugmalari (kontentda bo'lmagan daraja o'chiriladi). */
-    private fun levelToggle(selected: String, available: List<String>, onPick: (String) -> Unit): MaterialButtonToggleGroup {
+    private fun levelToggle(levels: List<String>, selected: String, available: List<String>, onPick: (String) -> Unit): MaterialButtonToggleGroup {
         val ctx = requireContext()
         val group = MaterialButtonToggleGroup(ctx).apply {
             isSingleSelection = true
             // Material 1.9.0: property emas, setter orqali.
             setSelectionRequired(true)
         }
-        for (level in com.dadaxon.aienglishacademy.data.Levels.ALL) {
+        for (level in levels) {
             val has = available.contains(level)
             val btn = com.google.android.material.button.MaterialButton(
                 ctx, null, com.google.android.material.R.attr.materialButtonOutlinedStyle,
             ).apply {
                 text = level
+                evenWidth(this)
                 id = View.generateViewId()
                 isEnabled = has
                 // `isEnabled=false` YETARLI EMAS: `MaterialButtonToggleGroup`
@@ -574,14 +590,12 @@ class SettingsFragment : Fragment() {
             .setMessage(R.string.settings_logout_confirm)
             .setNegativeButton(R.string.cancel, null)
             .setPositiveButton(R.string.yes) { _, _ ->
-                val c = container()
-                c.store.flushSave()
-                runCatching { c.store.syncNow() }
-                val token = runCatching { c.auth.session()?.accessToken }.getOrNull()
-                runCatching { if (token != null) c.supabase?.signOut(token) }
-                c.auth.clear()
-                android.widget.Toast.makeText(ctx, R.string.settings_logout_done, android.widget.Toast.LENGTH_SHORT).show()
-                findNavController().navigate(R.id.authFragment)
+                android.widget.Toast.makeText(ctx, R.string.sync_busy, android.widget.Toast.LENGTH_SHORT).show()
+                viewLifecycleOwner.lifecycleScope.launch {
+                    container().store.signOut()
+                    android.widget.Toast.makeText(ctx, R.string.settings_logout_done, android.widget.Toast.LENGTH_SHORT).show()
+                    findNavController().navigate(R.id.authFragment)
+                }
             }
             .show()
     }

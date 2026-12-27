@@ -129,7 +129,7 @@ fun evaluateLevelPromotion(current: String, evidence: List<SkillEvidence>): Prom
                 "Keyingi bosqiç hozirça oxirgi daraja."
             } else {
                 "Daraja oşiriş uçun kamida $SKILLS_REQUIRED_TO_PROMOTE könikma böyiça dalil kerak. " +
-                    "Hozirça ${ready.size} ta tayyor; zaif: ${if (weak.isEmpty()) "yöq" else weak.joinToString(", ")}. " +
+                    "Hozirça ${ready.size} ta tayyor; hali yetarli emas: ${if (weak.isEmpty()) "yöq" else weak.joinToString(", ", transform = ::skillLabelUz)}. " +
                     "XP va kunlar soni darajani özgartirmaydi."
             },
     )
@@ -158,6 +158,7 @@ data class LevelLabel(val titleEn: String, val titleUz: String)
 
 fun levelLabel(level: String): LevelLabel =
     when (level) {
+        Levels.A0 -> LevelLabel("Pre-A1 (Starter)", "Noldan")
         Levels.A1 -> LevelLabel("Beginner", "Boşlanğiç")
         Levels.A2 -> LevelLabel("Elementary", "Örtaça past")
         Levels.B1 -> LevelLabel("Intermediate", "Örtaça")

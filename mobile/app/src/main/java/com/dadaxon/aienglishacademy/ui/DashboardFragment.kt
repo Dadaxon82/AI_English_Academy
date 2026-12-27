@@ -25,6 +25,7 @@ import com.dadaxon.aienglishacademy.domain.countDue
 import com.dadaxon.aienglishacademy.domain.countLearned
 import com.dadaxon.aienglishacademy.domain.evaluateLevelPromotion
 import com.dadaxon.aienglishacademy.domain.GameLogic
+import com.dadaxon.aienglishacademy.domain.LearningEvents
 import com.dadaxon.aienglishacademy.domain.lastNDays
 import com.dadaxon.aienglishacademy.domain.nextDayId
 import com.dadaxon.aienglishacademy.domain.pathLevel
@@ -113,7 +114,7 @@ class DashboardFragment : Fragment() {
         addTimerCard(doneSec, plannedMin)
 
         /* 2) Statistika plitkalari */
-        val srs = d.srs.values.toList()
+        val srs = LearningEvents.wordSrs(d.srs)
         b.rows.addView(
             Rows.statRow(
                 ctx,
@@ -321,7 +322,6 @@ class DashboardFragment : Fragment() {
         if (running) box.addView(Rows.small(ctx, getString(R.string.dash_timer_resumed)))
         else if (timer.elapsedSec > 0) box.addView(Rows.small(ctx, getString(R.string.dash_timer_paused, AppStore.formatDuration(timer.elapsedSec))))
 
-        val row = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL }
         val start = Rows.primaryButton(ctx, getString(R.string.dash_timer_start))
         start.isEnabled = !running
         // Taymer ko'nikma vaqtini yig'adi — vebda har bo'lim o'z skill'i bilan
@@ -336,7 +336,15 @@ class DashboardFragment : Fragment() {
         val stop = Rows.button(ctx, getString(R.string.dash_timer_stop))
         stop.isEnabled = true
         stop.setOnClickListener { store.dispatch(StoreAction.TimerStop) }
-        for (btn in listOf(start, pause, stop)) {
+        // Uchalasi bir qatorda bo'lganda birinchisi butun enini egallab, «Pauza» va
+        // «Yakunlash» ekrandan siqib chiqarilardi: yurgan taymerni to'xtatib bo'lmasdi.
+        box.addView(start)
+        val row = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL }
+        for ((i, btn) in listOf(pause, stop).withIndex()) {
+            btn.layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
+                topMargin = Rows.dp(ctx, 8)
+                if (i == 0) marginEnd = Rows.dp(ctx, 8)
+            }
             row.addView(btn)
         }
         box.addView(row)
@@ -381,7 +389,7 @@ class DashboardFragment : Fragment() {
             return
         }
 
-        box.addView(Rows.small(ctx, getString(R.string.path_summary, d.path.completedCount(), days.size)))
+        box.addView(Rows.small(ctx, getString(R.string.path_summary, days.count { it.id in d.path.completedDays }, days.size)))
 
         val dayId = nextDayId(level, days.map { it.id }, d.path.completedDays)
         val day: DailyPlanDay? = days.firstOrNull { it.id == dayId }
@@ -524,7 +532,7 @@ class DashboardFragment : Fragment() {
         val ctx = requireContext()
         val store = container().store
         val attempts = store.attempts()
-        val wrong = attempts.filter { !it.correct }.takeLast(3).asReversed()
+        val wrong = attempts.filter { !it.correct && !LearningEvents.isFreeAttempt(it) }.takeLast(3).asReversed()
         b.rows.addView(Rows.sectionTitle(ctx, getString(R.string.dash_errors_title)))
         if (wrong.isEmpty()) {
             b.rows.addView(
@@ -539,6 +547,16 @@ class DashboardFragment : Fragment() {
             return
         }
         for (a in wrong) {
+            val letter = container().content.letters().findItem(a.exerciseId)
+            if (letter != null) {
+                val (item, lesson) = letter
+                b.rows.addView(
+                    Rows.row(ctx, item.promptUz, getString(R.string.letters_badge) + " · " + a.level) {
+                        Nav.open(this, R.id.letterLessonFragment, lesson.id, lesson.titleUz)
+                    },
+                )
+                continue
+            }
             val ex = container().content.findExercise(a.exerciseId)
             val main = ex?.instructionUz?.take(90)?.ifBlank { null } ?: a.exerciseId
             boxRowError(a.exerciseId, main, Rows.skillName(ctx, a.skill) + " · " + a.level)
@@ -574,9 +592,6 @@ class DashboardFragment : Fragment() {
         val id = day.sections.firstOrNull { it.skill == skill }?.itemIds?.firstOrNull() ?: ""
         Nav.open(this, destId, id, title)
     }
-
-    /** `AppData.path.completedDays` soni (holatdagi ro'yxat). */
-    private fun com.dadaxon.aienglishacademy.data.LearningPath.completedCount(): Int = completedDays.size
 
     override fun onDestroyView() {
         super.onDestroyView()

@@ -1303,7 +1303,11 @@
        "You mustn't smoke here",
        "You must not smoke here",
        "Smoking is not allowed here",
-       "No smoking here"
+       "No smoking here",
+       "You can’t smoke here",
+       "You are not allowed to smoke here",
+       "Smoking is forbidden here",
+       "It is forbidden to smoke here"
       ]
      },
      {
@@ -1529,8 +1533,7 @@
       "source": "Bizga neçta tuxum kerak?",
       "sourceLang": "uz",
       "accepted": [
-       "How many eggs do we need",
-       "How many eggs we need"
+       "How many eggs do we need"
       ]
      },
      {
@@ -3334,7 +3337,16 @@
       "I visited my grandmother three days ago",
       "I visited my grandma three days ago",
       "Three days ago I visited my grandmother",
-      "I visited my granny three days ago"
+      "I visited my granny three days ago",
+      "I went to my grandmother’s three days ago",
+      "I went to my grandmother’s house three days ago",
+      "I went to my grandma’s three days ago",
+      "I went to my grandma’s house three days ago",
+      "I went to see my grandmother three days ago",
+      "Three days ago I went to my grandmother’s",
+      "Three days ago I went to my grandmother’s house",
+      "Three days ago I went to my grandma’s house",
+      "Three days ago I visited my grandma"
      ]
     },
     {
@@ -3355,7 +3367,10 @@
       "Ötgan yakşanba film bizga yoqmadi",
       "Ötgan yakşanba biz filmdan zavqlanmadik",
       "Bizga ötgan yakşanba film yoqmadi",
-      "Ötgan yakşanbada film bizga yoqmadi"
+      "Ötgan yakşanbada film bizga yoqmadi",
+      "Ötgan yakşanba kuni film bizga yoqmadi",
+      "Ötgan yakşanba kuni bizga film yoqmadi",
+      "Film ötgan yakşanba bizga yoqmadi"
      ]
     },
     {
@@ -3754,7 +3769,11 @@
      "accepted": [
       "When I was a child we lived in a village",
       "When I was a child, we lived in a village",
-      "We lived in a village when I was a child"
+      "We lived in a village when I was a child",
+      "When I was a child we used to live in a village",
+      "We used to live in a village when I was a child",
+      "In my childhood we lived in a village",
+      "In my childhood we used to live in a village"
      ]
     },
     {
@@ -4127,7 +4146,8 @@
       "The village is quieter than the city",
       "A village is quieter than a city",
       "Village is quieter than the city",
-      "The countryside is quieter than the city"
+      "The countryside is quieter than the city",
+      "The village is quieter than the town"
      ]
     },
     {
@@ -4512,7 +4532,12 @@
       "We are going to go to Samarkand in summer",
       "In summer we are going to visit Samarkand",
       "We are going to visit Samarkand in the summer",
-      "We are going to go to Samarkand in the summer"
+      "We are going to go to Samarkand in the summer",
+      "In summer we are going to go to Samarkand",
+      "In the summer we are going to visit Samarkand",
+      "In the summer we are going to go to Samarkand",
+      "We are going to Samarkand in summer",
+      "We are going to Samarkand in the summer"
      ]
     },
     {
@@ -4532,7 +4557,10 @@
      "accepted": [
       "Menimça, ertaga quyoşli böladi",
       "Menimça ertaga havo quyoşli böladi",
-      "Menimça, ertaga havo quyoşli böladi"
+      "Menimça, ertaga havo quyoşli böladi",
+      "Öylaymanki, ertaga quyoşli böladi",
+      "Öylaymanki, ertaga havo quyoşli böladi",
+      "Menimça, ertaga kun quyoşli böladi"
      ]
     },
     {
@@ -4887,7 +4915,9 @@
      "accepted": [
       "We have just arrived at the airport",
       "We’ve just arrived at the airport",
-      "We've just arrived at the airport"
+      "We've just arrived at the airport",
+      "We have just got to the airport",
+      "We have just reached the airport"
      ]
     },
     {
@@ -4905,7 +4935,10 @@
      "sourceLang": "en",
      "accepted": [
       "Buvim heç qaçon samolyotda uçmagan",
-      "Mening buvim heç qaçon samolyotda uçmagan"
+      "Mening buvim heç qaçon samolyotda uçmagan",
+      "Buvim samolyotda heç qaçon uçmagan",
+      "Mening buvim samolyotda heç qaçon uçmagan",
+      "Bibim heç qaçon samolyotda uçmagan"
      ]
     },
     {
@@ -5264,7 +5297,10 @@
      "accepted": [
       "You should sleep more",
       "You need to sleep more",
-      "You must sleep more"
+      "You must sleep more",
+      "You have to sleep more",
+      "You should get more sleep",
+      "You need to get more sleep"
      ]
     },
     {
@@ -5283,7 +5319,11 @@
      "accepted": [
       "Unga ertaga maktabga boriş şart emas",
       "U ertaga maktabga borişi şart emas",
-      "Ertaga u maktabga borişi şart emas"
+      "Ertaga u maktabga borişi şart emas",
+      "Uning ertaga maktabga borişi şart emas",
+      "Ertaga uning maktabga borişi şart emas",
+      "Ertaga unga maktabga boriş şart emas",
+      "U ertaga maktabga bormasa ham böladi"
      ]
     },
     {
@@ -5664,7 +5704,10 @@
      "accepted": [
       "Şörvaga juda köp tuz solmang",
       "Şörvaga ortiqça tuz solmang",
-      "Şörvaga köp tuz solmang"
+      "Şörvaga köp tuz solmang",
+      "Şörvaga juda köp tuz qöşmang",
+      "Şörvaga köp tuz qöşmang",
+      "Şörvaga haddan taşqari köp tuz solmang"
      ]
     },
     {
@@ -6712,7 +6755,7 @@
      "id": "a2-ex-r5-05",
      "kind": "true-false-notgiven",
      "instructionUz": "Matnda bu haqda ma’lumot bormi?",
-     "explanationUz": "Laylo neçta til bilişi aytilmagan — notgiven.",
+     "explanationUz": "Matnda Laylo Turkiyaga borgani aytilgan, turk tilini bilişi haqida gap yöq — Not Given.",
      "difficulty": 3,
      "tags": [
       "true false notgiven"
@@ -9997,7 +10040,11 @@
       "You mustn't smoke here",
       "You must not smoke here",
       "Smoking is not allowed here",
-      "No smoking here"
+      "No smoking here",
+      "You can’t smoke here",
+      "You are not allowed to smoke here",
+      "Smoking is forbidden here",
+      "It is forbidden to smoke here"
      ]
     },
     {
@@ -10153,8 +10200,7 @@
      "source": "Bizga neçta tuxum kerak?",
      "sourceLang": "uz",
      "accepted": [
-      "How many eggs do we need",
-      "How many eggs we need"
+      "How many eggs do we need"
      ]
     },
     {
