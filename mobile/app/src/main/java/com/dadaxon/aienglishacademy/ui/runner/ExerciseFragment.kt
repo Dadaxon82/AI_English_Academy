@@ -26,6 +26,8 @@ import com.dadaxon.aienglishacademy.data.AttemptRecord
 import com.dadaxon.aienglishacademy.data.Exercise
 import com.dadaxon.aienglishacademy.data.GameConfig
 import com.dadaxon.aienglishacademy.data.Kinds
+import com.dadaxon.aienglishacademy.data.QuestionSource
+import com.dadaxon.aienglishacademy.data.SectionTest
 import com.dadaxon.aienglishacademy.data.Source
 import com.dadaxon.aienglishacademy.databinding.FragmentExerciseBinding
 import com.dadaxon.aienglishacademy.domain.CheckOutcome
@@ -33,14 +35,17 @@ import com.dadaxon.aienglishacademy.domain.JUMP_PASS_SCORE
 import com.dadaxon.aienglishacademy.domain.checkAnswer
 import com.dadaxon.aienglishacademy.domain.GameLogic
 import com.dadaxon.aienglishacademy.domain.evaluateLevelPromotion
+import com.dadaxon.aienglishacademy.domain.isRuleJudgement
 import com.dadaxon.aienglishacademy.domain.jumpPassed
 import com.dadaxon.aienglishacademy.domain.jumpScore
 import com.dadaxon.aienglishacademy.domain.nextExerciseIndex
 import com.dadaxon.aienglishacademy.domain.sectionLabelForId
 import com.dadaxon.aienglishacademy.domain.skillEvidence
+import com.dadaxon.aienglishacademy.domain.tfngOptions
 import com.dadaxon.aienglishacademy.domain.xpForAttempt
 import com.dadaxon.aienglishacademy.store.AppStore
 import com.dadaxon.aienglishacademy.store.StoreAction
+import com.dadaxon.aienglishacademy.ui.ClipPlayer
 import com.dadaxon.aienglishacademy.ui.MascotDialog
 import com.dadaxon.aienglishacademy.ui.MascotView
 import com.dadaxon.aienglishacademy.ui.Motion
@@ -111,15 +116,24 @@ class ExerciseFragment : Fragment() {
      */
     private var jumpSectionId: String? = null
 
+    /**
+     * Baholanadigan test: savollar tartib bilan bir martadan beriladi, javobni
+     * ochib beradigan yordam yo'q, ball hamma savolga nisbatan hisoblanadi.
+     */
+    private val graded get() = source != Source.PRACTICE
+
     /** Takrorlash menejeri: so'z mashqi javobi SRS'ga ham yoziladi (`Nav.ARG_GRADE_VOCAB`). */
     private var gradeVocab = false
 
-    /**
-     * Sakrash testida har mashqning natijasi — veb `acc.current[ex.id]`
-     * moslamasi. Pleyer `nextExerciseIndex` bilan mashqni qayta ko'rsatsa,
-     * shu xarita takrorni sanamaydi (ball savol SONiga bo'linadi).
-     */
-    private val jumpOutcomes = LinkedHashMap<String, CheckOutcome>()
+    /** Savol manbasi: ID, matn yoki audio (`showSource`). Shu manbali keyingi savolda holati saqlanadi. */
+    private var sourceId = ""
+    private var sourceText = ""
+    private var sourceClip: String? = null
+    private var sourceOpen = false
+    private var clips: ClipPlayer? = null
+
+    /** Testda har savolning natijasi (veb `acc.current[ex.id]`): ball savollar SONIGA bo'linadi. */
+    private val testOutcomes = LinkedHashMap<String, CheckOutcome>()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, saved: Bundle?): View {
         _b = FragmentExerciseBinding.inflate(inflater, container, false)
@@ -159,10 +173,8 @@ class ExerciseFragment : Fragment() {
         b.matchClear.setOnClickListener { clearMatches() }
         b.orderUndo.setOnClickListener { undoToken() }
         b.orderClear.setOnClickListener { clearOrder() }
-        b.transGiveUp.setOnClickListener {
-            val first = (pool.getOrNull(index)?.accepted ?: emptyList()).firstOrNull()
-            if (first != null) b.transField.setText(first)
-        }
+        b.transGiveUp.setOnClickListener { onGiveUp() }
+        b.exSource.setOnClickListener { onSource() }
         // Darvoza havolalari (veb: `<Link to="/vocabulary">` va `/settings`):
         // birinchi HAQIQIY takrorlash darsini ochadi (SRS navbati — yurak
         // qaytaradi), ikkinchi sozlamani ochadi (o'chirish tugmasi u yerda).
@@ -282,6 +294,76 @@ class ExerciseFragment : Fragment() {
         b.exBar.contentDescription = getString(R.string.ex_index, done, total)
     }
 
+    /* --------------------------- savol manbasi -------------------------- */
+
+    /**
+     * Matnga yoki audioga tayanadigan savolning manbasi yonida turadi
+     * (veb `components/QuestionSource.tsx`).
+     *
+     * ESKI XATO: «2-kun matniga asoslanib…» savoli matnsiz chiqardi. Matn
+     * tugma bilan ochiladi: testdagi topshiriqlarning bir qismi «matnni eslab»
+     * deydi, ochiq matn unga zid bo'lardi.
+     */
+    private fun showSource(e: Exercise) {
+        val excerpt = e.passageExcerpt.orEmpty()
+        val id = if (excerpt.isBlank()) e.passageId.orEmpty() else ""
+        if (id != sourceId) {
+            clips?.stop()
+            sourceId = id
+            sourceOpen = false
+        }
+        val found = if (id.isEmpty()) null else runCatching { container().content.findQuestionSource(id) }.getOrNull()
+        sourceClip = (found as? QuestionSource.Audio)?.item?.audio?.takeIf { it.fileAvailable && it.src.isNotBlank() }?.src
+        sourceText = when (found) {
+            is QuestionSource.Passage -> found.item.paragraphs.joinToString("\n\n")
+            // Audio fayli yo'q suhbat: o'qish yagona yo'l (`ListeningFragment` bilan bir xil).
+            is QuestionSource.Audio -> if (sourceClip == null) found.item.audio.transcript.joinToString("\n") { it.text } else ""
+            null -> excerpt
+        }
+        renderSource()
+    }
+
+    private fun renderSource() {
+        val box = _b ?: return
+        val clip = sourceClip
+        val playing = clip != null && clips?.statusOf(clip) == ClipPlayer.Status.PLAYING
+        // Parcha savolning o'zida bo'lsa tugma yo'q: matn doim ko'rinadi.
+        box.exSource.visibility = if (clip != null || (sourceId.isNotEmpty() && sourceText.isNotBlank())) View.VISIBLE else View.GONE
+        box.exSource.setText(
+            when {
+                playing -> R.string.listening_pause
+                clip != null -> R.string.ex_source_listen
+                sourceOpen -> R.string.ex_source_close
+                else -> R.string.ex_source_open
+            },
+        )
+        if (clip == null) box.exSource.icon = null else box.exSource.setIconResource(if (playing) R.drawable.ic_pause else R.drawable.ic_listen)
+        box.exPassage.text = sourceText
+        box.exPassage.visibility = if (sourceText.isNotBlank() && (sourceId.isEmpty() || sourceOpen)) View.VISIBLE else View.GONE
+    }
+
+    private fun onSource() {
+        val clip = sourceClip
+        if (clip == null) {
+            sourceOpen = !sourceOpen
+            renderSource()
+            return
+        }
+        val player = clips ?: ClipPlayer(
+            requireContext(),
+            pathOf = { "audio/" + it.substringAfterLast('/') },
+            onChange = ::renderSource,
+            onHeard = {},
+        ).also { clips = it }
+        player.toggle(clip)
+        if (player.failed) Toast.makeText(requireContext(), R.string.listening_audio_missing, Toast.LENGTH_SHORT).show()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        clips?.pause()
+    }
+
     /* --------------------------- mashqni ochish ------------------------- */
 
     private fun showExercise(i: Int) {
@@ -303,14 +385,7 @@ class ExerciseFragment : Fragment() {
         b.exSkill.text = Rows.skillName(ctx, e.skill) + " · " + e.level
         b.exInstruction.text = e.instructionUz
 
-        // Kontekst matni (o'qish/tinglash mashqlarida).
-        val excerpt = e.passageExcerpt
-        if (!excerpt.isNullOrBlank()) {
-            b.exPassage.text = excerpt
-            b.exPassage.visibility = View.VISIBLE
-        } else {
-            b.exPassage.visibility = View.GONE
-        }
+        showSource(e)
 
         hideAllInputs()
         currentKind = e.kind
@@ -423,7 +498,7 @@ class ExerciseFragment : Fragment() {
         }
     }
 
-    /** true-false-notgiven — IELTS uslubidagi uch javob (kalit so'zlar). */
+    /** true-false-notgiven — uch javob; manba matni yo'q hukmda ikkitasi (`isRuleJudgement`). */
     private fun buildTfng(e: Exercise): Boolean {
         val ctx = requireContext()
         b.choiceQuestion.text = e.statement ?: e.question ?: e.instructionUz
@@ -433,9 +508,11 @@ class ExerciseFragment : Fragment() {
             "false" to R.string.ex_tf_false,
             "notgiven" to R.string.ex_tf_notgiven,
         )
+        val rule = if (isRuleJudgement(e)) tfngOptions(e).toMap() else null
         for ((key, res) in keys) {
+            if (rule != null && key !in rule) continue
             val rb = RadioButton(ctx).apply {
-                text = getString(res)
+                text = rule?.get(key) ?: getString(res)
                 id = View.generateViewId()
                 tag = key
                 setPadding(0, Rows.dp(ctx, 6), 0, Rows.dp(ctx, 6))
@@ -649,6 +726,7 @@ class ExerciseFragment : Fragment() {
     private fun buildTranslation(e: Exercise) {
         b.transSource.text = e.source ?: e.question ?: e.instructionUz
         b.transField.setText("")
+        b.transGiveUp.visibility = if (graded) View.GONE else View.VISIBLE
         b.transCard.visibility = View.VISIBLE
     }
 
@@ -770,6 +848,7 @@ class ExerciseFragment : Fragment() {
     private fun buildShortAnswer(e: Exercise) {
         b.transSource.text = e.question ?: e.instructionUz
         b.transField.setText("")
+        b.transGiveUp.visibility = if (graded) View.GONE else View.VISIBLE
         b.transCard.visibility = View.VISIBLE
     }
 
@@ -827,11 +906,7 @@ class ExerciseFragment : Fragment() {
         val out = checkAnswer(e, buildAnswer(e))
         checked = true
         results.add(out)
-        // Sakrash testi: natija MASHQ ID'I bo'yicha saqlanadi (veb
-        // `acc.current[ex.id]`). `nextExerciseIndex` xatoni mustahkamlash uchun
-        // bir mashqni qayta ko'rsatsa, oxirgi natija yoziladi va takror
-        // ballni bo'lmaydi — bo'luvchi savollar soni.
-        if (jumpSectionId != null) jumpOutcomes[e.id] = out
+        if (graded) testOutcomes[e.id] = out
         // Jarayon chizig'i javob bilan BIRGA siljiydi (to'g'ri/noto'g'ri farqi
         // yo'q — vebdagi kabi: `answeredCount = index + 1` har tekshiruvda).
         showProgress(animate = true)
@@ -873,10 +948,39 @@ class ExerciseFragment : Fragment() {
 
         b.exTimer.text = AppStore.formatDuration(seconds)
         showOutcome(out, gain)
+        showNextButton()
+    }
+
+    private fun showNextButton() {
         b.exCheck.visibility = View.GONE
         b.exSkip.visibility = View.GONE
+        val last = index + 1 >= pool.size
         b.exNext.visibility = View.VISIBLE
-        b.exNext.setText(if (index + 1 >= pool.size) R.string.ex_finish else R.string.ex_next)
+        b.exNext.setText(if (last) R.string.ex_finish else R.string.ex_next)
+        // Oxirgi savolda `exNext` ham «Yakunlaş»: ikkita bir xil tugma chiqmasin.
+        if (last) b.exFinish.visibility = View.GONE
+    }
+
+    /**
+     * «Javobni körsatiş»: to'g'ri javob va izoh chiqadi, natija esa yozilmaydi.
+     *
+     * ESKI XATO: tugma maydonga to'g'ri javobni yozib qo'yardi, keyingi tekshiruv
+     * uni o'quvchining mustaqil javobi deb sanab, XP va to'g'ri natija berardi.
+     */
+    private fun onGiveUp() {
+        val e = pool.getOrNull(index) ?: return
+        if (checked) return
+        checked = true
+        showProgress(animate = true)
+        b.exMascot.setMood(MascotView.Mood.NEUTRAL)
+        b.resultTitle.setText(R.string.ex_shown_title)
+        b.resultExpected.text = getString(R.string.ex_expected, e.accepted?.firstOrNull() ?: "")
+        b.resultWhy.text = e.explanationUz
+        b.resultXp.setText(R.string.ex_shown_note)
+        b.resultCard.visibility = View.VISIBLE
+        b.transGiveUp.visibility = View.GONE
+        b.exScroll.smoothScrollTo(0, b.resultCard.top)
+        showNextButton()
     }
 
     private fun showOutcome(out: CheckOutcome, xp: Int) {
@@ -932,9 +1036,10 @@ class ExerciseFragment : Fragment() {
             onFinish()
             return
         }
-        // Vebdagi moslash: oxirgi natijalarga qarab indeks tanlanadi
-        // (xato -> bir oldingisini mustahkamlash, muvaffaqiyat -> oldinga).
-        val next = nextExerciseIndex(index, results, pool.size)
+        // Mashqda oxirgi natijalarga qarab indeks tanlanadi (xato -> bir oldingisini
+        // mustahkamlash). Testda bu xatoni qayta javob berib yopish imkonini berardi,
+        // shuning uchun u yerda tartib o'zgarmaydi (veb `pos + 1`).
+        val next = if (graded) index + 1 else nextExerciseIndex(index, results, pool.size)
         val safe = if (next in pool.indices && next != index) next else (index + 1).coerceAtMost(pool.size - 1)
         showExercise(safe)
     }
@@ -954,19 +1059,24 @@ class ExerciseFragment : Fragment() {
         // (o'tkazib yuborilganlar hisobga kirmaydi — son ixtir qilinmaydi).
         showProgress(animate = true)
 
-        val total = results.size
+        // Test bali hamma savolga nisbatan: javobsiz savol nol hisoblanadi (veb bilan bir xil).
+        val answered = results.size
+        val total = if (graded) pool.size else answered
         val correct = results.count { it.correct }
-        val percent = if (total == 0) 0 else correct * 100 / total
+        val percent = if (graded) jumpScore(pool, testOutcomes) else if (total == 0) 0 else correct * 100 / total
         // Foydalanish o'lchovi (faqat qurilmada): suhbat darsi / Takrorlash menejeri oxirigacha yetdi.
         when {
             contentId?.startsWith("dialogue:") == true -> UsageTracker.track(requireContext(), "dialogue", started = false)
             contentId == "review" -> UsageTracker.track(requireContext(), "review", started = false)
         }
-        val head = getString(R.string.ex_result_summary, correct, total, percent)
-        b.summaryText.text = if (missingCount > 0) {
-            "$head · $missingCount ${getString(R.string.content_empty)}"
-        } else {
-            head
+        val dayTest = if (source == Source.SECTION_TEST && jumpSectionId == null && dayId != null) dayTestPassScore() else null
+        b.summaryText.text = buildString {
+            append(getString(R.string.ex_result_summary, correct, total, percent))
+            if (missingCount > 0) append(" · $missingCount ${getString(R.string.content_empty)}")
+            if (dayTest != null) {
+                append("\n")
+                append(getString(if (percent >= dayTest) R.string.ex_test_pass else R.string.ex_test_fail, percent, dayTest))
+            }
         }
         b.summaryXp.text = getString(R.string.ex_result_xp, xpGained)
 
@@ -997,7 +1107,7 @@ class ExerciseFragment : Fragment() {
         // natija `applySectionJump`ga yoziladi (`StoreAction.SectionJump`).
         // DARS bonusi esa beriladi — veb `JumpTest::onNext` ham
         // `actions.completeLesson(...)` chaqiradi (qoida parity).
-        if (jumpSectionId == null && total > 0 && dayId != null) {
+        if (jumpSectionId == null && answered > 0 && dayId != null) {
             // Dars yakuni — o'yin qatlami: bonus XP va (0 xato bo'lsa) "xatosiz
             // dars" hisobi (`GameLogic.lessonComplete`, veb:
             // `actions.completeLesson(...)` — Grammar/Listening/Reading).
@@ -1005,10 +1115,11 @@ class ExerciseFragment : Fragment() {
             // qilinmaydi (`HEART_FREE_SOURCES`), lekin bonus beriladi — shu
             // sababli `source` ga qaramasdan chaqiriladi. Xatolar soni shu
             // yerda sanaladi (`results`dan bevosita).
-            store.dispatch(StoreAction.LessonComplete(total, results.count { !it.correct }))
-            if (source == Source.SECTION_TEST) {
-                // Bo'lim testi: natija bilan birga belgilanadi (veb: passedTests).
-                store.dispatch(StoreAction.DayComplete(dayId!!, contentId, percent))
+            store.dispatch(StoreAction.LessonComplete(answered, results.count { !it.correct }))
+            if (dayTest != null) {
+                // ESKI XATO: kun yiqilgan test bilan ham yakunlanardi. Endi veb bilan
+                // bir xil: faqat o'tish balidan past bo'lmagan natija kunni yopadi.
+                if (percent >= dayTest) store.dispatch(StoreAction.DayComplete(dayId!!, contentId, percent))
             } else {
                 offerDayComplete()
             }
@@ -1017,24 +1128,28 @@ class ExerciseFragment : Fragment() {
         b.exScroll.scrollTo(0, b.summaryCard.top)
     }
 
+    /** Kun testining o'tish bali (kontentdan). */
+    private fun dayTestPassScore(): Int {
+        val days = pool.firstOrNull()?.let { e -> runCatching { container().content.bundle(e.level).days }.getOrNull() }
+        return (days?.firstOrNull { it.id == dayId }?.sectionTest ?: SectionTest(id = "")).passScore
+    }
+
     /**
      * Sakrash testini yakunlash (veb `JumpTest` natija bloki).
      *
      * BALL — `domain/jumpScore`: har savolga hissa (to'g'ri = 1, aks holda
-     * `partial`), bo'luvchi — savollar soni. Pleyer mashqni qayta ko'rsatsa
-     * takror sanalmaydi (`jumpOutcomes` — mashq id'i bo'yicha).
+     * `partial`), bo'luvchi — savollar soni.
      */
     private fun finishJump() {
         val id = jumpSectionId ?: return
         // Yorliq REJADAN olinadi (`sectionLabelForId`) — ekranga o'tkazilgan
         // sarlavha ixtir bo'lib qolmasin; noma'lum id bo'lsa ochiq so'z.
         val label = sectionLabelForId(id) ?: getString(R.string.sec_title)
-        val score = jumpScore(pool, jumpOutcomes)
+        val score = jumpScore(pool, testOutcomes)
         /* DARS bonusi (veb `JumpTest::onNext` ham `completeLesson` chaqiradi):
-           sonlar — JAVOB BERILGAN mashqlar (takrorlar sanalmagan) va ulardan
-           noto'g'rilari. Holat `jumpOutcomes`dan, ixtir son yo'q. */
-        val answered = jumpOutcomes.size
-        val wrong = jumpOutcomes.values.count { !it.correct }
+           sonlar — JAVOB BERILGAN mashqlar va ulardan noto'g'rilari. */
+        val answered = testOutcomes.size
+        val wrong = testOutcomes.values.count { !it.correct }
         if (answered > 0) container().store.dispatch(StoreAction.LessonComplete(answered, wrong))
         b.jumpResultCard.visibility = View.VISIBLE
         b.jumpSummary.text = if (jumpPassed(score)) {
@@ -1056,7 +1171,7 @@ class ExerciseFragment : Fragment() {
     /** Sakrash testini boshidan boshlash (veb `JumpTest::start`). */
     private fun restartJump() {
         results.clear()
-        jumpOutcomes.clear()
+        testOutcomes.clear()
         tried.clear()
         xpGained = 0
         b.jumpResultCard.visibility = View.GONE
@@ -1066,13 +1181,13 @@ class ExerciseFragment : Fragment() {
         b.exScroll.scrollTo(0, 0)
     }
 
-    /** Kun yakunlandi deb belgilash — foydalanuvchi roziligi bilan. */
+    /** Kunni testsiz yakunlash: veb kabi ochiq aytiladi, foydalanuvchi rozi bo'lsagina belgilanadi. */
     private fun offerDayComplete() {
         val ctx: Context = requireContext()
         if (container().store.state.value.data.path.completedDays.contains(dayId)) return
         MaterialAlertDialogBuilder(ctx)
             .setTitle(R.string.path_day_complete_title)
-            .setView(MascotDialog.header(ctx, MascotView.Mood.CHEER))
+            .setView(MascotDialog.header(ctx, MascotView.Mood.NEUTRAL))
             .setMessage(R.string.path_day_complete_yes)
             .setNegativeButton(R.string.cancel, null)
             .setPositiveButton(R.string.yes) { _, _ ->
@@ -1083,6 +1198,8 @@ class ExerciseFragment : Fragment() {
 
     override fun onDestroyView() {
         super.onDestroyView()
+        clips?.release()
+        clips = null
         _b = null
     }
 }

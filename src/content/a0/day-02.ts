@@ -145,7 +145,15 @@ export const grammar: GrammarTopic = {
       tags: ['age', 'translation'],
       source: 'Men yigirma yoşdaman.',
       sourceLang: 'uz',
-      accepted: ['I am twenty', "I'm twenty", 'I am 20', "I'm 20", 'I am twenty years old', "I'm twenty years old"],
+      accepted: [
+        'I am twenty',
+        "I'm twenty",
+        'I am 20',
+        "I'm 20",
+        'I am twenty years old',
+        "I'm twenty years old",
+        'I am 20 years old',
+      ],
     },
     {
       ...G,

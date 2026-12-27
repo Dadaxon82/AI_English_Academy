@@ -91,6 +91,8 @@ class SkillScoringTest {
         val p = evaluateLevelPromotion("A1", emptyList())
         assertNull(p.recommendedLevel)
         assertEquals(Skills.CORE.size, p.weakSkills.size)
+        // Izoh özbekça: könikma kaliti (reading…) ekranga chiqmaydi (veb bilan bir xil matn).
+        assertTrue(p.reasonUz, p.reasonUz.contains("hali yetarli emas: Öqiş, Tinglaş, Yoziş, Gapiriş."))
     }
 
     @Test
@@ -167,6 +169,7 @@ class SkillScoringTest {
 
     @Test
     fun `levelLabel o'zbekcha va inglizcha nom`() {
+        assertEquals("Noldan", levelLabel("A0").titleUz)
         assertEquals("Boşlanğiç", levelLabel("A1").titleUz)
         assertEquals("Beginner", levelLabel("A1").titleEn)
         assertEquals("Advanced", levelLabel("C1").titleEn)

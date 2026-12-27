@@ -226,6 +226,8 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
+                        android:paddingStart="0dp"
+                        android:paddingEnd="0dp"
                         android:text="@string/onb_theme_light"
                         android:textSize="12sp" />
 
@@ -235,6 +237,8 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
+                        android:paddingStart="0dp"
+                        android:paddingEnd="0dp"
                         android:text="@string/onb_theme_dark"
                         android:textSize="12sp" />
 
@@ -244,6 +248,8 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
+                        android:paddingStart="0dp"
+                        android:paddingEnd="0dp"
                         android:text="@string/onb_theme_system"
                         android:textSize="12sp" />
                 </com.google.android.material.button.MaterialButtonToggleGroup>

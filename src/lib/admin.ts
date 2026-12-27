@@ -80,9 +80,10 @@ export function growthPct(current: number, previous: number): number | null {
 
 export type LevelBucket = 'Beginner' | 'Intermediate' | 'Advanced' | 'Belgilanmagan'
 
-/** CEFR → umumiy guruh: A1–A2 Beginner, B1–B2 Intermediate, C1+ Advanced. */
+/** Daraja → umumiy guruh: A0–A2 Beginner, B1–B2 Intermediate, C1+ Advanced. */
 export function levelBucket(level: string | null | undefined): LevelBucket {
   switch (level) {
+    case 'A0':
     case 'A1':
     case 'A2':
       return 'Beginner'

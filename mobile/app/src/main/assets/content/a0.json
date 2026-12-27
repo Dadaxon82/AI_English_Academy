@@ -118,7 +118,7 @@
       "skill": "grammar",
       "id": "a0-ex-t1-03",
       "kind": "multiple-choice",
-      "instructionUz": "Alifboda qaysi harf yöq joyda?",
+      "instructionUz": "Alifbo tartibida tuşib qolgan harfni tanlang.",
       "explanationUz": "K, L, M, N.",
       "difficulty": 1,
       "question": "K, L, ___, N",
@@ -3485,7 +3485,8 @@
       "I am 20",
       "I'm 20",
       "I am twenty years old",
-      "I'm twenty years old"
+      "I'm twenty years old",
+      "I am 20 years old"
      ]
     },
     {
@@ -4696,7 +4697,12 @@
      "accepted": [
       "The shop is closed on Sunday",
       "The shop is closed on Sundays",
-      "The store is closed on Sunday"
+      "The store is closed on Sunday",
+      "On Sunday the shop is closed",
+      "On Sundays the shop is closed",
+      "The store is closed on Sundays",
+      "On Sunday the store is closed",
+      "On Sundays the store is closed"
      ]
     },
     {
@@ -8203,7 +8209,7 @@
      "skill": "grammar",
      "id": "a0-ex-t1-03",
      "kind": "multiple-choice",
-     "instructionUz": "Alifboda qaysi harf yöq joyda?",
+     "instructionUz": "Alifbo tartibida tuşib qolgan harfni tanlang.",
      "explanationUz": "K, L, M, N.",
      "difficulty": 1,
      "question": "K, L, ___, N",

@@ -227,14 +227,20 @@ export function Modal({ open, title, children, onClose }: { open: boolean; title
 }
 
 // ----------------------------- Form elementlari -----------------------------
-export function Field({ label, hint, children, htmlFor }: { label: string; hint?: string; children: ReactNode; htmlFor?: string }) {
-  return (
-    <label htmlFor={htmlFor} className="grid gap-1.5">
+/**
+ * `group` — ichida bir nechta tugma bor maydon. `<label>` bo'lsa, izoh yoki bo'sh joy bosilganda
+ * brauzer birinchi tugmani bosadi (daraja o'zgarib ketardi), ekran o'quvchi esa uni yorliq nomi bilan o'qiydi.
+ */
+export function Field({ label, hint, children, htmlFor, group }: { label: string; hint?: string; children: ReactNode; htmlFor?: string; group?: boolean }) {
+  const body = (
+    <>
       <span className="text-xs font-semibold uppercase tracking-wide muted">{label}</span>
       {children}
       {hint && <span className="text-[11px] muted">{hint}</span>}
-    </label>
+    </>
   )
+  if (group) return <div role="group" aria-label={label} className="grid gap-1.5">{body}</div>
+  return <label htmlFor={htmlFor} className="grid gap-1.5">{body}</label>
 }
 
 export const inputCls =

@@ -107,6 +107,7 @@ class ContentRepository {
         vocabIndexCache.clear()
         glossaryCache = null
         manifestCache = null
+        lettersCache = null
         allExercisesCache.clear()
         return this
     }
@@ -167,6 +168,16 @@ class ContentRepository {
         return allGlossaryVocab().firstOrNull { it.id == id }
     }
 
+    /** `passageId` bo'yicha savol manbasi (veb `findQuestionSource`). */
+    fun findQuestionSource(passageId: String): QuestionSource? {
+        for (lvl in levels()) {
+            val b = bundle(lvl)
+            b.reading.firstOrNull { it.id == passageId }?.let { return QuestionSource.Passage(it) }
+            b.listening.firstOrNull { it.id == passageId }?.let { return QuestionSource.Audio(it) }
+        }
+        return null
+    }
+
     /** Veb: `allExercises(level)` — grammar/reading/listening/tests. */
     fun allExercises(level: String): List<Exercise> {
         allExercisesCache[level]?.let { return it }
@@ -219,6 +230,17 @@ class ContentRepository {
         val made: List<Dialogue> = if (!src().exists(path)) emptyList()
         else gson.fromJson(src().read(path), Array<Dialogue>::class.java)?.toList() ?: emptyList()
         dialoguesCache = made
+        return made
+    }
+
+    private var lettersCache: LetterContent? = null
+
+    /** Harf darslari (`content/letters.json`); fayl yo'q bo'lsa — bo'sh. */
+    fun letters(): LetterContent {
+        lettersCache?.let { return it }
+        val path = "content/letters.json"
+        val made = if (!src().exists(path)) LetterContent() else gson.fromJson(src().read(path), LetterContent::class.java) ?: LetterContent()
+        lettersCache = made
         return made
     }
 

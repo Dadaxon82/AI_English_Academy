@@ -37,41 +37,71 @@ class SectionsTest {
 
     private val a1Days get() = daysOf("A1")
 
+    /** Yangi foydalanuvchining baholangan darajasi (`settings.currentLevel`). */
+    private val level = AppData().settings.currentLevel
+
+    private fun List<SectionCard>.byId(id: String) = first { it.id == id }
+
     @Test
     fun testSectionOrderShart() {
         assertEquals(
-            listOf("A1.1", "A1.2", "A2.1", "A2.2", "B1.1", "B1.2", "B2.1", "B2.2", "C1.1", "C1.2"),
+            listOf("A0.1", "A0.2", "A1.1", "A1.2", "A2.1", "A2.2", "B1.1", "B1.2", "B2.1", "B2.2", "C1.1", "C1.2"),
             SECTION_PLAN.map { sectionLabel(it.level, it.part) },
         )
     }
 
     @Test
-    fun a1KunlariBolimlargaToliqVaTakrorsiz() {
-        val nums = SECTION_PLAN.filter { it.level == "A1" }.flatMap { it.dayNumbers }
-        assertEquals(a1Days.map { it.dayNumber }, nums.sorted())
+    fun kunlarBolimlargaToliqVaTakrorsiz() {
+        for (lvl in listOf("A0", "A1", "A2")) {
+            val nums = SECTION_PLAN.filter { it.level == lvl }.flatMap { it.dayNumbers }
+            assertEquals(lvl, daysOf(lvl).map { it.dayNumber }, nums.sorted())
+        }
     }
 
     @Test
     fun yangiFoydalanuvchiHolati() {
-        val cards = buildSections(AppData().path, ::daysOf) { repo.bundle(it).vocab }
-        assertEquals(
-            listOf(
-                // A2 kontenti bor — A2.1/A2.2 qulflangan; B1+ bo'sh (veb bilan bir xil)
-                SectionStatus.CURRENT, SectionStatus.LOCKED, SectionStatus.LOCKED, SectionStatus.LOCKED, SectionStatus.EMPTY,
-                SectionStatus.EMPTY, SectionStatus.EMPTY, SectionStatus.EMPTY, SectionStatus.EMPTY, SectionStatus.EMPTY,
-            ),
-            cards.map { it.status },
-        )
-        assertEquals(0, cards[0].daysDone.toLong())
-        assertTrue(cards[1].canJump)
-        assertTrue(cards[2].canJump)
-        // Kontenti yo'q bo'limga sakrash tugmasi chiqmaydi
-        assertTrue(!cards[4].canJump)
+        val cards = buildSections(AppData().path, ::daysOf, level) { repo.bundle(it).vocab }
+        // A0 — darajadan past, majburiy emas; A1.1 joriy; B1+ bo'sh (veb bilan bir xil)
+        val expected = SECTION_PLAN.map {
+            when {
+                it.dayNumbers.isEmpty() -> SectionStatus.EMPTY
+                it.level == "A0" -> SectionStatus.OPTIONAL
+                it.id == "a1-1" -> SectionStatus.CURRENT
+                else -> SectionStatus.LOCKED
+            }
+        }
+        assertEquals(expected, cards.map { it.status })
+        assertEquals(0, cards.byId("a1-1").daysDone.toLong())
+        assertTrue(cards.byId("a1-2").canJump)
+        assertTrue(cards.byId("a2-1").canJump)
+        // Kontenti yo'q va ixtiyoriy bo'limga sakrash tugmasi chiqmaydi
+        assertTrue(!cards.byId("b1-1").canJump)
+        assertTrue(!cards.byId("a0-1").canJump)
+    }
+
+    @Test
+    fun noldanBoshlaganOquvchigaA01Joriy() {
+        val path = AppData().path
+        val cards = buildSections(path, ::daysOf, "A0")
+        assertEquals(SectionStatus.CURRENT, cards.byId("a0-1").status)
+        assertEquals(SectionStatus.LOCKED, cards.byId("a1-1").status)
+        assertEquals("A0.1", currentSectionInfo(path, ::daysOf, fromLevel = "A0")!!.section.label)
+        assertEquals("A0", pathLevel(path, "A0", ::daysOf))
+    }
+
+    @Test
+    fun a0TugasaA11Joriy() {
+        val path = AppData().path.copy(completedDays = daysOf("A0").map { it.id })
+        val cards = buildSections(path, ::daysOf, "A0")
+        assertEquals(SectionStatus.DONE, cards.byId("a0-1").status)
+        assertEquals(SectionStatus.DONE, cards.byId("a0-2").status)
+        assertEquals(SectionStatus.CURRENT, cards.byId("a1-1").status)
+        assertEquals("A1", pathLevel(path, "A0", ::daysOf))
     }
 
     @Test
     fun namunaIboraKontentdanOlinadi() {
-        val card = buildSections(AppData().path, ::daysOf) { repo.bundle(it).vocab }[0]
+        val card = buildSections(AppData().path, ::daysOf, level) { repo.bundle(it).vocab }.byId("a1-1")
         val vocab = repo.bundle("A1").vocab
         assertNotNull(card.sampleEn)
         assertTrue(
@@ -86,17 +116,17 @@ class SectionsTest {
         val d = AppData().copy(
             path = AppData().path.copy(completedDays = a1Days.filter { it.dayNumber <= 4 }.map { it.id }),
         )
-        val cards = buildSections(d.path, ::daysOf)
-        assertEquals(SectionStatus.DONE, cards[0].status)
-        assertEquals(SectionStatus.CURRENT, cards[1].status)
+        val cards = buildSections(d.path, ::daysOf, level)
+        assertEquals(SectionStatus.DONE, cards.byId("a1-1").status)
+        assertEquals(SectionStatus.CURRENT, cards.byId("a1-2").status)
     }
 
     @Test
     fun savollarHarKundanJumpItemsPerDayTadan() {
         val path = AppData().path
-        val skipped = skippedDaysFor("a1-2", path, ::daysOf)
+        val skipped = skippedDaysFor("a1-2", path, ::daysOf, level)
         assertEquals(listOf(1, 2, 3, 4), skipped.map { it.dayNumber })
-        val ex = jumpTestExercises("a1-2", path, ::daysOf)
+        val ex = jumpTestExercises("a1-2", path, ::daysOf, level)
         val expected = skipped.sumOf { (it.sectionTest?.exercises ?: emptyList()).size.coerceAtMost(JUMP_ITEMS_PER_DAY) }
         assertEquals(expected.toLong(), ex.size.toLong())
         assertTrue(ex.isNotEmpty())
@@ -110,7 +140,9 @@ class SectionsTest {
         assertEquals(a1Days.first { it.dayNumber == 5 }.id, after.path.currentDayId)
         assertEquals(JUMP_PASS_SCORE, after.path.passedTests[jumpKey("a1-2")])
         assertEquals(before.settings.currentLevel, after.settings.currentLevel)
-        assertEquals(SectionStatus.CURRENT, buildSections(after.path, ::daysOf)[1].status)
+        assertEquals(SectionStatus.CURRENT, buildSections(after.path, ::daysOf, level).byId("a1-2").status)
+        // A1 o'quvchisining sakrashi A0 kunlarini "bajarildi" qilmaydi
+        assertTrue(after.path.completedDays.none { it.startsWith("a0-") })
     }
 
     @Test
@@ -131,7 +163,7 @@ class SectionsTest {
 
     @Test
     fun bannerYangiFoydalanuvchiA11BirinchiKun() {
-        val info = currentSectionInfo(AppData().path, ::daysOf)!!
+        val info = currentSectionInfo(AppData().path, ::daysOf, fromLevel = level)!!
         assertEquals("A1.1", info.section.label)
         assertEquals(1, info.unitNumber.toLong())
         assertEquals(1, info.day.dayNumber.toLong())
@@ -140,7 +172,7 @@ class SectionsTest {
     @Test
     fun bannerSakrashdanKeyinA12BirinchiKun() {
         val s = applySectionJump(AppData(), "a1-2", 100, ::daysOf)
-        val info = currentSectionInfo(s.path, ::daysOf)!!
+        val info = currentSectionInfo(s.path, ::daysOf, fromLevel = level)!!
         assertEquals("A1.2", info.section.label)
         assertEquals(1, info.unitNumber.toLong())
         assertEquals(5, info.day.dayNumber.toLong())
@@ -149,7 +181,7 @@ class SectionsTest {
     @Test
     fun a1TugasaA21BirinchiKun() {
         val d = AppData().copy(path = AppData().path.copy(completedDays = a1Days.map { it.id }))
-        val info = currentSectionInfo(d.path, ::daysOf)!!
+        val info = currentSectionInfo(d.path, ::daysOf, fromLevel = level)!!
         assertEquals("A2.1", info.section.label)
         assertEquals(1, info.day.dayNumber.toLong())
         // O'quv yo'li A2 ga o'tadi, baholangan daraja o'zgarmaydi
@@ -160,7 +192,7 @@ class SectionsTest {
     @Test
     fun hammaKunTugasaOxirgiBolimOxirgiKuni() {
         val d = AppData().copy(path = AppData().path.copy(completedDays = (a1Days + daysOf("A2")).map { it.id }))
-        val info = currentSectionInfo(d.path, ::daysOf)!!
+        val info = currentSectionInfo(d.path, ::daysOf, fromLevel = level)!!
         assertEquals("A2.2", info.section.label)
         assertEquals(7, info.day.dayNumber.toLong())
     }

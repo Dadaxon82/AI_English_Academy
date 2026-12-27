@@ -4,15 +4,14 @@
  * Qadamlar `lib/lessons.ts` dagi sof quruvchilardan.
  */
 
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useMemo, type ReactNode } from 'react'
 import type { GrammarTopic, ListeningTask, ReadingPassage, SpeakingTask, WritingTask } from '../content/types'
-import { audioItem, loadAudioManifest } from '../lib/audio'
 import { grammarLesson, listeningLesson, readingLesson, speakingLesson, writingLesson, type LessonStep } from '../lib/lessons'
 import { chunkyGreen } from './chunky'
 import LessonPlayer from './LessonPlayer'
 import { MascotFigure } from './Mascot'
+import { LessonAudio, PassageText } from './QuestionSource'
 import { Card, SpeakButton } from './ui'
-import TranscriptAudio from './TranscriptAudio'
 
 function Shell({ children }: { children: ReactNode }) {
   return <Card className="p-4 sm:p-6">{children}</Card>
@@ -68,18 +67,6 @@ export function GrammarLesson({ topic, onClose, onFinish }: { topic: GrammarTopi
 
 /* ------------------------------ O'qish ------------------------------ */
 
-function PassageText({ passage }: { passage: ReadingPassage }) {
-  return (
-    <div className="grid gap-2.5">
-      {passage.paragraphs.map((p, i) => (
-        <p key={i} className="leading-relaxed" lang="en">
-          {p}
-        </p>
-      ))}
-    </div>
-  )
-}
-
 export function ReadingLesson({ passage, onClose, onFinish }: { passage: ReadingPassage; onClose: () => void; onFinish?: (pct: number) => void }) {
   const steps = useMemo(() => readingLesson(passage), [passage])
   return (
@@ -112,38 +99,6 @@ export function ReadingLesson({ passage, onClose, onFinish }: { passage: Reading
 }
 
 /* ------------------------------ Tinglash ------------------------------ */
-
-/**
- * Audio — FAQAT manifestda mavjud bo'lsa pleyer chiziladi (loyiha qoidasi:
- * soxta pleyer yo'q). Bo'lmasa ochiq xabar va transkript.
- */
-function LessonAudio({ task }: { task: ListeningTask }) {
-  const [state, setState] = useState<'loading' | 'ok' | 'missing'>('loading')
-  const [src, setSrc] = useState<string | null>(null)
-  useEffect(() => {
-    let alive = true
-    void loadAudioManifest().then(() => {
-      if (!alive) return
-      const it = audioItem(task.audio.id)
-      if (it && it.available && task.audio.fileAvailable) {
-        setSrc(it.src)
-        setState('ok')
-      } else setState('missing')
-    })
-    return () => {
-      alive = false
-    }
-  }, [task.audio.id, task.audio.fileAvailable])
-
-  if (state === 'loading') return <p className="text-sm muted">Audio tekşirilmoqda…</p>
-  if (state === 'missing' || !src) return <TranscriptAudio transcript={task.audio.transcript} title={task.title} />
-  return (
-    <div className="grid gap-2 justify-items-center">
-      <MascotFigure maxHeight="max-h-24" alt="" />
-      <audio controls preload="metadata" src={src} className="w-full max-w-md" aria-label={`Audio: ${task.title}`} />
-    </div>
-  )
-}
 
 export function ListeningLesson({ task, onClose, onFinish }: { task: ListeningTask; onClose: () => void; onFinish?: (pct: number) => void }) {
   const steps = useMemo(() => listeningLesson(task), [task])

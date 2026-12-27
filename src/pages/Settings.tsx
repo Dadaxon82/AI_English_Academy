@@ -11,9 +11,10 @@ import { Link } from 'react-router-dom'
 import { Button, Card, Chip, Field, InfoBanner, Modal, StatTile, SuccessBanner, inputCls } from '../components/ui'
 import { aiRuntimeEnabled } from '../lib/ai'
 import { useStore } from '../lib/storeContext'
+import { isWordSrs } from '../lib/learningEvents'
 import { skillLabelUz, daysUntil } from '../lib/planning'
 import { loadCacheMeta, loadQueue, purgeUserData, storageBackend } from '../lib/storage'
-import { MOTION, motionAllowed } from '../lib/motionManifest'
+import { motionAllowed } from '../lib/motionManifest'
 import { GameIcon } from '../components/icons'
 import SignOutButton from '../components/SignOutButton'
 import ChangePasswordModal from '../components/ChangePasswordModal'
@@ -235,7 +236,7 @@ export default function Settings() {
               onClick={() => actions.setSettings({ theme: t })}
               className={`chip cursor-pointer ${s.theme === t ? '!border-[var(--accent)] !text-[var(--accent)] font-bold' : ''}`}
             >
-              {t === 'light' ? 'Yorug‘' : t === 'dark' ? 'Tungi' : 'Tizim bilan'}
+              {t === 'light' ? 'Yoruğ' : t === 'dark' ? 'Tungi' : 'Tizim bilan'}
             </button>
           ))}
         </div>
@@ -265,7 +266,7 @@ export default function Settings() {
       {/* --- Harakat (animatsiya) holati — DULO zanjiri va harakat mantiqi --- */}
       <Card className="grid gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <h2 className="font-bold">Harakat va darslar ketma-ketligi</h2>
+          <h2 className="font-bold">Harakatlar</h2>
           <Chip tone={motionAllowed(s.motionEnabled) ? 'ok' : 'warn'}>
             {motionAllowed(s.motionEnabled) ? 'Harakat yoqilgan' : 'Harakat öçirilgan'}
           </Chip>
@@ -278,7 +279,7 @@ export default function Settings() {
           />
           Harakatlarni yoqiş (ötiş, qahramon sakraşi, XP kötarilişi, zanjir kataklari)
         </label>
-        <p className="text-xs muted">Byudjet: ötiş {MOTION.stepMs} ms, qahramon {MOTION.popMs} ms, XP {MOTION.xpMs} ms. Brauzer «kamaytirilgan harakat» sörovi bölsa harakat avtomatik öçiriladi. Bu sozlama telefon ilovasi bilan ham sinxronlanadi.</p>
+        <p className="text-xs muted">Qurilmada «harakatni kamaytiriş» yoqilgan bölsa, animatsiyalar özi öçadi. Bu sozlama telefon ilovasi bilan umumiy.</p>
       </Card>
 
       {/* --- Immersion (tarjimasiz o'rganish) — QURILMA sozlamasi --- */}
@@ -344,9 +345,8 @@ export default function Settings() {
             ))}
           </div>
           <p className="text-xs muted">
-            Bosqiçlar Duolingöning 5 poğonasi (Basic/Casual/Regular/Serious/Intense) — bizning XP masştabimizga moslab
-            10 marta kattalaştirilgan. Maqsadga yetilsa {GOAL_GEM_REWARD} gem beriladi; kunlik daqiqa rejasi
-            ({s.dailyMinutes} daqiqa) alohida maqsad bölib qoladi.
+            Maqsadga yetsangiz {GOAL_GEM_REWARD} gem beriladi. Kunlik öqiş vaqti ({s.dailyMinutes} daqiqa) alohida
+            hisoblanadi.
           </p>
         </div>
 
@@ -377,8 +377,7 @@ export default function Settings() {
             ))}
           </div>
           <p className="text-xs muted">
-            Narxlar Duolingo dökonidan olindi (yuraklarni töldiriş 350 gem, streak qalqoni 200 gem); bitta yurak va
-            XP byusti narxi — bizning qarorimiz. Omborda eng köp {MAX_FREEZES} ta qalqon saqlanadi.
+            Omborda eng köpi bilan {MAX_FREEZES} ta qalqon saqlanadi.
           </p>
           {shopMsg && (shopMsg.ok ? <SuccessBanner>{shopMsg.text}</SuccessBanner> : <InfoBanner tone="warn">{shopMsg.text}</InfoBanner>)}
         </div>
@@ -426,7 +425,7 @@ export default function Settings() {
           <Chip tone="brand">Saqlaş: {storageBackend()}</Chip>
         </div>
         <div className="grid grid-cols-2 gap-3">
-          <StatTile label="Navbatdagi yozuvlar" value={queueLen === null ? '…' : queueLen} hint="Sinxronizatsiya yoki hisobdan çiqişda yuboriladi" tone={queueLen && queueLen > 0 ? 'warn' : 'ok'} />
+          <StatTile label="Navbatdagi yozuvlar" value={queueLen === null ? '…' : queueLen} hint={hasServerCopy ? 'Internet bölsa özi yuboriladi' : 'Hisobga kirsangiz serverga yuboriladi'} tone={queueLen && queueLen > 0 ? 'warn' : 'ok'} />
           <StatTile
             label="Offline keş"
             value={cache ? `${cache.vocabIds.length} söz · ${cache.dayIds.length} kun` : '—'}
@@ -536,7 +535,7 @@ export default function Settings() {
       >
         <div className="grid gap-3">
           <p className="text-sm">
-            Bu amal {data.attempts.length} ta uriniş, {Object.keys(data.srs).length} ta söz holati,
+            Bu amal {data.attempts.length} ta uriniş, {Object.keys(data.srs).filter(isWordSrs).length} ta söz holati,
             {' '}{data.writing.length} ta yoziş va {data.speaking.length} ta gapiriş seansini öçiradi.
           </p>
           <InfoBanner tone="warn">

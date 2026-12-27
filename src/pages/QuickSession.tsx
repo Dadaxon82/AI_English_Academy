@@ -327,7 +327,8 @@ export default function QuickSession() {
       )}
 
       {card && (
-        <Card className="grid gap-4">
+        // Surilgan karta panel içida qoladi: aks holda butun sahifa ham yonga ketadi.
+        <Card className="grid gap-4 overflow-x-clip">
           <div className="flex flex-wrap gap-1.5">
             <Chip tone={card.isNew ? 'brand' : 'warn'}>{card.isNew ? 'Yangi söz' : 'Takror'}</Chip>
             <Chip>{card.item.topic}</Chip>

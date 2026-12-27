@@ -1,6 +1,6 @@
 # AI English Academy
 
-**A1 → C1** darajalar bo'yicha shaxsiy ingliz tili platformasi. React 19 + TypeScript + Vite + Tailwind CSS 4 + PWA + Supabase.
+**A0 → C1** darajalar bo'yicha shaxsiy ingliz tili platformasi. React 19 + TypeScript + Vite + Tailwind CSS 4 + PWA + Supabase.
 
 Loyiha talabnomasi (`AI English Academy_v2.docx`) to'liq bajarilgan:
 

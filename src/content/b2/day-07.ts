@@ -135,6 +135,8 @@ export const grammar: GrammarTopic = {
         'I will have written the book by the end of the year',
         'By the end of the year, I will have finished the book',
         'By the end of the year I’ll have written the book',
+        'I will have finished writing the book by the end of the year',
+        'I will have finished the book by the end of the year',
       ],
     },
     {
@@ -249,7 +251,7 @@ export const reading: ReadingPassage = {
       id: 'b2-ex-r7-05',
       kind: 'true-false-notgiven',
       instructionUz: 'Matnda ma’lumot bölmasa, notgiven ni tanlang.',
-      explanationUz: 'Kamilaning akasi hozir nima qilişi aytilmagan.',
+      explanationUz: 'Kamila bolaligida akasi bilan film körgani aytilgan, akasi hozir qayerda yaşaşi aytilmagan.',
       difficulty: 3,
       tags: ['true false notgiven'],
       passageId: 'b2-r7-text-01',
@@ -519,6 +521,8 @@ export const test: SectionTest = {
         'At this time tomorrow I will be taking an exam',
         'This time tomorrow I’ll be taking an exam',
         'Tomorrow at this time I will be taking an exam',
+        'I will be taking an exam this time tomorrow',
+        'I will be taking an exam at this time tomorrow',
       ],
     },
     {

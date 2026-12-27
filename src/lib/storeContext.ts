@@ -10,7 +10,7 @@ import { goalView, heartsView, leagueWeek, questView, type AchievementView } fro
 import { SHOP_ITEMS } from './game'
 import type { ShopItemId } from './gameConfig'
 import { type Allocation } from './planning'
-import type { AppData, AttemptSource, MockExamAttempt, SpeakingSession, UserSettings, WritingSubmission } from './types'
+import type { AppData, AttemptRecord, AttemptSource, LetterRun, MockExamAttempt, SpeakingSession, UserSettings, WritingSubmission } from './types'
 
 // ---------- Context ----------
 
@@ -47,6 +47,10 @@ export interface StoreValue {
   actions: {
     setSettings(patch: Partial<UserSettings>): void
     recordAttempt(input: { exercise: Exercise; correct: boolean; partial: number; given: string; secondsSpent: number; source: AttemptSource }): void
+    /** Harf darsidagi javob: yozuv `letterLesson.ts::answerRecord` dan, `skill` — harf ko'nikmasi. */
+    answerLetter(record: AttemptRecord, skill: string): void
+    /** Harf darsining qadami va variantlar tartibi (qayta ochilganda tiklanadi). */
+    saveLetterRun(lessonId: string, run: LetterRun): void
     gradeVocab(vocabId: string, grade: SrsGrade): void
     /** So'zni takrorlash jadvaliga qo'shish (baho emas — xato yoki takror sanalmaydi). */
     saveVocab(vocabId: string): void

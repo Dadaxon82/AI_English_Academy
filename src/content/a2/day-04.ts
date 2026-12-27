@@ -153,6 +153,11 @@ export const grammar: GrammarTopic = {
         'In summer we are going to visit Samarkand',
         'We are going to visit Samarkand in the summer',
         'We are going to go to Samarkand in the summer',
+        'In summer we are going to go to Samarkand',
+        'In the summer we are going to visit Samarkand',
+        'In the summer we are going to go to Samarkand',
+        'We are going to Samarkand in summer',
+        'We are going to Samarkand in the summer',
       ],
     },
     {
@@ -165,7 +170,14 @@ export const grammar: GrammarTopic = {
       tags: ['will', 'predictions'],
       source: 'I think it will be sunny tomorrow.',
       sourceLang: 'en',
-      accepted: ['Menimça, ertaga quyoşli böladi', 'Menimça ertaga havo quyoşli böladi', 'Menimça, ertaga havo quyoşli böladi'],
+      accepted: [
+        'Menimça, ertaga quyoşli böladi',
+        'Menimça ertaga havo quyoşli böladi',
+        'Menimça, ertaga havo quyoşli böladi',
+        'Öylaymanki, ertaga quyoşli böladi',
+        'Öylaymanki, ertaga havo quyoşli böladi',
+        'Menimça, ertaga kun quyoşli böladi',
+      ],
     },
   ],
   commonMistakes: [

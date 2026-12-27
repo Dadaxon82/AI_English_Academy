@@ -4,6 +4,7 @@ import com.dadaxon.aienglishacademy.data.AttemptRecord
 import com.dadaxon.aienglishacademy.data.Exercise
 import com.dadaxon.aienglishacademy.data.Kinds
 import com.dadaxon.aienglishacademy.data.LevelBundle
+import com.dadaxon.aienglishacademy.data.Levels
 import com.google.gson.Gson
 import com.google.gson.JsonArray
 import com.google.gson.JsonElement
@@ -39,7 +40,7 @@ class GeneratedExercisesParityTest {
         return Gson().fromJson(root, LevelBundle::class.java)
     }
 
-    private val bundles = listOf("A1", "A2").map { bundle(it) }
+    private val bundles = Levels.ALL.map { bundle(it) }
 
     private val parity: JsonObject by lazy {
         val text = javaClass.classLoader!!.getResource("generated-parity.json")?.readText()
@@ -104,7 +105,7 @@ class GeneratedExercisesParityTest {
     }
 
     @Test fun `dars navbati - xato oxiriga bir marta qaytadi, aniqlik birinchi urinishdan`() {
-        val steps = grammarLesson(bundles[0].grammar[0])
+        val steps = grammarLesson(bundles[1].grammar[0])
         val q = LessonQueue(steps)
         val graded = steps.count(::isGraded)
         var first = true
@@ -119,7 +120,7 @@ class GeneratedExercisesParityTest {
     }
 
     @Test fun `xatolar oyini - tuzatilmagan xatolar va usullar`() {
-        val ex = bundles[0].grammar[0].exercises
+        val ex = bundles[1].grammar[0].exercises
         fun att(id: String, ok: Boolean, at: Long) = AttemptRecord("a$at", id, "grammar", "A1", ok, if (ok) 1.0 else 0.0, 1, 5, "practice", "x", at)
         val attempts = listOf(
             att(ex[0].id, false, 1), att(ex[0].id, false, 2), // 2 marta xato — "hard"

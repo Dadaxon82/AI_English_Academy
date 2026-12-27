@@ -513,6 +513,7 @@ function PassageDetail({ passage, onBack }: { passage: ReadingPassage; onBack: (
               /* `record()` har javobni `actions.recordAttempt(...)` bilan yozadi
                  — combo store'da o'sadi, shuning uchun chiziq haqiqiy. */
               comboTracked
+              sourceOnPage
             />
             <InfoBanner tone="muted">
               Bu maşqlar <b>matn asosida</b> — javoblarni yuqoridagi matndan topiş mumkin. True / False / Not Given

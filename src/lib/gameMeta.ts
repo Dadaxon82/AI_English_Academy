@@ -3,6 +3,7 @@ import { ACHIEVEMENTS, BET_COST_GEMS, BET_DAYS, BET_STREAK_DAYS, BET_WIN_GEMS, F
 import { xpForAttempt } from './skillScoring'
 import type { AppData, GameState, LeagueSnapshot } from './types'
 import { emptyGame, todayKey } from './types'
+import { isFreeAttempt, isWordSrs } from './learningEvents'
 import { DAY_MS, MINUTE_MS, applyFreezes, boostActive, ensureFreshDay, refillHearts, settleChest, settleQuests, streakWithFreezes, weekStartOf } from './gameCore'
 
 /* ------------------------------ Yutuqlar ------------------------------ */
@@ -27,7 +28,7 @@ export function achievementValue(data: AppData, metric: AchievementSpec['metric'
     case 'lessons_perfect':
       return data.game.perfectLessonsTotal
     case 'words_learned':
-      return Object.values(data.srs).filter((s) => s.learnedAt !== null).length
+      return Object.entries(data.srs).filter(([id, s]) => isWordSrs(id) && s.learnedAt !== null).length
     case 'attempts_total':
       return data.attempts.length
     case 'minutes_total':
@@ -206,7 +207,7 @@ export function weeklyXp(data: AppData, weekStart: string): number {
   const to = from + 7 * DAY_MS
   let sum = 0
   for (const a of data.attempts) {
-    if (a.at < from || a.at >= to) continue
+    if (a.at < from || a.at >= to || isFreeAttempt(a)) continue
     sum += xpForAttempt(a.correct, a.difficulty, true)
   }
   return sum
@@ -360,6 +361,16 @@ export function normalizeGame(raw: Partial<GameState> | undefined, day = todayKe
   // qoidani qiladi — ikki tomon bir xil bo‘lishi shart).
   next.heartsAt = Number.isFinite(next.heartsAt) && next.heartsAt > 0 ? next.heartsAt : Date.now()
   next.boostUntil = Number.isFinite(next.boostUntil) ? next.boostUntil : 0
+  next.changedAt = Math.max(0, Number(next.changedAt) || 0)
+  next.eventsFloor = Math.max(0, Number(next.eventsFloor) || 0)
+  if (raw.events && typeof raw.events === 'object') {
+    next.events = Object.fromEntries(Object.entries(raw.events).filter(([id, at]) => id !== '' && Number.isFinite(at)))
+  } else {
+    // Hodisalarni bilmaydigan eski mijoz nusxasi: undagi hisob oxirgi o'zgarishgacha
+    // to'liq deb olinadi — bir javobni ikki marta sanashdan ko'ra ehtiyotkor.
+    next.events = {}
+    next.eventsFloor = Math.max(next.eventsFloor, next.changedAt, next.heartsAt)
+  }
   next.goalRewardedDay = typeof next.goalRewardedDay === 'string' ? next.goalRewardedDay : ''
   if (next.league) {
     const l = next.league

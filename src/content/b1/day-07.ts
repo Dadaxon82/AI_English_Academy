@@ -144,6 +144,7 @@ export const grammar: GrammarTopic = {
         'If I had time, I would learn how to play the dutar',
         'If I had time, I’d learn to play the dutar',
         'I would learn to play the dutar if I had time',
+        'I would learn how to play the dutar if I had time',
       ],
     },
     {
@@ -260,7 +261,7 @@ export const reading: ReadingPassage = {
       id: 'b1-ex-r7-05',
       kind: 'true-false-notgiven',
       instructionUz: 'Matnda ma’lumot bölmasa, notgiven ni tanlang.',
-      explanationUz: 'Öquvçilarning yoşi yoki qaysi maktabda öqişi haqida heç narsa yöq.',
+      explanationUz: 'Matnda sakkiz öquvçi borligi aytilgan, ular qizlarmi yoki öğil bolalarmi — aytilmagan.',
       difficulty: 3,
       tags: ['true false notgiven'],
       passageId: 'b1-r7-text-01',
@@ -524,7 +525,14 @@ export const test: SectionTest = {
       difficulty: 3,
       source: 'Men sizning örningizda bölsam, bu gilamni sotmasdim.',
       sourceLang: 'uz',
-      accepted: ['If I were you, I wouldn’t sell this carpet', "If I were you, I wouldn't sell this carpet", 'If I were you, I would not sell this carpet', 'If I were you I wouldn’t sell this carpet'],
+      accepted: [
+        'If I were you, I wouldn’t sell this carpet',
+        "If I were you, I wouldn't sell this carpet",
+        'If I were you, I would not sell this carpet',
+        'If I were you I wouldn’t sell this carpet',
+        'I wouldn’t sell this carpet if I were you',
+        'If I were in your place, I wouldn’t sell this carpet',
+      ],
     },
     {
       ...G,

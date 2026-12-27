@@ -33,7 +33,10 @@ import kotlin.math.max
  *    o'qilsa ham vaqt ikki marta sanalmaydi);
  *  - sozlamalar — qurilmada hali hech narsa bo'lmasa serverdagisi, aks holda
  *    qurilmadagisi (foydalanuvchi shu yerda o'zgartirgan);
- *  - o'quv yo'li — tugatilgan kunlar birlashmasi, test ballari maksimumi.
+ *  - o'quv yo'li — tugatilgan kunlar birlashmasi, test ballari maksimumi;
+ *  - rejani (yo'l, XP, o'yin holati) oxirgi marta shu qurilma o'qigan yoki yozgan
+ *    bo'lsa (`planHash == planSeen`) u birlashtirilmaydi: unda yangilik yo'q,
+ *    maksimum qoidasi esa hozirgina sarflangan gemlarni qaytarib berardi.
  */
 
 /** Serverdan o'qilgan holat (faqat foydalanuvchining o'z qatorlari — RLS). */
@@ -80,6 +83,10 @@ data class RemoteSnapshot(
     val league: RemoteLeague? = null,
     /** `profiles.display_name` — bo'sh kelsa lokal ism saqlanadi (ism ixtir qilinmaydi). */
     val profileName: String = "",
+    /** Server bir marta bergan dars mukofotlari: darsID → hodisa ID si (`0011_learning_rewards.sql`). */
+    val rewards: Map<String, String> = emptyMap(),
+    /** O'qilgan reja mazmunining xeshi: uni shu qurilma yozganini tanish uchun ([AppData.planSeen]). */
+    val planHash: String? = null,
 )
 
 /** Qurilmada hali hech qanday o'quv izi yo'q (yangi qurilma yoki chiqishdan keyin). */
@@ -114,9 +121,10 @@ private fun pickSrs(local: SrsState, remote: SrsState): SrsState {
  * (veb `merge.ts::mergeGame`):
  *  - gem, freeze, xatosiz darslar, questlar sanog'i, yutuq darajasi — MAKSIMUM
  *    (takror sanalmaydi, chunki har bir sovg'a marta belgilangan);
- *  - yurak — `heartsAt` QAYSI TARAFFDA KECH BO'LSA O'SHA SON; tiklanish soati
- *    eng kech `heartsAt` dan davom etadi (ikki qurilma bir tiklanishni IKKI
- *    marta sanamasligi uchun);
+ *  - yurak — oxirgi o'zgarishi (`gameChangedAt`) KECHROQ bo'lgan tarafning soni
+ *    va tiklanish soati (ikki qurilma bir tiklanishni IKKI marta sanamasligi
+ *    uchun). Yangi qurilmada ([pristine]) hali hech narsa bo'lmagani uchun
+ *    serverdagi son olinadi: aks holda qayta kirish yuraklarni to'ldirib qo'yardi;
  *  - kunlik hisoblar (`today`, `questsDay`) — `today.day` kechroq bo'lgan tara;
  *  - `frozenDays`, `chestsWeeks`, `questsDone` — BIRLASHMA (kalit bo'yicha);
  *  - liga snapshoti — eng yangi `at`;
@@ -124,11 +132,11 @@ private fun pickSrs(local: SrsState, remote: SrsState): SrsState {
  *    ma'nosi yo'q — shuning uchun u yuqoridagi ro'yxatda umuman ko'chirilmaydi).
  * Qayta-qaeta birlashtirilsa natija O'WGARMAYDI (idempotent).
  */
-fun mergeGame(local: GameState, remoteRaw: GameState?): GameState {
+fun mergeGame(local: GameState, remoteRaw: GameState?, pristine: Boolean = false): GameState {
     if (remoteRaw == null) return local
     val r = GameLogic.normalizeGame(remoteRaw, local.today.day)
-    val heartsNewer = r.heartsAt > local.heartsAt
-    val remoteDayNewer = r.today.day > local.today.day
+    val heartsFrom = if (heartsFromRemote(local, r, pristine)) r else local
+    val remoteDayNewer = todayFromRemote(local, r, pristine)
 
     val questsDone = ArrayList(r.questsDone)
     val qSeen = questsDone.mapTo(HashSet()) { it.id }
@@ -153,8 +161,8 @@ fun mergeGame(local: GameState, remoteRaw: GameState?): GameState {
         ?: r.league
 
     return local.copy(
-        hearts = if (heartsNewer) r.hearts else local.hearts,
-        heartsAt = max(local.heartsAt, r.heartsAt),
+        hearts = heartsFrom.hearts,
+        heartsAt = heartsFrom.heartsAt,
         practiceReviews = max(local.practiceReviews, r.practiceReviews),
         gems = max(local.gems, r.gems),
         freezes = max(local.freezes, r.freezes),
@@ -172,6 +180,14 @@ fun mergeGame(local: GameState, remoteRaw: GameState?): GameState {
         league = league,
     )
 }
+
+/** Yurak hisobi serverdagi nusxadan olinadimi. */
+private fun heartsFromRemote(local: GameState, r: GameState, pristine: Boolean): Boolean =
+    pristine || LearningEvents.gameChangedAt(r) > LearningEvents.gameChangedAt(local)
+
+/** Kunlik hisob serverdan olinadimi: kechroq kun, yangi qurilmada bir xil kun ham. */
+private fun todayFromRemote(local: GameState, r: GameState, pristine: Boolean): Boolean =
+    r.today.day > local.today.day || (pristine && r.today.day == local.today.day)
 
 /** Liga snapshoti HAQIQIY jadvalmi (bo'sh bo'lmasa) — aks holda null. */
 private fun validLeague(s: LeagueSnapshot?): LeagueSnapshot? =
@@ -232,6 +248,7 @@ private fun mergeDay(local: DayActivity, remote: DayActivity): DayActivity {
  */
 fun mergeRemote(local: AppData, remote: RemoteSnapshot, daysInLevel: List<String> = emptyList()): AppData {
     val pristine = isPristine(local)
+    val plan = remote.plan?.takeIf { remote.planHash == null || remote.planHash != local.planSeen }
     val settings: UserSettings =
         if (pristine && remote.settings != null) mergeSettings(local.settings, remote.settings) else local.settings
 
@@ -247,7 +264,7 @@ fun mergeRemote(local: AppData, remote: RemoteSnapshot, daysInLevel: List<String
         activity[day] = if (mine != null) mergeDay(mine, act) else act
     }
 
-    val rp = remote.plan?.path
+    val rp = plan?.path
     val completedDays = ArrayList(local.path.completedDays)
     for (d in rp?.completedDays ?: emptyList()) if (!completedDays.contains(d)) completedDays.add(d)
     val passedTests = LinkedHashMap(local.path.passedTests)
@@ -258,12 +275,12 @@ fun mergeRemote(local: AppData, remote: RemoteSnapshot, daysInLevel: List<String
     // Nishonlar (yutuqlar) serverda `plan.badges` da yuradi — `id` bo'yicha
     // birlashma: ikkala qurilma ham yangi yutuq ochgan bo'lsa, ikkalasi qoladi.
     val badgeMap = LinkedHashMap<String, BadgeAward>()
-    for (b in remote.plan?.badges ?: emptyList()) badgeMap[b.id] = b
+    for (b in plan?.badges ?: emptyList()) badgeMap[b.id] = b
     for (b in local.badges) badgeMap[b.id] = b
     val badges = badgeMap.values.sortedBy { it.at }
 
     val ld = local.diagnostic
-    val rd = remote.plan?.diagnostic
+    val rd = plan?.diagnostic
     val diagnostic = when {
         rd == null -> ld
         ld == null -> rd
@@ -271,31 +288,100 @@ fun mergeRemote(local: AppData, remote: RemoteSnapshot, daysInLevel: List<String
         else -> ld
     }
     // Onboarding bir marta (istalgan qurilmada) yakunlangan bo'lsa yetarli — eng birinchisi.
-    val ro = remote.plan?.onboardedAt
+    val ro = plan?.onboardedAt
     val onboardedAt = when {
         local.onboardedAt == null -> ro
         ro == null -> local.onboardedAt
         else -> minOf(local.onboardedAt, ro)
     }
 
+    val attempts = unionById(local.attempts, remote.attempts, { it.id }, { it.at }, AppData.LIMIT_ATTEMPTS)
+    val remoteXp = plan?.xp ?: 0
+    val remoteGame = plan?.game?.let { GameLogic.normalizeGame(it, local.game.today.day) }
+    var xp = max(local.xp, remoteXp)
+    var game = mergeGame(local.game, remoteGame, pristine)
+    // Harf darslari hodisalari: ikki qurilmada bajarilgan javoblar bir martadan hisoblanadi.
+    val events = LearningEvents.eventsOf(attempts)
+    if (events.isNotEmpty() || local.game.events.isNotEmpty() || remoteGame?.events?.isNotEmpty() == true) {
+        val mine = Ledger(local.game, local.xp, local.path.passedTests)
+        val theirs = if (remoteGame == null) mine else Ledger(remoteGame, remoteXp, rp?.passedTests ?: emptyMap())
+        val merged = LearningEvents.mergeLedgers(
+            merged = game,
+            hearts = if (heartsFromRemote(local.game, theirs.game, pristine)) theirs else mine,
+            today = if (todayFromRemote(local.game, theirs.game, pristine)) theirs else mine,
+            xp = if (remoteXp > local.xp) theirs else mine,
+            events = events,
+            rewards = remote.rewards,
+        )
+        game = merged.first
+        xp = merged.second
+        for (e in events) if (LearningEvents.finishesTask(e, false)) passedTests[LearningEvents.letterDoneKey(e.taskId)] = 100
+    }
+
     return local.copy(
         settings = settings,
         srs = srs,
         activity = activity,
-        attempts = unionById(local.attempts, remote.attempts, { it.id }, { it.at }, AppData.LIMIT_ATTEMPTS),
+        attempts = attempts,
         writing = unionById(local.writing, remote.writing, { it.id }, { it.createdAt }, AppData.LIMIT_WRITING),
         speaking = unionById(local.speaking, remote.speaking, { it.id }, { it.createdAt }, AppData.LIMIT_SPEAKING),
         mockAttempts = unionById(local.mockAttempts, remote.mockAttempts, { it.id }, { it.completedAt }, AppData.LIMIT_MOCK),
-        xp = max(local.xp, remote.plan?.xp ?: 0),
+        xp = xp,
         path = LearningPath(completedDays = completedDays, passedTests = passedTests, currentDayId = currentDayId),
         diagnostic = diagnostic,
         onboardedAt = onboardedAt,
         badges = badges,
-        selfAssessment = mergeSelfAssessment(local.selfAssessment, remote.plan?.selfAssessment ?: emptyMap()),
+        selfAssessment = mergeSelfAssessment(local.selfAssessment, plan?.selfAssessment ?: emptyMap()),
         // Profil nomi faqat serverdan o'qiladi (`profiles.display_name`); bo'sh
         // kelsa lokal qiymat saqlanadi — ism ixtir qilinmaydi.
         profileName = if (remote.profileName.isNotBlank()) remote.profileName else local.profileName,
-        game = applyLeagueSnapshot(mergeGame(local.game, remote.plan?.game), remote.league, local.userId),
+        game = applyLeagueSnapshot(game, remote.league, local.userId),
+        planSeen = remote.planHash ?: local.planSeen,
+    )
+}
+
+/** Qurilmadagi holatni server nusxasi ko'rinishida berish: ikki mahalliy holatni ham shu qoida birlashtiradi. */
+private fun snapshotOf(d: AppData) = RemoteSnapshot(
+    settings = d.settings,
+    plan = RemotePlan(
+        path = RemotePath(d.path.completedDays, d.path.passedTests, d.path.currentDayId),
+        xp = d.xp,
+        diagnostic = d.diagnostic,
+        onboardedAt = d.onboardedAt,
+        badges = d.badges,
+        game = d.game,
+        selfAssessment = d.selfAssessment,
+    ),
+    attempts = d.attempts,
+    srs = d.srs,
+    activity = d.activity,
+    writing = d.writing,
+    speaking = d.speaking,
+    mockAttempts = d.mockAttempts,
+    profileName = d.profileName,
+)
+
+/**
+ * Sinxron davomida qilingan amallarni saqlab qolish. [base] — sinxron olgan holat,
+ * [merged] — unga serverdagisi qo'shilgani, [current] — ekrandagi joriy holat.
+ *
+ * ESKI XATO: sinxron tugagach ekrandagi holat diskdagisi bilan almashtirilardi va
+ * shu bir necha soniyada berilgan javob, XP va sozlama yo'qolardi.
+ */
+fun reconcileAfterSync(current: AppData, base: AppData, merged: AppData, daysInLevel: List<String> = emptyList()): AppData {
+    if (current.copy(updatedAt = 0L, letters = emptyMap()) == base.copy(updatedAt = 0L, letters = emptyMap())) return merged.copy(letters = current.letters)
+    val both = mergeRemote(current, snapshotOf(merged), daysInLevel)
+    val serverGameSame = merged.game.copy(league = null) == base.game.copy(league = null)
+    return both.copy(
+        settings = if (current.settings == base.settings) merged.settings else current.settings,
+        // Son hisoblar farq bo'yicha: maksimum olinsa shu oraliqdagi o'sish yoki sarf yo'qolardi.
+        xp = max(both.xp, merged.xp + current.xp - base.xp),
+        game = if (serverGameSame) current.game.copy(league = both.game.league) else both.game.copy(
+            gems = max(0, merged.game.gems + current.game.gems - base.game.gems),
+            freezes = (merged.game.freezes + current.game.freezes - base.game.freezes).coerceIn(0, GameConfig.MAX_FREEZES),
+            bet = if (merged.game.bet == base.game.bet) current.game.bet else both.game.bet,
+        ),
+        planSeen = merged.planSeen,
     )
 }
 

@@ -124,6 +124,11 @@
         android:label="@string/mock_title" />
 
     <fragment
+        android:id="@+id/letterLessonFragment"
+        android:name="com.dadaxon.aienglishacademy.ui.LetterLessonFragment"
+        android:label="@string/letters_title" />
+
+    <fragment
         android:id="@+id/errorLogFragment"
         android:name="com.dadaxon.aienglishacademy.ui.ErrorLogFragment"
         android:label="@string/errlog_title" />

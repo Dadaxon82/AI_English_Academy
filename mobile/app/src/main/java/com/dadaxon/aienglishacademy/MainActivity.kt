@@ -58,6 +58,12 @@ class MainActivity : AppCompatActivity() {
         // qoidasi ishlaydi (pastdagi `installBackHandling` bilan bir xil ro'yxat).
         navController.addOnDestinationChangedListener { _, dest, _ ->
             bottom.visibility = if (TOP_LEVEL.contains(dest.id)) View.VISIBLE else View.GONE
+            // Sarlavha har o'tishda yangilanadi: aks holda oldingi ekran nomi keyingisida
+            // turib qolardi. O'z sarlavhasi bor ekran buni keyin ustidan yozadi.
+            supportActionBar?.title = when (dest.id) {
+                R.id.dashboardFragment, R.id.onboardingFragment -> getString(R.string.app_name)
+                else -> dest.label ?: getString(R.string.app_name)
+            }
             // Batafsil ekranda orqaga tugmasi — panel yonida.
             supportActionBar?.setDisplayHomeAsUpEnabled(!TOP_LEVEL.contains(dest.id) &&
                 dest.id != R.id.authFragment && dest.id != R.id.onboardingFragment)

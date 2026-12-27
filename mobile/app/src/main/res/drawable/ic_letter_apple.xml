@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Olma rasmi: loyiha uchun chizilgan original vektor (veb `src/components/letters/AppleArt.tsx` bilan bir xil yo'llar). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <path
+        android:fillColor="#DC2626"
+        android:pathData="M60,36C48,24 20,28 20,60c0,26 18,48 30,48 5,0 7,-3 10,-3s5,3 10,3c12,0 30,-22 30,-48 0,-32 -28,-36 -40,-24Z" />
+    <path
+        android:pathData="M34,48c-6,6 -7,18 -4,27"
+        android:strokeWidth="6"
+        android:strokeColor="#FECACA"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M60,38c-1,-10 2,-18 9,-25"
+        android:strokeWidth="6"
+        android:strokeColor="#78350F"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#16A34A"
+        android:pathData="M68,25c6,-12 20,-14 28,-11 -2,10 -14,18 -28,11Z" />
+</vector>

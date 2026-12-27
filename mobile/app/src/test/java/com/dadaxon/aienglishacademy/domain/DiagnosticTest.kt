@@ -49,11 +49,11 @@ class DiagnosticTest {
     }
 
     @Test
-    fun `hech narsa to'g'ri bo'lmasa daraja yo'q va ishonch 0`() {
+    fun `hech narsa to'g'ri bo'lmasa noldan - A0`() {
         val o = diagnose(results())
-        assertNull(o.level)
-        assertEquals(0.0, o.confidence, 1e-9)
-        assertEquals("Natija noaniq — A1 dan boşlaymiz va diagnostikani keyin takrorlaymiz.", o.labelUz)
+        assertEquals("A0", o.level)
+        assertEquals(1.0, o.confidence, 1e-9)
+        assertEquals("Diagnostika natijasi: A0 — noldan boşlaymiz (alifbo, sonlar, eng kerakli sözlar).", o.labelUz)
     }
 
     @Test
@@ -99,7 +99,9 @@ class DiagnosticTest {
 
     @Test
     fun `noto'g'ri deb belgilanganlar hisobga olinadi (false)`() {
-        val o = diagnose(mapOf("dg-01" to false, "dg-02" to false, "dg-03" to false))
+        // `false` to'g'ri deb sanalmaydi: hammasi xato bo'lsa noldan (A0), bittasi to'g'ri bo'lsa natija noaniq.
+        assertEquals("A0", diagnose(mapOf("dg-01" to false, "dg-02" to false, "dg-03" to false)).level)
+        val o = diagnose(mapOf("dg-01" to true, "dg-02" to false, "dg-03" to false))
         assertEquals(0.0, o.confidence, 1e-9)
         assertNull(o.level)
     }

@@ -250,6 +250,21 @@ export function findVocab(id: string): VocabularyItem | undefined {
   return allVocab().find((v) => v.id === id)
 }
 
+/** Savol tayanadigan manba: o'qish matni yoki tinglash topshirig'i. */
+export type QuestionSourceItem = { kind: 'passage'; item: ReadingPassage } | { kind: 'audio'; item: ListeningTask }
+
+/** `passageId` bo'yicha manba (yuklangan darajalar ichidan). */
+export function findQuestionSource(passageId: string): QuestionSourceItem | undefined {
+  for (const level of LOADED_LEVELS) {
+    const b = getBundle(level)
+    const passage = b.reading.find((r) => r.id === passageId)
+    if (passage) return { kind: 'passage', item: passage }
+    const task = b.listening.find((l) => l.id === passageId)
+    if (task) return { kind: 'audio', item: task }
+  }
+  return undefined
+}
+
 export function allExercises(level: CefrLevel = 'A1'): Exercise[] {
   const b = getBundle(level)
   return [

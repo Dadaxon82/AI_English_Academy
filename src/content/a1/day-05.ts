@@ -278,6 +278,8 @@ export const grammarDay5: GrammarTopic = {
         'Muzlatgiçda sut yöq',
         'Muzlatgiçda heç qanday sut yöq',
         'Muzlatgiçda sut yöq.',
+        'Muzlatgiçda heç sut yöq',
+        'Sovutgiçda sut yöq',
       ],
     },
     {
@@ -291,7 +293,13 @@ export const grammarDay5: GrammarTopic = {
       tags: ['like + ing'],
       source: 'Men ovqat pişirişni yoqtiraman.',
       sourceLang: 'uz',
-      accepted: ['I like cooking', 'I enjoy cooking', 'I like cooking food', 'I like cooking.'],
+      accepted: [
+        'I like cooking',
+        'I enjoy cooking',
+        'I like cooking food',
+        'I like cooking.',
+        'I like to cook',
+      ],
     },
     {
       id: 'a1-ex-g5-07',
@@ -399,10 +407,10 @@ export const readingDay5: ReadingPassage = {
     {
       id: 'a1-ex-r5-03',
       kind: 'true-false-notgiven',
-      instructionUz: 'Matnga qarab fikrga baho bering: true, false yoki notgiven.',
+      instructionUz: 'Matnga qarab fikrga baho bering: True, False yoki Not Given.',
       level: 'A1',
       skill: 'reading',
-      explanationUz: 'Matnda onalar bilan bozordan önta tuxum sotib olingani aytilgan.',
+      explanationUz: 'Matnda bozordan önta tuxum sotib olingani aytilgan: “ten eggs”.',
       difficulty: 1,
       tags: ['true-false'],
       passageId: 'a1-r-text-05',
@@ -509,7 +517,7 @@ export const listeningDay5: ListeningTask = {
     {
       id: 'a1-ex-l5-01',
       kind: 'multiple-choice',
-      instructionUz: 'Audioyani tinglab savolga javob bering.',
+      instructionUz: 'Audioni tinglab savolga javob bering.',
       level: 'A1',
       skill: 'listening',
       explanationUz:
@@ -527,7 +535,7 @@ export const listeningDay5: ListeningTask = {
     {
       id: 'a1-ex-l5-02',
       kind: 'multiple-choice',
-      instructionUz: 'Audioyani tinglab, Sanjar nima söraganini belgilang.',
+      instructionUz: 'Audioni tinglab, Sanjar nima söraganini belgilang.',
       level: 'A1',
       skill: 'listening',
       explanationUz: 'Sanjar: “I want a banana and some water, please.”',
@@ -541,7 +549,7 @@ export const listeningDay5: ListeningTask = {
     {
       id: 'a1-ex-l5-03',
       kind: 'true-false-notgiven',
-      instructionUz: 'Audioyani tinglab fikrga baho bering.',
+      instructionUz: 'Audioni tinglab fikrga baho bering.',
       level: 'A1',
       skill: 'listening',
       explanationUz: 'Muzlatgiçda pişloq yöq, uni maktabdan keyin sotib olişadi.',
@@ -555,7 +563,7 @@ export const listeningDay5: ListeningTask = {
     {
       id: 'a1-ex-l5-04',
       kind: 'true-false-notgiven',
-      instructionUz: 'Audioyani tinglab fikrga baho bering.',
+      instructionUz: 'Audioni tinglab fikrga baho bering.',
       level: 'A1',
       skill: 'listening',
       explanationUz: 'Oşxonada pomidor yöq, faqat qutida guruç bor.',
@@ -569,7 +577,7 @@ export const listeningDay5: ListeningTask = {
     {
       id: 'a1-ex-l5-05',
       kind: 'true-false-notgiven',
-      instructionUz: 'Audioyani tinglab fikrga baho bering.',
+      instructionUz: 'Audioni tinglab fikrga baho bering.',
       level: 'A1',
       skill: 'listening',
       explanationUz: 'Audio pişloq sotib olişlari MUMKINLIGINI aytadi (“We can buy some after school”) — aniq reja va kim sotişi aytilmagan, şuning uçun Not Given.',
@@ -583,7 +591,7 @@ export const listeningDay5: ListeningTask = {
     {
       id: 'a1-ex-l5-06',
       kind: 'gap-fill',
-      instructionUz: 'Audioyani qayta tinglab, xulosadagi böş joylarni töldiring.',
+      instructionUz: 'Audioni qayta tinglab, xulosadagi böş joylarni töldiring.',
       level: 'A1',
       skill: 'listening',
       explanationUz: 'Non va tuxum bor; pişloq yöq; Sanjar banan va suv söraydi; u tuşlikka guruç va tuxum pişira oladi.',
@@ -745,7 +753,7 @@ export const testDay5: SectionTest = {
       instructionUz: 'Test: 5-kun tinglaş matniga asoslanib baho bering.',
       level: 'A1',
       skill: 'listening',
-      explanationUz: 'Malika oç (hungry) ekanini aytadi; çanqaganligi esa NEÇA töğri neça notöğri ekanini audio aytmaydi — Not Given.',
+      explanationUz: 'Malika faqat oç ekanini aytadi: “I am hungry.” Çanqagani haqida gap yöq — Not Given.',
       difficulty: 2,
       tags: ['listening recall'],
       passageId: 'a1-l-audio-05',

@@ -512,7 +512,7 @@ export const test: SectionTest = {
       instructionUz: 'Gapni ingliz tiliga tarjima qiling.',
       explanationUz: '“Qurbimiz yetmaydi” — can’t afford to.',
       difficulty: 3,
-      source: 'Biz yangi maşina olişga qurbimiz yetmaydi.',
+      source: 'Bizning yangi maşina olişga qurbimiz yetmaydi.',
       sourceLang: 'uz',
       accepted: ['We can’t afford to buy a new car', "We can't afford to buy a new car", 'We cannot afford to buy a new car', 'We can’t afford a new car'],
     },

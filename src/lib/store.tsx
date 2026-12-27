@@ -18,13 +18,15 @@ import { SHOP_ITEMS } from './game'
 import { analyzeSpeaking, analyzeSpeakingText, analyzeWriting, countWords } from './analyze'
 import { computeAllocation } from './planning'
 import { loadData, saveData } from './storage'
-import { pullRemote, queueAllData, syncNow, type PullResult } from './sync'
+import { APPEND_ONLY, pullRemote, queueAllData, syncNow, type PullResult } from './sync'
 import { isPristine, mergeRemote } from './merge'
 import { supabaseConfigured } from './supabase'
-import type { MockExamAttempt, SpeakingSession, UserSettings, WritingSubmission } from './types'
+import type { AppData, MockExamAttempt, SpeakingSession, UserSettings, WritingSubmission } from './types'
 import { emptyData, todayKey } from './types'
 import { aiRuntimeEnabled, requestSpeakingFeedback, requestWritingFeedback, speakingAnalysisFromAi, writingAnalysisFromAi } from './ai'
 import { nowMs } from './clock'
+import { isWordSrs } from './learningEvents'
+import { useAutoSync } from './autoSync'
 import { stepScoreKey } from './stepProgress'
 import { reducer } from './reducer'
 import { skillEvidence, totalVocabCount } from './selectors'
@@ -188,8 +190,9 @@ export function StoreProvider({
 
   const addWriting = useCallback<StoreValue['actions']['addWriting']>(
     (taskId, text, secondsSpent, supersedesId) => {
-      const bundle = getBundle(data.settings.currentLevel)
-      const task = bundle.writing.find((w) => w.id === taskId) ?? bundle.mockExam?.sections.flatMap((s) => (s.writingTask?.id === taskId ? [s.writingTask] : []))[0]
+      const task = LOADED_LEVELS.map(getBundle)
+        .flatMap((b) => [...b.writing, ...(b.mockExam?.sections.flatMap((s) => s.writingTask ?? []) ?? [])])
+        .find((w) => w.id === taskId)
       const sub: WritingSubmission = {
         id: `wr-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
         taskId,
@@ -214,10 +217,9 @@ export function StoreProvider({
 
   const addSpeaking = useCallback<StoreValue['actions']['addSpeaking']>(
     ({ taskId, transcript, engine, durationSec, audioStored, textAnswer }) => {
-      const bundle = getBundle(data.settings.currentLevel)
-      const task =
-        bundle.speaking.find((s) => s.id === taskId) ??
-        bundle.mockExam?.sections.flatMap((s) => (s.speakingTask?.id === taskId ? [s.speakingTask] : []))[0]
+      const task = LOADED_LEVELS.map(getBundle)
+        .flatMap((b) => [...b.speaking, ...(b.mockExam?.sections.flatMap((s) => s.speakingTask ?? []) ?? [])])
+        .find((s) => s.id === taskId)
       // Transkript bo'lmasa matnli javob tahlil qilinadi (ravonliksiz) — aks
       // holda Firefox / mikrofonsiz foydalanuvchida gapirish dalili bo'lmasdi.
       const analysis = !task
@@ -325,10 +327,17 @@ export function StoreProvider({
 
   const settleGame = useCallback(() => dispatch({ type: 'game-settle' }), [])
 
-  // Bir vaqtda bitta sinxron (tugma ikki marta bosilsa yoki logout paytida).
-  const syncInFlight = useRef<Promise<SyncOutcome> | null>(null)
+  // Bir vaqtda bitta sinxron (tugma ikki marta bosilsa yoki logout paytida). Ketayotgani o'zidan
+  // keyin berilgan javobni bilmaydi: holat o'zgargan bo'lsa u kutiladi va yangisi boshlanadi,
+  // aks holda chiqishdan oldingi oxirgi javob yuborilmay o'chib ketardi.
+  const syncInFlight = useRef<{ data: AppData; result: Promise<SyncOutcome> } | null>(null)
+  const lastSyncAt = useRef(0)
   const sync = useCallback(async (): Promise<SyncOutcome> => {
-    if (syncInFlight.current) return syncInFlight.current
+    while (syncInFlight.current) {
+      if (syncInFlight.current.data === data) return syncInFlight.current.result
+      await syncInFlight.current.result.catch(() => undefined)
+    }
+    lastSyncAt.current = Date.now()
     const run = async (): Promise<SyncOutcome> => {
       if (!netOnline) return { ok: false, reasonUz: 'Internet yöq — navbat saqlandi.', done: 0, pulled: false }
       // Supabase sozlanmagan bo'lsa navbatga yozish behuda — yuboradigan joy yo'q.
@@ -340,28 +349,31 @@ export function StoreProvider({
       // holat (masalan standart sozlamalar) serverdagi ma'lumotni bosib ketardi.
       let base = data
       let pulled = false
+      let unread: string | null = null
       if (remoteSync) {
         const pr = await pullRemote(userId)
         if (pr.snapshot) {
           base = mergeRemote(data, pr.snapshot)
           dispatch({ type: 'merge-remote', userId, remote: pr.snapshot })
           pulled = true
-        } else if (isPristine(data)) {
-          return { ok: false, reasonUz: pr.reasonUz ?? 'Serverdagi ma’lumotni öqib bölmadi.', done: 0, pulled: false }
+        } else {
+          unread = pr.reasonUz ?? 'Serverdagi ma’lumotni öqib bölmadi.'
+          if (isPristine(data)) return { ok: false, reasonUz: unread, done: 0, pulled }
         }
       }
       await queueAllData(base)
-      const res = await syncNow(userId)
-      return { ok: res.ok, reasonUz: res.reasonUz, done: res.done, pulled }
+      const res = await syncNow(userId, unread === null ? undefined : APPEND_ONLY)
+      return { ok: res.ok && unread === null, reasonUz: [res.reasonUz, unread].filter(Boolean).join(' ') || null, done: res.done, pulled }
     }
-    const p = run()
-    syncInFlight.current = p
+    const result = run()
+    syncInFlight.current = { data, result }
     try {
-      return await p
+      return await result
     } finally {
       syncInFlight.current = null
     }
   }, [data, userId, netOnline, remoteSync])
+  useAutoSync(data, ready && remoteSync && netOnline && supabaseConfigured, sync, lastSyncAt)
 
   // --- Derived ---
   const evidence = useMemo(() => skillEvidence(data), [data])
@@ -386,7 +398,7 @@ export function StoreProvider({
     let inVocab = 0
     let extra = 0
     for (const [id, s] of Object.entries(data.srs)) {
-      if (s.learnedAt === null) continue
+      if (s.learnedAt === null || !isWordSrs(id)) continue
       if (real.has(id)) inVocab++
       else extra++
     }
@@ -455,6 +467,8 @@ export function StoreProvider({
     actions: {
       setSettings,
       recordAttempt,
+      answerLetter: (record, skill) => dispatch({ type: 'letter-event', record, skill }),
+      saveLetterRun: (lessonId, run) => dispatch({ type: 'letter-run', lessonId, run }),
       gradeVocab,
       saveVocab,
       startTimer: startT,

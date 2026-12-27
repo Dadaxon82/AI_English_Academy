@@ -54,6 +54,16 @@ describe('Öyin usullari', () => {
 })
 
 describe('Boşqa körinişda (remix)', () => {
+  it('matnga tayangan savol manbasini saqlaydi', () => {
+    const linked = all.filter((e) => e.kind === 'multiple-choice' && e.passageId)
+    const remixes = linked.flatMap((e) => remixExercise(e) ?? [])
+    expect(remixes.length).toBeGreaterThan(0)
+    for (const r of remixes) {
+      const original = linked.find((e) => e.id === baseExerciseId(r.id))
+      expect('passageId' in r && r.passageId, r.id).toBe(original && 'passageId' in original && original.passageId)
+    }
+  })
+
   it('har remix yeçiladi va id’dan tiklanadi', () => {
     let count = 0
     for (const ex of all) {

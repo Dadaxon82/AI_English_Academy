@@ -20,11 +20,12 @@ import com.dadaxon.aienglishacademy.domain.buildSections
 import com.dadaxon.aienglishacademy.domain.jumpKey
 import com.dadaxon.aienglishacademy.domain.jumpPlan
 import com.dadaxon.aienglishacademy.domain.levelLabel
+import com.dadaxon.aienglishacademy.store.StoreAction
 import com.google.android.material.card.MaterialCardView
 
 /**
  * BO'LIMLAR ekrani — veb `src/pages/Sections.tsx` ning mobil moslamasi:
- * A1.1 … C1.2 kartalari, progress va sakrash testi.
+ * A0.1 … C1.2 kartalari, progress va sakrash testi.
  *
  * MANBA: veb sahifa + `domain/Sections.kt` (qoidalar bir xil, testlar ham
  * bir xil da'volarni tekshiradi: `SectionsTest.kt` ↔ `src/test/sections.test.ts`).
@@ -78,8 +79,9 @@ class SectionsFragment : Fragment() {
     private fun renderList() {
         if (_b == null) return
         val ctx = requireContext()
-        val path = container().store.state.value.data.path
-        val cards = buildSections(path, ::daysOf, ::vocabOf)
+        val data = container().store.state.value.data
+        val path = data.path
+        val cards = buildSections(path, ::daysOf, data.settings.currentLevel, ::vocabOf)
 
         val withContent = cards.filter { it.status != SectionStatus.EMPTY }
         val done = withContent.count { it.status == SectionStatus.DONE }
@@ -133,6 +135,9 @@ class SectionsFragment : Fragment() {
         if (s.status == SectionStatus.EMPTY) {
             col.addView(Rows.small(ctx, getString(R.string.sec_empty_line)))
         }
+        if (s.status == SectionStatus.OPTIONAL) {
+            col.addView(Rows.small(ctx, getString(R.string.sec_optional_line, s.daysDone, s.days.size)))
+        }
 
         // "Batafsil" — veb'dagi akkordeon (kontentli bo'limlarda).
         if (s.status != SectionStatus.EMPTY) {
@@ -173,7 +178,10 @@ class SectionsFragment : Fragment() {
             col.addView(box)
         }
 
-        // Tugmalar — veb'dagi uch holat (kontenti yo'q bo'limda tugma yo'q).
+        // Alifbo darslari A1+ o'quvchiga ham ochiq: darajasini o'zgartirmasdan kiradi.
+        if (s.id == "a0-1") LetterLessonFragment.addCards(this, col)
+
+        // Tugmalar — veb'dagi holatlar (kontenti yo'q bo'limda tugma yo'q).
         when {
             s.status == SectionStatus.CURRENT -> col.addView(
                 Rows.primaryButton(ctx, getString(R.string.sec_btn_continue)).apply {
@@ -183,6 +191,15 @@ class SectionsFragment : Fragment() {
             s.status == SectionStatus.DONE -> col.addView(
                 Rows.button(ctx, getString(R.string.sec_btn_revise)).apply {
                     setOnClickListener { goPath() }
+                },
+            )
+            // Daraja tanlovi Sozlamalardagi bilan bir xil amal (veb `StartHereButton`).
+            s.status == SectionStatus.OPTIONAL -> col.addView(
+                Rows.button(ctx, getString(R.string.sec_btn_start_here, s.label)).apply {
+                    setOnClickListener {
+                        container().store.dispatch(StoreAction.LevelSet(s.level))
+                        goPath()
+                    }
                 },
             )
             s.canJump -> col.addView(
@@ -197,13 +214,14 @@ class SectionsFragment : Fragment() {
         return card
     }
 
-    /** Holat matni — veb `STATUS_CHIP` bilan bir xil to'rt holat. */
+    /** Holat matni — veb `STATUS_CHIP` bilan bir xil. */
     private fun statusText(ctx: Context, st: SectionStatus): String = ctx.getString(
         when (st) {
             SectionStatus.DONE -> R.string.sec_status_done
             SectionStatus.CURRENT -> R.string.sec_status_current
             SectionStatus.LOCKED -> R.string.sec_status_locked
             SectionStatus.EMPTY -> R.string.sec_status_empty
+            SectionStatus.OPTIONAL -> R.string.sec_status_optional
         },
     )
 
@@ -240,7 +258,8 @@ class SectionsFragment : Fragment() {
      */
     private fun startJump(s: SectionCard) {
         val ctx = requireContext()
-        val plan = jumpPlan(s.id, container().store.state.value.data.path, ::daysOf)
+        val data = container().store.state.value.data
+        val plan = jumpPlan(s.id, data.path, ::daysOf, data.settings.currentLevel)
         if (plan.exercises.isEmpty()) {
             // Veb: InfoBanner (warn). Mobil: dialog — sabab ochiq aytiladi.
             com.google.android.material.dialog.MaterialAlertDialogBuilder(ctx)

@@ -145,6 +145,8 @@ export const grammar: GrammarTopic = {
         'In my childhood we used to spend every summer at my grandmother’s',
         'When I was a child we used to spend every summer at my grandma’s house',
         'When I was a child, we used to spend every summer at my grandmother’s house',
+        'We used to spend every summer at my grandmother’s house in my childhood',
+        'We used to spend every summer at my grandmother’s house when I was a child',
       ],
     },
     {

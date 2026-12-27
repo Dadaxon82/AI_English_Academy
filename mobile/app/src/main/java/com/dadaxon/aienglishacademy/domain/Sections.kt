@@ -48,15 +48,28 @@ data class SectionPlanEntry(
 )
 
 /**
- * Bo'limlar rejasi. A1 kontenti 7 kun: 1–4 (asoslar) va 5–7 (kundalik
- * vaziyatlar). Qolgan darajalar uchun kunlar hali yozilmagan — `dayNumbers`
- * bo'sh, karta "Kontent tayyorlanmoqda" deb ochiq yozadi.
+ * Bo'limlar rejasi. A0–A2 da 7 kundan: 1-qism 1–4 kunlar, 2-qism 5–7 kunlar.
+ * B1–C1 `dayNumbers` hozircha bo'sh, karta "Kontent tayyorlanmoqda" deb yozadi.
  *
- * Ketma-ketlik veb'dagi bilan BIR XIL: A1.1, A1.2, A2.1, A2.2, B1.1, B1.2,
- * B2.1, B2.2, C1.1, C1.2 (`testSectionOrderShart`).
+ * Ketma-ketlik veb'dagi bilan BIR XIL: A0.1, A0.2, A1.1, … C1.2
+ * (`testSectionOrderShart`).
  */
 val SECTION_PLAN: List<SectionPlanEntry> =
     listOf(
+        SectionPlanEntry(
+            id = "a0-1",
+            level = Levels.A0,
+            part = 1,
+            dayNumbers = listOf(1, 2, 3, 4),
+            summaryUz = "Noldan: salomlaşiş va alifbo, 0–20 sonlar, ranglar va narsalar, oila: “My name is…”, harflab aytiş, köplik -s, “a / an”, “my / your / his / her”.",
+        ),
+        SectionPlanEntry(
+            id = "a0-2",
+            level = Levels.A0,
+            part = 2,
+            dayNumbers = listOf(5, 6, 7),
+            summaryUz = "Ovqat va içimliklar, hafta kunlari va vaqt, şahar va yozuvlar: “I like / I don’t like”, “on Monday”, “Where is…? — here / there”, “Stop. Open.”",
+        ),
         SectionPlanEntry(
             id = "a1-1",
             level = Levels.A1,
@@ -86,7 +99,7 @@ val SECTION_PLAN: List<SectionPlanEntry> =
             summaryUz = "Hayot tajribalari, soğliq va maslahat, oşxona va xarid: Present Perfect, “should / must / have to”, “some / any, much / many”.",
         ),
     ) +
-        Levels.ALL.filter { it != Levels.A1 && it != Levels.A2 }.flatMap { level ->
+        listOf(Levels.B1, Levels.B2, Levels.C1).flatMap { level ->
             listOf(1, 2).map { part ->
                 SectionPlanEntry(
                     id = "${level.lowercase()}-$part",
@@ -104,7 +117,15 @@ const val JUMP_PASS_SCORE = 80
 /** Sakrash testiga har o'tkazib yuboriladigan kundan olinadigan savollar soni — BIZNING qarorimiz. */
 const val JUMP_ITEMS_PER_DAY = 3
 
-enum class SectionStatus { DONE, CURRENT, LOCKED, EMPTY }
+enum class SectionStatus {
+    DONE,
+    CURRENT,
+    LOCKED,
+    EMPTY,
+
+    /** O'quvchi darajasidan past, tugallanmagan bo'lim: majburiy emas, xohlasa shu yerdan boshlaydi. */
+    OPTIONAL,
+}
 
 data class SectionCard(
     val id: String,
@@ -142,18 +163,22 @@ fun sectionLabelForId(sectionId: String): String? =
  * Bo'lim kartalari (veb `buildSections`). Holat qoidasi:
  *  - kontenti yo'q → [SectionStatus.EMPTY];
  *  - hamma kuni `completedDays`da → [SectionStatus.DONE];
+ *  - [fromLevel] dan past va tugallanmagan → [SectionStatus.OPTIONAL];
  *  - birinchi tugallanmagan bo'lim (kontentli) → [SectionStatus.CURRENT];
  *  - qolganlari → [SectionStatus.LOCKED] (sakrash testi bilan ochiladi).
  *
  * [daysOf] daraja bo'yicha kunlarni beradi (veb `getBundle(level).days`),
+ * [fromLevel] — baholangan daraja (veb `data.settings.currentLevel`),
  * [vocabOf] — lug'at (namuna ibora uchun, veb `getBundle(level).vocab`).
  */
 fun buildSections(
     path: LearningPath,
     daysOf: (String) -> List<DailyPlanDay>,
+    fromLevel: String? = null,
     vocabOf: (String) -> List<VocabularyItem> = { emptyList() },
 ): List<SectionCard> {
     val done = path.completedDays.toHashSet()
+    val from = levelIndex(fromLevel)
     var currentGiven = false
     return SECTION_PLAN.map { entry ->
         val days = daysOf(entry.level).let { all -> entry.dayNumbers.mapNotNull { n -> all.firstOrNull { it.dayNumber == n } } }
@@ -162,6 +187,7 @@ fun buildSections(
             when {
                 days.isEmpty() -> SectionStatus.EMPTY
                 daysDone == days.size -> SectionStatus.DONE
+                levelIndex(entry.level) < from -> SectionStatus.OPTIONAL
                 !currentGiven -> {
                     currentGiven = true
                     SectionStatus.CURRENT
@@ -192,16 +218,24 @@ fun buildSections(
     }
 }
 
-/** Shu bo'limga sakrashda o'tkazib yuboriladigan (hali tugallanmagan) kunlar (veb `skippedDaysFor`). */
+private fun levelIndex(level: String?): Int = if (level == null) 0 else Levels.ALL.indexOf(level)
+
+/**
+ * Shu bo'limga sakrashda o'tkazib yuboriladigan (hali tugallanmagan) kunlar
+ * (veb `skippedDaysFor`). [fromLevel] dan past bo'limlar hisobga olinmaydi:
+ * A1 o'quvchisi A1.2 ga sakrasa, A0 kunlari testga ham, bajarilganga ham kirmaydi.
+ */
 fun skippedDaysFor(
     sectionId: String,
     path: LearningPath,
     daysOf: (String) -> List<DailyPlanDay>,
+    fromLevel: String? = null,
 ): List<DailyPlanDay> {
     val idx = SECTION_PLAN.indexOfFirst { it.id == sectionId }
     if (idx < 0) return emptyList()
     val done = path.completedDays.toHashSet()
     return SECTION_PLAN.take(idx)
+        .filter { levelIndex(it.level) >= levelIndex(fromLevel) }
         .flatMap { daysOf(it.level).let { all -> it.dayNumbers.mapNotNull { n -> all.firstOrNull { d -> d.dayNumber == n } } } }
         .filter { !done.contains(it.id) }
 }
@@ -215,8 +249,9 @@ fun jumpTestExercises(
     sectionId: String,
     path: LearningPath,
     daysOf: (String) -> List<DailyPlanDay>,
+    fromLevel: String? = null,
 ): List<Exercise> =
-    skippedDaysFor(sectionId, path, daysOf)
+    skippedDaysFor(sectionId, path, daysOf, fromLevel)
         .flatMap { d -> (d.sectionTest?.exercises ?: emptyList()).take(JUMP_ITEMS_PER_DAY) }
 
 /**
@@ -241,7 +276,7 @@ fun applySectionJump(
     if (score < JUMP_PASS_SCORE) {
         return data.copy(path = data.path.copy(passedTests = passedTests))
     }
-    val skipped = skippedDaysFor(sectionId, data.path, daysOf).map { it.id }
+    val skipped = skippedDaysFor(sectionId, data.path, daysOf, data.settings.currentLevel).map { it.id }
     val completedDays = data.path.completedDays + skipped.filter { !data.path.completedDays.contains(it) }
     val currentDayId = daysOf(data.settings.currentLevel).firstOrNull { !completedDays.contains(it.id) }?.id ?: data.path.currentDayId
     return data.copy(
@@ -275,9 +310,8 @@ fun currentSectionInfo(
     /** Baholangan daraja — undan PAST bo'limlar "joriy" hisoblanmaydi (veb bilan bir xil). */
     fromLevel: String? = null,
 ): CurrentSectionInfo? {
-    val cards = buildSections(path, daysOf, vocabOf)
-    val from = fromLevel?.let { Levels.ALL.indexOf(it) } ?: 0
-    val eligible = cards.filter { Levels.ALL.indexOf(it.level) >= from && it.days.isNotEmpty() }
+    val cards = buildSections(path, daysOf, fromLevel, vocabOf)
+    val eligible = cards.filter { levelIndex(it.level) >= levelIndex(fromLevel) && it.days.isNotEmpty() }
     val done = path.completedDays.toHashSet()
     val section =
         eligible.firstOrNull { c -> c.days.any { !done.contains(it.id) } }

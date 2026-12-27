@@ -4803,7 +4803,7 @@
    "level": "C1",
    "explanationUz": [
     "Discourse markers — fikrlar orasidagi mantiqiy boğlanişni körsatuvçi sözlar. Qöşiş: furthermore, moreover, in addition. Qarama-qarşilik: however, nevertheless, whereas, on the other hand. Natija: therefore, consequently, as a result. Misol: for instance, such as. Xulosa: in conclusion, overall.",
-    "Gapdagi örni muhim. However, nevertheless, consequently, furthermore — odatda yangi gap boşida, keyin vergul: Prices rose. However, sales did not fall. Whereas va although — bitta gap ichida ikki qismni boğlaydi: Prices rose, whereas sales stayed the same. “However” bilan ikki gapni faqat vergul bilan ulab bölmaydi — nuqta yoki nuqtali vergul kerak.",
+    "Gapdagi örni muhim. However, nevertheless, consequently, furthermore — odatda yangi gap boşida, keyin vergul: Prices rose. However, sales did not fall. Whereas va although — bitta gap içida ikki qismni boğlaydi: Prices rose, whereas sales stayed the same. “However” bilan ikki gapni faqat vergul bilan ulab bölmaydi — nuqta yoki nuqtali vergul kerak.",
     "Nominalisation — fe’l yoki sifatni otga aylantiriş: decide → decision, grow → growth, fail → failure, important → importance. Akademik matnda fikr ixçam va obyektiv böladi: Because prices increased, people bought less → The increase in prices led to a fall in demand.",
     "Me’yorni saqlang: har bir gapni ot zanjiriga aylantiriş matnni oğir qiladi. Yaxşi akademik uslub — aniq fe’llar va örinli nominalisation aralaşmasi. Bitta abzasda bir xil markerni qayta-qayta işlatmang."
    ],
@@ -4913,7 +4913,7 @@
      "id": "c1-ex-g7-03",
      "kind": "multiple-choice",
      "instructionUz": "Qaysi gapda tiniş belgisi va marker töğri işlatilgan?",
-     "explanationUz": "However, moreover, therefore ikki gapni faqat vergul bilan ulay olmaydi; whereas esa bitta gap ichida ikki qismni boğlaydi.",
+     "explanationUz": "However, moreover, therefore ikki gapni faqat vergul bilan ulay olmaydi; whereas esa bitta gap içida ikki qismni boğlaydi.",
      "difficulty": 3,
      "tags": [
       "discourse markers",

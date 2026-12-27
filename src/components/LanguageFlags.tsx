@@ -9,7 +9,8 @@ import { LANGUAGES, activeLanguage, languageHref } from '../lib/languages'
 export default function LanguageFlags() {
   const active = activeLanguage(useLocation().pathname)
   return (
-    <nav aria-label="Örganiladigan til" className="flex items-center gap-0.5 sm:gap-1.5 shrink-0">
+    // Joy yetmasa (tor ekran, «Offline» belgisi) bayroqlar qatori o'z ichida suriladi, sahifa kengaymaydi.
+    <nav aria-label="Örganiladigan til" className="flex items-center min-[375px]:gap-0.5 sm:gap-1.5 min-w-0 py-1 px-0.5 overflow-x-auto [scrollbar-width:none]">
       {LANGUAGES.map((l) => {
         const isActive = l.code === active
         return (

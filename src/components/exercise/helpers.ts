@@ -1,6 +1,7 @@
 /** Mashq dvigatelining SOF yordamchilari (javob holati, yorliqlar, aralashtirish). */
 import { getBundle } from '../../content'
 import type { Exercise } from '../../content/types'
+import { isRuleJudgement } from '../../lib/check'
 
 export function toggleIndex(prev: unknown, i: number): number[] {
   const arr = Array.isArray(prev) ? (prev as number[]) : []
@@ -49,23 +50,30 @@ export const TFNG: { v: 'true' | 'false' | 'notgiven'; label: string }[] = [
   { v: 'notgiven', label: 'Not Given — matnda yöq' },
 ]
 
+/** Qoida haqidagi da'vo: matn yo'q, shuning uchun ikki javob. */
+const RULE: typeof TFNG = [
+  { v: 'true', label: 'Töğri' },
+  { v: 'false', label: 'Notöğri' },
+]
+const tfngOptions = (ex: Exercise) => (isRuleJudgement(ex) ? RULE : TFNG)
+
 /** Raqamli variantlar soni (1–9 tugmalari uchun); variantsiz turda 0. */
 export function choiceCount(ex: Exercise): number {
   if (ex.kind === 'multiple-choice') return Math.min(9, ex.options.length)
-  if (ex.kind === 'true-false-notgiven') return TFNG.length
+  if (ex.kind === 'true-false-notgiven') return tfngOptions(ex).length
   if (ex.kind === 'multi-select') return Math.min(9, ex.options.length)
   return 0
 }
 
 export function choiceLabels(ex: Exercise): string[] {
   if (ex.kind === 'multiple-choice') return ex.options
-  if (ex.kind === 'true-false-notgiven') return TFNG.map((o) => o.label)
+  if (ex.kind === 'true-false-notgiven') return tfngOptions(ex).map((o) => o.label)
   return []
 }
 
 /** i-variant tanlanganda javob qiymati (tekshiruvchi kutgan shaklda). */
 export function choiceValue(ex: Exercise, i: number): unknown {
-  if (ex.kind === 'true-false-notgiven') return TFNG[i]?.v ?? ''
+  if (ex.kind === 'true-false-notgiven') return tfngOptions(ex)[i]?.v ?? ''
   return i
 }
 
@@ -156,7 +164,8 @@ export function isAnswerEmpty(ex: Exercise, a: unknown): boolean {
   }
 }
 
-export function kindLabel(k: Exercise['kind']): string {
+export function kindLabel(ex: Exercise): string {
+  if (isRuleJudgement(ex)) return 'Töğri yoki notöğri'
   return {
     'multiple-choice': 'Tanlov',
     'true-false-notgiven': 'True / False / Not Given',
@@ -173,7 +182,7 @@ export function kindLabel(k: Exercise['kind']): string {
     sequence: 'Ketma-ketlik',
     categorize: 'Saralaş',
     'short-answer': 'Qisqa javob',
-  }[k]
+  }[ex.kind]
 }
 
 export function count(arr: readonly string[], v: string): number {

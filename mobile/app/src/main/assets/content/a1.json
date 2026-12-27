@@ -131,7 +131,8 @@
       "accepted": [
        "Xayr, ertaga körişamiz!",
        "Xayr, ertaga körişgunça",
-       "Körişgunça, ertaga"
+       "Körişgunça, ertaga",
+       "Xayr, ertagaça"
       ]
      },
      {
@@ -173,7 +174,7 @@
      {
       "id": "a1-ex-t1-06",
       "kind": "multiple-choice",
-      "instructionUz": "Test: audioyadagi ma’lumotni eslab, javobni tanlang.",
+      "instructionUz": "Test: audiodagi ma’lumotni eslab, javobni tanlang.",
       "level": "A1",
       "skill": "listening",
       "explanationUz": "Öqituvçi: See you at eight o’clock.",
@@ -328,7 +329,7 @@
      {
       "id": "a1-ex-t2-01",
       "kind": "matching",
-      "instructionUz": "Test: testda qarindoşlik atamalarini ma’nosi bilan boğlang.",
+      "instructionUz": "Test: sözlarni ma’nosi bilan boğlang.",
       "level": "A1",
       "skill": "vocabulary",
       "explanationUz": "brother — aka/uka, aunt — xola, parents — ota-ona, hair — soç.",
@@ -358,7 +359,7 @@
      {
       "id": "a1-ex-t2-02",
       "kind": "multiple-choice",
-      "instructionUz": "Testda yoş ifodasini töğri variantdan tanlab oling.",
+      "instructionUz": "Test: yoşni töğri aytadigan variantni tanlang.",
       "level": "A1",
       "skill": "grammar",
       "explanationUz": "Bibim 70 yoşda: “My grandmother is seventy years old.”",
@@ -378,7 +379,7 @@
      {
       "id": "a1-ex-t2-03",
       "kind": "gap-fill",
-      "instructionUz": "Testda inkor şaklini töğri yozing.",
+      "instructionUz": "Test: “have got”ning inkor şaklini yozing.",
       "level": "A1",
       "skill": "grammar",
       "explanationUz": "Inkor: has not got / hasn’t got.",
@@ -402,7 +403,7 @@
      {
       "id": "a1-ex-t2-04",
       "kind": "true-false-notgiven",
-      "instructionUz": "2-kun matniga asoslanib, fikrga true / false / notgiven deb baho bering.",
+      "instructionUz": "2-kun matniga asoslanib, fikrga True / False / Not Given deb baho bering.",
       "level": "A1",
       "skill": "reading",
       "explanationUz": "Ikkinçi paragrafda otaning kasbi aytilmagan — faqat “he is quiet, he has got a bike” deyilgan.",
@@ -458,7 +459,7 @@
      {
       "id": "a1-ex-t2-07",
       "kind": "multiple-choice",
-      "instructionUz": "Testda söroq gapning töğri şaklini topib belgilang.",
+      "instructionUz": "Test: töğri tuzilgan söroq gapni belgilang.",
       "level": "A1",
       "skill": "grammar",
       "explanationUz": "Söroqda have egadan oldin çiqadi: Has your sister got long hair?",
@@ -478,10 +479,10 @@
      {
       "id": "a1-ex-t2-08",
       "kind": "gap-fill",
-      "instructionUz": "Testdagi böş joylarga sifat sözlarini qöying.",
+      "instructionUz": "Test: böş joylarga mos sifatni qöying.",
       "level": "A1",
       "skill": "vocabulary",
-      "explanationUz": "tall — baland böyli, young — yoş, tall uçun opposite — short.",
+      "explanationUz": "not young = old (keksa), not short = tall (baland böyli).",
       "difficulty": 2,
       "tags": [
        "describing people"
@@ -579,7 +580,7 @@
      {
       "id": "a1-ex-t3-01",
       "kind": "matching",
-      "instructionUz": "Test: sözma-söz aytilgan vaqtni raqamli şaklga boğlang.",
+      "instructionUz": "Test: söz bilan aytilgan vaqtni raqamdagi şakli bilan boğlang.",
       "level": "A1",
       "skill": "vocabulary",
       "explanationUz": "half past seven = 7:30, a quarter past eight = 8:15, a quarter to nine = 8:45.",
@@ -678,7 +679,7 @@
      {
       "id": "a1-ex-t3-05",
       "kind": "true-false-notgiven",
-      "instructionUz": "Test: audioyadagi ma’lumotga suyangan holda baho bering.",
+      "instructionUz": "Test: audiodagi ma’lumotga suyangan holda baho bering.",
       "level": "A1",
       "skill": "listening",
       "explanationUz": "“In the evening I do my homework and I play tennis with my sister.”",
@@ -718,12 +719,12 @@
       "instructionUz": "Test: hafta kunlarining nomlarini inglizça yozing.",
       "level": "A1",
       "skill": "vocabulary",
-      "explanationUz": "Biz duşanbadan juma rigaça öqiymiz: Monday. Dam oliş kunlari — Saturday, Sunday.",
+      "explanationUz": "Biz duşanbadan jumagaça öqiymiz: Monday. Dam oliş kunlari şanbada boşlanadi (Saturday), yakşanbada tugaydi (Sunday).",
       "difficulty": 2,
       "tags": [
        "days"
       ],
-      "text": "We have lessons from ___ to Friday. The weekend days are ___ and ___.",
+      "text": "We have lessons from ___ to Friday. The weekend starts on ___ and ends on ___.",
       "answers": [
        "Monday",
        "Saturday",
@@ -734,7 +735,7 @@
      {
       "id": "a1-ex-t3-08",
       "kind": "translation",
-      "instructionUz": "Test: soat sörovi haqidagi özbekça gapni inglizçaga aylantiring.",
+      "instructionUz": "Test: özbekça gapni ingliz tiliga tarjima qiling.",
       "level": "A1",
       "skill": "grammar",
       "explanationUz": "uxlaşga bormoq = go to bed; “soat töqqizda” = at nine o’clock; “keçqurun” = in the evening.",
@@ -750,7 +751,11 @@
        "He goes to bed at nine o'clock in the evening",
        "He goes to bed at nine in the evening",
        "He sleeps at nine o’clock in the evening",
-       "She goes to bed at nine o’clock in the evening"
+       "She goes to bed at nine o’clock in the evening",
+       "She goes to bed at nine in the evening",
+       "She sleeps at nine o’clock in the evening",
+       "In the evening he goes to bed at nine o’clock",
+       "In the evening she goes to bed at nine o’clock"
       ]
      }
     ]
@@ -898,7 +903,7 @@
       "instructionUz": "Test: böş joylarni töğri sözlar bilan töldiring.",
       "level": "A1",
       "skill": "grammar",
-      "explanationUz": "Bitta deraza — is; “two doors” — are; “two doors” yozilişi \"two\".",
+      "explanationUz": "Bitta deraza — is; ikkita eşik — are; 2 + 1 = 3 — three.",
       "difficulty": 2,
       "tags": [
        "there is",
@@ -935,7 +940,7 @@
       "instructionUz": "Test: 4-kun tinglaş matniga asoslanib baho bering.",
       "level": "A1",
       "skill": "listening",
-      "explanationUz": "Transkriptda oşxonada ovqat bor deyilgan, stullar soni esa 4 ta.",
+      "explanationUz": "Aziza: “This is the kitchen. There are four chairs and a big table in it.”",
       "difficulty": 2,
       "tags": [
        "listening recall"
@@ -1184,7 +1189,7 @@
       "instructionUz": "Test: 5-kun tinglaş matniga asoslanib baho bering.",
       "level": "A1",
       "skill": "listening",
-      "explanationUz": "Malika oç (hungry) ekanini aytadi; çanqaganligi esa NEÇA töğri neça notöğri ekanini audio aytmaydi — Not Given.",
+      "explanationUz": "Malika faqat oç ekanini aytadi: “I am hungry.” Çanqagani haqida gap yöq — Not Given.",
       "difficulty": 2,
       "tags": [
        "listening recall"
@@ -1497,7 +1502,10 @@
        "I am going to the cinema tomorrow",
        "I’m going to the cinema tomorrow",
        "I want to go to the cinema tomorrow",
-       "I’d like to go to the cinema tomorrow"
+       "I’d like to go to the cinema tomorrow",
+       "I am going to go to the cinema tomorrow",
+       "Tomorrow I am going to the cinema",
+       "Tomorrow I am going to go to the cinema"
       ]
      }
     ]
@@ -1684,7 +1692,14 @@
        "U çanqagan emas, unga suv kerak emas",
        "U çanqoq emas va suv xohlamaydi",
        "U çanqagan emas va u suv ham xohlamaydi",
-       "U çanqoq emas, unga suv ham kerak emas"
+       "U çanqoq emas, unga suv ham kerak emas",
+       "U çanqagan emas va suv xohlamaydi",
+       "U çanqagan emas va u suv xohlamaydi",
+       "U çanqagan emas va heç qanday suv xohlamaydi",
+       "U çanqamagan va suv xohlamaydi",
+       "U çanqamagan va u suv xohlamaydi",
+       "U çanqamagan va u heç qanday suv xohlamaydi",
+       "U çanqamagan va heç qanday suv xohlamaydi"
       ]
      },
      {
@@ -3379,7 +3394,7 @@
     {
      "id": "a1-ex-g1-03",
      "kind": "multiple-choice",
-     "instructionUz": "Uçta variant xato, ulardan faqat bittasi grammatik jihatdan töğri. Öşa gapni belgilang.",
+     "instructionUz": "Grammatik jihatdan töğri gapni belgilang.",
      "level": "A1",
      "skill": "grammar",
      "explanationUz": "He — uçinçi şaxs yagona, şuning uçun is kerak: He is my brother.",
@@ -3428,7 +3443,7 @@
     {
      "id": "a1-ex-g1-05",
      "kind": "translation",
-     "instructionUz": "Quyidagi inglizça gapni özbek tiliga tarjimaga qöying.",
+     "instructionUz": "Inglizça gapni özbek tiliga tarjima qiling.",
      "level": "A1",
      "skill": "grammar",
      "explanationUz": "“My name is ...” — “Mening ismim ...”. To be fe’li özbekçada qöşimça bilan ifodalanadi.",
@@ -3442,7 +3457,12 @@
      "accepted": [
       "Mening ismim Aziza va men ön ikki yoşdaman",
       "Mening ismim Aziza, men 12 yoşdaman",
-      "Mening ismim Aziza va men 12 yoşdaman"
+      "Mening ismim Aziza va men 12 yoşdaman",
+      "Mening ismim Aziza, men ön ikki yoşdaman",
+      "Ismim Aziza, men ön ikki yoşdaman",
+      "Ismim Aziza va men ön ikki yoşdaman",
+      "Ismim Aziza, men 12 yoşdaman",
+      "Ismim Aziza va men 12 yoşdaman"
      ]
     },
     {
@@ -3890,7 +3910,15 @@
      "accepted": [
       "Bibimning boği kiçkina va uning ikki muşugi bor",
       "Bibimning boği kiçkina va uning 2 ta muşugi bor",
-      "Bibimning boği kiçkina, uning ikkita muşugi bor"
+      "Bibimning boği kiçkina, uning ikkita muşugi bor",
+      "Bibimning boği kiçkina va uning ikkita muşugi bor",
+      "Bibimning boği kiçik va uning ikkita muşugi bor",
+      "Buvimning boği kiçkina va uning ikkita muşugi bor",
+      "Buvimning boği kiçkina va uning ikki muşugi bor",
+      "Buvimning boği kiçkina va uning 2 ta muşugi bor",
+      "Buvimning boği kiçkina, uning ikkita muşugi bor",
+      "Buvimning boği kiçik va uning ikkita muşugi bor",
+      "Buvimning boği kiçik, uning ikkita muşugi bor"
      ]
     },
     {
@@ -3909,13 +3937,16 @@
      "accepted": [
       "She is young and she has got long hair",
       "She is young and has got long hair",
-      "She is young and she has long hair"
+      "She is young and she has long hair",
+      "He is young and he has got long hair",
+      "He is young and has got long hair",
+      "He is young and he has long hair"
      ]
     },
     {
      "id": "a1-ex-g2-08",
      "kind": "word-order",
-     "instructionUz": "Kimniki ekanligini sörovçi savolni tuzing (“Bu kimning kitobi?”).",
+     "instructionUz": "Narsa kimniki ekanini söraydigan savol tuzing: “Bu kimning kitobi?”",
      "level": "A1",
      "skill": "grammar",
      "explanationUz": "Whose + ot + is + this?: Whose book is this?",
@@ -4185,7 +4216,7 @@
     {
      "id": "a1-ex-g3-03",
      "kind": "multiple-choice",
-     "instructionUz": "Bu maşqda faqat bitta gap töğri, qolgan uçtasida xato bor.",
+     "instructionUz": "Faqat bitta gap töğri. Uni belgilang.",
      "level": "A1",
      "skill": "grammar",
      "explanationUz": "Uçinçi şaxs yagona: She starts at eight. Boşqa variantlarda -s tuşib qolgan.",
@@ -4265,13 +4296,16 @@
      "accepted": [
       "U uy vazifasini keçqurun qiladi",
       "U keçqurun uy vazifasini qiladi",
-      "U uy vazifasini keçqurun bajaradi"
+      "U uy vazifasini keçqurun bajaradi",
+      "Keçqurun u uy vazifasini qiladi",
+      "U keçqurun uy vazifasini bajaradi",
+      "Keçqurun u uy vazifasini bajaradi"
      ]
     },
     {
      "id": "a1-ex-g3-07",
      "kind": "translation",
-     "instructionUz": "Özbekça gapni ingliz tiliga yozing.",
+     "instructionUz": "Özbekça gapni ingliz tiliga tarjima qiling.",
      "level": "A1",
      "skill": "grammar",
      "explanationUz": "Keçki ovqat — have dinner; soat yettida — at seven o’clock.",
@@ -4286,7 +4320,9 @@
       "We usually have dinner at seven o’clock",
       "We usually have dinner at seven o'clock",
       "We usually have dinner at seven",
-      "We have dinner at seven o’clock usually"
+      "We have dinner at seven o’clock usually",
+      "Usually we have dinner at seven o’clock",
+      "We usually have dinner at 7 o’clock"
      ]
     },
     {
@@ -4608,7 +4644,10 @@
      "accepted": [
       "Mening xonamda uçta deraza bor",
       "Xonamda uç deraza bor",
-      "Mening xonamda uç deraza bor."
+      "Mening xonamda uç deraza bor.",
+      "Xonamda uçta deraza bor",
+      "Mening xonamda 3 ta deraza bor",
+      "Xonamda 3 ta deraza bor"
      ]
     },
     {
@@ -5014,7 +5053,9 @@
      "accepted": [
       "Muzlatgiçda sut yöq",
       "Muzlatgiçda heç qanday sut yöq",
-      "Muzlatgiçda sut yöq."
+      "Muzlatgiçda sut yöq.",
+      "Muzlatgiçda heç sut yöq",
+      "Sovutgiçda sut yöq"
      ]
     },
     {
@@ -5034,7 +5075,8 @@
       "I like cooking",
       "I enjoy cooking",
       "I like cooking food",
-      "I like cooking."
+      "I like cooking.",
+      "I like to cook"
      ]
     },
     {
@@ -5432,7 +5474,7 @@
      "instructionUz": "Inglizça gapni özbekçaga tarjima qiling.",
      "level": "A1",
      "skill": "grammar",
-     "explanationUz": "isn’t going to — “bormoqçi emas”; this weekend — “şu hafta oxirida”.",
+     "explanationUz": "isn’t going to play — “öynamoqçi emas”; this weekend — “şu hafta oxirida”.",
      "difficulty": 2,
      "tags": [
       "going to"
@@ -5442,7 +5484,11 @@
      "accepted": [
       "U şu hafta oxirida basketbol öynamoqçi emas",
       "U bu hafta oxiri basketbol öynamoqçi emas",
-      "U şu hafta oxirida basketbol öynamaydi"
+      "U şu hafta oxirida basketbol öynamaydi",
+      "U bu hafta oxirida basketbol öynamoqçi emas",
+      "U şu dam oliş kunlari basketbol öynamoqçi emas",
+      "U bu dam oliş kunlari basketbol öynamoqçi emas",
+      "U bu hafta oxirida basketbol öynamaydi"
      ]
     },
     {
@@ -5451,7 +5497,7 @@
      "instructionUz": "Özbekça gapni inglizçaga tarjima qiling.",
      "level": "A1",
      "skill": "grammar",
-     "explanationUz": "“qila olaman” = I can + fe’l; “yaxşi” (well) — qöşimça ma’noni yetkazadi.",
+     "explanationUz": "“suza olaman” = I can swim; “yaxşi” = well, u fe’ldan keyin keladi.",
      "difficulty": 3,
      "tags": [
       "can"
@@ -5467,7 +5513,7 @@
     {
      "id": "a1-ex-g6-08",
      "kind": "matching",
-     "instructionUz": "Harakatni (çapda) uni töğri fe’l bilan birlaştiring.",
+     "instructionUz": "Çapdagi sözlarni mos fe’l bilan birlaştiring.",
      "level": "A1",
      "skill": "grammar",
      "explanationUz": "Ingliz tilida: play the guitar, ride a bike, sing a song, dance to music, swim in a lake.",
@@ -5833,7 +5879,11 @@
      "accepted": [
       "Keçirasiz, aeroportga qanday boraman",
       "Keçiring, aeroportga qanday bora olaman",
-      "Keçirasiz, aeroportga qanday yöl bor"
+      "Keçirasiz, aeroportga qanday yöl bor",
+      "Keçirasiz, aeroportga qanday bora olaman",
+      "Keçirasiz, aeroportga qanday borsam böladi",
+      "Keçirasiz, aeroportga qanday boriş mumkin",
+      "Keçiring, aeroportga qanday boraman"
      ]
     },
     {
@@ -5852,7 +5902,9 @@
      "accepted": [
       "I was at home yesterday",
       "I was home yesterday",
-      "I was at home yesterday."
+      "I was at home yesterday.",
+      "Yesterday I was at home",
+      "Yesterday I was home"
      ]
     },
     {
@@ -6124,7 +6176,7 @@
     {
      "id": "a1-ex-r1-03",
      "kind": "true-false-notgiven",
-     "instructionUz": "Bu fikr matnga köra true (töğri), false (xato) yoki notgiven (matnda yöq)?",
+     "instructionUz": "Fikr matnga köra True (töğri), False (notöğri) yoki Not Given (matnda yöq)?",
      "level": "A1",
      "skill": "reading",
      "explanationUz": "Birinçi paragrafda Samir öz maktabini aniq aytadi: School Number Seven.",
@@ -6140,7 +6192,7 @@
     {
      "id": "a1-ex-r1-04",
      "kind": "true-false-notgiven",
-     "instructionUz": "Fikr matnda bor (true), rad etilgan (false) yoki aytilmagan (notgiven) — şuni tanlang.",
+     "instructionUz": "Fikr matnda tasdiqlanganmi (True), rad etilganmi (False) yoki aytilmaganmi (Not Given)?",
      "level": "A1",
      "skill": "reading",
      "explanationUz": "Matnda Bekzod ön ikki yoşda deyilgan, şuning uçun fikr xato.",
@@ -6156,10 +6208,10 @@
     {
      "id": "a1-ex-r1-05",
      "kind": "true-false-notgiven",
-     "instructionUz": "Agar matnda bu haqda heç qanday javob bölmasa, notgiven deb belgilang.",
+     "instructionUz": "Fikr matnga köra True, False yoki Not Given?",
      "level": "A1",
      "skill": "reading",
-     "explanationUz": "Matnda Samir maktabga qanday borişi aytilmagan. Bu — notgiven.",
+     "explanationUz": "Matnda Samir maktabga qanday borişi aytilmagan. Bu — Not Given.",
      "difficulty": 3,
      "tags": [
       "true false notgiven"
@@ -6342,7 +6394,7 @@
     {
      "id": "a1-ex-r2-04",
      "kind": "true-false-notgiven",
-     "instructionUz": "Uşbu gapni matn bilan soliştirib, answer’ini tanlang.",
+     "instructionUz": "Gapni matn bilan soliştiring: True, False yoki Not Given?",
      "level": "A1",
      "skill": "reading",
      "explanationUz": "Otam haqidagi gapda “he has got a blue bike” deyiladi.",
@@ -6358,10 +6410,10 @@
     {
      "id": "a1-ex-r2-05",
      "kind": "true-false-notgiven",
-     "instructionUz": "Javob “notgiven” bölişi ham mumkin — matnda mavzu umuman bölmasa.",
+     "instructionUz": "Fikr matnga köra True, False yoki Not Given?",
      "level": "A1",
      "skill": "reading",
-     "explanationUz": "Matnda hayvonlar haqida birorta söz yöq, şuning uçun notgiven.",
+     "explanationUz": "Matnda hayvonlar haqida birorta söz yöq, şuning uçun Not Given.",
      "difficulty": 3,
      "tags": [
       "true false notgiven"
@@ -6374,7 +6426,7 @@
     {
      "id": "a1-ex-r2-06",
      "kind": "gap-fill",
-     "instructionUz": "Uşbu qatorlarda sözlarning örnini töldiring, ular matnda bor.",
+     "instructionUz": "Böş joylarni matndagi sözlar bilan töldiring.",
      "level": "A1",
      "skill": "reading",
      "explanationUz": "Javoblar: tall, black, red — uçala söz ham matnda bor.",
@@ -6550,7 +6602,7 @@
     {
      "id": "a1-ex-r3-03",
      "kind": "true-false-notgiven",
-     "instructionUz": "Matn ketma-ketligiga qarab: uşbu fikr true mi yoki false?",
+     "instructionUz": "Voqealar tartibiga qarang: fikr True, False yoki Not Given?",
      "level": "A1",
      "skill": "reading",
      "explanationUz": "Avval tiş yuvadi, keyin nonuşta qiladi — “Then I have breakfast”.",
@@ -6566,10 +6618,10 @@
     {
      "id": "a1-ex-r3-04",
      "kind": "true-false-notgiven",
-     "instructionUz": "Bu fikr ham true, ham false, ham notgiven bölişi mumkin.",
+     "instructionUz": "Fikr matnga köra True, False yoki Not Given?",
      "level": "A1",
      "skill": "reading",
-     "explanationUz": "Matnda kutubxona haqida birorta söz yöq — şuning uçun notgiven.",
+     "explanationUz": "Matnda kutubxona haqida birorta söz yöq — şuning uçun Not Given.",
      "difficulty": 3,
      "tags": [
       "true false notgiven"
@@ -6582,7 +6634,7 @@
     {
      "id": "a1-ex-r3-05",
      "kind": "true-false-notgiven",
-     "instructionUz": "Uçinçi fikrni matnning oxirgi qismiga qarab baholang.",
+     "instructionUz": "Matnning oxirgi qismini qayta öqing: fikr True, False yoki Not Given?",
      "level": "A1",
      "skill": "reading",
      "explanationUz": "“We have dinner together at half past eight.” — demak oilasi bilan yeydi.",
@@ -6598,7 +6650,7 @@
     {
      "id": "a1-ex-r3-06",
      "kind": "gap-fill",
-     "instructionUz": "Uşbu iboralarni matnni eslab töldiring.",
+     "instructionUz": "Matnni eslab, böş joylarni töldiring.",
      "level": "A1",
      "skill": "reading",
      "explanationUz": "Javoblar: half, late, homework — matndagi sözlar.",
@@ -6768,7 +6820,7 @@
     {
      "id": "a1-ex-r4-03",
      "kind": "true-false-notgiven",
-     "instructionUz": "Matnga qarab fikrga baho bering: true (töğri), false (notöğri) yoki notgiven (matnda aytilmagan).",
+     "instructionUz": "Matnga qarab fikrga baho bering: True (töğri), False (notöğri) yoki Not Given (matnda aytilmagan).",
      "level": "A1",
      "skill": "reading",
      "explanationUz": "Matnda flat kiçik, lekin iliq va toza deyiladi — demak “katta” notöğri.",
@@ -6819,7 +6871,7 @@
      "instructionUz": "Matnni eslab, böş joylarni sözlar bilan töldiring.",
      "level": "A1",
      "skill": "reading",
-     "explanationUz": "Matnda “five rooms” deyilgan — are; sumka stul ostida — under; rasm devor ustida — on; “computers” köplik — böş joyga are (söz “There” allaqaçon yozilgan).",
+     "explanationUz": "Sumka stul ostida — under; rasm devorda — on; “computers” köplik — are; “a soft sofa” birlik — is.",
      "difficulty": 2,
      "tags": [
       "there is",
@@ -6993,10 +7045,10 @@
     {
      "id": "a1-ex-r5-03",
      "kind": "true-false-notgiven",
-     "instructionUz": "Matnga qarab fikrga baho bering: true, false yoki notgiven.",
+     "instructionUz": "Matnga qarab fikrga baho bering: True, False yoki Not Given.",
      "level": "A1",
      "skill": "reading",
-     "explanationUz": "Matnda onalar bilan bozordan önta tuxum sotib olingani aytilgan.",
+     "explanationUz": "Matnda bozordan önta tuxum sotib olingani aytilgan: “ten eggs”.",
      "difficulty": 1,
      "tags": [
       "true-false"
@@ -7219,7 +7271,7 @@
     {
      "id": "a1-ex-r6-03",
      "kind": "true-false-notgiven",
-     "instructionUz": "Matnga qarab fikrga baho bering: true, false yoki notgiven.",
+     "instructionUz": "Matnga qarab fikrga baho bering: True, False yoki Not Given.",
      "level": "A1",
      "skill": "reading",
      "explanationUz": "Matnda singlisi suza olmasligi aytilgan.",
@@ -7238,13 +7290,13 @@
      "instructionUz": "Matnga qarab fikrga baho bering.",
      "level": "A1",
      "skill": "reading",
-     "explanationUz": "Matnda Farrukh “ba’zan” gitara olib keladi deyilgan, “har şanba” deyilmagan.",
+     "explanationUz": "Matnda Farrukh gitara çalişi va ba’zan uni boğga olib kelişi aytilgan. Gitara yangi yoki eski ekani aytilmagan.",
      "difficulty": 3,
      "tags": [
       "notgiven"
      ],
      "passageId": "a1-r-text-06",
-     "statement": "Farrukh brings his guitar to the park every Saturday.",
+     "statement": "Farrukh has got a new guitar.",
      "answer": "notgiven",
      "evidence": "My friend Farrukh can play the guitar, so he sometimes brings his guitar to the park."
     },
@@ -7420,7 +7472,7 @@
     {
      "id": "a1-ex-r7-03",
      "kind": "true-false-notgiven",
-     "instructionUz": "Matnga qarab fikrga baho bering: true, false yoki notgiven.",
+     "instructionUz": "Matnga qarab fikrga baho bering: True, False yoki Not Given.",
      "level": "A1",
      "skill": "reading",
      "explanationUz": "Bekat uylari yonida, şuning uçun avtobusda boradi.",
@@ -7455,7 +7507,7 @@
      "instructionUz": "Matnga qarab fikrga baho bering.",
      "level": "A1",
      "skill": "reading",
-     "explanationUz": "Matnda muzeyning eski va qiziqarli ekanini aytiladi, odamlar köpligi aytilmagan.",
+     "explanationUz": "Matnda muzey eski va qiziqarli ekani aytilgan, odamlar köpligi aytilmagan.",
      "difficulty": 3,
      "tags": [
       "notgiven"
@@ -7620,7 +7672,7 @@
     {
      "id": "a1-ex-l1-01",
      "kind": "multiple-choice",
-     "instructionUz": "Audioyani bir marta tinglab, savolga javob variantini tanlang.",
+     "instructionUz": "Audioni bir marta tinglab, savolga javob variantini tanlang.",
      "level": "A1",
      "skill": "listening",
      "explanationUz": "Boşida u özini “I am your English teacher” deb taniştiradi.",
@@ -7662,7 +7714,7 @@
     {
      "id": "a1-ex-l1-03",
      "kind": "gap-fill",
-     "instructionUz": "Audioyaning şu joyidagi tuşirilgan sözlarni yozing.",
+     "instructionUz": "Audioning şu joyidagi tuşirilgan sözlarni yozing.",
      "level": "A1",
      "skill": "listening",
      "explanationUz": "Samir şunday deydi: my name is Samir. I am eleven.",
@@ -7680,7 +7732,7 @@
     {
      "id": "a1-ex-l1-04",
      "kind": "true-false-notgiven",
-     "instructionUz": "Tinglaganingizdan söng fikrni true, false yoki notgiven deb baholang.",
+     "instructionUz": "Tinglaganingizdan söng fikrni True, False yoki Not Given deb baholang.",
      "level": "A1",
      "skill": "listening",
      "explanationUz": "Samir bitta qalam va ön kitobi bor deydi, ön qalam emas.",
@@ -7696,10 +7748,10 @@
     {
      "id": "a1-ex-l1-05",
      "kind": "true-false-notgiven",
-     "instructionUz": "Audioyada aytilgan yoki aytilmagan fikrlarni ajrating (true / false / notgiven).",
+     "instructionUz": "Fikr audioga köra True, False yoki Not Given?",
      "level": "A1",
      "skill": "listening",
-     "explanationUz": "Mavsum haqida audioyada heç narsa deyilmagan — notgiven.",
+     "explanationUz": "Ob-havo haqida audioda heç narsa deyilmagan — Not Given.",
      "difficulty": 3,
      "tags": [
       "listening notgiven"
@@ -7707,12 +7759,12 @@
      "passageId": "a1-l1-audio-01",
      "statement": "It is cold and rainy that day.",
      "answer": "notgiven",
-     "evidence": "Audioyada ob-havo haqida gap yöq."
+     "evidence": "Audioda ob-havo haqida gap yöq."
     },
     {
      "id": "a1-ex-l1-06",
      "kind": "matching",
-     "instructionUz": "Audioyada eşitgan sözlaringizni özbekça tarjimasi bilan boğlang.",
+     "instructionUz": "Audioda eşitgan sözlaringizni özbekça tarjimasi bilan boğlang.",
      "level": "A1",
      "skill": "vocabulary",
      "explanationUz": "board — doska, bag — sumka, pencil — qalam, goodbye — xayr.",
@@ -7874,7 +7926,7 @@
     {
      "id": "a1-ex-l2-04",
      "kind": "true-false-notgiven",
-     "instructionUz": "Suhbatda aytilganligiga qarab uşbu gapni baholang.",
+     "instructionUz": "Fikr suhbatga köra True, False yoki Not Given?",
      "level": "A1",
      "skill": "listening",
      "explanationUz": "Suhbatda otaning baland böyli ekanini aytadi, past emas.",
@@ -7890,7 +7942,7 @@
     {
      "id": "a1-ex-l2-05",
      "kind": "true-false-notgiven",
-     "instructionUz": "Bu fikr suhbatda yöq bölsa, notgiven deb belgilang.",
+     "instructionUz": "Fikr suhbatga köra True, False yoki Not Given?",
      "level": "A1",
      "skill": "listening",
      "explanationUz": "Suhbatda ota-ona va bolalar haqida gap bor, lekin maşina haqida heç narsa aytilmagan.",
@@ -8064,7 +8116,7 @@
     {
      "id": "a1-ex-l3-04",
      "kind": "true-false-notgiven",
-     "instructionUz": "Suhbatga qarab, bu gapni true yoki false deb baholang.",
+     "instructionUz": "Fikr monologga köra True, False yoki Not Given?",
      "level": "A1",
      "skill": "listening",
      "explanationUz": "Bekzod tuşlikni maktabda qiladi: “we have lunch at school”.",
@@ -8080,7 +8132,7 @@
     {
      "id": "a1-ex-l3-05",
      "kind": "true-false-notgiven",
-     "instructionUz": "Agar bu haqda monologda eşitilmasa, notgiven deb belgilang.",
+     "instructionUz": "Fikr monologga köra True, False yoki Not Given?",
      "level": "A1",
      "skill": "listening",
      "explanationUz": "Maktabga piyoda yoki avtobusda boriş aytilmagan.",
@@ -8218,7 +8270,7 @@
     {
      "id": "a1-ex-l4-01",
      "kind": "multiple-choice",
-     "instructionUz": "Audioyani tinglab savolga javob bering.",
+     "instructionUz": "Audioni tinglab savolga javob bering.",
      "level": "A1",
      "skill": "listening",
      "explanationUz": "Boşida Aziza “Welcome to my home. Come in” deydi — suhbat uning uyida.",
@@ -8239,7 +8291,7 @@
     {
      "id": "a1-ex-l4-02",
      "kind": "multiple-choice",
-     "instructionUz": "Audioyani tinglab, televizor qayerda turganini belgilang.",
+     "instructionUz": "Audioni tinglab, televizor qayerda turganini belgilang.",
      "level": "A1",
      "skill": "listening",
      "explanationUz": "Transkript: “The TV is next to the window, under the picture.”",
@@ -8260,7 +8312,7 @@
     {
      "id": "a1-ex-l4-03",
      "kind": "true-false-notgiven",
-     "instructionUz": "Audioyani tinglab fikrga baho bering.",
+     "instructionUz": "Audioni tinglab fikrga baho bering.",
      "level": "A1",
      "skill": "listening",
      "explanationUz": "Qizlar hozir ovqatlanmaydi: onasi keçki ovqatni soat yettida pişiradi.",
@@ -8276,7 +8328,7 @@
     {
      "id": "a1-ex-l4-04",
      "kind": "true-false-notgiven",
-     "instructionUz": "Audioyani tinglab fikrga baho bering.",
+     "instructionUz": "Audioni tinglab fikrga baho bering.",
      "level": "A1",
      "skill": "listening",
      "explanationUz": "Aziza yotiş xonasi kiçik, lekin toza deydi.",
@@ -8292,7 +8344,7 @@
     {
      "id": "a1-ex-l4-05",
      "kind": "true-false-notgiven",
-     "instructionUz": "Audioyani tinglab fikrga baho bering.",
+     "instructionUz": "Audioni tinglab fikrga baho bering.",
      "level": "A1",
      "skill": "listening",
      "explanationUz": "Boni — Azizaning muşugi. Uning qayerdaligi aytilgan, lekin u akasi yoki opasi emas.",
@@ -8308,7 +8360,7 @@
     {
      "id": "a1-ex-l4-06",
      "kind": "gap-fill",
-     "instructionUz": "Audioyani qayta tinglab, xulosadagi böş joylarni töldiring.",
+     "instructionUz": "Audioni qayta tinglab, xulosadagi böş joylarni töldiring.",
      "level": "A1",
      "skill": "listening",
      "explanationUz": "Avval mehmonxona, keyin oşxona körsatiladi; televizor deraza yonida; muşuk karavot ostida; ertaga uy vazifasi qilişadi.",
@@ -8426,7 +8478,7 @@
     {
      "id": "a1-ex-l5-01",
      "kind": "multiple-choice",
-     "instructionUz": "Audioyani tinglab savolga javob bering.",
+     "instructionUz": "Audioni tinglab savolga javob bering.",
      "level": "A1",
      "skill": "listening",
      "explanationUz": "Ona: “there is some bread on the table. There are two eggs too.” — javob non va tuxum. Pişloq umuman yöq, asal stol ustidagi yaşil piyolada, guruç qutida, banan esa eşik yonidagi sumkada.",
@@ -8447,7 +8499,7 @@
     {
      "id": "a1-ex-l5-02",
      "kind": "multiple-choice",
-     "instructionUz": "Audioyani tinglab, Sanjar nima söraganini belgilang.",
+     "instructionUz": "Audioni tinglab, Sanjar nima söraganini belgilang.",
      "level": "A1",
      "skill": "listening",
      "explanationUz": "Sanjar: “I want a banana and some water, please.”",
@@ -8468,7 +8520,7 @@
     {
      "id": "a1-ex-l5-03",
      "kind": "true-false-notgiven",
-     "instructionUz": "Audioyani tinglab fikrga baho bering.",
+     "instructionUz": "Audioni tinglab fikrga baho bering.",
      "level": "A1",
      "skill": "listening",
      "explanationUz": "Muzlatgiçda pişloq yöq, uni maktabdan keyin sotib olişadi.",
@@ -8484,7 +8536,7 @@
     {
      "id": "a1-ex-l5-04",
      "kind": "true-false-notgiven",
-     "instructionUz": "Audioyani tinglab fikrga baho bering.",
+     "instructionUz": "Audioni tinglab fikrga baho bering.",
      "level": "A1",
      "skill": "listening",
      "explanationUz": "Oşxonada pomidor yöq, faqat qutida guruç bor.",
@@ -8500,7 +8552,7 @@
     {
      "id": "a1-ex-l5-05",
      "kind": "true-false-notgiven",
-     "instructionUz": "Audioyani tinglab fikrga baho bering.",
+     "instructionUz": "Audioni tinglab fikrga baho bering.",
      "level": "A1",
      "skill": "listening",
      "explanationUz": "Audio pişloq sotib olişlari MUMKINLIGINI aytadi (“We can buy some after school”) — aniq reja va kim sotişi aytilmagan, şuning uçun Not Given.",
@@ -8516,7 +8568,7 @@
     {
      "id": "a1-ex-l5-06",
      "kind": "gap-fill",
-     "instructionUz": "Audioyani qayta tinglab, xulosadagi böş joylarni töldiring.",
+     "instructionUz": "Audioni qayta tinglab, xulosadagi böş joylarni töldiring.",
      "level": "A1",
      "skill": "listening",
      "explanationUz": "Non va tuxum bor; pişloq yöq; Sanjar banan va suv söraydi; u tuşlikka guruç va tuxum pişira oladi.",
@@ -8629,7 +8681,7 @@
     {
      "id": "a1-ex-l6-01",
      "kind": "multiple-choice",
-     "instructionUz": "Audioyani tinglab savolga javob bering.",
+     "instructionUz": "Audioni tinglab savolga javob bering.",
      "level": "A1",
      "skill": "listening",
      "explanationUz": "Farrukh şanba kuni aka-ukalari bilan boğda futbol öynaydi.",
@@ -8650,7 +8702,7 @@
     {
      "id": "a1-ex-l6-02",
      "kind": "multiple-choice",
-     "instructionUz": "Audioyani tinglab, uçraşuv joyini belgilang.",
+     "instructionUz": "Audioni tinglab, uçraşuv joyini belgilang.",
      "level": "A1",
      "skill": "listening",
      "explanationUz": "“Let’s meet at nine o’clock, next to the big blue gate.”",
@@ -8671,7 +8723,7 @@
     {
      "id": "a1-ex-l6-03",
      "kind": "true-false-notgiven",
-     "instructionUz": "Audioyani tinglab fikrga baho bering.",
+     "instructionUz": "Audioni tinglab fikrga baho bering.",
      "level": "A1",
      "skill": "listening",
      "explanationUz": "Futbol ertalab soat töqqizdan ön birigaça (nine to eleven) davom etadi.",
@@ -8687,7 +8739,7 @@
     {
      "id": "a1-ex-l6-04",
      "kind": "true-false-notgiven",
-     "instructionUz": "Audioyani tinglab fikrga baho bering.",
+     "instructionUz": "Audioni tinglab fikrga baho bering.",
      "level": "A1",
      "skill": "listening",
      "explanationUz": "Sardor şanba kuni velosipedda boradi; yakşanba kuni esa otasi bilan velosipedda yuradi.",
@@ -8703,7 +8755,7 @@
     {
      "id": "a1-ex-l6-05",
      "kind": "true-false-notgiven",
-     "instructionUz": "Audioyani tinglab fikrga baho bering.",
+     "instructionUz": "Audioni tinglab fikrga baho bering.",
      "level": "A1",
      "skill": "listening",
      "explanationUz": "Sardor otasi bilan velosipedda borişini aytadi, ammo qayerga borişlari aytilmagan.",
@@ -8719,7 +8771,7 @@
     {
      "id": "a1-ex-l6-06",
      "kind": "gap-fill",
-     "instructionUz": "Audioyani qayta tinglab, xulosadagi böş joylarni töldiring.",
+     "instructionUz": "Audioni qayta tinglab, xulosadagi böş joylarni töldiring.",
      "level": "A1",
      "skill": "listening",
      "explanationUz": "Futbol — şanba kuni; Sardor suv va olma olib keladi; Farrukh gitara olib kelişini söraydi; Sardor yakşanba kuni velosipedda boradi.",
@@ -8837,7 +8889,7 @@
     {
      "id": "a1-ex-l7-01",
      "kind": "multiple-choice",
-     "instructionUz": "Audioyani tinglab savolga javob bering.",
+     "instructionUz": "Audioni tinglab savolga javob bering.",
      "level": "A1",
      "skill": "listening",
      "explanationUz": "Sayyoh boşidayoq aeroportga qanday borişini söraydi.",
@@ -8858,7 +8910,7 @@
     {
      "id": "a1-ex-l7-02",
      "kind": "multiple-choice",
-     "instructionUz": "Audioyani tinglab, mahalliy odam qaysi transportni maslahat berganini belgilang.",
+     "instructionUz": "Audioni tinglab, mahalliy odam qaysi transportni maslahat berganini belgilang.",
      "level": "A1",
      "skill": "listening",
      "explanationUz": "“You can take the metro to the station” va “the metro is fast and clean, so take it”.",
@@ -8879,7 +8931,7 @@
     {
      "id": "a1-ex-l7-03",
      "kind": "true-false-notgiven",
-     "instructionUz": "Audioyani tinglab fikrga baho bering.",
+     "instructionUz": "Audioni tinglab fikrga baho bering.",
      "level": "A1",
      "skill": "listening",
      "explanationUz": "Aeroport uzoq deyiladi, bekat esa yaqin.",
@@ -8895,7 +8947,7 @@
     {
      "id": "a1-ex-l7-04",
      "kind": "true-false-notgiven",
-     "instructionUz": "Audioyani tinglab fikrga baho bering.",
+     "instructionUz": "Audioni tinglab fikrga baho bering.",
      "level": "A1",
      "skill": "listening",
      "explanationUz": "Transkriptda bilet narxi taqqoslangan, aniq summa aytilmagan.",
@@ -8911,10 +8963,10 @@
     {
      "id": "a1-ex-l7-05",
      "kind": "true-false-notgiven",
-     "instructionUz": "Audioyani tinglab fikrga baho bering.",
+     "instructionUz": "Audioni tinglab fikrga baho bering.",
      "level": "A1",
      "skill": "listening",
-     "explanationUz": "Sayyoh keçasi uç soat avtobusda bölganini aytadi.",
+     "explanationUz": "Sayyoh keça uç soat avtobusda bölganini aytadi.",
      "difficulty": 2,
      "tags": [
       "listening detail"
@@ -8927,7 +8979,7 @@
     {
      "id": "a1-ex-l7-06",
      "kind": "gap-fill",
-     "instructionUz": "Audioyani qayta tinglab, xulosadagi böş joylarni töldiring.",
+     "instructionUz": "Audioni qayta tinglab, xulosadagi böş joylarni töldiring.",
      "level": "A1",
      "skill": "listening",
      "explanationUz": "Çorrahada çapga buriladi; metro soat ön birda (eleven) tugaydi; keça sayyoh avtobusda edi; bilet kiçkina darçadan olinadi.",
@@ -9010,7 +9062,7 @@
     "accuracy"
    ],
    "checklistUz": [
-    "Oiladagi kişilar soni angliyça son bilan yozilgan.",
+    "Oiladagi kişilar soni inglizça son bilan yozilgan.",
     "Bitta kişining yoşi va taşqi körinişi bor.",
     "have got / has got kamida bitta marta işlatilgan.",
     "Egalik şakli ('s yoki my/your) kamida bitta marta işlatilgan.",
@@ -9586,7 +9638,8 @@
      "accepted": [
       "Xayr, ertaga körişamiz!",
       "Xayr, ertaga körişgunça",
-      "Körişgunça, ertaga"
+      "Körişgunça, ertaga",
+      "Xayr, ertagaça"
      ]
     },
     {
@@ -9628,7 +9681,7 @@
     {
      "id": "a1-ex-t1-06",
      "kind": "multiple-choice",
-     "instructionUz": "Test: audioyadagi ma’lumotni eslab, javobni tanlang.",
+     "instructionUz": "Test: audiodagi ma’lumotni eslab, javobni tanlang.",
      "level": "A1",
      "skill": "listening",
      "explanationUz": "Öqituvçi: See you at eight o’clock.",
@@ -9713,7 +9766,7 @@
     {
      "id": "a1-ex-t2-01",
      "kind": "matching",
-     "instructionUz": "Test: testda qarindoşlik atamalarini ma’nosi bilan boğlang.",
+     "instructionUz": "Test: sözlarni ma’nosi bilan boğlang.",
      "level": "A1",
      "skill": "vocabulary",
      "explanationUz": "brother — aka/uka, aunt — xola, parents — ota-ona, hair — soç.",
@@ -9743,7 +9796,7 @@
     {
      "id": "a1-ex-t2-02",
      "kind": "multiple-choice",
-     "instructionUz": "Testda yoş ifodasini töğri variantdan tanlab oling.",
+     "instructionUz": "Test: yoşni töğri aytadigan variantni tanlang.",
      "level": "A1",
      "skill": "grammar",
      "explanationUz": "Bibim 70 yoşda: “My grandmother is seventy years old.”",
@@ -9763,7 +9816,7 @@
     {
      "id": "a1-ex-t2-03",
      "kind": "gap-fill",
-     "instructionUz": "Testda inkor şaklini töğri yozing.",
+     "instructionUz": "Test: “have got”ning inkor şaklini yozing.",
      "level": "A1",
      "skill": "grammar",
      "explanationUz": "Inkor: has not got / hasn’t got.",
@@ -9787,7 +9840,7 @@
     {
      "id": "a1-ex-t2-04",
      "kind": "true-false-notgiven",
-     "instructionUz": "2-kun matniga asoslanib, fikrga true / false / notgiven deb baho bering.",
+     "instructionUz": "2-kun matniga asoslanib, fikrga True / False / Not Given deb baho bering.",
      "level": "A1",
      "skill": "reading",
      "explanationUz": "Ikkinçi paragrafda otaning kasbi aytilmagan — faqat “he is quiet, he has got a bike” deyilgan.",
@@ -9843,7 +9896,7 @@
     {
      "id": "a1-ex-t2-07",
      "kind": "multiple-choice",
-     "instructionUz": "Testda söroq gapning töğri şaklini topib belgilang.",
+     "instructionUz": "Test: töğri tuzilgan söroq gapni belgilang.",
      "level": "A1",
      "skill": "grammar",
      "explanationUz": "Söroqda have egadan oldin çiqadi: Has your sister got long hair?",
@@ -9863,10 +9916,10 @@
     {
      "id": "a1-ex-t2-08",
      "kind": "gap-fill",
-     "instructionUz": "Testdagi böş joylarga sifat sözlarini qöying.",
+     "instructionUz": "Test: böş joylarga mos sifatni qöying.",
      "level": "A1",
      "skill": "vocabulary",
-     "explanationUz": "tall — baland böyli, young — yoş, tall uçun opposite — short.",
+     "explanationUz": "not young = old (keksa), not short = tall (baland böyli).",
      "difficulty": 2,
      "tags": [
       "describing people"
@@ -9894,7 +9947,7 @@
     {
      "id": "a1-ex-t3-01",
      "kind": "matching",
-     "instructionUz": "Test: sözma-söz aytilgan vaqtni raqamli şaklga boğlang.",
+     "instructionUz": "Test: söz bilan aytilgan vaqtni raqamdagi şakli bilan boğlang.",
      "level": "A1",
      "skill": "vocabulary",
      "explanationUz": "half past seven = 7:30, a quarter past eight = 8:15, a quarter to nine = 8:45.",
@@ -9993,7 +10046,7 @@
     {
      "id": "a1-ex-t3-05",
      "kind": "true-false-notgiven",
-     "instructionUz": "Test: audioyadagi ma’lumotga suyangan holda baho bering.",
+     "instructionUz": "Test: audiodagi ma’lumotga suyangan holda baho bering.",
      "level": "A1",
      "skill": "listening",
      "explanationUz": "“In the evening I do my homework and I play tennis with my sister.”",
@@ -10033,12 +10086,12 @@
      "instructionUz": "Test: hafta kunlarining nomlarini inglizça yozing.",
      "level": "A1",
      "skill": "vocabulary",
-     "explanationUz": "Biz duşanbadan juma rigaça öqiymiz: Monday. Dam oliş kunlari — Saturday, Sunday.",
+     "explanationUz": "Biz duşanbadan jumagaça öqiymiz: Monday. Dam oliş kunlari şanbada boşlanadi (Saturday), yakşanbada tugaydi (Sunday).",
      "difficulty": 2,
      "tags": [
       "days"
      ],
-     "text": "We have lessons from ___ to Friday. The weekend days are ___ and ___.",
+     "text": "We have lessons from ___ to Friday. The weekend starts on ___ and ends on ___.",
      "answers": [
       "Monday",
       "Saturday",
@@ -10049,7 +10102,7 @@
     {
      "id": "a1-ex-t3-08",
      "kind": "translation",
-     "instructionUz": "Test: soat sörovi haqidagi özbekça gapni inglizçaga aylantiring.",
+     "instructionUz": "Test: özbekça gapni ingliz tiliga tarjima qiling.",
      "level": "A1",
      "skill": "grammar",
      "explanationUz": "uxlaşga bormoq = go to bed; “soat töqqizda” = at nine o’clock; “keçqurun” = in the evening.",
@@ -10065,7 +10118,11 @@
       "He goes to bed at nine o'clock in the evening",
       "He goes to bed at nine in the evening",
       "He sleeps at nine o’clock in the evening",
-      "She goes to bed at nine o’clock in the evening"
+      "She goes to bed at nine o’clock in the evening",
+      "She goes to bed at nine in the evening",
+      "She sleeps at nine o’clock in the evening",
+      "In the evening he goes to bed at nine o’clock",
+      "In the evening she goes to bed at nine o’clock"
      ]
     }
    ]
@@ -10143,7 +10200,7 @@
      "instructionUz": "Test: böş joylarni töğri sözlar bilan töldiring.",
      "level": "A1",
      "skill": "grammar",
-     "explanationUz": "Bitta deraza — is; “two doors” — are; “two doors” yozilişi \"two\".",
+     "explanationUz": "Bitta deraza — is; ikkita eşik — are; 2 + 1 = 3 — three.",
      "difficulty": 2,
      "tags": [
       "there is",
@@ -10180,7 +10237,7 @@
      "instructionUz": "Test: 4-kun tinglaş matniga asoslanib baho bering.",
      "level": "A1",
      "skill": "listening",
-     "explanationUz": "Transkriptda oşxonada ovqat bor deyilgan, stullar soni esa 4 ta.",
+     "explanationUz": "Aziza: “This is the kitchen. There are four chairs and a big table in it.”",
      "difficulty": 2,
      "tags": [
       "listening recall"
@@ -10359,7 +10416,7 @@
      "instructionUz": "Test: 5-kun tinglaş matniga asoslanib baho bering.",
      "level": "A1",
      "skill": "listening",
-     "explanationUz": "Malika oç (hungry) ekanini aytadi; çanqaganligi esa NEÇA töğri neça notöğri ekanini audio aytmaydi — Not Given.",
+     "explanationUz": "Malika faqat oç ekanini aytadi: “I am hungry.” Çanqagani haqida gap yöq — Not Given.",
      "difficulty": 2,
      "tags": [
       "listening recall"
@@ -10602,7 +10659,10 @@
       "I am going to the cinema tomorrow",
       "I’m going to the cinema tomorrow",
       "I want to go to the cinema tomorrow",
-      "I’d like to go to the cinema tomorrow"
+      "I’d like to go to the cinema tomorrow",
+      "I am going to go to the cinema tomorrow",
+      "Tomorrow I am going to the cinema",
+      "Tomorrow I am going to go to the cinema"
      ]
     }
    ]
@@ -10719,7 +10779,14 @@
       "U çanqagan emas, unga suv kerak emas",
       "U çanqoq emas va suv xohlamaydi",
       "U çanqagan emas va u suv ham xohlamaydi",
-      "U çanqoq emas, unga suv ham kerak emas"
+      "U çanqoq emas, unga suv ham kerak emas",
+      "U çanqagan emas va suv xohlamaydi",
+      "U çanqagan emas va u suv xohlamaydi",
+      "U çanqagan emas va heç qanday suv xohlamaydi",
+      "U çanqamagan va suv xohlamaydi",
+      "U çanqamagan va u suv xohlamaydi",
+      "U çanqamagan va u heç qanday suv xohlamaydi",
+      "U çanqamagan va heç qanday suv xohlamaydi"
      ]
     },
     {

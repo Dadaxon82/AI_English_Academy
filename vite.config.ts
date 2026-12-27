@@ -41,7 +41,7 @@ export default defineConfig({
       manifest: {
         name: 'AI English Academy',
         short_name: 'AEA',
-        description: "Ingliz tilini özbek tilida, öyin şaklida örganiş: CEFR yöli (hozir A1 va A2 darslari), Mock Exam, oflayn",
+        description: "Ingliz tilini özbek tilida, öyin şaklida örganiş: A0 dan C1 gaça CEFR yöli, Mock Exam, oflayn",
         lang: 'uz',
         dir: 'ltr',
         display: 'standalone',

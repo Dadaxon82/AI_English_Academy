@@ -715,7 +715,7 @@ function guessAnswer(ex: NonNullable<ReturnType<typeof findExercise>>, given: st
     const i = ex.options.indexOf(given)
     return i > -1 ? i : null
   }
-  if (ex.kind === 'true-false-notgiven') return given.toLowerCase()
+  if (ex.kind === 'true-false-notgiven') return given.toLowerCase().replace(' ', '')
   if (ex.kind === 'gap-fill' || ex.kind === 'translation') return given.split(' / ')
   if (ex.kind === 'word-order') return given.split(' ')
   return null

@@ -394,7 +394,7 @@ export const listening: ListeningTask = {
       id: 'b1-ex-l5-06',
       kind: 'matching',
       instructionUz: 'Suhbatdagi sözlarni özbekça ma’nosi bilan boğlang.',
-      explanationUz: 'headache — bosh oğriği, skip — taşlab ketmoq (ovqatni), tired — çarçagan, test — tahlil.',
+      explanationUz: 'headache — boş oğriği, skip — taşlab ketmoq (ovqatni), tired — çarçagan, test — tahlil.',
       difficulty: 1,
       tags: ['listening vocabulary'],
       pairs: [
@@ -529,7 +529,14 @@ export const test: SectionTest = {
       difficulty: 3,
       source: 'Suv qaynaşi bilanoq guruçni soling.',
       sourceLang: 'uz',
-      accepted: ['Add the rice as soon as the water boils', 'Put the rice in as soon as the water boils', 'As soon as the water boils, add the rice', 'As soon as the water boils add the rice', 'Put in the rice as soon as the water boils'],
+      accepted: [
+        'Add the rice as soon as the water boils',
+        'Put the rice in as soon as the water boils',
+        'As soon as the water boils, add the rice',
+        'As soon as the water boils add the rice',
+        'Put in the rice as soon as the water boils',
+        'As soon as the water boils, put the rice in',
+      ],
     },
     {
       ...G,

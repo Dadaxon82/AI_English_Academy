@@ -301,6 +301,13 @@ data class GameState(
     val chestsWeeks: List<String> = emptyList(),
     /** So'nggi o'qilgan liga tablasi (offline — oxirgi snapshot). */
     val league: LeagueSnapshot? = null,
+    /* --- dars hodisalari (`domain/LearningEvents.kt`) --- */
+    /** Hodisa hisobni oxirgi o'zgartirgan payt: ikki nusxadan yangisini tanlash uchun. */
+    val changedAt: Long = 0L,
+    /** Hisoblangan hodisalar (ID → vaqti): qayta yuborilgani ikkinchi marta sanalmaydi. */
+    val events: Map<String, Long> = emptyMap(),
+    /** Shu paytgacha bo'lgan hodisalar hisoblangan (`events` qisqartirilganda siljiydi). */
+    val eventsFloor: Long = 0L,
 )
 
 /** Kun ichida yig'iladigan o'yin hisoblari (questlar shu hissadan tekshiriladi). */
@@ -350,6 +357,28 @@ fun emptyGame(day: String = todayKey(), now: Long = System.currentTimeMillis()):
         questsDay = day,
     )
 
+/** Harf darsi qismlari (veb: `LetterRun['part']`). */
+object LetterPart {
+    const val BOOK = "book"
+    const val PRACTICE = "practice"
+    const val TEST = "test"
+    const val RESULT = "result"
+}
+
+/** Harf darsining bitta urinishi. Tartib urinish boshida bir marta aralashtiriladi. */
+data class LetterRun(
+    val attemptId: String,
+    val part: String = LetterPart.BOOK,
+    /** Qism ichidagi qadam raqami. */
+    val step: Int = 0,
+    /** Savol ID → variant ID lari ekrandagi tartibda. */
+    val order: Map<String, List<String>> = emptyMap(),
+    /** Oxirgi hodisa raqami. */
+    val seq: Int = 0,
+    /** Ochiq tiklanish mashqi: nechanchi savol. `null` — mashq ochiq emas. */
+    val recovery: Int? = null,
+)
+
 /* ------------------------------- AppData ----------------------------- */
 
 data class AppData(
@@ -386,6 +415,16 @@ data class AppData(
      * baholarini o'chirib yubormasligi uchun.
      */
     val selfAssessment: Map<String, SelfRating> = emptyMap(),
+    /**
+     * Boshlangan harf darslari: qadam va variantlar tartibi. Faqat shu qurilmada
+     * saqlanadi; natijalar `attempts` va `passedTests` orqali sinxronlanadi.
+     */
+    val letters: Map<String, LetterRun> = emptyMap(),
+    /**
+     * Serverdagi rejaning shu qurilma oxirgi marta o'qigan yoki yozgan nusxasi
+     * xeshi. Reja o'zgarmagan bo'lsa u qayta birlashtirilmaydi (`mergeRemote`).
+     */
+    val planSeen: String? = null,
     val updatedAt: Long = 0L,
 ) {
     companion object {

@@ -61,6 +61,8 @@ describe('Daraja kötariş — faqat köp könikma dalili bilan', () => {
     const none = allFour(99, 0)
     const p = evaluateLevelPromotion('A1', none)
     expect(p.recommendedLevel).toBeNull()
+    // Izoh özbekça: könikma kaliti (reading…) ekranga çiqmaydi.
+    expect(p.reasonUz).toContain('hali yetarli emas: Öqiş, Tinglaş, Yoziş, Gapiriş.')
   })
 })
 

@@ -1,6 +1,7 @@
 package com.dadaxon.aienglishacademy.data
 
 import com.dadaxon.aienglishacademy.domain.GameLogic
+import com.dadaxon.aienglishacademy.domain.LearningEvents
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import com.google.gson.JsonArray
@@ -47,10 +48,13 @@ class LocalStore(
 
     fun loadData(uid: String): AppData {
         val raw = store.get(StoreKeys.data(uid)) ?: return AppData.empty(uid)
+        val legacyGame: Boolean
         val merged = try {
             val el = JsonParser.parseString(raw)
             if (!el.isJsonObject) return AppData.empty(uid)
             val obj = el.asJsonObject
+            val game = obj.get("game")?.takeIf { it.isJsonObject }?.asJsonObject
+            legacyGame = game != null && game.get("events")?.isJsonObject != true
             // `userId` mos kelmasa — bo'sh holat (veb: aralashmaslik kafolati).
             val uidEl = obj.get("userId")
             if (uidEl != null && uidEl.isJsonPrimitive && uidEl.asString != uid) return AppData.empty(uid)
@@ -63,16 +67,30 @@ class LocalStore(
         } catch (err: Exception) {
             return AppData.empty(uid)
         } ?: return AppData.empty(uid)
-        return migrate(parsed).copy(userId = uid)
+        val data = migrate(parsed).copy(userId = uid)
+        if (!legacyGame) return data
+        // Hodisalarni bilmaydigan eski versiya saqlagan holat: shu paytgacha bo'lgan
+        // dars javoblari hisobga allaqachon kirgan (veb: `normalizeGame` + `migrate`).
+        val counted = LearningEvents.eventsOf(data.attempts).maxOfOrNull { it.at } ?: 0L
+        return data.copy(game = LearningEvents.withLegacyFloor(data.game, counted))
     }
 
     fun saveData(uid: String, data: AppData) {
-        val withStamp = data.copy(userId = uid, updatedAt = System.currentTimeMillis())
-        try {
-            store.put(StoreKeys.data(uid), gson.toJson(withStamp))
-        } catch (err: Exception) {
-            // Katta hajmда ham ishlashda davom etsin — vebdagidek jimgina.
+        synchronized(dataLock) {
+            val withStamp = data.copy(userId = uid, updatedAt = System.currentTimeMillis())
+            try {
+                store.put(StoreKeys.data(uid), gson.toJson(withStamp))
+            } catch (err: Exception) {
+                // Katta hajmда ham ishlashda davom etsin — vebdagidek jimgina.
+            }
         }
+    }
+
+    private val dataLock = Any()
+
+    /** O'qib-o'zgartirib-yozish bitta qadamda: orada saqlangan yangi holat bosib ketilmaydi. */
+    fun updateData(uid: String, change: (AppData) -> AppData): AppData = synchronized(dataLock) {
+        change(loadData(uid)).also { saveData(uid, it) }
     }
 
     /**
@@ -155,6 +173,26 @@ class LocalStore(
 
     fun queueSize(uid: String): Int = loadQueue(uid).size
 
+    /** Navbatni o'qib-yozish ketma-ket: har javob va sinxron alohida oqimda ishlaydi. */
+    private val queueLock = Any()
+
+    /**
+     * Yuborilgan bo'lakni navbatdan olish. Navbat shu paytda QAYTA o'qiladi, aks
+     * holda yuborish davomida qo'shilgan yozuvlar yo'qolardi. Yuborilmaganlari
+     * ([failures]) oxiriga qaytadi; shu kalit bilan yangirog'i qo'shilgan bo'lsa
+     * eskisi tashlanadi.
+     */
+    fun finishBatch(uid: String, batch: List<QueueItem>, failures: List<QueueItem>) {
+        synchronized(queueLock) {
+            val taken = batch.toHashSet()
+            val left = loadQueue(uid).filter { it !in taken }
+            val newer = left.mapNotNull(::queueKey).toHashSet()
+            updateQueue(uid, left + failures.filter { f -> queueKey(f)?.let { it !in newer } ?: true })
+        }
+    }
+
+    private fun queueKey(x: QueueItem): String? = dedupeKey(x.table, x.payload)?.let { "${x.table}|${x.op}|$it" }
+
     /**
      * Navbat elementini takrorlanmasdan birlashtrirish uchun barqaror
      * identifikator (veb `storage.ts::dedupeKey`). `payload.id` bo'lmagan
@@ -194,21 +232,20 @@ class LocalStore(
      * Ko'p yozuvni BITTA o'qish/yozish bilan navbatga qo'shish (veb
      * `enqueueMany`): kalit takrorlansa eskisi olib tashlanib, yangisi oxirga
      * qo'yiladi (last-write-wins).
+     *
+     * [settled] — serverda hozirning o'zida shunday turgan yozuvlar. Ularning
+     * navbatdagi eski nusxasi olib tashlanadi: yuborilsa serverni ortga qaytarardi.
      */
-    fun enqueueMany(uid: String, items: List<QueueItem>): List<QueueItem> {
+    fun enqueueMany(uid: String, items: List<QueueItem>, settled: List<QueueItem> = emptyList()): List<QueueItem> = synchronized(queueLock) {
         val q = loadQueue(uid)
-        if (items.isEmpty()) return q
-        fun keyOf(x: QueueItem): String? {
-            val k = dedupeKey(x.table, x.payload)
-            return k?.let { "${x.table}|${x.op}|$it" }
-        }
+        if (items.isEmpty() && (settled.isEmpty() || q.isEmpty())) return@synchronized q
         // Veb `storage.ts::enqueueMany` bilan bir xil: partiya ICHIDA kalit
         // takrorlansa birinchi o'rinda last-write-wins, navbatdagi eski yozuv
         // esa OLIB TASHLANADI — yangisi oxirga qo'shiladi (`next = kept + fresh`).
         val fresh = ArrayList<QueueItem>()
         val pos = HashMap<String, Int>()
         for (it in items) {
-            val k = keyOf(it)
+            val k = queueKey(it)
             val at = k?.let { pos[it] }
             if (at != null) {
                 fresh[at] = it
@@ -217,10 +254,11 @@ class LocalStore(
                 fresh.add(it)
             }
         }
-        val kept = q.filter { x -> keyOf(x)?.let { !pos.containsKey(it) } ?: true }
+        val gone = settled.mapNotNull(::queueKey).toHashSet()
+        val kept = q.filter { x -> queueKey(x)?.let { !pos.containsKey(it) && it !in gone } ?: true }
         val next = kept + fresh
         updateQueue(uid, next)
-        return next
+        next
     }
 
     /* ------------------------ yuborilganlar izi ------------------------- */

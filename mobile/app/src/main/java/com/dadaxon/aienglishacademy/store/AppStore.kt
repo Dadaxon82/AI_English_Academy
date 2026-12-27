@@ -9,6 +9,7 @@ import com.dadaxon.aienglishacademy.R
 import com.dadaxon.aienglishacademy.data.AppData
 import com.dadaxon.aienglishacademy.data.AttemptRecord
 import com.dadaxon.aienglishacademy.data.DayActivity
+import com.dadaxon.aienglishacademy.data.LetterRun
 import com.dadaxon.aienglishacademy.data.MockExamAttempt
 import com.dadaxon.aienglishacademy.data.Skills
 import com.dadaxon.aienglishacademy.data.SpeakingSession
@@ -18,9 +19,10 @@ import com.dadaxon.aienglishacademy.data.todayKey
 import com.dadaxon.aienglishacademy.domain.SrsGrade
 import com.dadaxon.aienglishacademy.domain.applySectionJump
 import com.dadaxon.aienglishacademy.domain.initialSrsState
+import com.dadaxon.aienglishacademy.domain.isPristine
+import com.dadaxon.aienglishacademy.domain.reconcileAfterSync
 import com.dadaxon.aienglishacademy.domain.review
 import com.dadaxon.aienglishacademy.domain.streakFor
-import com.dadaxon.aienglishacademy.sync.SyncEngine
 import com.dadaxon.aienglishacademy.sync.SyncStats
 import com.google.gson.Gson
 import com.google.gson.JsonObject
@@ -31,6 +33,10 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import java.util.concurrent.atomic.AtomicBoolean
 
 /* ------------------------------------------------------------------ */
@@ -71,6 +77,12 @@ sealed class StoreAction {
     data class Hydrate(val data: AppData) : StoreAction()
     data class Settings(val patch: UserSettings) : StoreAction()
     data class Attempt(val record: AttemptRecord) : StoreAction()
+
+    /** Harf darsidagi bitta javob (`domain/LearningEvents.kt` qoidasi). [skill] — harf ko'nikmasi. */
+    data class LetterAnswer(val record: AttemptRecord, val skill: String) : StoreAction()
+
+    /** Harf darsining joriy qadami va variantlar tartibi (faqat shu qurilmada). */
+    data class LetterRunSave(val lessonId: String, val run: LetterRun) : StoreAction()
     data class Srs(val vocabId: String, val grade: SrsGrade) : StoreAction()
     data class SrsAdd(val vocabId: String) : StoreAction()
     data class TimerStart(val sessionId: String, val skill: String) : StoreAction()
@@ -142,16 +154,18 @@ class AppStore(private val context: Context, private val container: AppContainer
     private val _state = MutableStateFlow(bootState())
     val state: StateFlow<StoreState> = _state
 
+    /** Bir vaqtda bitta sinxron: parallel oqimlar navbat va holatni bir-birining ustidan yozardi. */
+    private val syncLock = Mutex()
+    private val syncScheduled = AtomicBoolean(false)
+
     init {
-        // Oldingi seansda yurayotgan taymerni xavfsiz pauzaga olamiz: qurilma
-        // o'chgan oraliq "bajarilgan vaqt" bo'lib yozilmasin.
-        val snap = _state.value.timer
-        if (snap.startedAtRealtime != null) {
-            val extra = timerSeconds(snap) - snap.elapsedSec
-            _state.value = _state.value.copy(
-                timer = snap.copy(elapsedSec = snap.elapsedSec + extra.coerceIn(0, MAX_CONTINUOUS_SEC), startedAtRealtime = null),
-            )
-            persistTimer(_state.value.timer)
+        pauseRestoredTimer()
+        // Ilova yopiq turganda boshqa qurilmada o'qilgan bo'lishi mumkin: ochilishda
+        // serverdagisi olinadi. Aloqa qaytganda navbatda qolgan javoblar o'zi ketadi.
+        if (canSync()) scope.launch { sync(force = true) }
+        container.network.register { online ->
+            val waiting = _state.value.syncStatus.let { it == SyncStatus.OFFLINE || it == SyncStatus.ERROR }
+            if (online && waiting && canSync()) scope.launch { sync(force = false) }
         }
         // O'yin qatlami VAQTGA bog'liq: yuraklar tiklanadi, XP byust tugaydi, kun
         // o'zgarsa questlar yangilanadi, ochilgan yutuqlar beriladi. Vebda buni
@@ -165,6 +179,19 @@ class AppStore(private val context: Context, private val container: AppContainer
                 runOnMain { dispatch(StoreAction.GameSettle) }
             }
         }
+    }
+
+    private fun canSync(): Boolean = container.supabase != null && !container.auth.isGuest()
+
+    /** Oldingi seansda yurayotgan taymer pauzaga olinadi: qurilma o'chgan oraliq "bajarilgan vaqt" bo'lib yozilmasin. */
+    private fun pauseRestoredTimer() {
+        val snap = _state.value.timer
+        if (snap.startedAtRealtime == null) return
+        val extra = timerSeconds(snap) - snap.elapsedSec
+        _state.value = _state.value.copy(
+            timer = snap.copy(elapsedSec = snap.elapsedSec + extra.coerceIn(0, MAX_CONTINUOUS_SEC), startedAtRealtime = null),
+        )
+        persistTimer(_state.value.timer)
     }
 
     /* --------------------------- boshlang'ich holat --------------------- */
@@ -230,6 +257,7 @@ class AppStore(private val context: Context, private val container: AppContainer
         when (action) {
             is StoreAction.TimerStart, is StoreAction.TimerPause, is StoreAction.TimerStop -> persistTimer(next.timer)
             is StoreAction.Hydrate -> Unit
+            is StoreAction.LetterRunSave -> scheduleSave()
             else -> {
                 if (next.data !== before.data) {
                     scheduleSave()
@@ -269,6 +297,19 @@ class AppStore(private val context: Context, private val container: AppContainer
                     now = now,
                 ),
             )
+
+            is StoreAction.LetterAnswer -> s.copy(
+                data = GameOps.letterEvent(
+                    d,
+                    a.record,
+                    a.skill,
+                    key,
+                    timerCoversSkill = s.timer.startedAtRealtime != null && s.timer.skill == a.record.skill,
+                    now = now,
+                ),
+            )
+
+            is StoreAction.LetterRunSave -> s.copy(data = d.copy(letters = d.letters + (a.lessonId to a.run)))
 
             is StoreAction.Srs -> {
                 val prev = d.srs[a.vocabId] ?: initialSrsState()
@@ -450,37 +491,63 @@ class AppStore(private val context: Context, private val container: AppContainer
         if (!saveScheduled.compareAndSet(false, true)) return
         main.postDelayed({
             saveScheduled.set(false)
+            // Kim uchun saqlanishini holatning o'zi biladi: shu yarim soniyada hisob
+            // almashgan bo'lsa ham boshqa odamning kaliti ostiga yozilmaydi.
             val snapshot = _state.value.data
-            val who = uid
-            scope.launch { runCatching { container.local.saveData(who, snapshot) } }
+            scope.launch { runCatching { container.local.saveData(snapshot.userId, snapshot) } }
         }, SAVE_DEBOUNCE_MS)
     }
 
-    /** Navbatga qo'sh + internet bo'lsa ~3 s keyin `syncNow`. */
+    /** Navbatga qo'shish; internet bo'lsa ~3 s keyin yuborish (shu oraliqdagi javoblar birga ketadi). */
     private fun queueSync(data: AppData) {
         if (container.supabase == null) return
-        val who = uid
         scope.launch {
             runCatching { container.sync.pushAppData(data) }
             if (!container.network.isOnline()) {
                 runOnMain { if (!_state.value.busy) _state.value = _state.value.copy(syncStatus = SyncStatus.OFFLINE) }
                 return@launch
             }
+            if (!syncScheduled.compareAndSet(false, true)) return@launch
             delay(SYNC_DEBOUNCE_MS)
-            runOnMain { _state.value = _state.value.copy(busy = true, syncStatus = SyncStatus.SYNCING) }
-            val res = runCatching { container.sync.syncNow(who, false) }
-                .getOrElse { SyncStats(false, 0, 0, 0, 0, false, it.message) }
-            runOnMain {
-                container.local.loadData(who).let { fresh ->
-                    _state.value = _state.value.copy(
-                        data = fresh,
-                        busy = false,
-                        syncStatus = if (res.ok) SyncStatus.IDLE else SyncStatus.ERROR,
-                        lastSyncMessage = res.reasonUz,
-                    )
-                }
-            }
+            sync(force = false)
         }
+    }
+
+    private suspend fun sync(force: Boolean) = syncLock.withLock {
+        syncScheduled.set(false)
+        val sent = _state.value.data
+        val who = sent.userId
+        if (who != uid) return@withLock // hisob almashyapti
+        runOnMain { _state.value = _state.value.copy(busy = true, syncStatus = SyncStatus.SYNCING) }
+        val res = runCatching {
+            container.local.saveData(who, sent)
+            if (force) container.sync.pushAppData(sent)
+            container.sync.syncNow(who, force)
+        }.getOrElse { SyncStats(false, 0, 0, 0, 0, false, it.message ?: "Sinxronlaş xatosi") }
+        withContext(Dispatchers.Main) { applySync(who, res) }
+    }
+
+    /** Sinxron natijasini ekrandagi holatga qo'shish (asosiy oqimda, `dispatch` bilan navbatma-navbat). */
+    private fun applySync(who: String, res: SyncStats) {
+        val cur = _state.value
+        // Shu orada boshqa hisobga o'tilgan: natija o'z egasining diskida qoladi, ekranga chiqmaydi.
+        val mine = cur.data.userId == who
+        val data = if (!mine || res.base == null || res.merged == null) cur.data else {
+            val days = runCatching { container.content.bundle(res.merged.settings.currentLevel).days.map { it.id } }.getOrDefault(emptyList())
+            reconcileAfterSync(cur.data, res.base, res.merged, days)
+        }
+        _state.value = cur.copy(
+            data = data,
+            busy = false,
+            syncStatus = when {
+                !mine -> cur.syncStatus
+                !container.network.isOnline() -> SyncStatus.OFFLINE
+                res.ok -> SyncStatus.IDLE
+                else -> SyncStatus.ERROR
+            },
+            lastSyncMessage = if (mine) res.reasonUz else cur.lastSyncMessage,
+        )
+        if (data !== cur.data) scheduleSave()
     }
 
     private fun runOnMain(block: () -> Unit) {
@@ -490,56 +557,50 @@ class AppStore(private val context: Context, private val container: AppContainer
     /** Qo'ldan sinxronlash (Sozlamalar tugmasi). */
     fun syncNow(): SyncStats {
         flushSave()
-        val who = uid
         return if (container.supabase == null) {
             _state.value = _state.value.copy(syncStatus = SyncStatus.GUEST, busy = false, lastSyncMessage = null)
             SyncStats(false, 0, 0, 0, 0, false, null)
         } else {
-            _state.value = _state.value.copy(busy = true, syncStatus = SyncStatus.SYNCING)
-            scope.launch {
-                val res = runCatching {
-                    container.sync.pushAppData(_state.value.data)
-                    container.sync.syncNow(who, true)
-                }.getOrElse { SyncStats(false, 0, 0, 0, 0, false, it.message ?: "Sinxronlaş xatosi") }
-                val fresh = runCatching { container.local.loadData(who) }.getOrElse { _state.value.data }
-                runOnMain {
-                    _state.value = _state.value.copy(
-                        data = fresh,
-                        busy = false,
-                        syncStatus = when {
-                            !container.network.isOnline() -> SyncStatus.OFFLINE
-                            res.ok -> SyncStatus.IDLE
-                            else -> SyncStatus.ERROR
-                        },
-                        lastSyncMessage = res.reasonUz,
-                    )
-                }
-            }
+            scope.launch { sync(force = true) }
             SyncStats(true, 0, 0, 0, 0, false, null)
-        }
-    }
-
-    /** Sinxron natijani UI'ga xabar qilish (fon oqimidan kelgan qayta). */
-    fun reportSync(stats: SyncStats) {
-        runOnMain {
-            _state.value = _state.value.copy(
-                busy = false,
-                syncStatus = if (stats.ok) SyncStatus.IDLE else SyncStatus.ERROR,
-                lastSyncMessage = stats.reasonUz,
-            )
-            refresh()
         }
     }
 
     /** Majburiy saqlash (logout / ekran parchalanishi oldidan). */
     fun flushSave() {
-        runCatching { container.local.saveData(uid, _state.value.data) }
+        val data = _state.value.data
+        runCatching { container.local.saveData(data.userId, data) }
         persistTimer(_state.value.timer)
     }
 
-    /** Diskdagi holatni qayta o'qish (boshqa ekran yozgan bo'lsa). */
-    fun refresh() {
-        _state.value = _state.value.copy(data = runCatching { container.local.loadData(uid) }.getOrElse { _state.value.data })
+    /* ---------------------------- hisob almashishi ---------------------------- */
+
+    /** Ekrandagi holat joriy hisobning diskdagi nusxasidan olinadi — boshqa hisobniki qolib ketmaydi. */
+    private fun openAccount() {
+        _state.value = bootState()
+        pauseRestoredTimer()
+    }
+
+    /**
+     * Sessiya saqlangach chaqiriladi. Shu hisobning qurilmada izi bo'lmasa serverdagi
+     * holat qisqa muddat kutiladi (veb: `FIRST_PULL_WAIT_MS`): aks holda oldin
+     * o'qigan odam onboarding'ga qaytib tushib, darajasini qayta tanlardi.
+     */
+    suspend fun signedIn() {
+        openAccount()
+        val first = scope.launch { sync(force = true) }
+        if (isPristine(_state.value.data)) withTimeoutOrNull(FIRST_PULL_WAIT_MS) { first.join() }
+    }
+
+    /** Chiqish: navbat yuboriladi, sessiya yopiladi. Ma'lumot qurilmada shu hisob kaliti ostida qoladi. */
+    suspend fun signOut() {
+        flushSave()
+        val last = scope.launch { sync(force = true) }
+        withTimeoutOrNull(FIRST_PULL_WAIT_MS) { last.join() }
+        val token = container.auth.session()?.accessToken
+        container.auth.clear()
+        openAccount()
+        if (token != null) scope.launch { runCatching { container.supabase?.signOut(token) } }
     }
 
     fun settings(): UserSettings = _state.value.data.settings
@@ -555,6 +616,9 @@ class AppStore(private val context: Context, private val container: AppContainer
     companion object {
         const val SAVE_DEBOUNCE_MS = 500L
         const val SYNC_DEBOUNCE_MS = 3000L
+
+        /** Kirish va chiqishda serverni kutish chegarasi (veb: `FIRST_PULL_WAIT_MS`). */
+        const val FIRST_PULL_WAIT_MS = 8000L
 
         /** O'yin qatlamini yig'ish oralig'i — vebdagi daqiqalik interval bilan bir xil. */
         const val SETTLE_INTERVAL_MS = 60_000L

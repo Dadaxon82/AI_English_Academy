@@ -27,12 +27,13 @@ import com.dadaxon.aienglishacademy.data.clampDailyMinutes
 import com.dadaxon.aienglishacademy.data.todayKey
 import com.dadaxon.aienglishacademy.net.NetworkMonitor
 import com.dadaxon.aienglishacademy.domain.GameLogic
+import com.dadaxon.aienglishacademy.domain.LearningEvents
 import com.dadaxon.aienglishacademy.domain.RemoteLeague
 import com.dadaxon.aienglishacademy.domain.RemotePath
 import com.dadaxon.aienglishacademy.domain.RemotePlan
 import com.dadaxon.aienglishacademy.domain.RemoteSnapshot
+import com.dadaxon.aienglishacademy.domain.isPristine
 import com.dadaxon.aienglishacademy.domain.mergeRemote
-import com.google.gson.Gson
 import com.google.gson.JsonArray
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
@@ -60,6 +61,11 @@ data class SyncStats(
     val rejected: Int,
     val pulled: Boolean,
     val reasonUz: String?,
+    /** Birlashtirishdan oldingi (diskdagi) va keyingi holat — serverdan o'qilgan bo'lsa. */
+    val base: AppData? = null,
+    val merged: AppData? = null,
+    /** Yuborilgan `learning_plans` rejasi mazmunining xeshi. */
+    val planHash: String? = null,
 )
 
 class SyncEngine(
@@ -77,6 +83,18 @@ class SyncEngine(
         /** Bitta so'rovdagi qatorlar chegarasi (PostgREST bulk upsert). */
         const val BULK_ROWS = 100
         const val BULK_CHARS = 250_000
+
+        /**
+         * Qatori hech qachon almashtirilmaydigan (faqat qo'shiladigan) jadvallar.
+         * Serverdagi holat o'qilmagan bo'lsa faqat shular yuboriladi: qolganlari
+         * (reja, sozlama, takrorlash) boshqa qurilmaning yangiroq qatorini bosib ketardi.
+         */
+        val APPEND_ONLY = setOf(
+            SupabaseClient.Tables.EXERCISE_ATTEMPTS,
+            SupabaseClient.Tables.WRITING_SUBMISSIONS,
+            SupabaseClient.Tables.SPEAKING_SESSIONS,
+            SupabaseClient.Tables.MOCK_EXAM_ATTEMPTS,
+        )
 
         /** Qayta urinishdan foyda yo'q xatolar: ma'lumot (22…), cheklov (23…),
          * huquq/sxema (42…) va so'rov (PGRST1…/PGRST2…) xatolari.
@@ -164,11 +182,16 @@ class SyncEngine(
 
     /* ---------------------------- yuborish ---------------------------- */
 
-    /** Yozuvlarni jadval bo'yicha guruhlab, bulk so'rovlarga bo'lish. */
+    /**
+     * Yozuvlarni jadval va ustunlar to'plami bo'yicha guruhlab, bulk so'rovlarga bo'lish.
+     * PostgREST ustunlari har xil qatorlarni bitta so'rovda qabul qilmaydi (PGRST102):
+     * o'zlashtirilgan va yangi so'zlar aralashsa, har so'z alohida so'rov bo'lib ketardi.
+     */
     fun chunkForBulk(items: List<QueueItem>): List<List<QueueItem>> {
         val groups = LinkedHashMap<String, MutableList<QueueItem>>()
         for (it in items) {
-            val g = "${it.op}|${it.table}"
+            val columns = (parseRow(it.payload) as? JsonObject)?.keySet()?.sorted()
+            val g = "${it.op}|${it.table}|$columns"
             groups.getOrPut(g) { ArrayList() }.add(it)
         }
         val out = ArrayList<List<QueueItem>>()
@@ -191,12 +214,12 @@ class SyncEngine(
     }
 
     /**
-     * Navbatni serverga yuborish. ESKI BUG (veb izohi): har chaqiruv faqat
+     * Navbatni serverga yuborish; [only] berilsa faqat shu jadvallar. ESKI BUG (veb izohi): har chaqiruv faqat
      * navbat boshidagi 80 ta yozuvni olardi — qolganlari (lug'at, kunlik
      * faollik, yozish, mock…) serverga hech qachon yetmasdi. Endi butun navbat
      * bo'shatiladi.
      */
-    fun flush(userId: String, maxItems: Int? = null): SyncStats {
+    fun flush(userId: String, maxItems: Int? = null, only: Set<String>? = null): SyncStats {
         val empty = SyncStats(false, 0, 0, 0, 0, false, null)
         val sb = client
         if (!configured || sb == null) {
@@ -206,16 +229,18 @@ class SyncEngine(
             return empty.copy(reasonUz = "Internet yöq. Navbat saqlandi, ulaniş qaytganda yuboriladi.")
         }
         val (session, authErr) = auth.ensureFresh()
-        if (session == null) {
+        // Boshqa hisobning sessiyasi bilan yuborilgan qatorni server rad etardi va u navbatdan o'chardi.
+        if (session == null || session.userId != userId) {
             return empty.copy(reasonUz = authErr ?: "Tizimga kirilmagan — sinxronlaş töxtatildi.")
         }
 
-        val queue = local.loadQueue(userId)
+        val queue = local.loadQueue(userId).filter { only == null || it.table in only }
         val batch = queue.take(maxItems ?: queue.size)
         val synced = local.loadSynced(userId)
         var done = 0
         var rejected = 0
         var stopped = false
+        var sentPlan: String? = null
         val failures = ArrayList<QueueItem>()
         val notes = SchemaNotes()
 
@@ -229,6 +254,7 @@ class SyncEngine(
             done++
             val k = protocol.fingerprintKey(item.table, item.payload)
             if (k != null) synced[k] = protocol.fingerprint(sent ?: item.payload)
+            if (item.table == SupabaseClient.Tables.LEARNING_PLANS) sentPlan = planHash(parseRow(item.payload))
         }
 
         fun fail(item: QueueItem, code: String?) {
@@ -238,8 +264,7 @@ class SyncEngine(
 
         /** Qatorni yoqib, ixtiyoriy ustunlarni o'chirish uchun nusxa (boshqa obyektni buzmasin). */
         fun copyRow(el: JsonElement): JsonObject {
-            val src = if (el.isJsonObject) el.asJsonObject else JsonObject()
-            return Gson().toJsonTree(src).asJsonObject
+            return if (el.isJsonObject) el.asJsonObject.deepCopy() else JsonObject()
         }
 
         fun sendOne(item: QueueItem) {
@@ -340,7 +365,7 @@ class SyncEngine(
 
         local.saveSynced(userId, synced)
         // Muvaffaqiyatsizlar navbatning oxiriga qo'yiladi (tartib saqlanadi).
-        local.updateQueue(userId, queue.drop(batch.size) + failures)
+        local.finishBatch(userId, batch, failures)
 
         val failed = failures.size
         val reasons = ArrayList<String>()
@@ -357,6 +382,7 @@ class SyncEngine(
             rejected = rejected,
             pulled = false,
             reasonUz = reasons.joinToString(" ").ifEmpty { null },
+            planHash = sentPlan,
         )
     }
 
@@ -387,6 +413,10 @@ class SyncEngine(
 
     data class PullResult(val ok: Boolean, val snapshot: RemoteSnapshot?, val reasonUz: String?)
 
+    /** `learning_plans` qatoridagi `plan` mazmunining xeshi (qator yoki reja bo'lmasa `null`). */
+    private fun planHash(row: JsonElement?): String? =
+        obj(row?.takeIf { it.isJsonObject }?.asJsonObject, "plan")?.let(protocol::contentHash)
+
     /** Foydalanuvchining serverdagi ma'lumotini o'qish (RLS: faqat o'z qatorlari). */
     fun pullRemote(userId: String): PullResult {
         val sb = client
@@ -411,6 +441,10 @@ class SyncEngine(
         val speaking = own(SupabaseClient.Tables.SPEAKING_SESSIONS, "order=created_at.desc&limit=100")
         val mocks = own(SupabaseClient.Tables.MOCK_EXAM_ATTEMPTS, "order=completed_at.desc&limit=20")
         if (listOf(settings, plan, attempts, vocabulary, activity, writing, speaking, mocks).any { !it.ok }) return failRead
+        // Dars mukofotlari: faqat dars yakuni yozilgan bo'lsa so'raladi. Jadval hali
+        // yo'q bo'lsa (`0011_learning_rewards.sql`) hisob qurilmadagi belgidan yuradi.
+        val lessonDone = attempts.rows.any { r -> str(r, "id")?.let { LearningEvents.isLearningEventId(it) && it.endsWith(":task") } == true }
+        val rewards = if (lessonDone) own(SupabaseClient.Tables.LEARNING_REWARDS, "limit=1000") else null
 
         // --- O'yin qatlami o'qishlari (veb `pullRemote` ning 9–10-qadamlari) ---
         // Ikkalasi ham MAJBURIY EMAS: xato bo'lsa eski snapshot saqlanadi, son
@@ -455,36 +489,46 @@ class SyncEngine(
                 profile = profile.rows.firstOrNull(),
                 leagueRows = leagueRows,
                 ownWeekly = if (ownWeekly.ok) ownWeekly.rows else emptyList(),
+                rewards = if (rewards?.ok == true) rewards.rows else emptyList(),
                 today = todayKey(),
             ),
         )
     }
 
-    /** Server ⇄ qurilma: pull → merge → saqlash. UI shu metodni chaqiradi. */
+    /**
+     * Server ⇄ qurilma: o'qish → birlashtirish → saqlash → yuborish.
+     *
+     * ESKI XATO: avval yuborilardi. `learning_plans` qatori butun rejani
+     * almashtirgani uchun yangi telefondagi bo'sh reja (yoki uzoq vaqt oflayn
+     * turgan telefondagi eskisi) boshqa qurilmada o'tilgan kunlar, XP va test
+     * natijalarini serverdan o'chirib yuborardi.
+     *
+     * Serverni o'qib bo'lmasa faqat [APPEND_ONLY] yuboriladi, qolgani navbatda kutadi.
+     */
     fun syncNow(userId: String, forcePull: Boolean = true): SyncStats {
-        val push = flush(userId)
-        if (!configured) return push
-        if (!forcePull && push.attempted == 0) return push
+        if (!configured || (!forcePull && local.queueSize(userId) == 0)) return flush(userId)
         val pr = pullRemote(userId)
-        if (!pr.ok || pr.snapshot == null) {
-            // Pull urnilmadi — push natijasi yuboriladi (ma'lumot yo'qolmaydi).
+        if (pr.snapshot == null) {
+            val push = flush(userId, only = APPEND_ONLY)
             return push.copy(
-                pulled = false,
-                ok = push.ok,
+                ok = push.ok && local.queueSize(userId) == 0,
                 reasonUz = listOfNotNull(push.reasonUz, pr.reasonUz?.let { "Serverdan öqib bölmadi: $it" })
                     .joinToString(" ").ifEmpty { null },
             )
         }
-        val localData = local.loadData(userId)
-        val merged = mergeRemote(localData, pr.snapshot, dayIds(localData.settings.currentLevel))
-        local.saveData(userId, merged)
-        val reasons = ArrayList<String>()
-        push.reasonUz?.let { reasons.add(it) }
-        return push.copy(
-            ok = push.ok,
-            pulled = true,
-            reasonUz = reasons.joinToString(" ").ifEmpty { null },
-        )
+        var base = AppData.empty(userId)
+        var merged = local.updateData(userId) { mine ->
+            base = mine
+            val level = pr.snapshot.settings?.currentLevel?.takeIf { isPristine(mine) } ?: mine.settings.currentLevel
+            mergeRemote(mine, pr.snapshot, dayIds(level))
+        }
+        protocol.queueAllData(merged)
+        val push = flush(userId)
+        if (push.planHash != null) {
+            merged = merged.copy(planSeen = push.planHash)
+            local.updateData(userId) { it.copy(planSeen = push.planHash) }
+        }
+        return push.copy(pulled = true, base = base, merged = merged)
     }
 
     /* ---------------- qatorlar → ilova tiplari (veb sync.ts) ------------ */
@@ -503,6 +547,7 @@ class SyncEngine(
         profile: JsonObject? = null,
         leagueRows: List<JsonObject> = emptyList(),
         ownWeekly: List<JsonObject> = emptyList(),
+        rewards: List<JsonObject> = emptyList(),
         today: String = todayKey(),
     ): RemoteSnapshot {
         val srs = LinkedHashMap<String, SrsState>()
@@ -658,6 +703,12 @@ class SyncEngine(
             // Profil nomi — `profiles.display_name` (qator bo'lmasa bo'sh satr;
             // `mergeRemote` bo'sh kelsa LOCAL ismni saqlaydi).
             profileName = profile?.let { str(it, "display_name") }?.take(60) ?: "",
+            rewards = rewards.mapNotNull { r ->
+                val task = str(r, "task_id")
+                val event = str(r, "event_id")
+                if (task.isNullOrEmpty() || event.isNullOrEmpty()) null else task to event
+            }.toMap(),
+            planHash = planHash(plan),
         )
     }
 
@@ -763,7 +814,11 @@ class SyncEngine(
         // O'yin qatlami — `normalizeGameJson` har bir sonni chegaralaydi
         // (serverdagi jsonb tashqi ma'lumot: ishonchli holatga keltirilmasa
         // o'yin hisoblashlari buziladi).
-        val game = obj(p, "game")?.let { GameLogic.normalizeGameJson(it, today) }
+        val game = obj(p, "game")?.let { g ->
+            val made = GameLogic.normalizeGameJson(g, today)
+            // Rejani eski mijoz yozgan bo'lsa, satr yozilgan paytgacha bo'lgan dars hodisalari hisoblangan.
+            if (obj(g, "events") != null) made else LearningEvents.withLegacyFloor(made, time(r, "updated_at") ?: 0L)
+        }
         // O'z-o'zini baholash — faqat 1..5 butun baho va son vaqt (veb `planFromRow`).
         val selfAssessment = obj(p, "selfAssessment")?.let { sa ->
             val out = LinkedHashMap<String, SelfRating>()

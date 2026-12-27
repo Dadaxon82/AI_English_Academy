@@ -452,10 +452,11 @@ function TaskDetail({ task, onBack }: { task: ListeningTask; onBack: () => void 
               /* `record()` har javobni `actions.recordAttempt(...)` bilan yozadi
                  — combo store'da o'sadi, shuning uchun chiziq haqiqiy. */
               comboTracked
+              sourceOnPage
             />
             <InfoBanner tone="muted">
               Javoblarni audioyidan topiş kerak{audioAvailable || ttsSupported() ? '' : ' (audio bölmagani uçun transkriptdan)'}. Ba'zi
-              savollarda iqtibos körsatiladi — qolgan qismi audioyada.
+              savollarda iqtibos körsatiladi — qolgan qismi audioda.
             </InfoBanner>
           </Card>
         ) : (

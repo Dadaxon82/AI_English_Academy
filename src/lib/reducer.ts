@@ -12,8 +12,9 @@ import { afterAttempt, afterReview, buy as buyItem, lessonComplete, placeBet, se
 import type { ShopItemId } from './gameConfig'
 import { mergeRemote, type RemoteSnapshot } from './merge'
 import { applySectionJump } from './sections'
+import { applyLearningEvent, eventOf, finishesTask, letterDoneKey, letterSrsKey } from './learningEvents'
 import { levelExamKey } from './levelExam'
-import type { AppData, AttemptRecord, MockExamAttempt, SpeakingAnalysis, SpeakingSession, UserSettings, WritingAnalysis, WritingSubmission } from './types'
+import type { AppData, AttemptRecord, LetterRun, MockExamAttempt, SpeakingAnalysis, SpeakingSession, UserSettings, WritingAnalysis, WritingSubmission } from './types'
 import { HISTORY_LIMITS, emptyData, nearestXpGoal, todayKey } from './types'
 
 // ---------- Actions ----------
@@ -21,6 +22,10 @@ export type Action =
   | { type: 'hydrate'; data: AppData }
   | { type: 'settings'; patch: Partial<UserSettings> }
   | { type: 'attempt'; record: AttemptRecord }
+  /** Harf darsidagi bitta javob (`learningEvents.ts` qoidasi). `skill` — harf ko'nikmasi. */
+  | { type: 'letter-event'; record: AttemptRecord; skill: string }
+  /** Harf darsining joriy qadami va variantlar tartibi (faqat shu qurilmada). */
+  | { type: 'letter-run'; lessonId: string; run: LetterRun }
   | { type: 'srs'; vocabId: string; grade: SrsGrade }
   | { type: 'srs-add'; vocabId: string }
   | { type: 'timer-start'; sessionId: string; skill: Skill }
@@ -77,6 +82,32 @@ function addActivitySeconds(state: AppData, seconds: number, skill: Skill): AppD
 }
 
 /**
+ * Bitta javobni bugungi faollikka yozish: urinish, to'g'ri javob va vaqt.
+ *
+ * Ikki marta sanash qoidasi: taymer yurayotgan bo'lsa vaqt devor-soat bo'yicha
+ * ALLOQACHON hisoblanadi — lekin FAQAT shu taymer sessiyasining ko'nikmasi
+ * uchun. Boshqa ko'nikma bo'yicha attempt (masalan Yozish taymeri yurarida 300
+ * sekundlik Grammatika mashqi) o'z sekundlarini olib keladi va ULAR
+ * YO'QOLMASLIGI kerak (eski bug: grammar=0). `skills` taqsimoti ham shu qoidaga
+ * BO'YSINADI — aks holda ko'nikma yig'indisi umumiy sekunddan oshib ketardi.
+ */
+function addAttemptActivity(state: AppData, r: AttemptRecord, key: string): AppData['activity'] {
+  const cur = state.activity[key] ?? { date: key, seconds: 0, attempts: 0, correct: 0, newWords: 0, reviewedWords: 0, skills: {} }
+  const timed = state.timer.startedAt !== null && state.timer.skill === r.skill
+  const seconds = timed ? 0 : Math.max(0, r.secondsSpent)
+  return {
+    ...state.activity,
+    [key]: {
+      ...cur,
+      attempts: cur.attempts + 1,
+      correct: cur.correct + (r.correct ? 1 : 0),
+      seconds: cur.seconds + seconds,
+      skills: { ...cur.skills, [r.skill]: (cur.skills[r.skill] ?? 0) + seconds },
+    },
+  }
+}
+
+/**
  * O'yin qatlamining yig'uvchisini chaqirish (yurak tiklash, quest/maqsad/
  * sandiq/yutuq sovg'alari, qalqonlar). IDEMPOTENT — qayta-qaeta chaqirilsa
  * natija o'zgarmaydi, shuning uchun har o'zgarishdan keyin xavfsiz.
@@ -101,15 +132,9 @@ export function reducer(state: AppData, action: Action): AppData {
     }
     case 'attempt': {
       const r = action.record
+      if (state.attempts.some((a) => a.id === r.id)) return state
       const key = todayKey()
       const now = Date.now()
-      const cur = state.activity[key] ?? { date: key, seconds: 0, attempts: 0, correct: 0, newWords: 0, reviewedWords: 0, skills: {} }
-      // Ikki marta sanash qoidasi: taymer yurayotgan bo'lsa vaqt devor-soat
-      // bo'yicha ALLOQACHON hisoblanadi — lekin FaqAT shu taymer sessiyasining
-      // ko'nikmasi uchun. Boshqa ko'nikma bo'yicha attempt (masalan Yozish
-      // taymeri yurarida 300 sekundlik Grammatika mashqi) o'z sekundlarini
-      // olib keladi va ULAR YO'QOLMASLIGI kerak (eski bug: grammar=0).
-      const timerCoversThisSkill = state.timer.startedAt !== null && state.timer.skill === r.skill
       // Avval kun/yurak holati yangilanadi (kecha qolib ketgan `today` hisobi
       // bugungi mashqqa yozilib qolmasin).
       const fresh = settle(state, now, key)
@@ -121,30 +146,37 @@ export function reducer(state: AppData, action: Action): AppData {
         attempts: [...fresh.attempts, r].slice(-HISTORY_LIMITS.attempts),
         xp: fresh.xp + gained,
         game,
-        activity: {
-          ...fresh.activity,
-          [key]: {
-            ...cur,
-            attempts: cur.attempts + 1,
-            correct: cur.correct + (r.correct ? 1 : 0),
-            // MUHIM: mashqda sarflangan vaqt kundalik hisobga qo'shiladi —
-            // oldin Dashboard/Progress grafigi bo'sh qolardi ("Bajarildi"
-            // yashil, "0/90 daq" — ziddiyat). LEKIN taymer yurayotgan bo'lsa
-            // (Reading/LearningPath) vaqt ALLOQACHON devor-soat bo'yicha
-            // hisoblanadi — ikki marta sanamaslik uchu shu yerda qo'shmaymiz.
-            // `skills` taqsimoti ham shu qoidaga BO'YSINADI — aks holda
-            // ko'nikma yig'indisi umumiy sekunddan oshib ketardi.
-            seconds: timerCoversThisSkill ? cur.seconds : cur.seconds + Math.max(0, r.secondsSpent),
-            skills: {
-              ...cur.skills,
-              [r.skill]: timerCoversThisSkill
-                ? cur.skills[r.skill] ?? 0
-                : (cur.skills[r.skill] ?? 0) + Math.max(0, r.secondsSpent),
-            },
-          },
-        },
+        activity: addAttemptActivity(fresh, r, key),
       })
     }
+    case 'letter-event': {
+      const r = action.record
+      const e = eventOf(r)
+      // Ayni hodisa qayta kelsa (ikki marta bosish, qayta yuborish) hech narsa o'zgarmaydi.
+      if (!e || state.attempts.some((a) => a.id === r.id)) return state
+      const key = todayKey()
+      const now = Date.now()
+      const fresh = settle(state, now, key)
+      const doneKey = letterDoneKey(e.taskId)
+      const out = applyLearningEvent(fresh.game, e, fresh.path.passedTests[doneKey] !== undefined)
+      // Xato qilingan ko'nikma takrorlash jadvaliga tushadi; keyin yangi savolga
+      // mustaqil to'g'ri javob berilsa oralig'i uzayadi.
+      const srsKey = letterSrsKey(e.taskId, action.skill)
+      const prev = fresh.srs[srsKey]
+      const graded = e.mode !== 'sample' && e.mode !== 'recovery'
+      const grade: SrsGrade | null = !graded ? null : !e.correct ? 'again' : prev && !e.helped && e.mode !== 'practice' ? 'good' : null
+      return settled({
+        ...fresh,
+        attempts: [...fresh.attempts, r].slice(-HISTORY_LIMITS.attempts),
+        xp: fresh.xp + out.xp,
+        game: out.game,
+        srs: grade ? { ...fresh.srs, [srsKey]: review(prev ?? initialSrsState(now), grade, now) } : fresh.srs,
+        path: finishesTask(e, false) ? { ...fresh.path, passedTests: { ...fresh.path.passedTests, [doneKey]: 100 } } : fresh.path,
+        activity: addAttemptActivity(fresh, r, key),
+      })
+    }
+    case 'letter-run':
+      return { ...state, letters: { ...state.letters, [action.lessonId]: action.run } }
     case 'srs': {
       const prev = state.srs[action.vocabId] ?? initialSrsState()
       const next = review(prev, action.grade)

@@ -140,6 +140,8 @@ export const grammar: GrammarTopic = {
         'I’ve worked at this company for three years',
         'I have been working at this company for three years',
         'I have worked for this company for three years',
+        'I have been working in this company for three years',
+        'I have been working for this company for three years',
       ],
     },
     {

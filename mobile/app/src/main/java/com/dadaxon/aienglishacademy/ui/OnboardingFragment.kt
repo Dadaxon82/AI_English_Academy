@@ -23,6 +23,7 @@ import com.dadaxon.aienglishacademy.data.clampDailyMinutes
 import com.dadaxon.aienglishacademy.databinding.FragmentOnboardingBinding
 import com.dadaxon.aienglishacademy.domain.DiagnosticOutcome
 import com.dadaxon.aienglishacademy.domain.diagnose
+import com.dadaxon.aienglishacademy.domain.tfngOptions
 import com.dadaxon.aienglishacademy.store.StoreAction
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.Chip
@@ -87,13 +88,13 @@ class OnboardingFragment : Fragment() {
         // Daraja chipslari — kontentda HAQIQATAN mavjud darajalar.
         val available = runCatching { c.content.levels() }.getOrElse { Levels.ALL }
         contentLevels = available
+        // A0 maqsad bo'lolmaydi, shuning uchun u faqat hozirgi daraja qatorida.
         for (lvl in Levels.ALL) {
-            b.levelChips.addView(makeChip(lvl, available.contains(lvl)) { currentLevel = lvl })
-            b.targetChips.addView(makeChip(lvl, available.contains(lvl)) { targetLevel = lvl })
+            val label = if (lvl == Levels.A0) getString(R.string.onb_level_a0) else lvl
+            b.levelChips.addView(makeChip(lvl, label, available.contains(lvl)) { currentLevel = lvl })
+            if (lvl != Levels.A0) b.targetChips.addView(makeChip(lvl, lvl, available.contains(lvl)) { targetLevel = lvl })
         }
-        (b.levelChips.getChildAt(0) as? Chip)?.isChecked = true
-        (b.targetChips.getChildAt(minOf(Levels.ALL.indexOf(targetLevel), b.targetChips.childCount - 1)) as? Chip)
-            ?.isChecked = true
+        syncChips()
 
         b.minutesSlider.addOnChangeListener { _, value, _ ->
             minutes = clampDailyMinutes(value.roundToInt())
@@ -144,8 +145,9 @@ class OnboardingFragment : Fragment() {
         show()
     }
 
-    private fun makeChip(label: String, enabled: Boolean, onPick: () -> Unit): Chip {
+    private fun makeChip(level: String, label: String, enabled: Boolean, onPick: () -> Unit): Chip {
         val chip = Chip(requireContext())
+        chip.tag = level
         chip.text = label
         chip.isCheckable = true
         chip.isEnabled = enabled
@@ -285,11 +287,7 @@ class OnboardingFragment : Fragment() {
         val tfng = q.kind == com.dadaxon.aienglishacademy.data.Kinds.TRUE_FALSE_NOTGIVEN
         val choices: List<Pair<String, String>> =
             if (tfng) {
-                listOf(
-                    "true" to getString(R.string.ex_tf_true),
-                    "false" to getString(R.string.ex_tf_false),
-                    "notgiven" to getString(R.string.ex_tf_notgiven),
-                )
+                tfngOptions(q)
             } else {
                 (q.options ?: emptyList()).mapIndexed { i, o -> i.toString() to o }
             }
@@ -566,9 +564,9 @@ class OnboardingFragment : Fragment() {
                 }
             b.onbMascot.setMood(MascotView.Mood.CHEER)
         } else {
-            b.diagResult.setText(R.string.onb_diag_skip)
+            b.diagResult.setText(R.string.onb_diag_none)
             b.diagConfidence.text = outcome?.labelUz ?: ""
-            b.diagNote.setText(R.string.onb_level_hint)
+            b.diagNote.text = getString(R.string.onb_diag_none_note, currentLevel)
         }
         if (_b != null) b.primaryButton.visibility = View.VISIBLE
     }
@@ -583,9 +581,7 @@ class OnboardingFragment : Fragment() {
      */
     private fun syncChips() {
         fun paint(group: ChipGroup, lvl: String) {
-            val idx = Levels.ALL.indexOf(lvl)
-            if (idx < 0 || idx >= group.childCount) return
-            (group.getChildAt(idx) as? Chip)?.isChecked = true
+            group.findViewWithTag<Chip>(lvl)?.isChecked = true
         }
         paint(b.levelChips, currentLevel)
         paint(b.targetChips, targetLevel)

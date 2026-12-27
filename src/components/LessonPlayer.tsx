@@ -20,8 +20,9 @@ import { playFeedback } from '../lib/feedbackSound'
 import { countWords } from '../lib/analyze'
 import { useStore } from '../lib/storeContext'
 import ExerciseRunner from './ExerciseRunner'
-import { GameIcon } from './icons'
+import LessonFrame from './LessonFrame'
 import { MascotExerciseFeedback, MascotFigure } from './Mascot'
+import { ContextToggle } from './QuestionSource'
 import { InfoBanner } from './ui'
 import { CHUNKY, CHUNKY_NO, chunkyGreen, chunkyPlain } from './chunky'
 
@@ -181,82 +182,6 @@ export default function LessonPlayer({ steps, onClose, renderInfo, renderContext
       optionIcons={step.icons}
       context={step.context && renderContext ? <ContextToggle kind={step.context}>{renderContext(step.context)}</ContextToggle> : undefined}
     />
-  )
-}
-
-/* ------------------------------ tepa chiziq ------------------------------ */
-
-function LessonFrame({
-  pos,
-  total,
-  streak,
-  onExit,
-  children,
-}: {
-  pos: number
-  total: number
-  streak: number
-  onExit: () => void
-  children: ReactNode
-}) {
-  const { hearts } = useStore()
-  const pct = total > 0 ? Math.min(100, (pos / total) * 100) : 0
-  return (
-    <div className="aea-lesson grid gap-5">
-      {streak >= 3 && (
-        <p className="-mb-3 text-center text-[11px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-400">
-          {streak} ta ketma-ket töğri javob
-        </p>
-      )}
-      <div className="flex items-center gap-3">
-        <button
-          type="button"
-          onClick={onExit}
-          aria-label="Darsdan çiqiş"
-          className="shrink-0 inline-grid place-items-center w-9 h-9 rounded-xl muted hover:bg-[var(--panel-2)]"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden>
-            <path d="M6 6l12 12M18 6 6 18" />
-          </svg>
-        </button>
-        <div
-          className={`aea-step-bar flex-1 ${streak >= 3 ? 'aea-step-bar-gold' : ''}`}
-          role="progressbar"
-          aria-label="Dars jarayoni"
-          aria-valuemin={0}
-          aria-valuemax={total}
-          aria-valuenow={pos}
-        >
-          <span style={{ width: `${pct}%` }} />
-        </div>
-        {hearts.enabled && (
-          <span className="shrink-0 inline-flex items-center gap-1 font-extrabold tabular-nums text-[var(--heart)]" title={`Yuraklar: ${hearts.count}/${hearts.max}`}>
-            <GameIcon name="heart" size={22} filled={hearts.count > 0} />
-            {hearts.count}
-          </span>
-        )}
-      </div>
-      {children}
-    </div>
-  )
-}
-
-/* ------------------------------ kontekst ------------------------------ */
-
-function ContextToggle({ kind, children }: { kind: 'passage' | 'audio'; children: ReactNode }) {
-  const [open, setOpen] = useState(false)
-  return (
-    <div className="grid gap-2">
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        className="justify-self-start inline-flex items-center gap-1.5 rounded-xl border-2 border-b-4 px-3 py-1.5 text-xs font-extrabold uppercase tracking-wide text-sky-700 dark:text-sky-300 bg-[var(--panel)] hover:bg-[var(--panel-2)]"
-      >
-        {kind === 'passage' ? '📖' : '🎧'} {open ? 'Yopiş' : kind === 'passage' ? 'Matnni köriş' : 'Audioni qayta tinglaş'}
-      </button>
-      {open && <div className="rounded-2xl border-2 bg-[var(--panel-2)] p-3.5 text-sm max-h-72 overflow-auto">{children}</div>}
-    </div>
   )
 }
 

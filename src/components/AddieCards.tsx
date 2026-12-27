@@ -13,6 +13,7 @@ import type { LessonStep } from '../lib/lessons'
 import { skillLabelUz } from '../lib/planning'
 import { buildAdaptiveDrill, buildAdaptivePlan } from '../lib/adaptive'
 import { errorCategories, skillMastery, velocityReport } from '../lib/evaluation'
+import { withoutLetterEvents } from '../lib/learningEvents'
 import { LEVEL_EXAM_PASS, buildLevelExam, levelExamKey, levelExamReady, levelExamScore, nextLevelOf } from '../lib/levelExam'
 import { saveAdaptivePlan, saveProgressSnapshot } from '../lib/addieRemote'
 
@@ -34,9 +35,10 @@ function useAddie() {
     const done = new Set(data.path.completedDays)
     const next = days.find((d) => !done.has(d.id)) ?? null
     const examReady = levelExamReady(level, days, data.path.completedDays, data.path.passedTests)
+    const attempts = withoutLetterEvents(data.attempts)
     const plan = buildAdaptivePlan({
       level,
-      attempts: data.attempts,
+      attempts,
       find: findExercise,
       dueWords: dueCount,
       nextDay: next ? { dayNumber: next.dayNumber, titleUz: next.titleUz } : null,
@@ -44,10 +46,10 @@ function useAddie() {
       lastSpeakingAt: latest(data.speaking),
       levelExamReady: examReady,
     })
-    const mastery = skillMastery(data.attempts)
-    const categories = errorCategories(data.attempts, findExercise)
+    const mastery = skillMastery(attempts)
+    const categories = errorCategories(attempts, findExercise)
     const velocity = velocityReport({
-      attempts: data.attempts,
+      attempts,
       activity: data.activity,
       completedDays: data.path.completedDays,
       levelDaysLeft: days.filter((d) => !done.has(d.id)).length,

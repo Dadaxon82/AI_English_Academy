@@ -388,7 +388,7 @@
       "instructionUz": "Gapni ingliz tiliga tarjima qiling.",
       "explanationUz": "“Uyda bölsa kerak” — dalil bilan taxmin: must be at home.",
       "difficulty": 3,
-      "source": "Chiroq yoniq. U uyda bölsa kerak.",
+      "source": "Çiroq yoniq. U uyda bölsa kerak.",
       "sourceLang": "uz",
       "accepted": [
        "The light is on. She must be at home",
@@ -1064,7 +1064,8 @@
        "Put the rice in as soon as the water boils",
        "As soon as the water boils, add the rice",
        "As soon as the water boils add the rice",
-       "Put in the rice as soon as the water boils"
+       "Put in the rice as soon as the water boils",
+       "As soon as the water boils, put the rice in"
       ]
      },
      {
@@ -1516,7 +1517,9 @@
        "If I were you, I wouldn’t sell this carpet",
        "If I were you, I wouldn't sell this carpet",
        "If I were you, I would not sell this carpet",
-       "If I were you I wouldn’t sell this carpet"
+       "If I were you I wouldn’t sell this carpet",
+       "I wouldn’t sell this carpet if I were you",
+       "If I were in your place, I wouldn’t sell this carpet"
       ]
      },
      {
@@ -3275,7 +3278,9 @@
       "I have worked in this company for three years",
       "I’ve worked at this company for three years",
       "I have been working at this company for three years",
-      "I have worked for this company for three years"
+      "I have worked for this company for three years",
+      "I have been working in this company for three years",
+      "I have been working for this company for three years"
      ]
     },
     {
@@ -4207,7 +4212,9 @@
       "When I was a child we would spend every summer at my grandmother’s house",
       "In my childhood we used to spend every summer at my grandmother’s",
       "When I was a child we used to spend every summer at my grandma’s house",
-      "When I was a child, we used to spend every summer at my grandmother’s house"
+      "When I was a child, we used to spend every summer at my grandmother’s house",
+      "We used to spend every summer at my grandmother’s house in my childhood",
+      "We used to spend every summer at my grandmother’s house when I was a child"
      ]
     },
     {
@@ -5125,7 +5132,8 @@
       "If I had time I would learn to play the dutar",
       "If I had time, I would learn how to play the dutar",
       "If I had time, I’d learn to play the dutar",
-      "I would learn to play the dutar if I had time"
+      "I would learn to play the dutar if I had time",
+      "I would learn how to play the dutar if I had time"
      ]
     },
     {
@@ -6528,7 +6536,7 @@
      "id": "b1-ex-r7-05",
      "kind": "true-false-notgiven",
      "instructionUz": "Matnda ma’lumot bölmasa, notgiven ni tanlang.",
-     "explanationUz": "Öquvçilarning yoşi yoki qaysi maktabda öqişi haqida heç narsa yöq.",
+     "explanationUz": "Matnda sakkiz öquvçi borligi aytilgan, ular qizlarmi yoki öğil bolalarmi — aytilmagan.",
      "difficulty": 3,
      "tags": [
       "true false notgiven"
@@ -7553,7 +7561,7 @@
      "id": "b1-ex-l5-06",
      "kind": "matching",
      "instructionUz": "Suhbatdagi sözlarni özbekça ma’nosi bilan boğlang.",
-     "explanationUz": "headache — bosh oğriği, skip — taşlab ketmoq (ovqatni), tired — çarçagan, test — tahlil.",
+     "explanationUz": "headache — boş oğriği, skip — taşlab ketmoq (ovqatni), tired — çarçagan, test — tahlil.",
      "difficulty": 1,
      "tags": [
       "listening vocabulary"
@@ -8787,7 +8795,7 @@
      "instructionUz": "Gapni ingliz tiliga tarjima qiling.",
      "explanationUz": "“Uyda bölsa kerak” — dalil bilan taxmin: must be at home.",
      "difficulty": 3,
-     "source": "Chiroq yoniq. U uyda bölsa kerak.",
+     "source": "Çiroq yoniq. U uyda bölsa kerak.",
      "sourceLang": "uz",
      "accepted": [
       "The light is on. She must be at home",
@@ -9253,7 +9261,8 @@
       "Put the rice in as soon as the water boils",
       "As soon as the water boils, add the rice",
       "As soon as the water boils add the rice",
-      "Put in the rice as soon as the water boils"
+      "Put in the rice as soon as the water boils",
+      "As soon as the water boils, put the rice in"
      ]
     },
     {
@@ -9565,7 +9574,9 @@
       "If I were you, I wouldn’t sell this carpet",
       "If I were you, I wouldn't sell this carpet",
       "If I were you, I would not sell this carpet",
-      "If I were you I wouldn’t sell this carpet"
+      "If I were you I wouldn’t sell this carpet",
+      "I wouldn’t sell this carpet if I were you",
+      "If I were in your place, I wouldn’t sell this carpet"
      ]
     },
     {

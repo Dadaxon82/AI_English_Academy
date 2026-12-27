@@ -29,6 +29,10 @@ import * as DLG from ${JSON.stringify(path.join(ROOT, 'src', 'content', 'dialogu
 /** Real hayot suhbatlari — bitta manba (veb \`dialogues.ts\`). */
 export const dialogues = DLG.DIALOGUES
 
+import { lettersContent, makeLetterParity } from ${JSON.stringify(path.join(ROOT, 'src', 'test', 'letterParity.ts').replace(/\\/g, '/'))}
+/** Harf darslari (A0 alifbo) va ularning umumiy qoidalari uchun sinov holatlari. */
+export { lettersContent, makeLetterParity }
+
 /** Mobil paritet testi uchun: veb yasagan mashqlar (Kotlin xuddi shuni yasashi shart). */
 export function makeParity() {
   const out = { exercises: [], lessons: [] }
@@ -129,12 +133,16 @@ async function main() {
   // Real hayot suhbatlari (2-bosqich) — bitta manba (veb \`dialogues.ts\`).
   writeFileSync(path.join(OUT, 'content', 'dialogues.json'), JSON.stringify(nodeRequire(path.join(TMP, 'bundle.cjs')).dialogues, null, 1), 'utf8')
 
+  // Harf darslari: dars va audio reyestri — bitta manba (veb `content/a0/letters`).
+  writeFileSync(path.join(OUT, 'content', 'letters.json'), JSON.stringify(nodeRequire(path.join(TMP, 'bundle.cjs')).lettersContent, null, 1), 'utf8')
+
   // Mobil paritet fixture (faqat testlar uchun — APK'ga kirmaydi).
   const testRes = path.join(ROOT, 'mobile', 'app', 'src', 'test', 'resources')
   mkdirSync(testRes, { recursive: true })
   const parity = nodeRequire(path.join(TMP, 'bundle.cjs')).makeParity()
   writeFileSync(path.join(testRes, 'generated-parity.json'), JSON.stringify(parity), 'utf8')
   console.log(`paritet: ${parity.exercises.length} mashq, ${parity.lessons.length} dars`)
+  writeFileSync(path.join(testRes, 'letter-parity.json'), JSON.stringify(nodeRequire(path.join(TMP, 'bundle.cjs')).makeLetterParity()), 'utf8')
 
   rmSync(TMP, { recursive: true, force: true })
   console.log(JSON.stringify({ levels, audioCopied }, null, 2))

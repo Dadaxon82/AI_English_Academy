@@ -487,13 +487,23 @@ class SyncEngineTest {
     }
 
     @Test
-    fun syncNowPullFailureKeepsPushResult() {
+    fun syncNowPullFailureSendsOnlyAnswers() {
+        // Serverdagi holat o'qilmasa sozlama va reja yuborilmaydi (yangiroq qatorni
+        // bosib ketardi); faqat qo'shiladigan javoblar esa yuboriladi.
         val h = Harness(handler = { m, _, _ -> if (m == "GET") HttpResp(500, "{}", null) else HttpResp(201, "", null) })
-        h.local.enqueueMany("u-1", listOf(item("user_settings", "{\"user_id\":\"u-1\",\"daily_minutes\":90}", "q1")))
+        h.local.enqueueMany(
+            "u-1",
+            listOf(
+                item("user_settings", "{\"user_id\":\"u-1\",\"daily_minutes\":90}", "q1"),
+                item("exercise_attempts", "{\"id\":\"a1\",\"user_id\":\"u-1\"}", "q2"),
+            ),
+        )
         val st = h.engine.syncNow("u-1")
-        assertTrue(st.ok) // push bo'lgan
+        assertFalse("sozlama hali navbatda", st.ok)
+        assertEquals(1, st.done)
         assertFalse(st.pulled)
         assertTrue(st.reasonUz!!.contains("Serverdan"))
+        assertEquals(listOf("user_settings"), h.local.loadQueue("u-1").map { it.table })
     }
 
     @Test

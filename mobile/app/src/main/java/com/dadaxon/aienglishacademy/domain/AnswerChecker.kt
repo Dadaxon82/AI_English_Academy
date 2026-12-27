@@ -60,17 +60,68 @@ fun normalize(value: String): String =
         .replace(SPACES, " ")
         .trim()
 
-private val APROROPH = "'".toRegex()
-
 /**
  * Bo'shliq/apostrofga bardoshli taqqoslash (caseSensitive=false rejallar uchun).
  * Talab: "to'g'ri javob nuqta, vergul, qo'shimcha bo'shliq yoki apostrof
  * tufayli noto'g'ri deb belgilanmasin". Shuning uchun qo'shimcha ravishda
  * apostrofsiz ko'rinishi ham qabul qilinadi ("doesnt" ≈ "doesn't").
+ * Inglizcha qisqartma va to'liq shakl ham bitta javob: "We're" = "We are"
+ * (veb bilan bir xilligi `contractions.json` holatlari bilan tekshiriladi).
+ *
+ * @param a mashqdagi qabul qilinadigan javob
+ * @param b o'quvchi yozgani
  */
 fun looseEquals(a: String, b: String): Boolean {
-    if (normalize(a) == normalize(b)) return true
-    return normalize(a).replace(APROROPH, "") == normalize(b).replace(APROROPH, "")
+    val expected = normalize(a)
+    val given = normalize(b)
+    if (expected == given || expected.replace("'", "") == given.replace("'", "")) return true
+    return fullForm(expected) in readings(fullForm(given))
+}
+
+/** Yordamchi have/had/be dan keyin keladigan sifatdosh ("I've been", "you'd told"). */
+private const val PARTICIPLE =
+    "(?:(?:not|just|already|never|ever|always|also) )?(?:got|been|done|gone|seen|had|made|taken|given|written|read|left|lost|known|met|" +
+        "bought|told|said|slept|found|come|become|eaten|spent|sent|built|kept|heard|felt|paid|put|cut|begun|broken|chosen|forgotten|grown|" +
+        "spoken|thought|brought|caught|taught|won|worn|[a-z]+ed)\\b"
+private const val SHORT_IS = "(he|she|it|that|there|here|what|where|who|how|when)"
+
+/** Bitta ma'nosi bor qisqartmalar. Ot ma'nosidagi have qisqarmaydi: "She's long hair" ≠ "She has long hair". */
+private val FULL_FORMS: List<Pair<Regex, String>> =
+    listOf(
+        "\\b(do|does|did|is|are|was|were|have|has|had|could|should|would|must|need)n'?t\\b".toRegex() to "$1 not",
+        "\\b(?:cannot|can'?t)\\b".toRegex() to "can not",
+        "\\bwon'?t\\b".toRegex() to "will not",
+        "\\bi'?m\\b".toRegex() to "i am",
+        "\\b([a-z]+)'re\\b".toRegex() to "$1 are",
+        "\\b([a-z]+)'ll\\b".toRegex() to "$1 will",
+        "\\b([a-z]+)'ve (?=$PARTICIPLE)".toRegex() to "$1 have ",
+        "\\b$SHORT_IS's (?=(?:not )?(?:got|been)\\b)".toRegex() to "$1 has ",
+        "\\b$SHORT_IS's (?!$PARTICIPLE)".toRegex() to "$1 is ",
+        "\\b([a-z]+)'d (?!better\\b|$PARTICIPLE)".toRegex() to "$1 would ",
+        "\\b([a-z]+)'d (?=better\\b)".toRegex() to "$1 had ",
+    )
+
+private fun fullForm(text: String): String = FULL_FORMS.fold(text) { s, (short, full) -> s.replace(short, full) }
+
+private val AMBIGUOUS = "\\b([a-z]+)'([sd]) ".toRegex()
+private val STARTS_WITH_PARTICIPLE = "^$PARTICIPLE".toRegex()
+
+/**
+ * Ikki xil o'qiladigan qisqartma ("It's estimated" = is/has, "you'd told" = had/would, "My name's") —
+ * o'quvchi yozganining hamma o'qilishi. Uzun matnda variantlar portlab ketmasligi uchun 4 tagacha.
+ */
+private fun readings(text: String): List<String> {
+    if ("'[sd] ".toRegex().findAll(text).count() > 4) return listOf(text)
+    val m = AMBIGUOUS.find(text) ?: return listOf(text)
+    val head = text.substring(0, m.range.first) + m.groupValues[1]
+    val tail = text.substring(m.range.last + 1)
+    val words =
+        when {
+            m.groupValues[2] == "d" -> listOf("'d", " had", " would")
+            STARTS_WITH_PARTICIPLE.containsMatchIn(tail) -> listOf("'s", " is", " has")
+            else -> listOf("'s", " is")
+        }
+    return readings(tail).flatMap { rest -> words.map { "$head$it $rest" } }
 }
 
 /** Veb: `checkAnswer` — `kind` bo'yicha yo'naltirish. */
@@ -147,23 +198,40 @@ private fun jsNumber(raw: String): Double? {
 
 private val TFNG_LABEL: Map<String, String> =
     linkedMapOf("true" to "True", "false" to "False", "notgiven" to "Not Given")
+private val RULE_LABEL: Map<String, String> = linkedMapOf("true" to "Töğri", "false" to "Notöğri")
+
+/**
+ * Manba matni yo'q da'vo (masalan, grammatik qoida haqida): «matnda yo'q» degan
+ * uchinchi javob ma'nosiz, shuning uchun ikki javob beriladi. O'qish va
+ * tinglashda manba matn yoki audioning o'zi, u yerda uch javob qoladi
+ * (veb `check.ts::isRuleJudgement`).
+ */
+fun isRuleJudgement(e: Exercise): Boolean =
+    e.kind == com.dadaxon.aienglishacademy.data.Kinds.TRUE_FALSE_NOTGIVEN &&
+        e.passageId.isNullOrEmpty() && e.passageExcerpt.isNullOrEmpty() &&
+        e.skill != com.dadaxon.aienglishacademy.data.Skills.READING &&
+        e.skill != com.dadaxon.aienglishacademy.data.Skills.LISTENING
+
+/** Hukm savolining javoblari: (kalit, ekrandagi nomi). */
+fun tfngOptions(e: Exercise): List<Pair<String, String>> = (if (isRuleJudgement(e)) RULE_LABEL else TFNG_LABEL).toList()
 
 fun checkTfng(exercise: Exercise, answer: Any?): CheckOutcome {
     val given = answer?.toString() ?: ""
+    val label = if (isRuleJudgement(exercise)) TFNG_LABEL + RULE_LABEL else TFNG_LABEL
     val expectedKey = exercise.answer ?: ""
     val correct = given == expectedKey
     var why = exercise.explanationUz
     val evidence = exercise.evidence
     if (!correct) {
-        why = "Töğri javob — ${TFNG_LABEL[expectedKey]}. ${exercise.explanationUz}"
+        why = "Töğri javob — ${label[expectedKey]}. ${exercise.explanationUz}"
         if (!evidence.isNullOrEmpty()) why += " Matndagi asos: “$evidence”."
     } else if (!evidence.isNullOrEmpty()) {
         why += " Matndagi asos: “$evidence”."
     }
     return CheckOutcome(
         correct = correct,
-        given = TFNG_LABEL[given] ?: "",
-        expected = TFNG_LABEL[expectedKey] ?: "",
+        given = label[given] ?: "",
+        expected = label[expectedKey] ?: "",
         whyUz = why,
         partial = if (correct) 1.0 else 0.0,
     )

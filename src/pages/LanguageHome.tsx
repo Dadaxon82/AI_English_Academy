@@ -26,7 +26,7 @@ export default function LanguageHome() {
         <Chip tone="warn">Kurs tayyorlanmoqda</Chip>
       </div>
       <p className="max-w-md">
-        {lang.nameUz} kursi tez orada şu yerda oçiladi. Hozirça ingliz tilini A1 dan C1 gaça örganişingiz mumkin.
+        {lang.nameUz} kursi tez orada şu yerda oçiladi. Hozirça ingliz tilini A0 dan C1 gaça örganişingiz mumkin.
       </p>
       <Link to="/dashboard">
         <Button>Ingliz tili kursiga ötiş</Button>
