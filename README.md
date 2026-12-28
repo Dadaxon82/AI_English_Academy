@@ -299,7 +299,12 @@ qator navbatda qoladi va migratsiyadan keyingi `flush`da o'zi yetib boradi;
 `user_settings`da rad etilgan 3 ustun tushirilib, yozuv yetkaziladi;
 `pullRemote`da `weekly_xp`/`profiles` yo'q bo'lsa ham o'qish ok qaytadi.
 
-Tayyor APK — GitHub Release [`v1.3.0-mobile`](https://github.com/Dadaxon82/AI_English_Academy/releases/tag/v1.3.0-mobile)
+**Yangi versiya chiqarish** (1.6.0 dan boshlab): `versionCode`/`versionName` va `mobile/RELEASE_NOTES.md`
+yangilanadi, `main`ga qo'shilgach Actions → **Android release** → Run workflow. Imzo kaliti —
+`mobile/keystores/README.md`. 1.6.0 yangi kalit bilan imzolanadi: 1.3.0 va undan oldingi ilovani
+bir marta o'chirib o'rnatish kerak. Tayyor APK'lar: [Releases](https://github.com/Dadaxon82/AI_English_Academy/releases).
+
+Oldingi APK (eski kalit bilan) — GitHub Release [`v1.3.0-mobile`](https://github.com/Dadaxon82/AI_English_Academy/releases/tag/v1.3.0-mobile)
 (**2026-11-09**, 1.3.0 / versionCode 4 — **BO'LIMLAR mobilda**, §5f): `app-release.apk`,
 20 376 210 B (o'lchangan), SHA256
 `54202620d522fc1ccb29d09ca893e0b9000e82c62701c2a04a42fb207ef25b69`. Imzo build'dan
