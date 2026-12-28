@@ -13,7 +13,8 @@
  */
 import { baseExerciseId } from '../content/remix'
 import type { Exercise, Skill } from '../content/types'
-import type { AttemptRecord, DayActivity } from './types'
+import { shiftDay } from './gameCore'
+import { todayKey, type AttemptRecord, type DayActivity } from './types'
 
 const DAY_MS = 86_400_000
 
@@ -129,8 +130,8 @@ export function velocityReport(input: {
 }): VelocityReport {
   const now = input.now ?? Date.now()
   const days = Object.values(input.activity)
-  const dayTime = (d: DayActivity) => new Date(`${d.date}T12:00:00`).getTime()
-  const inLast = (n: number) => days.filter((d) => d.seconds > 0 && now - dayTime(d) < n * DAY_MS)
+  const today = todayKey(new Date(now))
+  const inLast = (n: number) => days.filter((d) => d.seconds > 0 && d.date > shiftDay(today, -n) && d.date <= today)
   const act7 = inLast(7)
   const a7 = input.attempts.filter((a) => now - a.at < 7 * DAY_MS)
   const aPrev = input.attempts.filter((a) => now - a.at >= 7 * DAY_MS && now - a.at < 14 * DAY_MS)

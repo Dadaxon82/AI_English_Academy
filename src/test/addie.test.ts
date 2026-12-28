@@ -192,3 +192,16 @@ describe('server qatlami — sof qismlar', () => {
     expect(fingerprintOf(row)).toBe(fingerprintOf(JSON.parse(JSON.stringify(row))))
   })
 })
+
+describe('velocityReport — «7 kun» aynan 7 ta sana', () => {
+  it('ertalab ham sakkizinçi kun qöşilmaydi', () => {
+    const morning = new Date('2026-11-16T08:00:00').getTime()
+    const activity = Object.fromEntries(
+      Array.from({ length: 10 }, (_, i) => `2026-11-${String(16 - i).padStart(2, '0')}`).map((date) => [
+        date,
+        { date, seconds: 60, attempts: 1, correct: 1, newWords: 0, reviewedWords: 0, skills: {} },
+      ]),
+    )
+    expect(velocityReport({ attempts: [], activity, completedDays: [], levelDaysLeft: 0, now: morning }).activeDays7).toBe(7)
+  })
+})

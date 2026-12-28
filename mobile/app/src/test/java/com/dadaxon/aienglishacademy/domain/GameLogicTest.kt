@@ -454,6 +454,8 @@ class GameLogicTest {
         assertEquals(4, GameLogic.achievementValue(d, "streak_days", 4))
         assertEquals("faqat özlaştirilgan sözlar sanaladi", 1, GameLogic.achievementValue(d, "words_learned", 0))
         assertEquals(5, GameLogic.achievementValue(d, "attempts_total", 0))
+        val long = d.copy(activity = mapOf("2026-11-01" to DayActivity(date = "2026-11-01", attempts = 5200)))
+        assertEquals("cheklangan tarix emas, kunlik hisob", 5200, GameLogic.achievementValue(long, "attempts_total", 0))
         assertEquals("125 sekund = 2 daqiqa", 2, GameLogic.achievementValue(d, "minutes_total", 0))
         assertEquals(3, GameLogic.achievementValue(d, "lessons_perfect", 0))
         assertEquals("noma'lum mezon — 0 (ixtir yöq)", 0, GameLogic.achievementValue(d, "xabada", 0))

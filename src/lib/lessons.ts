@@ -12,6 +12,7 @@
  */
 
 import { dialogueExercise, dialogueExerciseId, gapLineIndexes } from '../content/dialogues'
+import { canon } from './pronunciation'
 import type { AttemptRecord } from './types'
 import {
   grammarExampleExercise,
@@ -121,6 +122,7 @@ export function speechMatch(expected: string, heard: string): number {
       .replace(/[^a-z0-9' ]/g, ' ')
       .split(/\s+/)
       .filter(Boolean)
+      .map(canon)
   const exp = toks(expected)
   if (exp.length === 0) return 0
   const pool = toks(heard)

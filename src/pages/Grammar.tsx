@@ -448,7 +448,7 @@ function TopicDetail({ topic, onBack }: { topic: GrammarTopic; onBack: () => voi
             <ExerciseRunner
               key={`${topic.id}-${current.id}-${pos}`}
               exercise={current}
-              index={currentIdx}
+              index={pos}
               total={total}
               prevResult={prevResult}
               /* Combo chizig'i HAQQONIY: bu sahifa har javobni

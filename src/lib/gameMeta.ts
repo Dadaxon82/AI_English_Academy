@@ -4,7 +4,7 @@ import { xpForAttempt } from './skillScoring'
 import type { AppData, GameState, LeagueSnapshot } from './types'
 import { emptyGame, todayKey } from './types'
 import { isFreeAttempt, isWordSrs } from './learningEvents'
-import { DAY_MS, MINUTE_MS, applyFreezes, boostActive, ensureFreshDay, refillHearts, settleChest, settleQuests, streakWithFreezes, weekStartOf } from './gameCore'
+import { DAY_MS, MINUTE_MS, applyFreezes, boostActive, ensureFreshDay, refillHearts, settleChest, settleQuests, shiftDay, streakWithFreezes, weekStartOf } from './gameCore'
 
 /* ------------------------------ Yutuqlar ------------------------------ */
 
@@ -30,7 +30,8 @@ export function achievementValue(data: AppData, metric: AchievementSpec['metric'
     case 'words_learned':
       return Object.entries(data.srs).filter(([id, s]) => isWordSrs(id) && s.learnedAt !== null).length
     case 'attempts_total':
-      return data.attempts.length
+      // Urinishlar tarixi cheklangan (`HISTORY_LIMITS`), kunlik hisob esa yo'q — aks holda 5000 ga yetib bo'lmasdi.
+      return Math.max(data.attempts.length, Object.values(data.activity).reduce((a, b) => a + b.attempts, 0))
     case 'minutes_total':
       return Object.values(data.activity).reduce((a, b) => a + Math.floor(b.seconds / 60), 0)
   }
@@ -203,8 +204,9 @@ export function settleBet(data: AppData, streakDays: number): AppData {
  * qism yuboriladi (ikki qurilma bir xil son yuborishi uchun).
  */
 export function weeklyXp(data: AppData, weekStart: string): number {
-  const from = Date.parse(weekStart + 'T00:00:00Z')
-  const to = from + 7 * DAY_MS
+  // Mahalliy yarim tun: hafta kaliti ham mahalliy sana (UTC bo'lsa Toshkentda dushanba 00:00–05:00 yo'qolardi).
+  const from = new Date(weekStart + 'T00:00:00').getTime()
+  const to = new Date(shiftDay(weekStart, 7) + 'T00:00:00').getTime()
   let sum = 0
   for (const a of data.attempts) {
     if (a.at < from || a.at >= to || isFreeAttempt(a)) continue

@@ -293,6 +293,9 @@ const PERSONAL_TABLES = [
   'learning_plans',
   'user_settings',
   'weekly_xp',
+  'user_progress',
+  'adaptive_plans',
+  'ai_chat_logs',
 ] as const
 
 /**

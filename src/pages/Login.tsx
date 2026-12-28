@@ -6,7 +6,7 @@ import { CHUNKY, CHUNKY_GO } from '../components/chunky'
 import { getSupabase, localGuestId, safeErrorMessage, supabaseConfigured, type AuthState } from '../lib/supabase'
 import { NEW_PASSWORD_MIN, authRedirectUrl, requestPasswordReset, validateNewPassword } from '../lib/auth'
 
-export default function Login({ onAuth, authState }: { onAuth: (s: AuthState) => void; authState: AuthState }) {
+export default function Login({ onAuth, authState, linkError = null }: { onAuth: (s: AuthState) => void; authState: AuthState; linkError?: string | null }) {
   const nav = useNavigate()
   // Mehmon «Röyxatdan ötiş» taklifidan kelsa — darhol röyxatdan ötiş formasi.
   const wanted = (useLocation().state as { mode?: string } | null)?.mode
@@ -15,7 +15,7 @@ export default function Login({ onAuth, authState }: { onAuth: (s: AuthState) =>
   const [password, setPassword] = useState('')
   const [name, setName] = useState('')
   const [busy, setBusy] = useState(false)
-  const [err, setErr] = useState<string | null>(null)
+  const [err, setErr] = useState<string | null>(linkError)
   const [notice, setNotice] = useState<string | null>(null)
   const [resetSent, setResetSent] = useState(false)
   const emailRef = useRef<HTMLInputElement>(null)
@@ -44,7 +44,11 @@ export default function Login({ onAuth, authState }: { onAuth: (s: AuthState) =>
     e.preventDefault()
     setErr(null)
     setNotice(null)
-    const sb = await getSupabase()
+    const sb = await getSupabase().catch(() => undefined)
+    if (sb === undefined) {
+      setErr('Internet aloqasi yöq. Ulanişni tekşiring.')
+      return
+    }
     if (!sb) {
       setErr('Supabase sozlanmagan. “Mehmon sifatida davom etiş” tugmasidan foydalaning.')
       return

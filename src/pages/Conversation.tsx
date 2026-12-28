@@ -64,6 +64,7 @@ export default function Conversation() {
   // Suhbat tugagach bir marta: yozuv serverga (`ai_chat_logs`) — faqat hisobga kirganda;
   // mehmon rejimida yoki server ulanmaganda jim o'tkazib yuboriladi (lokal ish to'xtamaydi).
   const logged = useRef<string | null>(null)
+  const talk = useRef(0)
   useEffect(() => {
     if (!finished || !d) return
     const key = `${d.id}:${lines.length}:${lines[0]?.text ?? ''}`
@@ -82,7 +83,15 @@ export default function Conversation() {
 
   const scroll = () => window.setTimeout(() => endRef.current?.scrollIntoView?.({ block: 'end' }), 0)
 
+  /** Kutilayotgan AI javobi va mikrofon eski suhbatniki — yangisiga tuşmasin. */
+  const leave = () => {
+    talk.current += 1
+    speech.cancel()
+    setBusy(false)
+  }
+
   const start = (dlg: Dialogue, eng: RoleplayEngine) => {
+    leave()
     const s = scriptTurns(dlg)
     trackUsage('conversation', 'started')
     setD(dlg)
@@ -122,6 +131,7 @@ export default function Conversation() {
 
   const sendAi = async (text: string) => {
     if (!d) return
+    const mine = talk.current
     const withMine: ChatLine[] = [...lines, { speaker: 'learner', text }]
     setLines(withMine)
     setBusy(true)
@@ -133,6 +143,7 @@ export default function Conversation() {
       learnerRole: d.roles.b,
       history: historyForRequest(withMine.map((l) => ({ speaker: l.speaker, text: l.text }))),
     })
+    if (mine !== talk.current) return
     setBusy(false)
     if (!r.ok) {
       // O'quvchi replikasi qaytariladi — qayta yuborish yoki stsenariyga o'tish mumkin.
@@ -230,7 +241,7 @@ export default function Conversation() {
           <h1 className="text-lg font-extrabold">{d.titleUz}</h1>
           <Chip tone={engine === 'ai' ? 'brand' : 'default'}>{engine === 'ai' ? 'AI hamsuhbat' : 'Oldindan yozilgan stsenariy'}</Chip>
           <span className="flex-1" />
-          <Button size="sm" variant="ghost" onClick={() => setD(null)}>
+          <Button size="sm" variant="ghost" onClick={() => { leave(); setD(null) }}>
             ← Vaziyatlar
           </Button>
         </div>

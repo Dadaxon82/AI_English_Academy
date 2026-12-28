@@ -71,7 +71,7 @@ fun speakingLesson(task: SpeakingTask): List<LessonStep> {
 /** Talaffuz bahosi (veb `speechMatch`): kutilgan so'zlarning necha foizi aytilgan. 0..1. */
 fun speechMatch(expected: String, heard: String): Double {
     fun toks(s: String) =
-        s.lowercase().replace(Regex("[’‘`]"), "'").replace(Regex("[^a-z0-9' ]"), " ").split(Regex("\\s+")).filter { it.isNotEmpty() }
+        s.lowercase().replace(Regex("[’‘`]"), "'").replace(Regex("[^a-z0-9' ]"), " ").split(Regex("\\s+")).filter { it.isNotEmpty() }.map(::canon)
     val exp = toks(expected)
     if (exp.isEmpty()) return 0.0
     val pool = toks(heard).toMutableList()

@@ -43,7 +43,7 @@ export default function Pronunciation() {
   if (!ready) return <LoadingBlock label="Talaffuz maşqi tayyorlanmoqda…" />
 
   const go = (n: number) => {
-    speech.stop()
+    speech.cancel()
     setIdx(((n % sentences.length) + sentences.length) % sentences.length)
     setSaid(null)
     setResult(null)
@@ -65,6 +65,7 @@ export default function Pronunciation() {
               variant={l === level ? 'primary' : 'secondary'}
               aria-pressed={l === level}
               onClick={() => {
+                speech.cancel()
                 setLevel(l)
                 setIdx(0)
                 setSaid(null)

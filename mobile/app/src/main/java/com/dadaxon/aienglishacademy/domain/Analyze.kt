@@ -51,7 +51,7 @@ private fun sentences(text: String): List<String> =
 fun analyzeWriting(text: String, task: WritingTask): WritingAnalysis {
     val words = countWords(text)
     val sents = sentences(text)
-    val unique = LinkedHashSet<String>().apply { MATCH_APOSTROPHE.findAll(text.lowercase(Locale.ROOT)).forEach { add(it.value) } }
+    val unique = uniqueWords(text)
     val errors = mutableListOf<WritingError>()
     val strengthsUz = mutableListOf<String>()
     val weaknessesUz = mutableListOf<String>()
@@ -63,6 +63,7 @@ fun analyzeWriting(text: String, task: WritingTask): WritingAnalysis {
     for (r in rules) {
         val m = r.re.matcher(text)
         while (m.find()) {
+            val correction = r.fix(m) ?: continue
             val matched = m.group()
             val key = "${r.kind}:${matched.lowercase(Locale.ROOT)}"
             if (seen.contains(key)) continue
@@ -71,7 +72,7 @@ fun analyzeWriting(text: String, task: WritingTask): WritingAnalysis {
                 WritingError(
                     excerpt = sliceAround(text, m.start(), matched.length),
                     kind = r.kind,
-                    correction = r.fix(m),
+                    correction = correction,
                     whyUz = r.why,
                 ),
             )
@@ -207,14 +208,14 @@ private fun clamp(n: Int, lo: Int, hi: Int): Int = Math.max(lo, Math.min(hi, n))
 
 /* -------------------- Qoida ro'yxati (veb `rules` bilan bir xil) -------------------- */
 
-private class Rule(val re: java.util.regex.Pattern, val kind: String, val fix: (java.util.regex.Matcher) -> String, val why: String)
+private class Rule(val re: java.util.regex.Pattern, val kind: String, val fix: (java.util.regex.Matcher) -> String?, val why: String)
 
 private val AGREEMENT_MAP: Map<String, String> =
     mapOf("go" to "goes", "do" to "does", "have" to "has", "like" to "likes", "want" to "wants", "need" to "needs")
 
 private fun ruleList(): List<Rule> =
     listOf(
-        Rule(pat("\\bi\\b(?!')"), "capitalization", { "I" }, "Ingliz tilida “I” har doim katta harf bilan yoziladi."),
+        Rule(pat("\\bi\\b(?!['’]|\\.e\\b)"), "capitalization", { "I" }, "Ingliz tilida “I” har doim katta harf bilan yoziladi."),
         Rule(pati("\\bdont\\b"), "punctuation", { "don't" }, "Apostrof tuşib qolgan."),
         Rule(pati("\\bcant\\b"), "punctuation", { "can't" }, "Apostrof tuşib qolgan."),
         Rule(pati("\\bim\\b(?=\\s)"), "contraction", { "I'm" }, "Qisqartirma apostrof bilan yoziladi."),
@@ -232,13 +233,11 @@ private fun ruleList(): List<Rule> =
             // FaqAT uchinchi shaxs birlikdagi xato tutadi: "he go" → "he goes".
             // Birinchi/ikkinchi shaxs ("I go", "we like") AVTODAN TO'G'RI — ularni
             // xato deb sanash toza A1 matnini sun'iy pasaytirardi (ESKI BUG).
-            pati("\\b(he|she|it)\\s+(go|do|have|like|want|need)\\b(?!e?s\\b|n't)"),
+            // Oldida yordamchi fe'l bo'lsa bosh shakl TO'G'RI: "Does she like…", "Can he go…", "Let it go".
+            pati("\\b(?:(do|does|did|can|could|will|would|shall|should|must|may|might|let|make|makes|made|help|helped)(?:n['’]?t)?\\s+)?(he|she|it)\\s+(go|do|have|like|want|need)\\b(?!e?s\\b|n['’]t)"),
             "agreement",
             { m ->
-                // `group()` nazariy jihatdan null qaytishi mumkin — `orEmpty`
-                // bilan yopiladi, aks holda qator "null" ga aylanardi.
-                val verb = m.group(2).orEmpty()
-                "${m.group(1).orEmpty()} ${AGREEMENT_MAP[verb] ?: verb}"
+                if (m.group(1) != null) null else "${m.group(2)} ${AGREEMENT_MAP[m.group(3).orEmpty().lowercase(Locale.ROOT)]}"
             },
             "Uçinçi şaxs birlikda fe’lga -s/-es qöşiladi.",
         ),
@@ -260,7 +259,7 @@ private val MATCH_TENSE_PRESENT = Regex("\\b(am|is|are)\\b", RegexOption.IGNORE_
 private val MATCH_TENSE_PAST = Regex("\\b(was|were)\\b", RegexOption.IGNORE_CASE)
 private val MATCH_ING = Regex("\\b[a-z]+ing\\b", RegexOption.IGNORE_CASE)
 private val MATCH_MODAL = Regex("\\b(can|must|should|will|would|could)\\b", RegexOption.IGNORE_CASE)
-private val MATCH_TENSE_PERFECT = Regex("\\b(ed|gone|been|done|had|went|saw)\\b", RegexOption.IGNORE_CASE)
+private val MATCH_TENSE_PERFECT = Regex("\\b(?!(?:need|feed|speed|seed|weed|hundred|indeed|embed|naked|wicked|sacred)\\b)([a-z]{2,}ed|gone|been|done|had|went|saw)\\b", RegexOption.IGNORE_CASE)
 
 /**
  * Speaking tahlili (transkript + davomiylik asosida). Veb: `analyzeSpeaking`.
@@ -396,7 +395,7 @@ fun speakingScore(a: SpeakingAnalysis): Int {
 
 private fun uniqueWords(text: String): Set<String> {
     val out = LinkedHashSet<String>()
-    MATCH_APOSTROPHE.findAll(text.lowercase(Locale.ROOT)).forEach { out.add(it.value) }
+    MATCH_APOSTROPHE.findAll(text.lowercase(Locale.ROOT).replace('’', '\'')).forEach { out.add(it.value) }
     return out
 }
 
