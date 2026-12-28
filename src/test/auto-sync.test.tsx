@@ -143,6 +143,102 @@ describe('avtomatik sinxron', () => {
     expect(plan().xp).toBe(first)
   })
 
+  it('server vaqtinça yozmasa navbat keyinroq özi qayta yuboriladi', async () => {
+    server.failRow = () => ({ code: 'PGRST002', message: 'Could not query the database for the schema cache. Retrying.' })
+    await open()
+    await answer()
+    await wait(AUTO_SYNC_DELAY_MS + 200)
+    const calls = upserts()
+    expect(calls).toBeGreaterThan(0)
+    await wait(AUTO_SYNC_GAP_MS * 2)
+    expect(upserts()).toBe(calls) // server nosoz paytda har daqiqada bezovta qilinmaydi
+    server.failRow = null
+    await wait(AUTO_SYNC_RETRY_MS)
+    expect(server.rows('exercise_attempts')).toHaveLength(1)
+    expect(server.rows('learning_plans')).toHaveLength(1)
+  })
+
+  it('boşqa qurilma öqiş va yoziş orasida saqlasa, ikkala natija ham serverda va ekranda qoladi', async () => {
+    const plan = () => server.rows('learning_plans')[0]!.plan as { xp: number; path: { completedDays: string[] } }
+    await open()
+    await answer()
+    await wait(AUTO_SYNC_DELAY_MS + 200)
+    let times = 0
+    server.beforeWrite = (table) => {
+      if (table !== 'learning_plans' || ++times > 2) return
+      const row = server.rows(table)[0]!
+      server.put(table, { ...row, plan: { ...plan(), path: { ...plan().path, completedDays: [...plan().path.completedDays, `a1-day-0${times}`] } } })
+    }
+    await answer()
+    await wait(AUTO_SYNC_GAP_MS + AUTO_SYNC_DELAY_MS)
+    expect(times).toBe(3) // ikki marta to'qnashdi, uchinchisida yozildi
+    expect(plan().path.completedDays).toEqual(['a1-day-01', 'a1-day-02'])
+    expect(live.store.data.path.completedDays).toEqual(['a1-day-01', 'a1-day-02'])
+    expect(plan().xp).toBe(live.store.data.xp)
+    expect(server.rows('exercise_attempts')).toHaveLength(2)
+  })
+
+  it('oflayn oçilgan ilova internet qaytganda boşqa qurilmadagi natijani özi öqiydi', async () => {
+    await open()
+    await answer()
+    await wait(AUTO_SYNC_DELAY_MS + 200)
+    cleanup()
+    const row = server.rows('learning_plans')[0]!
+    const plan = row.plan as { path: { completedDays: string[] } }
+    server.put('learning_plans', { ...row, plan: { ...plan, path: { ...plan.path, completedDays: ['a1-day-01'] } } })
+
+    server.failRead = true
+    Object.defineProperty(navigator, 'onLine', { value: false, configurable: true })
+    await open()
+    await wait(AUTO_SYNC_GAP_MS * 2)
+    expect(live.store.data.attempts).toHaveLength(1)
+    expect(live.store.data.path.completedDays).toEqual([])
+    server.failRead = false
+    await setOnline(true)
+    await wait(AUTO_SYNC_DELAY_MS + 200)
+    expect(live.store.data.path.completedDays).toEqual(['a1-day-01'])
+    const calls = server.calls.length
+    await wait(AUTO_SYNC_GAP_MS * 10)
+    expect(server.calls.length).toBe(calls) // bir marta öqildi, keyin server bezovta qilinmaydi
+  })
+
+  it('birinçi oçilişda server javob bermasa, natijasi bor qurilma ham uni keyinroq özi öqiydi', async () => {
+    await open()
+    await answer()
+    await wait(AUTO_SYNC_DELAY_MS + 200)
+    cleanup()
+    const row = server.rows('learning_plans')[0]!
+    const plan = row.plan as { path: { completedDays: string[] } }
+    server.put('learning_plans', { ...row, plan: { ...plan, path: { ...plan.path, completedDays: ['a1-day-01'] } } })
+    server.failRead = true
+    await open()
+    await wait(AUTO_SYNC_DELAY_MS + 200)
+    const calls = server.calls.length
+    await wait(AUTO_SYNC_GAP_MS * 3)
+    expect(server.calls.length).toBe(calls) // server nosoz paytda har daqiqada soralmaydi
+    server.failRead = false
+    await wait(AUTO_SYNC_RETRY_MS)
+    expect(live.store.data.path.completedDays).toEqual(['a1-day-01'])
+  })
+
+  it('yangi qurilmada server birinçi oçilişda javob bermasa, natija keyinroq özi keladi', async () => {
+    await open()
+    await answer()
+    await wait(AUTO_SYNC_DELAY_MS + 200)
+    cleanup()
+    localStorage.clear()
+    server.failRead = true
+    await open()
+    await wait(AUTO_SYNC_DELAY_MS + 200)
+    expect(live.store.data.attempts).toHaveLength(0)
+    const calls = server.calls.length
+    await wait(AUTO_SYNC_GAP_MS * 3)
+    expect(server.calls.length).toBe(calls) // server nosoz paytda har daqiqada soralmaydi
+    server.failRead = false
+    await wait(AUTO_SYNC_RETRY_MS)
+    expect(live.store.data.attempts).toHaveLength(1)
+  })
+
   it('ketayotgan sinxron paytida berilgan javob çiqişdan oldin yetib boradi', async () => {
     server.slowMs = 200
     await open()

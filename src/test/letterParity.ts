@@ -171,25 +171,39 @@ function applyCases() {
   return [...cases, applyCase('hodisalar ro’yxati to’lgan', gameWith({ hearts: 3, heartsAt: T0 }), long)]
 }
 
-/** Bitta hisob, ikki qurilma: umumiy boshlanishdan keyin har biri o'zicha javob beradi. */
+/**
+ * Bitta hisob, ikki qurilma: umumiy boshlanishdan keyin har biri o'zicha javob beradi.
+ * Oxirgi 24 holatda qurilmalar uzoq ajralgan: javoblar aralash vaqtda, orada yurak
+ * tiklangan, birida byust olingan, vazifalar ro'yxati turli kunniki.
+ */
 function mergeCases() {
   const data = (rows: Row[], from: AppData = emptyData('u-1')): AppData =>
     rows.reduce((d, row) => atTime(row[4] + 1000, () => reducer(d, { type: 'letter-event', record: recordOf(row), skill: 'case' })), from)
 
-  return Array.from({ length: 16 }, (_, i) => {
+  return Array.from({ length: 40 }, (_, i) => {
     const r = seeded(500 + i)
+    const far = i >= 16
     let at = T0
     const make = (n: number, attempt: string, from: number): Row[] =>
       Array.from({ length: n }, (_v, k): Row => {
-        at += Math.floor(r() * 18 * MIN)
+        at += Math.floor(r() * (far ? 38 : 18) * MIN)
         return randomRow(r, from + k, at, 'd1', attempt)
       })
-    const start: AppData = { ...emptyData('u-1'), onboardedAt: T0 - 60 * MIN, game: gameWith({ hearts: 2 + (i % 4), heartsAt: T0 - 10 * MIN }) }
-    const base = data(make(3, 'u', 1), start)
-    const mine = make(4, 'telefon', 1)
-    const theirs = make(4, 'veb', 1)
+    const start: AppData = { ...emptyData('u-1'), onboardedAt: T0 - 60 * MIN, game: gameWith({ hearts: far ? i % 6 : 2 + (i % 4), heartsAt: T0 - 10 * MIN }) }
+    const base = data(make(far ? 1 : 3, 'u', 1), start)
+    const mixed = far ? Array.from({ length: 8 }, (_v, k) => make(1, r() < 0.5 ? 'telefon' : 'veb', k + 1)[0]!) : []
+    const mine = far ? mixed.filter((row) => row[0].includes(':telefon:')) : make(4, 'telefon', 1)
+    const theirs = far ? mixed.filter((row) => row[0].includes(':veb:')) : make(4, 'veb', 1)
     const local = data(mine, base)
-    const other = data(i % 3 === 0 ? [...theirs, ...mine.slice(0, 2)] : theirs, base)
+    const other = data(!far && i % 3 === 0 ? [...theirs, ...mine.slice(0, 2)] : theirs, base)
+    if (far) {
+      const boosted = i % 3 === 0 ? local : other
+      if (i % 3 !== 2) boosted.game = { ...boosted.game, boostUntil: T0 + 2 * 60 * MIN }
+      const old = i % 4 < 2 ? local : other
+      old.game = { ...old.game, questsDone: [{ id: 'q-kecha', at: T0 }], questsDay: i % 4 === 0 || i % 4 === 2 ? '2026-11-01' : DAY }
+      const fresh = old === local ? other : local
+      fresh.game = { ...fresh.game, questsDone: [{ id: 'q-bugun', at: T0 }] }
+    }
     const task = eventsOf(other.attempts).find((e) => e.completes === 'task' && e.correct && !e.helped)
     const remote = {
       plan: { path: other.path, xp: other.xp, game: other.game, onboardedAt: other.onboardedAt ?? undefined },
@@ -211,7 +225,9 @@ function mergeCases() {
 function reducerCases() {
   return Array.from({ length: 10 }, (_, i) => {
     const r = seeded(900 + i)
-    const start: AppData = { ...emptyData('u-1'), onboardedAt: T0 - MIN, game: gameWith({ hearts: i % 6, heartsAt: T0 - 20 * MIN }) }
+    // Toq holatlarda oldingi javoblar kecha berilgan: harf darsida tun yarmi ketma-ketlikni uzmaydi.
+    const before = i % 2 === 1 ? { combo: 3, today: { ...emptyGame('2026-11-01').today, attempts: 4 }, questsDay: '2026-11-01' } : {}
+    const start: AppData = { ...emptyData('u-1'), onboardedAt: T0 - MIN, game: gameWith({ hearts: i % 6, heartsAt: T0 - 20 * MIN, ...before }) }
     let at = T0
     let data = start
     const steps = Array.from({ length: 12 }, (_v, n) => {

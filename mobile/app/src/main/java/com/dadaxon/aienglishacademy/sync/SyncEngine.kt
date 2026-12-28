@@ -38,6 +38,7 @@ import com.google.gson.JsonArray
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
+import java.net.URLEncoder
 
 /**
  * Navbatni yuborish va serverdan o'qish — veb `src/lib/sync.ts` ning
@@ -66,6 +67,10 @@ data class SyncStats(
     val merged: AppData? = null,
     /** Yuborilgan `learning_plans` rejasi mazmunining xeshi. */
     val planHash: String? = null,
+    /** Internet, server yoki to'qnashuv sababli yetmagan yozuv bor: birozdan keyin o'zi qayta yuborilsin. */
+    val retry: Boolean = false,
+    /** Rejani shu orada boshqa qurilma yozgan: yangisini o'qib birlashtirish kerak. */
+    val conflict: Boolean = false,
 )
 
 class SyncEngine(
@@ -214,16 +219,30 @@ class SyncEngine(
     }
 
     /**
-     * Navbatni serverga yuborish; [only] berilsa faqat shu jadvallar. ESKI BUG (veb izohi): har chaqiruv faqat
+     * Navbatni serverga yuborish; [only] berilsa faqat shu jadvallar.
+     *
+     * [planVersion] — birlashtirilgan rejaning serverdagi `updated_at` qiymati (`null` — serverda reja yo'q
+     * edi). Shundan beri uni boshqa qurilma yozgan bo'lsa ustidan yozilmaydi: [SyncStats.conflict] qaytadi,
+     * chaqiruvchi yangisini o'qib birlashtiradi va qayta yuboradi. Reja birinchi ketadi, chunki eskirgan
+     * o'qishdan hisoblangan boshqa almashtiriladigan qatorlar ham kutishi kerak (veb `sync.ts::syncNow`).
+     * [queue] — shu birlashtirishdan chiqqan navbat; berilmasa hozirgisi olinadi.
+     *
+     * ESKI BUG (veb izohi): har chaqiruv faqat
      * navbat boshidagi 80 ta yozuvni olardi — qolganlari (lug'at, kunlik
      * faollik, yozish, mock…) serverga hech qachon yetmasdi. Endi butun navbat
      * bo'shatiladi.
      */
-    fun flush(userId: String, maxItems: Int? = null, only: Set<String>? = null): SyncStats {
-        val empty = SyncStats(false, 0, 0, 0, 0, false, null)
+    fun flush(
+        userId: String,
+        maxItems: Int? = null,
+        only: Set<String>? = null,
+        planVersion: String? = null,
+        queue: List<QueueItem>? = null,
+    ): SyncStats {
+        val empty = SyncStats(false, 0, 0, 0, 0, false, null, retry = true)
         val sb = client
         if (!configured || sb == null) {
-            return empty.copy(reasonUz = "Supabase sozlanmagan — ma’lumotlar qurilmada saqlanmoqda.")
+            return empty.copy(retry = false, reasonUz = "Supabase sozlanmagan — ma’lumotlar qurilmada saqlanmoqda.")
         }
         if (!online()) {
             return empty.copy(reasonUz = "Internet yöq. Navbat saqlandi, ulaniş qaytganda yuboriladi.")
@@ -234,12 +253,14 @@ class SyncEngine(
             return empty.copy(reasonUz = authErr ?: "Tizimga kirilmagan — sinxronlaş töxtatildi.")
         }
 
-        val queue = local.loadQueue(userId).filter { only == null || it.table in only }
-        val batch = queue.take(maxItems ?: queue.size)
+        val waiting = (queue ?: local.loadQueue(userId)).filter { only == null || it.table in only }
+        val batch = waiting.take(maxItems ?: waiting.size)
         val synced = local.loadSynced(userId)
         var done = 0
         var rejected = 0
         var stopped = false
+        var retry = false
+        var conflict = false
         var sentPlan: String? = null
         val failures = ArrayList<QueueItem>()
         val notes = SchemaNotes()
@@ -254,12 +275,36 @@ class SyncEngine(
             done++
             val k = protocol.fingerprintKey(item.table, item.payload)
             if (k != null) synced[k] = protocol.fingerprint(sent ?: item.payload)
-            if (item.table == SupabaseClient.Tables.LEARNING_PLANS) sentPlan = planHash(parseRow(item.payload))
+            if (isPlan(item)) sentPlan = planHash(parseRow(item.payload))
         }
 
         fun fail(item: QueueItem, code: String?) {
             if (stopsRun(code)) stopped = true
-            if (isPermanent(code)) rejected++ else failures.add(item.copy(tries = item.tries + 1))
+            if (isPermanent(code)) {
+                rejected++
+                return
+            }
+            retry = true
+            failures.add(item.copy(tries = item.tries + 1))
+        }
+
+        /** Reja faqat biz o'qigandan beri o'zgarmagan bo'lsa yoziladi. */
+        fun sendPlan(item: QueueItem) {
+            val row = parseRow(item.payload)
+            val res = if (planVersion == null) {
+                sb.insertIfAbsent(item.table, row, session.accessToken)
+            } else {
+                sb.update(item.table, "id=eq.$userId&updated_at=eq.${URLEncoder.encode(planVersion, "UTF-8")}", row, session.accessToken)
+            }
+            when {
+                !res.ok -> fail(item, res.code)
+                res.rows.isNotEmpty() -> markDone(item)
+                else -> {
+                    conflict = true
+                    retry = true
+                    failures.add(item.copy(tries = item.tries + 1))
+                }
+            }
         }
 
         /** Qatorni yoqib, ixtiyoriy ustunlarni o'chirish uchun nusxa (boshqa obyektni buzmasin). */
@@ -273,6 +318,7 @@ class SyncEngine(
                 failures.add(item.copy(tries = item.tries + 1))
                 return
             }
+            if (isPlan(item) && item.op == "upsert") return sendPlan(item)
             if (item.op == "delete") {
                 val id = runCatching {
                     JsonParser.parseString(item.payload).asJsonObject.get("id")?.asString
@@ -321,8 +367,12 @@ class SyncEngine(
             fail(item, res.code)
         }
 
-        for (chunk in chunkForBulk(batch)) {
-            if (stopped || chunk.size == 1 || chunk[0].op == "delete") {
+        for (chunk in chunkForBulk(batch).sortedByDescending { isPlan(it[0]) }) {
+            if (conflict && chunk[0].table !in APPEND_ONLY) {
+                failures.addAll(chunk)
+                continue
+            }
+            if (stopped || chunk.size == 1 || chunk[0].op == "delete" || isPlan(chunk[0])) {
                 for (it in chunk) sendOne(it)
                 continue
             }
@@ -351,6 +401,7 @@ class SyncEngine(
             } else if (stopsRun(res.code)) {
                 // Tarmoq yoki sessiya xatosi: bu va qolgan bo'laklar keyingi sinxronda.
                 stopped = true
+                retry = true
                 for (it in chunk) failures.add(it.copy(tries = it.tries + 1))
             } else if (isSchemaMissing(res.code) && TABLE_REQUIRES_MIGRATION.containsKey(table)) {
                 // Jadval butunlay yo'q — butun bo'lak navbatda qoladi (izi yozilmaydi).
@@ -383,8 +434,12 @@ class SyncEngine(
             pulled = false,
             reasonUz = reasons.joinToString(" ").ifEmpty { null },
             planHash = sentPlan,
+            retry = retry,
+            conflict = conflict,
         )
     }
+
+    private fun isPlan(item: QueueItem) = item.table == SupabaseClient.Tables.LEARNING_PLANS
 
     /**
      * Xatoda aytilgan ixtiyoriy ustunlarni qatordan O'CHIRADI (obyekt o'zgartiriladi)
@@ -411,7 +466,13 @@ class SyncEngine(
 
     /* ------------------------------ o'qish ------------------------------ */
 
-    data class PullResult(val ok: Boolean, val snapshot: RemoteSnapshot?, val reasonUz: String?)
+    data class PullResult(
+        val ok: Boolean,
+        val snapshot: RemoteSnapshot?,
+        val reasonUz: String?,
+        /** O'qilgan reja qatorining `updated_at` qiymati, serverdan kelganicha ([flush] ga beriladi). */
+        val planVersion: String? = null,
+    )
 
     /** `learning_plans` qatoridagi `plan` mazmunining xeshi (qator yoki reja bo'lmasa `null`). */
     private fun planHash(row: JsonElement?): String? =
@@ -433,7 +494,8 @@ class SyncEngine(
             sb.select(table, q, session.accessToken)
         }
         val settings = own(SupabaseClient.Tables.USER_SETTINGS, "limit=1")
-        val plan = own(SupabaseClient.Tables.LEARNING_PLANS, "order=updated_at.desc&limit=1")
+        // Aynan yoziladigan qator (`id` = foydalanuvchi): birinchi versiyadan boshqa id'li bo'sh qator qolgan bo'lishi mumkin.
+        val plan = own(SupabaseClient.Tables.LEARNING_PLANS, "id=eq.$userId&limit=1")
         val attempts = own(SupabaseClient.Tables.EXERCISE_ATTEMPTS, "order=created_at.desc&limit=500")
         val vocabulary = own(SupabaseClient.Tables.USER_VOCABULARY, "limit=5000")
         val activity = own(SupabaseClient.Tables.DAILY_ACTIVITY, "order=day.desc&limit=400")
@@ -476,6 +538,7 @@ class SyncEngine(
         return PullResult(
             ok = true,
             reasonUz = null,
+            planVersion = plan.rows.firstOrNull()?.let { str(it, "updated_at") },
             snapshot = rowsToSnapshot(
                 settings = settings.rows.firstOrNull(),
                 plan = plan.rows.firstOrNull(),
@@ -504,14 +567,17 @@ class SyncEngine(
      * natijalarini serverdan o'chirib yuborardi.
      *
      * Serverni o'qib bo'lmasa faqat [APPEND_ONLY] yuboriladi, qolgani navbatda kutadi.
+     * [SyncStats.conflict] qaytsa chaqiruvchi ekrandagi holat bilan yana chaqiradi (`AppStore.sync`).
      */
     fun syncNow(userId: String, forcePull: Boolean = true): SyncStats {
-        if (!configured || (!forcePull && local.queueSize(userId) == 0)) return flush(userId)
+        // Navbat bo'sh edi: shu lahzada qo'shilgan reja yoki sozlama ham server o'qilmasdan ketmaydi.
+        if (!configured || (!forcePull && local.queueSize(userId) == 0)) return flush(userId, only = APPEND_ONLY)
         val pr = pullRemote(userId)
         if (pr.snapshot == null) {
             val push = flush(userId, only = APPEND_ONLY)
             return push.copy(
                 ok = push.ok && local.queueSize(userId) == 0,
+                retry = true,
                 reasonUz = listOfNotNull(push.reasonUz, pr.reasonUz?.let { "Serverdan öqib bölmadi: $it" })
                     .joinToString(" ").ifEmpty { null },
             )
@@ -522,11 +588,18 @@ class SyncEngine(
             val level = pr.snapshot.settings?.currentLevel?.takeIf { isPristine(mine) } ?: mine.settings.currentLevel
             mergeRemote(mine, pr.snapshot, dayIds(level))
         }
-        protocol.queueAllData(merged)
-        val push = flush(userId)
+        // Har javob ekrandagi, hali birlashmagan nusxani ham navbatga qo'yadi: u birlashtirilganining o'rnini olmasin.
+        val queue = local.withQueue {
+            protocol.queueAllData(merged)
+            local.loadQueue(userId)
+        }
+        val push = flush(userId, planVersion = pr.planVersion, queue = queue)
         if (push.planHash != null) {
+            // Yuborish cho'zilsa ekran serverdagini ko'rmagan nusxasini diskka saqlagan bo'lishi mumkin
+            // (chiqish, ilova yopilishi): u «birlashtirilgan» deb belgilanmaydi.
+            val seen = merged.planSeen
             merged = merged.copy(planSeen = push.planHash)
-            local.updateData(userId) { it.copy(planSeen = push.planHash) }
+            local.updateData(userId) { if (it.planSeen == seen) it.copy(planSeen = push.planHash) else it }
         }
         return push.copy(pulled = true, base = base, merged = merged)
     }

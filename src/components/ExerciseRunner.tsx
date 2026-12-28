@@ -17,7 +17,7 @@ import { Link } from 'react-router-dom'
 import type { Exercise } from '../content/types'
 import { checkAnswer, type CheckResult } from '../lib/check'
 import { nowMs, secondsSince } from '../lib/clock'
-import { xpGain } from '../lib/game'
+import { dayCombo, xpGain } from '../lib/game'
 import { HEART_COMBO_STREAK } from '../lib/gameConfig'
 import { playFeedback } from '../lib/feedbackSound'
 import { useStore } from '../lib/storeContext'
@@ -158,7 +158,7 @@ export default function ExerciseRunner({
    * Combo chipi — `game.combo` HAQIQIY soni. FAQAT `comboTracked` bo'lsa
    * chiziladi (sahifa javobni `recordAttempt` bilan yozsa).
    */
-  const combo = game.combo
+  const combo = dayCombo(game)
   const showCombo = comboTracked && combo >= 2
   const toHeart = combo > 0 && combo % HEART_COMBO_STREAK === 0
   const comboNeeded = HEART_COMBO_STREAK - (combo % HEART_COMBO_STREAK)
