@@ -44,7 +44,12 @@ import java.util.concurrent.atomic.AtomicBoolean
 /*  bir xil semantikada).                                              */
 /* ------------------------------------------------------------------ */
 
-enum class SyncStatus { IDLE, SYNCING, OFFLINE, ERROR, GUEST }
+enum class SyncStatus {
+    IDLE, SYNCING, OFFLINE, ERROR, GUEST;
+
+    /** Oxirgi sinxron tugamagan: serverdagi yangi natija hali o'qilmagan bo'lishi mumkin. */
+    val unfinished: Boolean get() = this == OFFLINE || this == ERROR
+}
 
 /** Taymer `elapsedRealtime` da yuradi — devor-soat siljishi hisobni buzmaydi. */
 data class TimerSnapshot(
@@ -157,6 +162,7 @@ class AppStore(private val context: Context, private val container: AppContainer
     /** Bir vaqtda bitta sinxron: parallel oqimlar navbat va holatni bir-birining ustidan yozardi. */
     private val syncLock = Mutex()
     private val syncScheduled = AtomicBoolean(false)
+    private val retryScheduled = AtomicBoolean(false)
 
     init {
         pauseRestoredTimer()
@@ -164,8 +170,7 @@ class AppStore(private val context: Context, private val container: AppContainer
         // serverdagisi olinadi. Aloqa qaytganda navbatda qolgan javoblar o'zi ketadi.
         if (canSync()) scope.launch { sync(force = true) }
         container.network.register { online ->
-            val waiting = _state.value.syncStatus.let { it == SyncStatus.OFFLINE || it == SyncStatus.ERROR }
-            if (online && waiting && canSync()) scope.launch { sync(force = false) }
+            if (online && _state.value.syncStatus.unfinished && canSync()) scope.launch { sync(force = false) }
         }
         // O'yin qatlami VAQTGA bog'liq: yuraklar tiklanadi, XP byust tugaydi, kun
         // o'zgarsa questlar yangilanadi, ochilgan yutuqlar beriladi. Vebda buni
@@ -515,16 +520,35 @@ class AppStore(private val context: Context, private val container: AppContainer
 
     private suspend fun sync(force: Boolean) = syncLock.withLock {
         syncScheduled.set(false)
+        // Oldingi sinxron tugamagan (masalan ilova internetsiz ochilgan) bo'lsa navbat bo'sh bo'lsa ham server o'qiladi.
+        val read = force || _state.value.syncStatus.unfinished
+        repeat(CONFLICT_TRIES) { if (!syncOnce(read)) return@withLock }
+    }
+
+    /** Bitta o'qish, birlashtirish va yuborish. `true` — orada boshqa qurilma saqlagan, uni ham qo'shib qaytarish kerak. */
+    private suspend fun syncOnce(read: Boolean): Boolean {
         val sent = _state.value.data
         val who = sent.userId
-        if (who != uid) return@withLock // hisob almashyapti
+        if (who != uid) return false // hisob almashyapti
         runOnMain { _state.value = _state.value.copy(busy = true, syncStatus = SyncStatus.SYNCING) }
         val res = runCatching {
             container.local.saveData(who, sent)
-            if (force) container.sync.pushAppData(sent)
-            container.sync.syncNow(who, force)
+            if (read) container.sync.pushAppData(sent)
+            container.sync.syncNow(who, read)
         }.getOrElse { SyncStats(false, 0, 0, 0, 0, false, it.message ?: "Sinxronlaş xatosi") }
         withContext(Dispatchers.Main) { applySync(who, res) }
+        if (res.retry) retryLater()
+        return res.conflict
+    }
+
+    /** Vaqtinchalik xatodan keyin navbat o'zi qayta yuboriladi: yangi javob yoki ilova qayta ochilishi kutilmaydi. */
+    private fun retryLater() {
+        if (!retryScheduled.compareAndSet(false, true)) return
+        scope.launch {
+            delay(SYNC_RETRY_MS)
+            retryScheduled.set(false)
+            if (_state.value.syncStatus.unfinished && container.network.isOnline() && canSync()) sync(force = false)
+        }
     }
 
     /** Sinxron natijasini ekrandagi holatga qo'shish (asosiy oqimda, `dispatch` bilan navbatma-navbat). */
@@ -616,6 +640,12 @@ class AppStore(private val context: Context, private val container: AppContainer
     companion object {
         const val SAVE_DEBOUNCE_MS = 500L
         const val SYNC_DEBOUNCE_MS = 3000L
+
+        /** Vaqtinchalik xatodan keyingi urinish (veb: `AUTO_SYNC_RETRY_MS`). */
+        const val SYNC_RETRY_MS = 5 * 60_000L
+
+        /** Reja boshqa qurilmaniki bilan to'qnashsa shuncha marta qayta o'qiladi (veb: `CONFLICT_TRIES`). */
+        const val CONFLICT_TRIES = 3
 
         /** Kirish va chiqishda serverni kutish chegarasi (veb: `FIRST_PULL_WAIT_MS`). */
         const val FIRST_PULL_WAIT_MS = 8000L

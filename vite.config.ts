@@ -79,11 +79,16 @@ export default defineConfig({
         // WAV audio PRECACHE qilinmaydi (~16 MB — mobil internet uchun og'ir).
         // Uning o'rniga pastdagi runtimeCaching `/audio/` qoidasi birinchi
         // tinglashdan keyin faylni keshlaydi → keyingi safar offline ishlaydi.
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,webmanifest,json}'],
+        // `webp` SHART: 2D xarita sahnasi (`map/`) va short personajlari (`characters/`)
+        // shu formatda. Ular faqat pastdagi `aea-images` keshida tursa, hisobdan
+        // chiqishda o'chadi (`lib/auth.ts`) va oflaynda xarita singan rasm bo'ladi.
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,webmanifest,json}'],
         // Ulashish rasmlari oflayn kerak emas — precache'ni og'irlashtirmaydi.
         // Admin panel (grafiklar ~400 KB) oflayn keshga KIRMAYDI: u faqat
         // server bilan ishlaydi va o'quvchilarga kerak emas.
-        globIgnores: ['**/og-image.png', '**/screenshots/**', '**/assets/admin-vendor-*.js', '**/assets/AdminDashboard-*.js'],
+        // 3D teksturalar (~2.4 MB) ham: ular yuklanmasa sahna protsedura
+        // teksturalarida chiziladi (`world3d/textures.ts`).
+        globIgnores: ['**/og-image.png', '**/screenshots/**', '**/textures/**', '**/assets/admin-vendor-*.js', '**/assets/AdminDashboard-*.js'],
         navigateFallback: `${APP_BASE}index.html`,
         navigateFallbackDenylist: [/^\/api\//],
         runtimeCaching: [

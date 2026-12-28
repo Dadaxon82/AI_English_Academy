@@ -164,9 +164,15 @@ object GameLogic {
             // qoladi, bugungi "bajarildi" belgilari tozalanadi (yangi kunga
             // yangi questlar).
             questsDone = emptyList(),
-            combo = 0,
         )
     }
+
+    /**
+     * Oddiy mashqlardagi ketma-ket to'g'ri javoblar har kuni noldan boshlanadi.
+     * Harf darslari qoidasida ([LearningEvents]) tun yarmi ketma-ketlikni uzmaydi,
+     * shuning uchun `combo` kun almashganda o'chirilmaydi, shu yerda ajratiladi.
+     */
+    fun dayCombo(g: GameState): Int = if (g.today.attempts == 0) 0 else g.combo
 
     /** Bugungi hisobga biror natija qo'shish (menfiy qo'shilmaydi). */
     fun bumpToday(
@@ -209,7 +215,7 @@ object GameLogic {
      */
     fun afterAttempt(g: GameState, correct: Boolean, source: String, xp: Int, now: Long): GameState {
         val base = bumpToday(refillHearts(g, now), xp = xp, attempts = 1)
-        val combo = if (correct) base.combo + 1 else 0
+        val combo = if (correct) dayCombo(g) + 1 else 0
         var next = base.copy(combo = combo)
         val free = heartFreeSource(source)
         if (correct) {
@@ -760,7 +766,7 @@ object GameLogic {
      * chaqiruvchi (store) shu orqali qayta render va saqlashni oldini oladi.
      */
     fun settle(data: AppData, now: Long = System.currentTimeMillis(), today: String = todayKey()): AppData {
-        val fresh = ensureFreshDay(refillHearts(data.game, now), today)
+        val fresh = ensureFreshDay(refillHearts(notInFuture(data.game, now), now), today)
         var d = if (fresh === data.game) data else data.copy(game = fresh)
         d = settleQuests(d, now)
         d = settleGoal(d)
@@ -773,6 +779,14 @@ object GameLogic {
     }
 
     /* ------------------------ Saqlanganma normalizatsiyasi ------------------------ */
+
+    /**
+     * Soati oldinda bo'lgan qurilma yozgan kelajak vaqt hozirgi paytga keltiriladi:
+     * aks holda soat to'g'rilangach yurak tiklanmas, yangi javoblar esa «eski» sanalardi.
+     */
+    private fun notInFuture(g: GameState, now: Long): GameState =
+        if (maxOf(g.heartsAt, g.changedAt, g.eventsFloor) <= now) g
+        else g.copy(heartsAt = min(g.heartsAt, now), changedAt = min(g.changedAt, now), eventsFloor = min(g.eventsFloor, now))
 
     /**
      * TYP versiyasi — veb `normalizeGame(raw: Partial<GameState>)` ning
@@ -811,7 +825,7 @@ object GameLogic {
             events = raw.events.filterKeys { it.isNotEmpty() },
             eventsFloor = max(0L, raw.eventsFloor),
         )
-        return clampGame(next)
+        return notInFuture(clampGame(next), now)
     }
 
     /**

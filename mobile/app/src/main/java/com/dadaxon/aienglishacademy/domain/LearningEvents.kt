@@ -149,11 +149,25 @@ object LearningEvents {
     fun finishesTask(e: LearningEvent, rewarded: Boolean): Boolean =
         e.completes == Completes.TASK && e.correct && !e.helped && !rewarded
 
-    /** XP miqdori amaldagi konfiguratsiyadan: bepul rejimda 0, yakunda dars bonusi. */
+    /**
+     * XP miqdori amaldagi konfiguratsiyadan: bepul rejimda 0, yakunda dars bonusi.
+     * Byust sotib olinishidan oldin berilgan (kechikib kelgan) javobga byust tegmaydi.
+     */
     private fun eventXp(g: GameState, e: LearningEvent, rewarded: Boolean): Int {
         if (isFree(e)) return 0
-        return GameLogic.xpGain(g, e.correct, e.difficulty, e.at) + (if (finishesTask(e, rewarded)) GameConfig.LESSON_BONUS_XP else 0)
+        val early = e.at < g.boostUntil - GameConfig.XP_BOOST_MINUTES * GameLogic.MINUTE_MS
+        val xp = GameLogic.xpGain(if (early) g.copy(boostUntil = 0L) else g, e.correct, e.difficulty, e.at)
+        return xp + (if (finishesTask(e, rewarded)) GameConfig.LESSON_BONUS_XP else 0)
     }
+
+    /** Xato bitta yurak oladi; tiklanish soati yuraklar 5 dan tushgan paytdan yuradi. */
+    private fun loseHeart(g: GameState, at: Long): GameState = g.copy(
+        hearts = max(0, g.hearts - GameConfig.HEARTS_COST_WRONG),
+        heartsAt = if (g.hearts == GameConfig.HEARTS_MAX) at else g.heartsAt,
+    )
+
+    /** Bonus bitta yurak beradi, to'la yurakda qarz yozilmaydi. */
+    private fun winHeart(g: GameState): GameState = if (g.hearts < GameConfig.HEARTS_MAX) g.copy(hearts = g.hearts + 1) else g
 
     /**
      * Bitta hodisani qo'llash.
@@ -178,11 +192,7 @@ object LearningEvents {
         var reviews = false
         if (!isFree(e)) {
             if (!e.correct) {
-                n = n.copy(
-                    hearts = max(0, n.hearts - GameConfig.HEARTS_COST_WRONG),
-                    heartsAt = if (n.hearts == GameConfig.HEARTS_MAX) e.at else n.heartsAt,
-                    combo = if (late) n.combo else 0,
-                )
+                n = loseHeart(n, e.at).copy(combo = if (late) n.combo else 0)
             } else if (!e.helped && !late) {
                 n = n.copy(combo = n.combo + 1)
                 streak = n.combo % GameConfig.HEART_COMBO_STREAK == 0
@@ -201,7 +211,7 @@ object LearningEvents {
             streak -> BonusKind.STREAK
             else -> null
         }
-        if (bonus != null && n.hearts < GameConfig.HEARTS_MAX) n = n.copy(hearts = n.hearts + 1)
+        if (bonus != null) n = winHeart(n)
         n = remember(n.copy(changedAt = max(n.changedAt, e.at)), mapOf(e.id to e.at))
         return EventOutcome(n, xp, bonus, n.hearts - before)
     }
@@ -220,6 +230,88 @@ object LearningEvents {
     /** So'zlar statistikasi uchun: harf ko'nikmalari so'z hisoblanmaydi. */
     fun wordSrs(srs: Map<String, SrsState>): List<SrsState> = srs.filterKeys(::isWordSrs).values.toList()
 
+    /* -------------------------- kechikib kelgan javoblar -------------------------- */
+
+    /** Bitta javobning yurakka ta'siri. */
+    private data class HeartStep(val at: Long, val wrong: Boolean, val bonus: String?)
+
+    /** Shu nusxada hisoblangan javoblar yurakka qanday ta'sir qilgani (takrorlash bonusidan tashqari). */
+    private fun heartSteps(copy: GameState, events: List<LearningEvent>): Map<String, HeartStep> {
+        val steps = LinkedHashMap<String, HeartStep>()
+        val done = HashSet<String>()
+        var combo = 0
+        for (e in events) {
+            if (!eventApplied(copy, e)) continue
+            val alone = !isFree(e) && e.correct && !e.helped
+            if (alone) combo += 1 else if (!isFree(e) && !e.correct) combo = 0
+            val task = finishesTask(e, e.taskId in done)
+            if (task) done.add(e.taskId)
+            val bonus = when {
+                e.completes == Completes.RECOVERY && e.correct -> BonusKind.RECOVERY
+                task -> BonusKind.TASK
+                alone && combo % GameConfig.HEART_COMBO_STREAK == 0 -> BonusKind.STREAK
+                else -> null
+            }
+            steps[e.id] = HeartStep(e.at, !isFree(e) && !e.correct, bonus)
+        }
+        return steps
+    }
+
+    /** Javoblarni faqat yurak bo'yicha qayta hisoblash: [until] paytidagi son va tiklanish soati. */
+    private fun replayHearts(start: GameState, steps: List<HeartStep>, until: Long): GameState {
+        var g = start
+        for (s in steps) {
+            g = GameLogic.refillHearts(g, s.at)
+            if (s.wrong) g = loseHeart(g, s.at)
+            if (s.bonus != null) g = winHeart(g)
+        }
+        return GameLogic.refillHearts(g, until)
+    }
+
+    private fun sameHearts(a: GameState, b: GameState) =
+        a.hearts == b.hearts && (a.hearts == GameConfig.HEARTS_MAX || a.heartsAt == b.heartsAt)
+
+    /**
+     * Yangi nusxadagi ([from]) yuraklarga kechikkan javoblarni ([late]) o'z vaqti
+     * bilan qo'shish: natija hamma javob bitta qurilmada berilgandek chiqadi.
+     * Hozirgi sondan shunchaki ayirib bo'lmaydi — ertalabki xatolarning yuragi
+     * kechgacha tiklanib bo'lgan.
+     *
+     * Avval ikki nusxa ajralgan paytdagi son topiladi: undan boshlab hisoblansa
+     * eski nusxadagi ([older]), iloji bo'lsa yangi nusxadagi son ham chiqishi kerak.
+     * Topilmasa (orada boshqa qoidadagi mashq yoki xarid bo'lgan) 5 deb olinadi va
+     * faqat farq qo'llanadi. Bir nechtasi mos kelsa o'quvchi uchun foydalirog'i olinadi.
+     */
+    private fun heartsWithLate(from: GameState, older: GameState, late: List<HeartStep>, events: List<LearningEvent>): GameState {
+        val split = events.firstOrNull { eventApplied(from, it) != eventApplied(older, it) }
+        val t0 = minOf(late.first().at, split?.at ?: Long.MAX_VALUE)
+        val until = gameChangedAt(from)
+        fun since(g: GameState) = heartSteps(g, events).values.filter { it.at >= t0 }
+        val mine = since(from).filter { it.at <= until }
+        val theirs = since(older)
+
+        // Soat yarim soatlab suriladi, shuning uchun uning [t0] dan oldingi holati ikkala nusxadan ham tiklanadi.
+        val period = GameConfig.HEART_REFILL_MINUTES * GameLogic.MINUTE_MS
+        fun clockBefore(at: Long) = if (at <= t0) at else at - (at - t0 + period - 1) / period * period
+        val full = from.copy(hearts = GameConfig.HEARTS_MAX, heartsAt = t0)
+        val starts = listOf(full) + (GameConfig.HEARTS_MAX - 1 downTo 0).flatMap { hearts ->
+            listOf(older, from).map { from.copy(hearts = hearts, heartsAt = clockBefore(it.heartsAt)) }
+        }
+        val fitsOld = starts.filter { sameHearts(replayHearts(it, theirs, gameChangedAt(older)), older) }
+        val fitsBoth = fitsOld.filter { sameHearts(replayHearts(it, mine, until), from) }
+        val every = (mine + late).sortedBy { it.at }
+        return fitsBoth.ifEmpty { fitsOld }.ifEmpty { listOf(full) }
+            .map { s ->
+                val without = replayHearts(s, mine, until)
+                val all = replayHearts(s, every, until)
+                from.copy(
+                    hearts = (from.hearts + all.hearts - without.hearts).coerceIn(0, GameConfig.HEARTS_MAX),
+                    heartsAt = if (from.hearts == GameConfig.HEARTS_MAX || sameHearts(without, from)) all.heartsAt else from.heartsAt,
+                )
+            }
+            .reduce { a, b -> if (b.hearts > a.hearts || (b.hearts == a.hearts && b.heartsAt < a.heartsAt)) b else a }
+    }
+
     /* ------------------------- ikki nusxani birlashtirish ------------------------- */
 
     /**
@@ -228,14 +320,15 @@ object LearningEvents {
      * qo'shadi.
      *
      * [merged] — qolgan maydonlari birlashtirilgan holat, [hearts] — yurak hisobi
-     * olinadigan nusxa (yangirog'i), [today] — kunlik hisob olinadigan nusxa,
-     * [xp] — umumiy XP olinadigan nusxa (kattarog'i), [events] — ikkala nusxadagi
-     * javoblar vaqt tartibida, [rewards] — server tasdiqlagan bir martalik
-     * mukofotlar (darsID → hodisa ID si).
+     * olinadigan nusxa (yangirog'i), [older] — ikkinchi, eskiroq nusxa, [today] —
+     * kunlik hisob olinadigan nusxa, [xp] — umumiy XP olinadigan nusxa (kattarog'i),
+     * [events] — ikkala nusxadagi javoblar vaqt tartibida, [rewards] — server
+     * tasdiqlagan bir martalik mukofotlar (darsID → hodisa ID si).
      */
     fun mergeLedgers(
         merged: GameState,
         hearts: Ledger,
+        older: GameState,
         today: Ledger,
         xp: Ledger,
         events: List<LearningEvent>,
@@ -257,11 +350,29 @@ object LearningEvents {
             eventsFloor = from.eventsFloor,
         )
         val heartsDone = hearts.passedTests.keys.toHashSet()
-        for (e in events) {
-            if (eventApplied(g, e)) continue
-            g = apply(g, e, rewardedIn(heartsDone, e)).game
+        fun add(e: LearningEvent): EventOutcome {
+            val out = apply(g, e, rewardedIn(heartsDone, e))
             if (finishesTask(e, false)) heartsDone.add(letterDoneKey(e.taskId))
+            return out
         }
+        val until = gameChangedAt(from)
+        val missing = events.filter { !eventApplied(from, it) }
+        val oldSteps = heartSteps(older, events)
+        val late = ArrayList<HeartStep>()
+        for (e in missing) {
+            if (e.at >= until) break
+            val out = add(e)
+            // Boshqa qurilmada ketma-ket javoblar uchun olingan yurak ham saqlanadi.
+            val streak = BonusKind.STREAK.takeIf { oldSteps[e.id]?.bonus == it }
+            late.add(HeartStep(e.at, !isFree(e) && !e.correct, out.bonus ?: streak))
+            g = out.game.copy(hearts = from.hearts, heartsAt = from.heartsAt)
+        }
+        if (late.isNotEmpty()) {
+            val h = heartsWithLate(from, older, late, events)
+            // Birlashtirish ham o'zgarish: natija ikkala nusxadan yangiroq bo'lib qoladi.
+            g = g.copy(hearts = h.hearts, heartsAt = h.heartsAt, changedAt = until + 1)
+        }
+        for (e in missing.drop(late.size)) g = add(e).game
 
         var total = xp.xp
         val xpDone = xp.passedTests.keys.toHashSet()

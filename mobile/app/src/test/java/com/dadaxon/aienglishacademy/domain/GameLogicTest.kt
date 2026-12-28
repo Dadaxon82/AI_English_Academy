@@ -260,7 +260,7 @@ class GameLogicTest {
     }
 
     @Test
-    fun freshDayResetsQuestsAndCombo() {
+    fun freshDayResetsQuestsButKeepsTheLetterStreak() {
         val yesterday = GameLogic.shiftDay(DAY, -1L)
         val g = emptyGame(yesterday, T0).copy(
             today = TodayCounters(day = yesterday, xp = 50, attempts = 4),
@@ -275,7 +275,9 @@ class GameLogicTest {
         assertEquals(0, next.today.attempts)
         assertEquals(DAY, next.questsDay)
         assertTrue(next.questsDone.isEmpty())
-        assertEquals(0, next.combo)
+        assertEquals("harf darsi qoidasida tun yarmi ketma-ketlikni uzmaydi", 7, next.combo)
+        assertEquals("oddiy maşqda kun noldan boşlanadi", 0, GameLogic.dayCombo(next))
+        assertEquals(1, GameLogic.afterAttempt(next, true, "practice", 8, T0).combo)
         assertEquals("keçagi JAMI hisob saqlanadi", 4, next.questsTotal)
     }
 
@@ -763,9 +765,24 @@ class GameLogicTest {
         val out = GameLogic.settle(d, T0 + DAY_MS, DAY)
         assertEquals(DAY, out.game.today.day)
         assertEquals(0, out.game.today.attempts)
-        assertEquals(0, out.game.combo)
+        assertEquals(0, GameLogic.dayCombo(out.game))
         assertTrue(out.game.questsDone.isEmpty())
         assertTrue("vaqt ötgani bilan yuraklar tiklandi", out.game.hearts > d.game.hearts)
+    }
+
+    /** Soati oldinda bo'lgan qurilma yozgan vaqtlar soat to'g'rilangach yurakni to'xtatib qo'ymasin. */
+    @Test
+    fun timesFromTheFutureAreBroughtBackToNow() {
+        val ahead = emptyGame(DAY, T0).copy(hearts = 1, heartsAt = T0 + DAY_MS, changedAt = T0 + DAY_MS, eventsFloor = T0 + DAY_MS)
+        for (g in listOf(GameLogic.normalizeGame(ahead, DAY, T0), GameLogic.settle(base().copy(game = ahead), T0, DAY).game)) {
+            assertEquals(T0, g.heartsAt)
+            assertEquals(T0, g.changedAt)
+            assertEquals(T0, g.eventsFloor)
+            assertEquals(1, g.hearts)
+        }
+        val settled = GameLogic.settle(base().copy(game = ahead), T0, DAY)
+        assertSame("ikkinçi marta hisoblansa hech narsa özgarmaydi", settled, GameLogic.settle(settled, T0, DAY))
+        assertEquals("yarim soatdan keyin yurak tiklanadi", 2, GameLogic.settle(settled, T0 + 30 * MIN, DAY).game.hearts)
     }
 
     @Test
@@ -843,9 +860,9 @@ class GameLogicTest {
         assertEquals(listOf("a"), l.entries.map { it.userId })
 
         // Yaroqli qiymatlar SAQLANADI.
-        val keep = GameLogic.normalizeGame(GameState(hearts = 3, heartsAt = T0 + 5, gems = 7), DAY, T0)
+        val keep = GameLogic.normalizeGame(GameState(hearts = 3, heartsAt = T0 - 5, gems = 7), DAY, T0)
         assertEquals(3, keep.hearts)
-        assertEquals(T0 + 5, keep.heartsAt)
+        assertEquals(T0 - 5, keep.heartsAt)
         assertEquals(7, keep.gems)
         val none = GameLogic.normalizeGame(null, DAY, T0)
         assertEquals(GameConfig.HEARTS_MAX, none.hearts)

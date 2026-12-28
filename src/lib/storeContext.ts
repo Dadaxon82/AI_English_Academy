@@ -99,6 +99,8 @@ export interface SyncOutcome {
   done: number
   /** Serverdagi ma'lumot qurilmadagisi bilan birlashtirildimi */
   pulled: boolean
+  /** Vaqtinchalik sabab bilan tugamadi: birozdan keyin qayta urinish kerak */
+  retry: boolean
 }
 
 

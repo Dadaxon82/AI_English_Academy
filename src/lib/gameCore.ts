@@ -146,8 +146,16 @@ export function ensureFreshDay(g: GameState, day: string): GameState {
     // Kechagi bajarilgan questlar sanog'i `questsTotal` da saqlanib qoladi,
     // bugungi "bajarildi" belgilari tozalanadi (yangi kunga yangi questlar).
     questsDone: [],
-    combo: 0,
   }
+}
+
+/**
+ * Oddiy mashqlardagi ketma-ket to'g'ri javoblar har kuni noldan boshlanadi. Harf
+ * darslari qoidasida (`learningEvents.ts`) tun yarmi ketma-ketlikni uzmaydi, shuning
+ * uchun `combo` kun almashganda o'chirilmaydi, shu yerda ajratiladi.
+ */
+export function dayCombo(g: GameState): number {
+  return g.today.attempts === 0 ? 0 : g.combo
 }
 
 /** Bugungi hisobga biror natija qo'shish (menfiy qo'shilmaydi). */
@@ -191,7 +199,7 @@ export function xpGain(g: GameState, correct: boolean, difficulty: number, now: 
  */
 export function afterAttempt(g: GameState, correct: boolean, source: string, xp: number, now: number): GameState {
   const base = bumpToday(refillHearts(g, now), { attempts: 1, xp })
-  const combo = correct ? base.combo + 1 : 0
+  const combo = correct ? dayCombo(g) + 1 : 0
   let next: GameState = { ...base, combo }
   const free = heartFreeSource(source)
   if (correct) {

@@ -126,7 +126,7 @@ private fun pickSrs(local: SrsState, remote: SrsState): SrsState {
  *    uchun). Yangi qurilmada ([pristine]) hali hech narsa bo'lmagani uchun
  *    serverdagi son olinadi: aks holda qayta kirish yuraklarni to'ldirib qo'yardi;
  *  - kunlik hisoblar (`today`, `questsDay`) — `today.day` kechroq bo'lgan tara;
- *  - `frozenDays`, `chestsWeeks`, `questsDone` — BIRLASHMA (kalit bo'yicha);
+ *  - `frozenDays`, `chestsWeeks` — BIRLASHMA; `questsDone` — faqat bir xil kunda;
  *  - liga snapshoti — eng yangi `at`;
  *  - `combo` — qurilmadagisi (bu shu mashqning ketma-ketligi, serverda
  *    ma'nosi yo'q — shuning uchun u yuqoridagi ro'yxatda umuman ko'chirilmaydi).
@@ -138,9 +138,11 @@ fun mergeGame(local: GameState, remoteRaw: GameState?, pristine: Boolean = false
     val heartsFrom = if (heartsFromRemote(local, r, pristine)) r else local
     val remoteDayNewer = todayFromRemote(local, r, pristine)
 
-    val questsDone = ArrayList(r.questsDone)
+    // Vazifalar ro'yxati kunga bog'liq: boshqa kunniki qo'shilsa bugungi vazifa bajarilgan bo'lib qolardi.
+    val sameQuestDay = r.questsDay == local.questsDay
+    val questsDone = ArrayList((if (remoteDayNewer || sameQuestDay) r else local).questsDone)
     val qSeen = questsDone.mapTo(HashSet()) { it.id }
-    for (q in local.questsDone) if (qSeen.add(q.id)) questsDone.add(q)
+    if (sameQuestDay) for (q in local.questsDone) if (qSeen.add(q.id)) questsDone.add(q)
 
     val achievementLevels = LinkedHashMap(local.achievementLevels)
     for ((k, v) in r.achievementLevels) achievementLevels[k] = max(achievementLevels[k] ?: 0, max(0, v))
@@ -305,9 +307,11 @@ fun mergeRemote(local: AppData, remote: RemoteSnapshot, daysInLevel: List<String
     if (events.isNotEmpty() || local.game.events.isNotEmpty() || remoteGame?.events?.isNotEmpty() == true) {
         val mine = Ledger(local.game, local.xp, local.path.passedTests)
         val theirs = if (remoteGame == null) mine else Ledger(remoteGame, remoteXp, rp?.passedTests ?: emptyMap())
+        val remoteHearts = heartsFromRemote(local.game, theirs.game, pristine)
         val merged = LearningEvents.mergeLedgers(
             merged = game,
-            hearts = if (heartsFromRemote(local.game, theirs.game, pristine)) theirs else mine,
+            hearts = if (remoteHearts) theirs else mine,
+            older = (if (remoteHearts) mine else theirs).game,
             today = if (todayFromRemote(local.game, theirs.game, pristine)) theirs else mine,
             xp = if (remoteXp > local.xp) theirs else mine,
             events = events,

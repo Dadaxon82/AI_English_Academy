@@ -176,6 +176,29 @@ test('xarita: tugun bosilsa bölim darsi oçiladi, yakunlangaç ball tugun ustid
   await expectClean(page, errors)
 })
 
+test('xarita oflayn: sahna va medal rasmlari internetsiz ham oçiladi', async ({ page, context }) => {
+  const errors = watchErrors(page)
+  await page.goto('path')
+  // Service worker o'rnatilib (oflayn kesh to'lib), sahifani boshqaruvga olsin.
+  await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated')
+  // Hisobdan chiqish «aea-» keshlarini o'chiradi (`lib/auth.ts`) — rasmlar shunda ham qolishi kerak.
+  await page.evaluate(async () => {
+    for (const name of await caches.keys()) if (name.startsWith('aea-')) await caches.delete(name)
+  })
+  await context.setOffline(true)
+  await page.reload()
+  const images = page.getByRole('group', { name: 'Öquv yöli xaritasi' }).locator('image')
+  await expect(images.first()).toBeAttached()
+  const broken = await images.evaluateAll(async (els) => {
+    const failed = await Promise.all(
+      els.map((el) => (el as unknown as HTMLImageElement).decode().then(() => null, () => el.getAttribute('href'))),
+    )
+    return [...new Set(failed.filter((href) => href !== null))]
+  })
+  expect(broken, 'oflaynda oçilmagan rasmlar').toEqual([])
+  await expectClean(page, errors)
+})
+
 test('«5 daqiqa»: dashboard → sessiya, suriş va tugmalar bilan baholaş', async ({ page }) => {
   const errors = watchErrors(page)
   await page.goto('dashboard')

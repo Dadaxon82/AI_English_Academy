@@ -40,6 +40,10 @@ export interface SyncResult {
   failed: number
   /** Server qabul qilmadi (ma'lumot/cheklov/ruxsat xatosi) — qayta urinish foydasiz */
   rejected: number
+  /** Internet, server yoki to'qnashuv sababli yetmagan yozuv bor: birozdan keyin o'zi qayta yuborilsin */
+  retry: boolean
+  /** Rejani shu orada boshqa qurilma yozgan: yangisini o'qib birlashtirish kerak */
+  conflict: boolean
   reasonUz: string | null
 }
 
