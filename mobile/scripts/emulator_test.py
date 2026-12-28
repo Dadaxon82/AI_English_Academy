@@ -91,6 +91,7 @@ def onboard():
     for _ in range(3):
         tap(S['next'], scroll=True)
     tap(S['onb_diag_skip'], scroll=True)
+    tap(S['next'], scroll=True)
     tap(S['onb_begin'], scroll=True)
     find(S['nav_progress'])
     alive('röyxatdan ötiş')
@@ -152,7 +153,11 @@ for i, row in enumerate(['quick_dash_start', 'dlg_dash_title', 'com_title', 'con
     time.sleep(1)
     shot(f'6-{i}-{row}')
     alive(S[row])
-    adb('shell', 'input', 'keyevent', 'BACK')
+    for _ in range(3):  # klaviatura oçiq bölsa, birinçi «orqaga» faqat uni yopadi
+        adb('shell', 'input', 'keyevent', 'BACK')
+        time.sleep(1)
+        if any(n['text'] == S['nav_progress'] for n in nodes()):
+            break
     find(S['nav_progress'])
     adb('shell', 'input', 'swipe', '500', '700', '500', '1500', '150')
 print('   tasodifiy 2000 ta harakat (monkey)')
