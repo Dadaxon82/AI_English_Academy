@@ -34,6 +34,8 @@ import { StoreContext, type StoreValue, type SyncOutcome } from './storeContext'
 
 /** Yangi qurilmada serverni kutish chegarasi — tarmoq sekin bo'lsa ilova osilib qolmasin. */
 const FIRST_PULL_WAIT_MS = 8000
+/** Reja boshqa qurilmaniki bilan to'qnashsa shuncha marta qayta o'qiladi, keyin navbat keyingi sinxronni kutadi. */
+const CONFLICT_TRIES = 3
 
 
 export function StoreProvider({
@@ -339,31 +341,41 @@ export function StoreProvider({
     }
     lastSyncAt.current = Date.now()
     const run = async (): Promise<SyncOutcome> => {
-      if (!netOnline) return { ok: false, reasonUz: 'Internet yöq — navbat saqlandi.', done: 0, pulled: false }
+      if (!netOnline) return { ok: false, reasonUz: 'Internet yöq — navbat saqlandi.', done: 0, pulled: false, retry: true }
       // Supabase sozlanmagan bo'lsa navbatga yozish behuda — yuboradigan joy yo'q.
       if (!supabaseConfigured) {
         const res = await syncNow(userId)
-        return { ok: res.ok, reasonUz: res.reasonUz, done: res.done, pulled: false }
+        return { ok: res.ok, reasonUz: res.reasonUz, done: res.done, pulled: false, retry: res.retry }
       }
       // Avval serverdagini olib birlashtiramiz: aks holda yangi qurilmadagi bo'sh
       // holat (masalan standart sozlamalar) serverdagi ma'lumotni bosib ketardi.
-      let base = data
-      let pulled = false
-      let unread: string | null = null
-      if (remoteSync) {
-        const pr = await pullRemote(userId)
-        if (pr.snapshot) {
-          base = mergeRemote(data, pr.snapshot)
-          dispatch({ type: 'merge-remote', userId, remote: pr.snapshot })
-          pulled = true
-        } else {
-          unread = pr.reasonUz ?? 'Serverdagi ma’lumotni öqib bölmadi.'
-          if (isPristine(data)) return { ok: false, reasonUz: unread, done: 0, pulled }
+      for (let tries = 1; ; tries++) {
+        let base = data
+        let planVersion: string | null = null
+        let unread: string | null = null
+        if (remoteSync) {
+          const pr = await pullRemote(userId)
+          if (pr.snapshot) {
+            base = mergeRemote(data, pr.snapshot)
+            planVersion = pr.planVersion
+            dispatch({ type: 'merge-remote', userId, remote: pr.snapshot })
+          } else {
+            unread = pr.reasonUz ?? 'Serverdagi ma’lumotni öqib bölmadi.'
+            if (isPristine(data)) return { ok: false, reasonUz: unread, done: 0, pulled: false, retry: true }
+          }
+        }
+        await queueAllData(base)
+        const res = await syncNow(userId, unread === null ? { planVersion } : { only: APPEND_ONLY })
+        // O'qish va yozish orasida boshqa qurilma saqlagan: uning natijasini ham qo'shib qayta yuboramiz.
+        if (res.conflict && tries < CONFLICT_TRIES) continue
+        return {
+          ok: res.ok && unread === null,
+          reasonUz: [res.reasonUz, unread].filter(Boolean).join(' ') || null,
+          done: res.done,
+          pulled: remoteSync && unread === null,
+          retry: res.retry || unread !== null,
         }
       }
-      await queueAllData(base)
-      const res = await syncNow(userId, unread === null ? undefined : APPEND_ONLY)
-      return { ok: res.ok && unread === null, reasonUz: [res.reasonUz, unread].filter(Boolean).join(' ') || null, done: res.done, pulled }
     }
     const result = run()
     syncInFlight.current = { data, result }

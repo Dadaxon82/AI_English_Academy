@@ -176,6 +176,9 @@ class LocalStore(
     /** Navbatni o'qib-yozish ketma-ket: har javob va sinxron alohida oqimda ishlaydi. */
     private val queueLock = Any()
 
+    /** Navbat ustidagi bir necha amal bitta qadamda: orada boshqa oqim unga yozolmaydi. */
+    fun <T> withQueue(block: () -> T): T = synchronized(queueLock) { block() }
+
     /**
      * Yuborilgan bo'lakni navbatdan olish. Navbat shu paytda QAYTA o'qiladi, aks
      * holda yuborish davomida qo'shilgan yozuvlar yo'qolardi. Yuborilmaganlari

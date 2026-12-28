@@ -4,6 +4,7 @@ import com.dadaxon.aienglishacademy.data.AppData
 import com.dadaxon.aienglishacademy.data.AttemptRecord
 import com.dadaxon.aienglishacademy.data.HttpResp
 import com.dadaxon.aienglishacademy.data.HttpTransport
+import com.dadaxon.aienglishacademy.data.KeyValueStore
 import com.dadaxon.aienglishacademy.data.LearningPath
 import com.dadaxon.aienglishacademy.data.LocalStore
 import com.dadaxon.aienglishacademy.data.MemoryStore
@@ -15,6 +16,7 @@ import com.dadaxon.aienglishacademy.domain.EventMode
 import com.dadaxon.aienglishacademy.domain.LearningEvents
 import com.dadaxon.aienglishacademy.domain.initialSrsState
 import com.dadaxon.aienglishacademy.store.GameOps
+import com.dadaxon.aienglishacademy.store.SyncStatus
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
@@ -23,6 +25,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlin.concurrent.thread
 
 /** Telefon va server orasidagi tartib: hech bir qurilmaning natijasi bosib ketilmaydi va ikki marta sanalmaydi. */
 class SyncSafetyTest {
@@ -182,6 +185,187 @@ class SyncSafetyTest {
         assertEquals(a.xp, plan(server).get("xp").asInt)
         assertEquals(a.xp, one.sync(a).xp)
         assertEquals(100, b.path.passedTests[LearningEvents.letterDoneKey(task)])
+    }
+
+    private fun FakeServer.otherDeviceSaves(days: List<String>, xp: Int) {
+        val path = """{"completedDays":[${days.joinToString(",") { "\"$it\"" }}],"passedTests":{},"currentDayId":"a1-day-03"}"""
+        put("learning_plans", """{"id":"u-1","user_id":"u-1","updated_at":"2026-12-27T11:00:00.123456+00:00","plan":{"xp":$xp,"onboardedAt":1,"path":$path}}""")
+    }
+
+    private fun days(plan: JsonObject) = plan.getAsJsonObject("path").getAsJsonArray("completedDays").map { it.asString }
+
+    /** O'qish va yozish orasida boshqa qurilma saqlasa, uning rejasi ustidan yozilmaydi: qayta o'qilib birlashtiriladi. */
+    @Test
+    fun oqishVaYozishOrasidaSaqlanganRejaBosilmaydi() {
+        val server = FakeServer()
+        val phone = FakePhone(server)
+        val start = phone.sync(AppData.empty("u-1").copy(onboardedAt = now, xp = 100, path = LearningPath(completedDays = listOf("a1-day-01"))))
+        val mine = start.copy(
+            xp = 130,
+            path = start.path.copy(completedDays = listOf("a1-day-01", "a1-day-03")),
+            settings = start.settings.copy(dailyMinutes = 45),
+            attempts = listOf(attempt("att-1")),
+        )
+        server.beforeWrite = { table ->
+            if (table == "learning_plans") {
+                server.beforeWrite = null
+                server.otherDeviceSaves(listOf("a1-day-01", "a1-day-02"), 160)
+            }
+        }
+        phone.local.saveData("u-1", mine)
+        phone.engine.pushAppData(mine)
+
+        val first = phone.engine.syncNow("u-1", true)
+        assertFalse(first.ok)
+        assertTrue("to'qnashuv aytiladi", first.conflict && first.retry)
+        assertEquals(listOf("a1-day-01", "a1-day-02"), days(plan(server)))
+        assertEquals("javob esa ketaveradi", 1, server.rows("exercise_attempts").size)
+        val waiting = phone.local.loadQueue("u-1").map { it.table }
+        assertTrue("eskirgan o'qishdan hisoblangan qatorlar kutadi: $waiting", waiting.containsAll(listOf("learning_plans", "user_settings")))
+
+        val second = phone.engine.syncNow("u-1", true)
+        assertTrue(second.ok && !second.conflict)
+        assertEquals(setOf("a1-day-01", "a1-day-02", "a1-day-03"), days(plan(server)).toSet())
+        assertEquals(160, plan(server).get("xp").asInt)
+        assertEquals(45, server.rows("user_settings").single().get("daily_minutes").asInt)
+        assertEquals(0, phone.local.queueSize("u-1"))
+    }
+
+    @Test
+    fun yangiHisobdaIkkinchiQurilmaBirinchisiniBosmaydi() {
+        val server = FakeServer()
+        val phone = FakePhone(server)
+        val mine = AppData.empty("u-1").copy(onboardedAt = now, xp = 20, path = LearningPath(completedDays = listOf("a1-day-01")))
+        phone.local.saveData("u-1", mine)
+        server.beforeWrite = { table ->
+            if (table == "learning_plans") {
+                server.beforeWrite = null
+                server.otherDeviceSaves(listOf("a1-day-02"), 40)
+            }
+        }
+        assertTrue(phone.engine.syncNow("u-1", true).conflict)
+        assertEquals(listOf("a1-day-02"), days(plan(server)))
+        assertTrue(phone.engine.syncNow("u-1", true).ok)
+        assertEquals(setOf("a1-day-01", "a1-day-02"), days(plan(server)).toSet())
+    }
+
+    /** Eng birinchi versiya rejani o'z id'si bilan emas, tasodifiy id bilan (bo'sh) yozgan. */
+    @Test
+    fun birinchiVersiyadanQolganBoshRejaSaqlashniToxtatmaydi() {
+        val server = FakeServer()
+        server.put("learning_plans", """{"id":"eski-qator","user_id":"u-1","updated_at":"2027-01-01T10:00:00+00:00","plan":{}}""")
+        val phone = FakePhone(server)
+        val saved = phone.sync(AppData.empty("u-1").copy(onboardedAt = now, xp = 50, path = LearningPath(completedDays = listOf("a1-day-01"))))
+        phone.sync(saved.copy(xp = 60))
+        val own = server.rows("learning_plans").single { it.get("id").asString == "u-1" }.getAsJsonObject("plan")
+        assertEquals(60, own.get("xp").asInt)
+        assertEquals(listOf("a1-day-01"), days(own))
+    }
+
+    /**
+     * Yuborish cho'zilganda ekran serverdagini hali ko'rmagan nusxasini diskka saqlashi mumkin (chiqish,
+     * ilova yopilishi). U «birlashtirilgan» deb belgilansa, keyingi sinxron boshqa qurilma natijasini bosib ketardi.
+     */
+    @Test
+    fun yuborishPaytidaSaqlanganNusxaBirlashganDebBelgilanmaydi() {
+        val server = FakeServer()
+        val phone = FakePhone(server)
+        val old = phone.sync(AppData.empty("u-1").copy(onboardedAt = now, xp = 100, path = LearningPath(completedDays = listOf("a1-day-01"))))
+        server.otherDeviceSaves(listOf("a1-day-01", "a1-day-02"), 400)
+
+        val onScreen = old.copy(xp = 108, attempts = listOf(attempt("att-1")))
+        phone.local.saveData("u-1", onScreen)
+        phone.engine.pushAppData(onScreen)
+        server.beforeWrite = { table ->
+            if (table == "learning_plans") {
+                server.beforeWrite = null
+                phone.local.saveData("u-1", onScreen)
+            }
+        }
+        assertTrue(phone.engine.syncNow("u-1", true).ok)
+
+        // Ilova shu zahoti yopildi: keyingi ochilish diskdagi nusxadan boshlaydi.
+        val after = phone.sync(phone.local.loadData("u-1"))
+        assertEquals(listOf("a1-day-01", "a1-day-02"), days(plan(server)))
+        assertEquals(400, plan(server).get("xp").asInt)
+        assertEquals(listOf("a1-day-01", "a1-day-02"), after.path.completedDays)
+    }
+
+    /** Ikki oqim ishlatadigan disk. [beforeGet] — kalit o'qilishidan oldingi payt. */
+    private class SharedStore(private val beforeGet: (String) -> Unit) : KeyValueStore {
+        private val mem = MemoryStore()
+        override fun get(key: String): String? {
+            beforeGet(key)
+            return synchronized(mem) { mem.get(key) }
+        }
+        override fun put(key: String, value: String) = synchronized(mem) { mem.put(key, value) }
+        override fun remove(key: String) = synchronized(mem) { mem.remove(key) }
+        override fun keysWithPrefix(prefix: String): List<String> = synchronized(mem) { mem.keysWithPrefix(prefix) }
+    }
+
+    /**
+     * Har javob ekrandagi nusxani boshqa oqimda navbatga qo'yadi. Sinxron birlashtirilgan rejani qo'yib,
+     * navbatni olguncha u o'rnini egallasa, boshqa qurilmaning kunlari serverda bosilardi.
+     */
+    @Test
+    fun ekrandagiNusxaBirlashganRejaOrniniOlmaydi() {
+        val server = FakeServer()
+        var queueReads = -1
+        var answer: Thread? = null
+        var onAnswer = {}
+        val phone = FakePhone(server, kv = SharedStore { key ->
+            if (key == StoreKeys.queue("u-1") && queueReads >= 0 && ++queueReads == 2) {
+                queueReads = -1
+                answer = thread { onAnswer() }.also { it.join(300) }
+            }
+        })
+        val old = phone.sync(AppData.empty("u-1").copy(onboardedAt = now, xp = 100, path = LearningPath(completedDays = listOf("a1-day-01"))))
+        server.otherDeviceSaves(listOf("a1-day-01", "a1-day-02"), 400)
+        val onScreen = old.copy(xp = 108, attempts = listOf(attempt("att-1")))
+        phone.local.saveData("u-1", onScreen)
+        onAnswer = { phone.engine.pushAppData(onScreen) }
+
+        queueReads = 0
+        assertTrue(phone.engine.syncNow("u-1", true).ok)
+        answer!!.join()
+        assertEquals(listOf("a1-day-01", "a1-day-02"), days(plan(server)))
+        assertEquals(400, plan(server).get("xp").asInt)
+    }
+
+    @Test
+    fun oqishSoralmasaBoshNavbatServerniOqimaydi() {
+        val server = FakeServer()
+        val phone = FakePhone(server)
+        phone.sync(AppData.empty("u-1").copy(onboardedAt = now, xp = 10))
+        server.otherDeviceSaves(listOf("a1-day-01"), 90)
+        assertNull(phone.engine.syncNow("u-1", false).merged)
+        assertEquals(90, phone.engine.syncNow("u-1", true).merged!!.xp)
+    }
+
+    @Test
+    fun tugamaganSinxronKeyingisidaServerniOqitadi() {
+        assertEquals(listOf(SyncStatus.OFFLINE, SyncStatus.ERROR), SyncStatus.values().filter { it.unfinished })
+    }
+
+    /** Server vaqtincha javob bermasa qayta uriniladi, qatorni butunlay rad etsa urinilmaydi. */
+    @Test
+    fun qaytaUrinishFaqatVaqtinchalikXatoda() {
+        fun retry(status: Int, code: String): Boolean {
+            val server = FakeServer()
+            val phone = FakePhone(object : HttpTransport {
+                override fun request(method: String, url: String, headers: Map<String, String>, body: String?): HttpResp =
+                    if (method == "GET") server.request(method, url, headers, body) else HttpResp(status, """{"code":"$code","message":"x"}""")
+            })
+            phone.local.saveData("u-1", AppData.empty("u-1").copy(onboardedAt = now, attempts = listOf(attempt("att-1"))))
+            val res = phone.engine.syncNow("u-1", true)
+            assertFalse(res.ok)
+            return res.retry
+        }
+        assertTrue(retry(503, "PGRST002"))
+        assertTrue(retry(500, "XX000"))
+        assertFalse(retry(400, "23514"))
+        val offline = FakeServer().apply { brokenReads += "learning_plans" }
+        assertTrue("serverni o'qib bo'lmadi", FakePhone(offline).engine.syncNow("u-1", true).retry)
     }
 
     @Test

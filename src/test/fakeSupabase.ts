@@ -24,7 +24,10 @@ export const server = {
   /** Sessiya egasi */
   userId: 'u-test',
   tables: new Map<string, Map<string, Row>>(),
-  calls: [] as { table: string; op: 'upsert' | 'select' | 'delete'; rows: number }[],
+  calls: [] as { table: string; op: 'upsert' | 'update' | 'select' | 'delete'; rows: number }[],
+  /** Yozish so'rovi yetib kelganda, qator o'zgarmasidan oldin chaqiriladi (boshqa qurilma shu payt yozadi). */
+  beforeWrite: null as ((table: string) => void) | null,
+  writes: 0,
   /** true — har so'rov tarmoq xatosi bilan qaytadi */
   network: false,
   /** Sekin tarmoq: har yozish shuncha millisekund kutadi. */
@@ -51,6 +54,8 @@ export const server = {
     this.userId = userId
     this.tables = new Map()
     this.calls = []
+    this.beforeWrite = null
+    this.writes = 0
     this.network = false
     this.slowMs = 0
     this.failRead = false
@@ -61,6 +66,14 @@ export const server = {
   },
   rows(table: string): Row[] {
     return [...(this.tables.get(table)?.values() ?? [])]
+  },
+  /** Qatorni saqlash; `learning_plans.updated_at` ni har yozuvda server qo'yadi (`touch_plans`). */
+  put(table: string, row: Row) {
+    const t = this.tables.get(table) ?? new Map<string, Row>()
+    const key = pkOf(table, row)
+    const stamp = `${new Date().toISOString().slice(0, 23)}${String(++this.writes % 1000).padStart(3, '0')}+00:00`
+    t.set(key, { ...(t.get(key) ?? {}), ...row, ...(table === 'learning_plans' ? { updated_at: stamp } : {}) })
+    this.tables.set(table, t)
   },
 }
 
@@ -87,8 +100,12 @@ function missingColumnError(table: string, column: string): DbError {
 
 function select(table: string) {
   let single = false
+  const filters: [string, unknown][] = []
   const builder = {
-    eq: () => builder,
+    eq: (column: string, value: unknown) => {
+      filters.push([column, value])
+      return builder
+    },
     order: () => builder,
     limit: () => builder,
     maybeSingle: () => {
@@ -100,7 +117,7 @@ function select(table: string) {
       reject?: (e: unknown) => B | PromiseLike<B>,
     ): Promise<A | B> {
       server.calls.push({ table, op: 'select', rows: 0 })
-      const rows = server.rows(table)
+      const rows = server.rows(table).filter((r) => filters.every(([c, v]) => r[c] === v))
       const res = server.network || server.failRead
         ? { data: null, error: networkError }
         : server.missingTables.includes(table)
@@ -138,6 +155,45 @@ function remove(table: string) {
   return builder
 }
 
+/** Yozish so'rovi: `await` da bajariladi, `select()` bo'lsa haqiqatda yozilgan qatorlarni qaytaradi. */
+function write(table: string, op: 'upsert' | 'update', rows: Row[], ignoreDuplicates = false) {
+  const filters: [string, unknown][] = []
+  const run = async (): Promise<{ data: Row[] | null; error: DbError | null }> => {
+    server.calls.push({ table, op, rows: rows.length })
+    if (server.slowMs) await new Promise((ok) => setTimeout(ok, server.slowMs))
+    if (server.network) return { data: null, error: networkError }
+    server.beforeWrite?.(table)
+    if (server.missingTables.includes(table)) return { data: null, error: missingTableError(table, 'upsert') }
+    for (const r of rows) {
+      const fault = server.failRow?.(table, r)
+      if (fault) {
+        const f: DbFault = typeof fault === 'string' ? { code: fault, message: 'rejected' } : fault
+        return { data: null, error: { message: f.message, details: '', hint: '', code: f.code } }
+      }
+    }
+    // Ustunlar tekshiruvi — PostgREST kabi: Bitta yo'q ustun, matnda nomi.
+    const missing = rows.flatMap((r) => Object.keys(r)).find((k) => (server.missingColumns[table] ?? []).includes(k))
+    if (missing) return { data: null, error: missingColumnError(table, missing) }
+    const has = (r: Row) => server.tables.get(table)?.has(pkOf(table, r)) ?? false
+    const written =
+      op === 'update'
+        ? server.rows(table).filter((r) => filters.every(([c, v]) => r[c] === v)).map((r) => ({ ...r, ...rows[0] }))
+        : rows.filter((r) => !(ignoreDuplicates && has(r)))
+    for (const r of written) server.put(table, r)
+    return { data: written, error: null }
+  }
+  const builder = {
+    eq: (column: string, value: unknown) => {
+      filters.push([column, value])
+      return builder
+    },
+    select: () => builder,
+    then: <A, B = never>(resolve: (v: Awaited<ReturnType<typeof run>>) => A | PromiseLike<A>, reject?: (e: unknown) => B | PromiseLike<B>): Promise<A | B> =>
+      run().then(resolve, reject),
+  }
+  return builder
+}
+
 export const client = {
   auth: {
     getSession: async () => ({ data: { session: { user: { id: server.userId } } }, error: null }),
@@ -147,30 +203,8 @@ export const client = {
     return {
       select: () => select(table),
       delete: () => remove(table),
-      upsert: async (values: Row | Row[]): Promise<{ error: DbError | null }> => {
-        const rows = Array.isArray(values) ? values : [values]
-        server.calls.push({ table, op: 'upsert', rows: rows.length })
-        if (server.slowMs) await new Promise((ok) => setTimeout(ok, server.slowMs))
-        if (server.network) return { error: networkError }
-        if (server.missingTables.includes(table)) return { error: missingTableError(table, 'upsert') }
-        for (const r of rows) {
-          const fault = server.failRow?.(table, r)
-          if (fault) {
-            const f: DbFault = typeof fault === 'string' ? { code: fault, message: 'rejected' } : fault
-            return { error: { message: f.message, details: '', hint: '', code: f.code } }
-          }
-        }
-        // Ustunlar tekshiruvi — PostgREST kabi: Bitta yo'q ustun, matnda nomi.
-        const payloadCols = new Set<string>()
-        for (const r of rows) for (const k of Object.keys(r)) {
-          if ((server.missingColumns[table] ?? []).includes(k)) payloadCols.add(k)
-        }
-        if (payloadCols.size > 0) return { error: missingColumnError(table, [...payloadCols][0]!) }
-        const t = server.tables.get(table) ?? new Map<string, Row>()
-        for (const r of rows) t.set(pkOf(table, r), { ...(t.get(pkOf(table, r)) ?? {}), ...r })
-        server.tables.set(table, t)
-        return { error: null }
-      },
+      upsert: (values: Row | Row[], opts?: { ignoreDuplicates?: boolean }) => write(table, 'upsert', Array.isArray(values) ? values : [values], opts?.ignoreDuplicates),
+      update: (values: Row) => write(table, 'update', [values]),
     }
   },
 }

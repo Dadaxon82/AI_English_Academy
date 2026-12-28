@@ -111,6 +111,80 @@ class AuthStoreTest {
         assertFalse(f.auth.isSignedIn()) // halol: mehmaonga qaytish
     }
 
+    private fun expired(userId: String, refresh: String = "rt-0"): Session {
+        val now = System.currentTimeMillis() / 1000
+        return Session(jwt(userId, now - 5), refresh, now - 5, userId)
+    }
+
+    private fun fresh(userId: String) = authBody(userId, System.currentTimeMillis() / 1000 + 3600)
+
+    @Test
+    fun temporaryFailureKeepsAccountSignedIn() {
+        val answers = mapOf(
+            "internet yo'q" to HttpResp(0, "", "Unable to resolve host"),
+            "server nosoz" to HttpResp(503, """{"message":"unavailable"}"""),
+            "so'rov ko'p" to HttpResp(429, """{"message":"rate limit"}"""),
+            "kafe Wi-Fi sahifasi" to HttpResp(403, "<html>Tarmoqqa kiring</html>"),
+            "ilova kaliti xato" to HttpResp(401, """{"message":"Invalid API key"}"""),
+        )
+        for ((name, answer) in answers) {
+            var reply = answer
+            val f = Fixture { _, _, _ -> reply }
+            f.auth.save(expired("uid-9"))
+            val (s, err) = f.auth.ensureFresh()
+            assertNull(name, s)
+            assertNotNull(name, err)
+            assertFalse("$name: parol haqida emas", err!!.contains("parol"))
+            assertEquals("$name: hisobda qoladi", "uid-9", f.auth.userId())
+
+            reply = HttpResp(200, fresh("uid-9"))
+            assertEquals("$name: keyin yangilanadi", "uid-9", f.auth.ensureFresh().first?.userId)
+        }
+    }
+
+    @Test
+    fun rejectedRefreshAsksToSignInAgain() {
+        val f = Fixture { _, _, _ -> HttpResp(400, """{"code":400,"error_code":"refresh_token_not_found","msg":"Invalid Refresh Token"}""") }
+        f.auth.save(expired("uid-9"))
+        assertEquals("Sessiya muddati tugadi — qaytadan kiring.", f.auth.ensureFresh().second)
+        assertFalse(f.auth.isSignedIn())
+    }
+
+    @Test
+    fun lateAnswerAfterSignOutDoesNotRestoreAccount() {
+        for (answer in listOf(HttpResp(200, fresh("uid-9")), HttpResp(0, "", "timeout"))) {
+            var signOut = {}
+            val f = Fixture { _, _, _ -> signOut(); answer }
+            signOut = { f.auth.clear() }
+            f.auth.save(expired("uid-9"))
+            assertNull(f.auth.ensureFresh().first)
+            assertFalse(f.auth.isSignedIn())
+        }
+    }
+
+    @Test
+    fun lateAnswerDoesNotReplaceAnotherAccount() {
+        for (answer in listOf(HttpResp(200, fresh("uid-9")), HttpResp(400, """{"error":"invalid_grant"}"""))) {
+            var switch = {}
+            val f = Fixture { _, _, _ -> switch(); answer }
+            switch = { f.auth.save(Session("at-2", "rt-2", System.currentTimeMillis() / 1000 + 3600, "uid-2")) }
+            f.auth.save(expired("uid-9"))
+            assertEquals("uid-2", f.auth.ensureFresh().first?.userId)
+            assertEquals("uid-2", f.auth.userId())
+        }
+    }
+
+    /** Server har `refresh_token` ni bir marta qabul qiladi: ikki so'rov ketsa ikkinchisi rad etilardi. */
+    @Test
+    fun parallelCallersShareOneRefresh() {
+        val f = Fixture { _, _, _ -> Thread.sleep(150); HttpResp(200, fresh("uid-9")) }
+        f.auth.save(expired("uid-9"))
+        val got = java.util.Collections.synchronizedList(ArrayList<String?>())
+        List(3) { kotlin.concurrent.thread { got += f.auth.ensureFresh().first?.userId } }.forEach { it.join() }
+        assertEquals(listOf("uid-9", "uid-9", "uid-9"), got)
+        assertEquals(1, f.transport.calls.size)
+    }
+
     @Test
     fun expiredWithoutRefreshTokenIsNoAttempt() {
         val now = System.currentTimeMillis() / 1000

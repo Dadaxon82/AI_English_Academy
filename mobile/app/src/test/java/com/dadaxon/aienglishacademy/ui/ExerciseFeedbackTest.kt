@@ -138,7 +138,7 @@ class ExerciseFeedbackTest {
 
         val src = fragmentSource()
         val combo = src.substringAfter("private fun showCombo()").substringBefore("/* ------------------------ jarayon")
-        assertTrue("son store'dan olinadi (`data.game.combo`)", combo.contains("data.game.combo"))
+        assertTrue("son store'dan olinadi (`GameLogic.dayCombo(data.game)`)", combo.contains("GameLogic.dayCombo(data.game)"))
         assertTrue("combo < 2 bölsa satir yaşiriladi", combo.contains("if (combo < 2)"))
         assertTrue(
             "yurak qaytiş soni `GameConfig.HEART_COMBO_STREAK` dan (ixtir emas)",

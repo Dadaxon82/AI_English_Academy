@@ -20,7 +20,7 @@ import type { RemoteSnapshot } from './merge'
 import type { AppData } from './types'
 import { networkStatus, toQueueItems } from './syncQueue'
 import { OPTIONAL_COLUMNS, SchemaNotes, chunkForBulk, degradedPayload, errorMessage, fingerprint, fingerprintKey, isPermanent, isSchemaMissing, stopsRun, TABLE_REQUIRES_MIGRATION, type SyncResult } from './syncSupport'
-import { isObj, rowsToSnapshot, type Row } from './syncRows'
+import { isObj, rowsToSnapshot, str, type Row } from './syncRows'
 
 // Ochiq API o'zgarmaydi — boshqa modullar va testlar `./sync`dan import qiladi.
 export * from './syncQueue'
@@ -34,18 +34,27 @@ export * from './syncRows'
  */
 export const APPEND_ONLY: ReadonlySet<string> = new Set(['exercise_attempts', 'writing_submissions', 'speaking_sessions', 'mock_exam_attempts'])
 
+/** Butun holat bitta qatorda turadigan jadval: yozuv uni to'liq almashtiradi. */
+const PLAN_TABLE = 'learning_plans'
+
 /**
  * Navbatni serverga yuborish (`only` — faqat shu jadvallar, qolgani navbatda kutadi).
+ *
+ * `planVersion` — birlashtirilgan rejaning serverdagi `updated_at` qiymati (`null` — serverda
+ * reja yo'q edi). Shundan beri uni boshqa qurilma yozgan bo'lsa ustidan yozilmaydi: `conflict`
+ * qaytadi, chaqiruvchi yangisini o'qib birlashtiradi va qayta yuboradi. Reja birinchi ketadi,
+ * chunki eskirgan o'qishdan hisoblangan boshqa almashtiriladigan qatorlar ham kutishi kerak.
  *
  * ESKI BUG: har chaqiruv faqat navbat boshidagi 80 ta yozuvni olardi, tugma esa
  * oldin butun ma'lumotni qayta navbatga qo'yib, tartibni tiklardi — natijada
  * har safar O'SHA 80 ta yuborilib, qolganlari (lug'at, kunlik faollik, yozish,
  * mock…) serverga hech qachon yetmasdi. Endi butun navbat bo'shatiladi.
  */
-export async function syncNow(userId: string, only?: ReadonlySet<string>): Promise<SyncResult> {
-  const empty = { attempted: 0, done: 0, failed: 0, rejected: 0 }
+export async function syncNow(userId: string, opts: { only?: ReadonlySet<string>; planVersion?: string | null } = {}): Promise<SyncResult> {
+  const { only, planVersion = null } = opts
+  const empty = { attempted: 0, done: 0, failed: 0, rejected: 0, retry: true, conflict: false }
   if (!supabaseConfigured) {
-    return { ok: false, ...empty, reasonUz: 'Supabase sozlanmagan — ma’lumotlar qurilmada saqlanmoqda.' }
+    return { ok: false, ...empty, retry: false, reasonUz: 'Supabase sozlanmagan — ma’lumotlar qurilmada saqlanmoqda.' }
   }
   if (networkStatus() === 'offline') {
     return { ok: false, ...empty, reasonUz: 'Internet yöq. Navbat saqlandi, ulaniş qaytganda yuboriladi.' }
@@ -63,6 +72,8 @@ export async function syncNow(userId: string, only?: ReadonlySet<string>): Promi
   const synced = await loadSynced(userId)
   let done = 0
   let rejected = 0
+  let retry = false
+  let conflict = false
   let stopped = false
   const failures: QueueItem[] = []
   const notes = new SchemaNotes()
@@ -81,8 +92,28 @@ export async function syncNow(userId: string, only?: ReadonlySet<string>): Promi
   }
   const fail = (item: QueueItem, code: string | undefined) => {
     if (stopsRun(code)) stopped = true
-    if (isPermanent(code)) rejected++
-    else failures.push({ ...item, tries: item.tries + 1 })
+    if (isPermanent(code)) {
+      rejected++
+      return
+    }
+    retry = true
+    failures.push({ ...item, tries: item.tries + 1 })
+  }
+  /** Reja faqat biz o'qigandan beri o'zgarmagan bo'lsa yoziladi. */
+  const sendPlan = async (item: QueueItem) => {
+    const payload = item.payload as Record<string, unknown>
+    const table = sb.from(PLAN_TABLE)
+    try {
+      const { data, error } = await (planVersion === null
+        ? table.upsert(payload, { onConflict: 'id', ignoreDuplicates: true }).select('id')
+        : table.update(payload).eq('id', userId).eq('updated_at', planVersion).select('id'))
+      if (error) return fail(item, error.code)
+      if (data.length > 0) return markDone(item)
+    } catch (err) {
+      return fail(item, (err as { code?: string }).code)
+    }
+    conflict = retry = true
+    failures.push({ ...item, tries: item.tries + 1 })
   }
   const attempt = async (table: string, payload: Record<string, unknown> | Record<string, unknown>[], bulk = false) => {
     try {
@@ -98,6 +129,7 @@ export async function syncNow(userId: string, only?: ReadonlySet<string>): Promi
       failures.push({ ...item, tries: item.tries + 1 })
       return
     }
+    if (item.table === PLAN_TABLE && item.op === 'upsert') return sendPlan(item)
     if (item.op === 'delete') {
       try {
         const { error } = await sb
@@ -150,8 +182,14 @@ export async function syncNow(userId: string, only?: ReadonlySet<string>): Promi
     fail(item, res.code)
   }
 
-  for (const chunk of chunkForBulk(batch)) {
-    if (stopped || chunk.length === 1 || chunk[0]!.op === 'delete') {
+  const isPlan = (chunk: QueueItem[]) => chunk[0]!.table === PLAN_TABLE
+  const chunks = chunkForBulk(batch)
+  for (const chunk of [...chunks.filter(isPlan), ...chunks.filter((c) => !isPlan(c))]) {
+    if (conflict && !APPEND_ONLY.has(chunk[0]!.table)) {
+      failures.push(...chunk)
+      continue
+    }
+    if (stopped || chunk.length === 1 || chunk[0]!.op === 'delete' || isPlan(chunk)) {
       for (const it of chunk) await sendOne(it)
       continue
     }
@@ -179,7 +217,7 @@ export async function syncNow(userId: string, only?: ReadonlySet<string>): Promi
       chunk.forEach((it, i) => markDone(it, degraded ? rows[i] : undefined))
     } else if (stopsRun(res.code)) {
       // Tarmoq yoki sessiya xatosi: bu va qolgan bo'laklar keyingi sinxronda.
-      stopped = true
+      stopped = retry = true
       for (const it of chunk) failures.push({ ...it, tries: it.tries + 1 })
     } else if (isSchemaMissing(res.code) && TABLE_REQUIRES_MIGRATION[table]) {
       // Jadval butunlay yo'q — butun bo'lak navbatda qoladi (izi yozilmaydi).
@@ -203,7 +241,7 @@ export async function syncNow(userId: string, only?: ReadonlySet<string>): Promi
   // Sabab ochiq aytiladi: "qabul qilinmadi" yetarli emas — foydalanuvchi
   // nimani qilishi kerakligini bilishi kerak (SQL Editor'da migratsiya).
   if (!notes.empty) reasons.push(`Baza eski sxemada — ${notes.text()}. Supabase SQL Editor’ida şu skriptni bir marta bajaring.`)
-  return { ok: failed === 0 && rejected === 0, attempted: batch.length, done, failed, rejected, reasonUz: reasons.length ? reasons.join(' ') : null }
+  return { ok: failed === 0 && rejected === 0, attempted: batch.length, done, failed, rejected, retry, conflict, reasonUz: reasons.length ? reasons.join(' ') : null }
 }
 
 /** Serverda hali yo'q yoki eskirgan qatorlar. `queueAllData` nimani yuborishini hech narsa yozmasdan aytadi. */
@@ -308,26 +346,29 @@ export async function deleteRemoteData(userId: string): Promise<{ ok: boolean; r
 export interface PullResult {
   ok: boolean
   snapshot: RemoteSnapshot | null
+  /** O'qilgan reja qatorining `updated_at` qiymati, serverdan kelganicha (`syncNow` ga beriladi). */
+  planVersion: string | null
   reasonUz: string | null
 }
 
 /** Foydalanuvchining serverdagi ma'lumotini o'qish (RLS: faqat o'z qatorlari). */
 export async function pullRemote(userId: string): Promise<PullResult> {
-  if (!supabaseConfigured) return { ok: false, snapshot: null, reasonUz: 'Supabase sozlanmagan.' }
-  if (networkStatus() === 'offline') return { ok: false, snapshot: null, reasonUz: 'Internet yöq.' }
+  if (!supabaseConfigured) return { ok: false, snapshot: null, planVersion: null, reasonUz: 'Supabase sozlanmagan.' }
+  if (networkStatus() === 'offline') return { ok: false, snapshot: null, planVersion: null, reasonUz: 'Internet yöq.' }
   const sb = await getSupabase()
-  if (!sb) return { ok: false, snapshot: null, reasonUz: 'Supabase mijoziga ulanib bölmadi.' }
+  if (!sb) return { ok: false, snapshot: null, planVersion: null, reasonUz: 'Supabase mijoziga ulanib bölmadi.' }
   const { data: sess, error: authErr } = await sb.auth.getSession()
   // Boshqa foydalanuvchining sessiyasi bilan o'qilgan ma'lumot bu holatga aralashmasin.
   if (authErr || !sess.session || sess.session.user.id !== userId) {
-    return { ok: false, snapshot: null, reasonUz: 'Tizimga kirilmagan.' }
+    return { ok: false, snapshot: null, planVersion: null, reasonUz: 'Tizimga kirilmagan.' }
   }
-  const failRead: PullResult = { ok: false, snapshot: null, reasonUz: 'Serverdagi ma’lumotni öqib bölmadi.' }
+  const failRead: PullResult = { ok: false, snapshot: null, planVersion: null, reasonUz: 'Serverdagi ma’lumotni öqib bölmadi.' }
   try {
     const own = (table: string) => sb.from(table).select('*').eq('user_id', userId)
     const [settings, plan, attempts, vocabulary, activity, writing, speaking, mocks, profile, ownWeekly] = await Promise.all([
       own('user_settings').maybeSingle(),
-      own('learning_plans').order('updated_at', { ascending: false }).limit(1),
+      // Aynan yoziladigan qator (`id` = foydalanuvchi): birinchi versiyadan boshqa id'li bo'sh qator qolgan bo'lishi mumkin.
+      own(PLAN_TABLE).eq('id', userId).limit(1),
       own('exercise_attempts').order('created_at', { ascending: false }).limit(500),
       own('user_vocabulary'),
       own('daily_activity').order('day', { ascending: false }).limit(400),
@@ -367,12 +408,14 @@ export async function pullRemote(userId: string): Promise<PullResult> {
         leagueRows = board.error ? [] : list(board.data)
       }
     }
+    const planRow = list(plan.data)[0] ?? null
     return {
       ok: true,
       reasonUz: null,
+      planVersion: str(planRow?.updated_at),
       snapshot: rowsToSnapshot({
         settings: isObj(settings.data) ? settings.data : null,
-        plan: list(plan.data)[0] ?? null,
+        plan: planRow,
         attempts: list(attempts.data),
         vocabulary: list(vocabulary.data),
         activity: list(activity.data),

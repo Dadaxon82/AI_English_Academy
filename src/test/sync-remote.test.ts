@@ -189,6 +189,68 @@ describe('pullRemote — serverdagi progress qayta tiklanadi', () => {
   })
 })
 
+/**
+ * Reja (`learning_plans`) butunlay almashtiriladigan qator: o'qish va yozish orasida
+ * boshqa qurilma yozib ulgursa, ustidan yozilmaydi — qayta o'qib birlashtiriladi.
+ */
+describe('ikki qurilma bir vaqtda saqlasa reja bosib ketilmaydi', () => {
+  const planOf = () => server.rows('learning_plans')[0]!.plan as AppData
+  const withDays = (days: string[], xp: number): AppData => ({ ...emptyData(UID), onboardedAt: 1, xp, path: { ...emptyData(UID).path, completedDays: days } })
+  /** Bitta qurilmaning sinxroni; `between` — o'qish va yozish orasidagi payt. */
+  const device = async (data: AppData, between?: () => Promise<unknown>) => {
+    const pr = await pullRemote(UID)
+    const merged = mergeRemote(data, pr.snapshot!)
+    await between?.()
+    await queueAllData(merged)
+    return { merged, res: await syncNow(UID, { planVersion: pr.planVersion }) }
+  }
+
+  it('orada yozilgan reja saqlanadi, qayta birlaştirilgaç ikkalasi ham bor', async () => {
+    await device(withDays(['a1-day-01'], 100))
+    const other = { ...withDays(['a1-day-01', 'a1-day-02'], 160), activity: { '2026-11-02': { date: '2026-11-02', seconds: 900, attempts: 9, correct: 9, newWords: 0, reviewedWords: 0, skills: {} } } }
+    const mine = { ...withAttempts(withDays(['a1-day-01', 'a1-day-03'], 130), 2), activity: { '2026-11-02': { date: '2026-11-02', seconds: 60, attempts: 1, correct: 1, newWords: 0, reviewedWords: 0, skills: {} } } }
+
+    const first = await device(mine, async () => {
+      const row = server.rows('learning_plans')[0]!
+      server.put('learning_plans', { ...row, plan: { ...planOf(), xp: other.xp, path: other.path } })
+      server.put('daily_activity', { user_id: UID, day: '2026-11-02', seconds: 900, attempts: 9, correct: 9, new_words: 0, reviewed_words: 0, skills: {} })
+    })
+    expect(first.res).toMatchObject({ ok: false, conflict: true, retry: true })
+    expect(planOf()).toMatchObject({ xp: 160, path: { completedDays: ['a1-day-01', 'a1-day-02'] } })
+    // Shu o'qishdan hisoblangan boshqa almashtiriladigan qatorlar ham kutadi, javoblar esa ketaveradi.
+    expect(server.rows('daily_activity')[0]).toMatchObject({ seconds: 900, attempts: 9 })
+    expect(server.rows('exercise_attempts')).toHaveLength(2)
+    expect((await loadQueue(UID)).map((q) => q.table)).toContain('learning_plans')
+
+    const second = await device(mine)
+    expect(second.res).toMatchObject({ ok: true, conflict: false })
+    expect([...planOf().path.completedDays].sort()).toEqual(['a1-day-01', 'a1-day-02', 'a1-day-03'])
+    expect(planOf().xp).toBe(160)
+    expect(await loadQueue(UID)).toHaveLength(0)
+  })
+
+  it('yangi hisobda ikkala qurilma birinçi bölib yozsa ham keyingisi ustidan yozmaydi', async () => {
+    const pr = await pullRemote(UID)
+    expect(pr.planVersion).toBeNull()
+    server.put('learning_plans', { id: UID, user_id: UID, plan: { path: { completedDays: ['a1-day-02'], passedTests: {}, currentDayId: 'a1-day-01' }, xp: 40 } })
+    await queueAllData(withDays(['a1-day-01'], 20))
+    expect(await syncNow(UID, { planVersion: pr.planVersion })).toMatchObject({ conflict: true })
+    expect(planOf().path.completedDays).toEqual(['a1-day-02'])
+  })
+
+  // Eng birinchi versiya diagnostikadan keyin rejani o'z id'si bilan emas, tasodifiy id bilan (bo'sh) yozgan.
+  it('birinçi versiyadan qolgan böş reja qatori saqlaşni töxtatmaydi', async () => {
+    server.put('learning_plans', { id: 'eski-qator', user_id: UID, plan: {} })
+    const { res } = await device(withDays(['a1-day-01'], 50))
+    expect(res).toMatchObject({ ok: true, conflict: false })
+    server.put('learning_plans', { id: 'eski-qator', user_id: UID, plan: {} }) // endi u eng yangi qator
+    const again = await device(withDays(['a1-day-02'], 60))
+    expect(again.res).toMatchObject({ ok: true, conflict: false })
+    const own = server.rows('learning_plans').find((r) => r.id === UID)!.plan as AppData
+    expect([...own.path.completedDays].sort()).toEqual(['a1-day-01', 'a1-day-02'])
+  })
+})
+
 /* ------------------- baza ESKI sxemada (2026-11-08 holati) -------------------
  * `scripts/check_supabase_schema.py` jonli bazada o'lchadi: `0003_motion.sql` va
  * `0004_weekly_xp.sql` qo'llanmagan edi — `weekly_xp` → 404 PGRST205,
