@@ -278,6 +278,12 @@ export function analyzeSpeakingText(text: string, task: { minSeconds: number; ta
   }
 }
 
+/** Yozish bahosi 0..100 — besh mezon (0..5) o'rtachasi. */
+export function writingScore(a: WritingAnalysis): number {
+  const avg = Object.values(a.criteriaScores).reduce((x, y) => x + y, 0) / 5
+  return Math.round((avg / 5) * 100)
+}
+
 /** Gapirish bahosi 0..100. Matnli javobda ravonlik o'lchanmagani uchun hisobga olinmaydi. */
 export function speakingScore(a: SpeakingAnalysis): number {
   const avg = a.mode === 'text' ? (a.grammar + a.lexis) / 2 : (a.fluency + a.grammar + a.lexis) / 3

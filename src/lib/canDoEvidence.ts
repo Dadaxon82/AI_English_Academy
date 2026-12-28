@@ -45,7 +45,8 @@ export function canDoEvidence(
 ): CanDoEvidence {
   const samples: { score: number; at: number; kind: string }[] = []
   for (const a of attempts) {
-    if (a.level !== s.level || a.skill !== s.skill) continue
+    // Mock imtihon javoblari pastda bo'lim balli sifatida bir marta sanaladi.
+    if (a.level !== s.level || a.skill !== s.skill || a.source === 'mock_exam') continue
     samples.push({ score: a.correct ? 100 : Math.round(a.partial * 100), at: a.at, kind: a.source })
   }
   for (const m of mockAttempts) {

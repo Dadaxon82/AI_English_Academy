@@ -3,7 +3,7 @@
 import type { CoreSkill } from '../content/types'
 import { allVocab, LOADED_LEVELS } from '../content/index'
 import { weightedScore, confidenceFor, type SkillEvidence } from './skillScoring'
-import { speakingScore } from './analyze'
+import { speakingScore, writingScore } from './analyze'
 import type { AppData } from './types'
 import { todayKey } from './types'
 
@@ -15,18 +15,20 @@ export function skillEvidence(data: AppData): SkillEvidence[] {
   return core.map((skill) => {
     const samples: { score: number; at: number; kind: string }[] = []
     for (const a of data.attempts) {
-      if (a.skill !== skill) continue
+      // Mock imtihon javoblari pastda bo'lim balli sifatida bir marta sanaladi.
+      if (a.skill !== skill || a.source === 'mock_exam') continue
       samples.push({ score: a.correct ? 100 : Math.round(a.partial * 100), at: a.at, kind: a.source })
     }
     for (const m of data.mockAttempts) {
+      // Imtihondagi yozma/og'zaki ish `data.writing` / `data.speaking`da ham bor — o'sha yerda sanaladi.
+      if (skill === 'writing' || skill === 'speaking') break
       for (const s of m.sections) {
         if (s.skill === skill && s.score !== null) samples.push({ score: s.score, at: m.completedAt, kind: 'mock_exam' })
       }
     }
     for (const w of data.writing) {
       if (!w.analysis) continue
-      const avg = Object.values(w.analysis.criteriaScores).reduce((a, b) => a + b, 0) / 5
-      samples.push({ score: Math.round((avg / 5) * 100), at: w.createdAt, kind: 'writing_task' })
+      samples.push({ score: writingScore(w.analysis), at: w.createdAt, kind: 'writing_task' })
     }
     for (const s of data.speaking) {
       if (!s.analysis) continue
