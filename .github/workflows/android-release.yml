@@ -1,0 +1,65 @@
+name: Android release
+
+# Imzolangan APK yig'adi va GitHub Release chiqaradi. Qo'lda ishga tushiriladi (Actions → Run workflow, main).
+# Secret AEA_SIGNING_KEY = «parol:base64(jks)», mobile/scripts/make_release_key.sh beradi.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-release
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.5'
+      - run: gradle -p mobile :app:testDebugUnitTest --console=plain
+      - name: Imzolangan APK
+        env:
+          AEA_SIGNING_KEY: ${{ secrets.AEA_SIGNING_KEY }}
+        run: |
+          key=$(printf %s "$AEA_SIGNING_KEY" | tr -d '[:space:]')
+          if [ -z "$key" ]; then
+            echo "::error::AEA_SIGNING_KEY secret'i yo'q (mobile/keystores/README.md)"; exit 1
+          fi
+          export AEA_KEYSTORE_PASSWORD="${key%%:*}" AEA_KEY_PASSWORD="${key%%:*}" AEA_KEY_ALIAS=aea
+          echo "::add-mask::$AEA_KEYSTORE_PASSWORD"
+          export AEA_KEYSTORE_FILE="$RUNNER_TEMP/aea.jks"
+          trap 'rm -f "$AEA_KEYSTORE_FILE"' EXIT
+          printf %s "${key#*:}" | base64 -d > "$AEA_KEYSTORE_FILE"
+          gradle -p mobile :app:assembleRelease --no-daemon --console=plain
+      - name: Imzo va versiyani tekshirish, chiqarish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # Ochiq repoda turgan eski kalit (2026-11-10 auditi, S1) — u bilan chiqarilmaydi.
+          LEAKED_CERT: d59a899ff5b03a8d691df1e72afd99b66984bd5f5cd17bd1fd51311faf587e55
+        run: |
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          apk=mobile/app/build/outputs/apk/release/app-release.apk
+          certs=$("$tools/apksigner" verify --print-certs "$apk")
+          echo "$certs"
+          if grep -q "$LEAKED_CERT" <<<"$certs"; then
+            echo "::error::APK eski, oshkor bo'lgan kalit bilan imzolangan"; exit 1
+          fi
+          "$tools/aapt2" dump badging "$apk" > badging.txt
+          version=$(sed -n "s/^package:.* versionName='\([^']*\)'.*/\1/p" badging.txt)
+          test -n "$version"
+          {
+            cat mobile/RELEASE_NOTES.md
+            printf '\n---\nAPK SHA-256: `%s`\n\n' "$(sha256sum "$apk" | cut -d' ' -f1)"
+            printf 'Imzo sertifikati SHA-256: `%s`\n' "$(sed -n 's/.*certificate SHA-256 digest: //p' <<<"$certs" | head -1)"
+          } > notes.md
+          gh release create "v$version-mobile" "$apk" --target "$GITHUB_SHA" \
+            --title "AI English Academy — Android $version" --notes-file notes.md

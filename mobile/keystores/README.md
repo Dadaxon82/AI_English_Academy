@@ -3,17 +3,19 @@
 2026-11-10 xavfsizlik auditi: oldin `aea-release.jks` va uning paroli ochiq repoda
 edi — bu kalit **buzilgan (kompromat)** hisoblanadi va endi ishlatilmaydi.
 
-## Yangi kalit (bir marta, o'z kompyuteringizda)
+## Yangi kalit (bir marta)
 
-```bash
-keytool -genkeypair -v -keystore aea-release-2026.jks -alias aea \
-  -keyalg RSA -keysize 4096 -validity 10000
-```
+`mobile/scripts/make_release_key.sh` parol va kalitni o'zi yaratadi va bitta fayl beradi:
+`aea-imzo-kaliti.txt` (`parol:base64(jks)`). Kompyuterga hech narsa o'rnatmaslik uchun uni
+brauzerdagi [Google Cloud Shell](https://shell.cloud.google.com)'da ishga tushirish mumkin.
 
-Parolni o'zingiz o'ylab toping (kamida 16 belgi) va xavfsiz joyda saqlang.
-Faylni `mobile/keystores/` ga qo'ying (u `.gitignore` da — repoga tushmaydi).
+1. Fayl matnini GitHub'dagi `AEA_SIGNING_KEY` nomli Actions secret'iga qo'ying.
+2. Faylni xavfsiz joyda saqlang. U yo'qolsa, keyingi versiyalar eskisining ustiga o'rnatilmaydi.
 
-## Gradle'ga ulash
+APK'ni `Android release` workflow'i (`.github/workflows/android-release.yml`) shu secret bilan
+yig'ib, imzolaydi va GitHub Release'ga chiqaradi.
+
+## Mahalliy yig'ish
 
 `mobile/keystore.properties` (ham `.gitignore` da):
 
@@ -24,8 +26,8 @@ keyAlias=aea
 keyPassword=...
 ```
 
-Yoki CI uchun muhit o'zgaruvchilari: `AEA_KEYSTORE_FILE`, `AEA_KEYSTORE_PASSWORD`,
-`AEA_KEY_ALIAS`, `AEA_KEY_PASSWORD` (GitHub Secrets'dan).
+Yoki muhit o'zgaruvchilari: `AEA_KEYSTORE_FILE`, `AEA_KEYSTORE_PASSWORD`,
+`AEA_KEY_ALIAS`, `AEA_KEY_PASSWORD`.
 
 Kalit sozlanmagan bo'lsa `assembleRelease` imzosiz APK beradi.
 
