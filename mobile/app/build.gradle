@@ -55,8 +55,6 @@ android {
     }
 
     buildTypes {
-        // Sinov yig'masi alohida ilova: telefondagi imzolangan ilova va uning natijasi yonida turadi.
-        debug { applicationIdSuffix '.debug' }
         release {
             minifyEnabled false
             if (ksPath) signingConfig signingConfigs.release
