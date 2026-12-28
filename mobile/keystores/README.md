@@ -7,7 +7,8 @@ edi — bu kalit **buzilgan (kompromat)** hisoblanadi va endi ishlatilmaydi.
 
 `mobile/scripts/make_release_key.sh` parol va kalitni o'zi yaratadi va bitta fayl beradi:
 `aea-imzo-kaliti.txt` (`parol:base64(jks)`). Kompyuterga hech narsa o'rnatmaslik uchun uni
-brauzerdagi [Google Cloud Shell](https://shell.cloud.google.com)'da ishga tushirish mumkin.
+brauzerdagi [Google Cloud Shell](https://shell.cloud.google.com)'da ishga tushirish
+mumkin; faylni `cloudshell download ~/aea-imzo-kaliti.txt` yuklab beradi.
 
 1. Fayl matnini GitHub'dagi `AEA_SIGNING_KEY` nomli Actions secret'iga qo'ying.
 2. Faylni xavfsiz joyda saqlang. U yo'qolsa, keyingi versiyalar eskisining ustiga o'rnatilmaydi.

@@ -17,4 +17,3 @@ keytool -genkeypair -keystore "$tmp/aea.jks" -storetype PKCS12 -alias aea \
   -storepass:env KEY_PASS -keypass:env KEY_PASS
 printf '%s:%s' "$KEY_PASS" "$(base64 < "$tmp/aea.jks" | tr -d '\n')" > "$out"
 echo "Tayyor: $out"
-if command -v cloudshell >/dev/null; then cloudshell download "$out"; fi
