@@ -108,13 +108,15 @@ def saved():
 def system_install(apk):
     """Foydalanuvçi yöli: Downloads'dagi faylni oçiş -> tizim oynasi -> Install."""
     adb('push', str(apk), '/sdcard/Download/app-release.apk')
-    adb('shell', 'content', 'call', '--uri', 'content://media', '--method', 'scan_file', '--arg', '/sdcard/Download/app-release.apk', check=False)
-    adb('shell', 'am', 'broadcast', '-a', 'android.intent.action.MEDIA_SCANNER_SCAN_FILE', '-d', 'file:///sdcard/Download/app-release.apk', check=False)
-    time.sleep(2)
-    rows = adb('shell', 'content', 'query', '--uri', 'content://media/external/file', '--projection', '_id:_data', check=False)
-    row = re.search(r'_id=(\d+), _data=\S*Download/app-release\.apk', rows)
-    if not row:
-        sys.exit(f'XATO: fayl Downloads\'da körinmadi: {rows[-500:]}')
+    for _ in range(15):  # boot'dan keyin media bazasi bir oz keç tayyor böladi
+        adb('shell', 'content', 'call', '--uri', 'content://media', '--method', 'scan_volume', '--arg', 'external_primary', check=False)
+        rows = adb('shell', 'content', 'query', '--uri', 'content://media/external/file', '--projection', '_id:_data', check=False)
+        row = re.search(r'_id=(\d+), _data=\S*Download/app-release\.apk', rows)
+        if row:
+            break
+        time.sleep(3)
+    else:
+        sys.exit(f"XATO: fayl Downloads'da körinmadi: {rows[-500:]}")
     adb('shell', 'am', 'start', '-a', 'android.intent.action.VIEW', '-t', 'application/vnd.android.package-archive',
         '--grant-read-uri-permission', '-d', f'content://media/external/file/{row[1]}')
     find('Install', timeout=40)
