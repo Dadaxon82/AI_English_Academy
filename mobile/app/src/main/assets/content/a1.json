@@ -637,7 +637,7 @@
       "instructionUz": "Test: uçinçi şaxs şakli qöllangan gapni toping.",
       "level": "A1",
       "skill": "grammar",
-      "explanationUz": "My sister — uçinçi şaxs yagona: watches.",
+      "explanationUz": "My sister — uçinçi şaxs birlik: watches.",
       "difficulty": 2,
       "tags": [
        "present simple"
@@ -1393,13 +1393,13 @@
       "instructionUz": "Test: böş joylarni töldiring.",
       "level": "A1",
       "skill": "grammar",
-      "explanationUz": "Iloj bor — can, yöq — can’t; reja — am going to.",
+      "explanationUz": "Qöldan keladi — can, kelmaydi — can’t; reja — am going to.",
       "difficulty": 2,
       "tags": [
        "can",
        "going to"
       ],
-      "text": "I ___ dance, but I ___ swim. On Sunday I ___ going to ride a bike.",
+      "text": "I ___ dance very well, but I ___ swim, so I don’t go to the pool. On Sunday I ___ going to ride a bike.",
       "answers": [
        "can",
        "can't",
@@ -1410,7 +1410,7 @@
         "can"
        ],
        [
-        "can not",
+        "cannot",
         "can't"
        ],
        [
@@ -1593,7 +1593,7 @@
       "instructionUz": "Test: töğri fe’l şaklini belgilang (1-kun: to be).",
       "level": "A1",
       "skill": "grammar",
-      "explanationUz": "“She” — uçinçi şaxs yagona, şuning uçun is.",
+      "explanationUz": "“She” — uçinçi şaxs birlik, şuning uçun is.",
       "difficulty": 1,
       "tags": [
        "to be"
@@ -3275,9 +3275,9 @@
    "level": "A1",
    "explanationUz": [
     "Ingliz tilida “men talabaman”, “u öqituvçi”, “biz döstmiz” deganda “to be” fe’li işlatiladi. Özbek tilida bunday gapda fe’l bölmaydi, ingliz tilida esa fe’l albatta kerak: I am a student, She is a teacher. Fe’lsiz gap ingliz tilida xato hisoblanadi.",
-    "To be fe’li şaxsga qarab uç şaklga ega: I bilan am işlatiladi; he, she, it va yagona narsa bilan is; we, you, they va köplikdagi narsalar bilan are. Eslab qoliş uçun uçta qatorni takrorlang: I am — you are — he is / she is / it is — we are — they are.",
+    "To be fe’li şaxsga qarab uç şaklga ega: I bilan am işlatiladi; he, she, it va bitta narsa bilan is; we, you, they va köplikdagi narsalar bilan are. Eslab qoliş uçun uçta qatorni takrorlang: I am — you are — he is / she is / it is — we are — they are.",
     "Inkor gapda to be fe’lidan keyin not qöyiladi: I am not late. She is not (isn’t) a teacher. They are not (aren’t) in the classroom. Söroq gapda esa to be fe’li ega oldinga çiqadi: Are you a student? — Yes, I am. / No, I am not. Is her name Aziza? — Yes, it is.",
-    "Sözlaşuvda qisqartmalar juda köp işlatiladi: I’m, she’s, he’s, they’re, we’re. Inkorda esa isn’t, aren’t, ‘m not şakllari uçraydi. Yozma testlarda qisqartma va töliq şakl ikkalasi ham töğri javobdir, lekin bitta gapda fe’lni ikki marta qaytariş xato: “I am a student, am a teacher” deb yozilmaydi."
+    "Sözlaşuvda qisqartmalar juda köp işlatiladi: I’m, she’s, he’s, they’re, we’re. Inkorda esa isn’t, aren’t, ’m not şakllari uçraydi. Yozma testlarda qisqartma va töliq şakl ikkalasi ham töğri javobdir, lekin bitta gapda fe’lni ikki marta qaytariş xato: “I am a student, am a teacher” deb yozilmaydi."
    ],
    "formula": [
     {
@@ -3347,7 +3347,7 @@
      "instructionUz": "Böş joylarga am, is yoki are sözlarini qöying.",
      "level": "A1",
      "skill": "grammar",
-     "explanationUz": "I bilan am, yagona şaxs va narsa bilan is, you/we/they hamda köplik bilan are işlatiladi.",
+     "explanationUz": "I bilan am, he / she / it va bitta narsa bilan is, you/we/they hamda köplik bilan are işlatiladi.",
      "difficulty": 1,
      "tags": [
       "to be"
@@ -3397,7 +3397,7 @@
      "instructionUz": "Grammatik jihatdan töğri gapni belgilang.",
      "level": "A1",
      "skill": "grammar",
-     "explanationUz": "He — uçinçi şaxs yagona, şuning uçun is kerak: He is my brother.",
+     "explanationUz": "He — uçinçi şaxs birlik, şuning uçun is kerak: He is my brother.",
      "difficulty": 2,
      "tags": [
       "to be"
@@ -3488,7 +3488,7 @@
     {
      "id": "a1-ex-g1-07",
      "kind": "multiple-choice",
-     "instructionUz": "Söroq gapni töldiradigan sözni tanlang.",
+     "instructionUz": "Ism söraydigan savolni tanlang.",
      "level": "A1",
      "skill": "grammar",
      "explanationUz": "Ism söraş uçun “What is your name?” deyiladi.",
@@ -3528,8 +3528,7 @@
       "old",
       "are",
       "you"
-     ],
-     "noteUz": "Javob: How old are you?"
+     ]
     },
     {
      "level": "A1",
@@ -3946,7 +3945,7 @@
     {
      "id": "a1-ex-g2-08",
      "kind": "word-order",
-     "instructionUz": "Narsa kimniki ekanini söraydigan savol tuzing: “Bu kimning kitobi?”",
+     "instructionUz": "“Bu kimning kitobi?” savolini “Whose” bilan tuzing (otni undan keyin darhol qöying).",
      "level": "A1",
      "skill": "grammar",
      "explanationUz": "Whose + ot + is + this?: Whose book is this?",
@@ -3966,8 +3965,7 @@
       "book",
       "is",
       "this"
-     ],
-     "noteUz": "Javob: Whose book is this? — Bu kimning kitobi?"
+     ]
     },
     {
      "level": "A1",
@@ -4086,9 +4084,9 @@
    "level": "A1",
    "explanationUz": [
     "Har kuni takrorlanadigan işlarimizni Present Simple zamoni bilan aytamiz: I get up at six. She goes to school at eight. Bu zamon “men odatda şunday qilaman” degan ma’noni beradi, şuning uçun “every day”, “usually”, “never”, “on Monday” kabi sözlar köp işlatiladi.",
-    "Ega uçinçi şaxs yagona bölsa (he, she, it, my mother, Bekzod), fe’lga -s yoki -es qöşiladi: he plays, she goes, he watches, she has. “have” → “has”, “go” → “goes”, “do” → “does” şakllarini alohida eslab qoliş kerak. Boşqa şaxslarda fe’l özgarmaydi: I play, you play, we play, they play.",
+    "Ega uçinçi şaxs birlik bölsa (he, she, it, my mother, Bekzod), fe’lga -s yoki -es qöşiladi: he plays, she goes, he watches, she has. “have” → “has”, “go” → “goes”, “do” → “does” şakllarini alohida eslab qoliş kerak. Boşqa şaxslarda fe’l özgarmaydi: I play, you play, we play, they play.",
     "Inkor va söroq gaplarda yordamçi fe’l do / does keladi va asosiy fe’l -siz qoladi: I do not (don’t) watch TV. He does not (doesn’t) get up late. Do you go to school by bus? Does she like English? “He doesn’t goes” deb ikki marta -s qöyilmaydi.",
-    "Vaqt bildirişda prepozitsiyalarni çalkaştirmang: soat bilan — at (at eight o’clock, at half past six); hafta kuni bilan — on (on Monday, on Friday); kunduz qismlari bilan — in (in the morning, in the evening). “half past six” — oltidan yarim ötgan, 6:30; “a quarter past seven” — 7:15; “a quarter to nine” — sakkizdan çorak qoldi, 8:45. Kunlar katta harf bilan yoziladi: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday."
+    "Vaqt bildirişda prepozitsiyalarni çalkaştirmang: soat bilan — at (at eight o’clock, at half past six); hafta kuni bilan — on (on Monday, on Friday); kunduz qismlari bilan — in (in the morning, in the evening). “half past six” — oltidan yarim ötgan, 6:30; “a quarter past seven” — 7:15; “a quarter to nine” — töqqizga çorak qoldi, 8:45. Kunlar katta harf bilan yoziladi: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday."
    ],
    "formula": [
     {
@@ -4219,7 +4217,7 @@
      "instructionUz": "Faqat bitta gap töğri. Uni belgilang.",
      "level": "A1",
      "skill": "grammar",
-     "explanationUz": "Uçinçi şaxs yagona: She starts at eight. Boşqa variantlarda -s tuşib qolgan.",
+     "explanationUz": "Uçinçi şaxs birlik: She starts at eight. Boşqa variantlarda -s tuşib qolgan.",
      "difficulty": 2,
      "tags": [
       "present simple"
@@ -4257,7 +4255,7 @@
       "she",
       "get up"
      ],
-     "noteUz": "Uç bölak bittalik holda berilgan: “What time” va “get up” — bitta belgi."
+     "noteUz": "“What time” va “get up” — yaxlit bölaklar, ajratilmaydi."
     },
     {
      "id": "a1-ex-g3-05",
@@ -4885,7 +4883,7 @@
      "noteUz": "There isn’t any milk. Are there any eggs?"
     },
     {
-     "form": "a / an + sanaladigan yagona ism",
+     "form": "a / an + birlikdagi sanaladigan ot",
      "noteUz": "“an apple”, “an egg” — undan oldingi tovuş unli bölgani uçun “an” işlatiladi."
     },
     {
@@ -5688,7 +5686,7 @@
     "Biror joyga qanday borişni söraş uçun “Excuse me, how do I get to ...?” deyiladi. Javobda yöl körsatiş gaplari işlatiladi: “Go straight ahead” — töğri boring; “Turn left” — çapga buriling; “Turn right” — öngga buriling. Joy yaqin yoki uzoq ekanini “It is near” va “It is far” bilan aytamiz.",
     "Yöl körsatişda 4-kundagi joy predloglari yana kerak böladi: “The station is next to the gate”, “The bus stop is in front of the shop”, “The crossing is under the bridge”. Şuning uçun yöl söraş mavzusi oldingi kunlar bilan bevosita boğlangan.",
     "Keçagi yoki oldingi biror joyda bölganimizni aytiş uçun “to be” fe’lining ötgan zamoni — was va were — işlatiladi. “I was, he was, she was, it was”; “we were, you were, they were”. Özbekçadagi “... edim / ... edik” şu ikki şaklga töğri keladi: I was at home. We were at the station.",
-    "Inkor şakli: was not (wasn’t) va were not (weren’t): I wasn’t at the airport. They weren’t in the train. Söroqda was / were egadan oldinga çiqadi: Where were you yesterday? Was the museum interesting? Qisqa javob: Yes, I was. / No, I wasn’t.",
+    "Inkor şakli: was not (wasn’t) va were not (weren’t): I wasn’t at the airport. They weren’t on the train. Söroqda was / were egadan oldinga çiqadi: Where were you yesterday? Was the museum interesting? Qisqa javob: Yes, I was. / No, I wasn’t.",
     "“Was / were” faqat bitta holat yoki joy haqida işlatiladi, harakat fe’llari bilan emas. A1 darajasida “I was happy”, “We were in Samarkand” kabi gaplar yetarli. Harakatni esa “We went ...” yoki “We were on a train” kabi sodda iboralar bilan ifodalaymiz."
    ],
    "formula": [
@@ -9011,7 +9009,7 @@
    "level": "A1",
    "genre": "email",
    "promptEn": "Write a short email to your new English class. Say your name, your age, your school and the things you have in your bag.",
-   "instructionUz": "Yangi ingliz tili sinfingizga qisqa xat yozing. Özingizni taniştiring: ismingiz, yoşingiz, maktabingiz va sumkangizda narsalar borligini ayting. To be fe’lini (am / is / are) kamida uç marta işlatişga harakat qiling.",
+   "instructionUz": "Yangi ingliz tili sinfingizga qisqa xat yozing. Özingizni taniştiring: ismingiz, yoşingiz, maktabingiz va sumkangizda nimalar borligini ayting. To be fe’lini (am / is / are) kamida uç marta işlatişga harakat qiling.",
    "minWords": 30,
    "maxWords": 80,
    "minutes": 20,
@@ -9424,7 +9422,7 @@
   {
    "id": "a1-s4-rooms-in-my-home",
    "level": "A1",
-   "topicUz": "Uyidagi xonalar soni va ularning nomi",
+   "topicUz": "Uyingizdagi xonalar soni va ularning nomi",
    "questionEn": "How many rooms are there in your home? What can you do in each room?",
    "hintUz": "“There are five rooms: a living room, ...” deb sanang, keyin har xonada nima qilişini ayting.",
    "minSeconds": 30,
@@ -9466,7 +9464,7 @@
   {
    "id": "a1-s5-what-is-in-your-kitchen",
    "level": "A1",
-   "topicUz": "Oşxonangizda narsa bormi, yöqmi?",
+   "topicUz": "Oşxonangizda nima bor, nima yöq?",
    "questionEn": "What food is in your kitchen now, and what food isn’t there?",
    "hintUz": "“There is some ... There are some ... There isn’t any ... There aren’t any ...” iboralaridan foydalaning.",
    "minSeconds": 30,
@@ -10004,7 +10002,7 @@
      "instructionUz": "Test: uçinçi şaxs şakli qöllangan gapni toping.",
      "level": "A1",
      "skill": "grammar",
-     "explanationUz": "My sister — uçinçi şaxs yagona: watches.",
+     "explanationUz": "My sister — uçinçi şaxs birlik: watches.",
      "difficulty": 2,
      "tags": [
       "present simple"
@@ -10550,13 +10548,13 @@
      "instructionUz": "Test: böş joylarni töldiring.",
      "level": "A1",
      "skill": "grammar",
-     "explanationUz": "Iloj bor — can, yöq — can’t; reja — am going to.",
+     "explanationUz": "Qöldan keladi — can, kelmaydi — can’t; reja — am going to.",
      "difficulty": 2,
      "tags": [
       "can",
       "going to"
      ],
-     "text": "I ___ dance, but I ___ swim. On Sunday I ___ going to ride a bike.",
+     "text": "I ___ dance very well, but I ___ swim, so I don’t go to the pool. On Sunday I ___ going to ride a bike.",
      "answers": [
       "can",
       "can't",
@@ -10567,7 +10565,7 @@
        "can"
       ],
       [
-       "can not",
+       "cannot",
        "can't"
       ],
       [
@@ -10680,7 +10678,7 @@
      "instructionUz": "Test: töğri fe’l şaklini belgilang (1-kun: to be).",
      "level": "A1",
      "skill": "grammar",
-     "explanationUz": "“She” — uçinçi şaxs yagona, şuning uçun is.",
+     "explanationUz": "“She” — uçinçi şaxs birlik, şuning uçun is.",
      "difficulty": 1,
      "tags": [
       "to be"
@@ -10907,7 +10905,7 @@
       "kind": "true-false-notgiven",
       "instructionUz": "True (töğri), False (notöğri) yoki Not Given (matnda yöq).",
       "passageExcerpt": "Tom works in a bookshop. He opens the shop at nine and closes it at seven in the evening.",
-      "statement": "Tom earns much money in the bookshop.",
+      "statement": "Tom earns a lot of money in the bookshop.",
       "answer": "notgiven",
       "level": "A1",
       "skill": "reading",

@@ -86,6 +86,13 @@ class VocabReviewFragment : Fragment() {
         b.vrSpeak.setText(R.string.vocab_speak)
         b.vrNext.setText(R.string.vocab_open_next)
 
+        // Orqaga qaytilganda navbat yangidan tuziladi — örin va hisob ham.
+        pos = 0
+        flipped = false
+        revealUz = false
+        graded = 0
+        known = 0
+        contentMissing = false
         buildQueue()
         initTts()
 
@@ -221,7 +228,8 @@ class VocabReviewFragment : Fragment() {
         // Burilmaganda javob yashirinadi va baholash so'ralmaydi (veb xulqi).
         b.vrBack.visibility = if (flipped) View.VISIBLE else View.GONE
         b.vrFlipHint.visibility = if (flipped) View.GONE else View.VISIBLE
-        setGradesEnabled(flipped)
+        // Baho berilgan karta qayta oçilsa ham ikkinçi marta baholanmaydi.
+        setGradesEnabled(flipped && b.vrNextReview.text.isNullOrBlank())
 
         // Bahodan keyin ham "Keyingi so'z" ko'rinadi — aks holda foydalanuvchi
         // keyingi kartochkaga o'ta olmas edi.

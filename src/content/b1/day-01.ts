@@ -52,7 +52,7 @@ export const grammar: GrammarTopic = {
     { en: 'She worked in a hotel before she became a teacher.', uz: 'U öqituvçi bölişdan oldin mehmonxonada işlagan.' },
     { en: 'Have you ever had a job interview in English?', uz: 'Siz heç ingliz tilida işga qabul suhbatidan ötganmisiz?' },
     { en: 'We have already hired two new drivers this month.', uz: 'Bu oy allaqaçon ikki yangi haydovçini işga oldik.' },
-    { en: 'I applied for the job on Monday, but they haven’t called me yet.', uz: 'Duşanba kuni işga ariza berdim, lekin hali qöngiroq qilişmadi.' },
+    { en: 'I applied for the job on Monday, but they haven’t called me yet.', uz: 'Duşanba kuni işga ariza berdim, lekin hali qönğiroq qilişmadi.' },
   ],
   forms: {
     affirmative: ['I have finished my report.', 'She has worked here since 2019.', 'They started the project in May.'],
@@ -244,7 +244,7 @@ export const reading: ReadingPassage = {
       id: 'b1-ex-r1-04',
       kind: 'true-false-notgiven',
       instructionUz: 'Fikr matnda tasdiqlanganmi (true), rad etilganmi (false) yoki aytilmaganmi (notgiven)?',
-      explanationUz: 'Nodira lavozimga ötgan oy kötarilgan, hali kötarilmagan emas.',
+      explanationUz: 'Nodira ötgan oy birinçi marta lavozimga kötarilgan, demak fikr xato.',
       difficulty: 2,
       tags: ['true false notgiven'],
       passageId: 'b1-r1-text-01',

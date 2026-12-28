@@ -192,7 +192,7 @@ export const grammarDay5: GrammarTopic = {
   formula: [
     { form: 'some + sanalmaydigan ism / köplikdagi ism (tasdiq gapda)', noteUz: 'There is some cheese in the fridge.' },
     { form: 'any + sanalmaydigan ism / köplik (inkor va söroqda)', noteUz: 'There isn’t any milk. Are there any eggs?' },
-    { form: 'a / an + sanaladigan yagona ism', noteUz: '“an apple”, “an egg” — undan oldingi tovuş unli bölgani uçun “an” işlatiladi.' },
+    { form: 'a / an + birlikdagi sanaladigan ot', noteUz: '“an apple”, “an egg” — undan oldingi tovuş unli bölgani uçun “an” işlatiladi.' },
     { form: 'How many + köplik? / How much + sanalmaydigan ism?', noteUz: 'How many apples? How much rice?' },
     { form: 'like / enjoy + V-ing', noteUz: 'I like cooking rice. We enjoy eating out.' },
   ],
@@ -647,7 +647,7 @@ export const speakingDay5: SpeakingTask[] = [
   {
     id: 'a1-s5-what-is-in-your-kitchen',
     level: 'A1',
-    topicUz: 'Oşxonangizda narsa bormi, yöqmi?',
+    topicUz: 'Oşxonangizda nima bor, nima yöq?',
     questionEn: 'What food is in your kitchen now, and what food isn’t there?',
     hintUz: '“There is some ... There are some ... There isn’t any ... There aren’t any ...” iboralaridan foydalaning.',
     minSeconds: 30,

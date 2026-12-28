@@ -5,6 +5,7 @@ import com.dadaxon.aienglishacademy.data.DaySection
 import com.dadaxon.aienglishacademy.data.DailyPlanDay
 import com.dadaxon.aienglishacademy.data.Skills
 import com.dadaxon.aienglishacademy.data.UserSettings
+import com.dadaxon.aienglishacademy.data.sliderMinutes
 import java.time.LocalDate
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -32,6 +33,11 @@ class PlanningTest {
         n: Int = 6,
         confidence: Double = 0.8,
     ): SkillEvidence = SkillEvidence(skill = skill, score = score, evidenceCount = n, confidence = confidence, lastAt = System.currentTimeMillis())
+
+    @Test
+    fun `slayder qiymati har doim 15 qadamli va chegarada`() {
+        assertEquals(listOf(30, 30, 45, 90, 240, 240), listOf(10, 35, 40, 90, 235, 500).map { sliderMinutes(it) })
+    }
 
     @Test
     fun `boshlang'ich taqsimot 10-15-15-15-20-15`() {

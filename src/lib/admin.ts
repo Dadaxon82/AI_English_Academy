@@ -159,9 +159,9 @@ async function withClient<T>(
   deps: AdminDeps,
 ): Promise<AdminResult<T>> {
   if (!deps.configured) return { ok: false, reasonUz: 'Server (Supabase) ulanmagan — admin panel faqat server bilan işlaydi.' }
-  const c = await deps.getClient()
-  if (!c) return { ok: false, reasonUz: 'Server (Supabase) ulanmagan.' }
   try {
+    const c = await deps.getClient()
+    if (!c) return { ok: false, reasonUz: 'Server (Supabase) ulanmagan.' }
     const { data, error } = await c.auth.getSession()
     if (error) return { ok: false, reasonUz: adminErrorUz(error) }
     const uid = data.session?.user?.id
@@ -262,15 +262,16 @@ export function setUserRole(userId: string, role: AdminRole, deps: AdminDeps = d
 
 export function updateUser(
   userId: string,
-  patch: { full_name: string; avatar_url: string; role: AdminRole; status: UserStatus },
+  patch: { full_name: string | null; avatar_url: string; role: AdminRole; status: UserStatus },
   deps: AdminDeps = defaultDeps,
 ): Promise<AdminResult<null>> {
-  const bad = validateFullName(patch.full_name) ?? validateAvatarUrl(patch.avatar_url)
+  // `full_name: null` — ism özgarmagan (ismi hali böş hisobda ham rol/holat saqlanadi).
+  const bad = (patch.full_name === null ? null : validateFullName(patch.full_name)) ?? validateAvatarUrl(patch.avatar_url)
   if (bad) return Promise.resolve({ ok: false, reasonUz: bad })
   return updateProfile(
     userId,
     {
-      display_name: patch.full_name.trim(),
+      ...(patch.full_name === null ? {} : { display_name: patch.full_name.trim() }),
       avatar_url: patch.avatar_url.trim() || null,
       role: patch.role,
       status: patch.status,
@@ -318,7 +319,8 @@ export function useIsAdmin(userId: string | null, deps: AdminDeps = defaultDeps)
     }
     void fetchIsAdmin(deps).then((r) => {
       const value = r.ok && r.data
-      cached = { uid: userId, value }
+      // Tarmoq xatosi «admin emas» degani emas: eslab qolinsa, sahifa yangilanguncha panel yopiq qolardi.
+      if (r.ok) cached = { uid: userId, value }
       if (alive) setState({ uid: userId, value: value ? 'admin' : 'not-admin' })
     })
     return () => {

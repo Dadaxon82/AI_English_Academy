@@ -7,6 +7,7 @@ import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import com.dadaxon.aienglishacademy.R
 import com.dadaxon.aienglishacademy.container
@@ -186,6 +187,10 @@ class WritingFragment : Fragment() {
         val ctx = requireContext()
         val t = task ?: return
         val text = b.writingField.text?.toString() ?: ""
+        if (text.isBlank()) {
+            Toast.makeText(ctx, R.string.writing_need_text, Toast.LENGTH_SHORT).show()
+            return
+        }
 
         // Qoidaviy tahlil mahalliy va tez — to'g'ridan-to'g'ri chaqiriladi.
         val analysis = analyzeWriting(text, t)

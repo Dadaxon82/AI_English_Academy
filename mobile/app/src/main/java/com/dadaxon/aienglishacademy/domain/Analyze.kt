@@ -302,7 +302,7 @@ fun analyzeSpeaking(
     if (wpm > 0 && wpm < 60) notesUz.add("Gapiriş sekin — gaplar orasidagi pauzalarni kamaytiring, kunni şu mavzuda 1 daqiqa maşq qilib köring.")
     if (unique.size <= 8 && words > 0) notesUz.add("Kam söz işlatdingiz — kunlik luğatdan 3–4 ta yangi sözni şu javobga qöşib köring.")
     if (sents.size < 3) notesUz.add("Fikrlarni alohida gaplarga böling: kim, nima, qaçon, nega.")
-    if (notesUz.isEmpty()) notesUz.add("Yaxşi javob: davomiylik va tuziliş A1 me’yoriga mos.")
+    if (notesUz.isEmpty()) notesUz.add("Yaxşi javob: davomiylik va tuziliş topşiriq me’yoriga mos.")
 
     return SpeakingAnalysis(
         engine = "rule-based",

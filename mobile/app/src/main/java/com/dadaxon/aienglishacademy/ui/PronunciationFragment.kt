@@ -78,7 +78,7 @@ class PronunciationFragment : Fragment() {
         b.shellMascot.setMood(MascotView.Mood.HAPPY)
         b.emptyText.visibility = View.GONE
         tts = TextToSpeech(requireContext().applicationContext) { status -> ttsReady = status == TextToSpeech.SUCCESS }
-        render()
+        go(0) // ekranga qaytganda daraja sozlamadan qayta olinadi: eski gap raqami va natijasi unga tegişli emas
     }
 
     override fun onDestroyView() {
@@ -93,8 +93,7 @@ class PronunciationFragment : Fragment() {
 
     private fun go(n: Int) {
         val size = sentences().size
-        if (size == 0) return
-        idx = ((n % size) + size) % size
+        idx = if (size == 0) 0 else ((n % size) + size) % size
         result = null
         heard = null
         confidence = null
@@ -159,6 +158,7 @@ class PronunciationFragment : Fragment() {
         b.rows.addView(
             Rows.primaryButton(ctx, getString(if (r == null) R.string.pron_say else R.string.pron_say_again)).apply {
                 setOnClickListener {
+                    runCatching { tts?.stop() } // namuna ovozi mikrofonga tuşmasin
                     val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
                         putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
                         putExtra(RecognizerIntent.EXTRA_LANGUAGE, "en-US")

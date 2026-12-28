@@ -23,6 +23,9 @@ object Levels {
 
     val ALL = listOf(A0, A1, A2, B1, B2, C1)
 
+    /** Maqsad hozirgi darajadan past bölib qolmasin (veb `targetAtLeast`). */
+    fun targetAtLeast(target: String, level: String) = if (ALL.indexOf(target) < ALL.indexOf(level)) level else target
+
     fun next(current: String): String? = ALL.indexOf(current).takeIf { it in 0 until ALL.size - 1 }?.let { ALL[it + 1] }
 }
 

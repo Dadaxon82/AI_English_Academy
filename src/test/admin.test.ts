@@ -175,6 +175,11 @@ describe('server bilan işlaş', () => {
     const good = fake({})
     await updateUser('u1', { full_name: '  Ali Valiyev ', avatar_url: '  ', role: 'user', status: 'blocked' }, good.deps)
     expect(good.calls[0].patch).toEqual({ display_name: 'Ali Valiyev', avatar_url: null, role: 'user', status: 'blocked' })
+
+    // Ismi böş hisob: ism özgarmagan (null) bölsa rol va holat baribir saqlanadi.
+    const noName = fake({})
+    await updateUser('u1', { full_name: null, avatar_url: '', role: 'user', status: 'blocked' }, noName.deps)
+    expect(noName.calls[0].patch).toEqual({ avatar_url: null, role: 'user', status: 'blocked' })
   })
 
   it('öçiriş — admin_delete_user RPC', async () => {

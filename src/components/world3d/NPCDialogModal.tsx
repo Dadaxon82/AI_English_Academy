@@ -4,7 +4,7 @@
  * Ovoz ishlamasa ham matn bilan to'liq ishlaydi.
  */
 import { speakEnglish } from '../../lib/speech'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Button } from '../ui'
 import Panel from './Panel'
 import UzTranslation from '../UzTranslation'
@@ -45,10 +45,13 @@ export default function NPCDialogModal({ target, world, onStart, onClose }: { ta
 function Dialog({ target, world, onStart, onClose }: { target: DialogTarget; world: World; onStart: (t: DialogTarget) => void; onClose: () => void }) {
   const { npc, state, en, uz } = lineFor(target, world)
   const [heard, setHeard] = useState<{ text: string; ok: boolean } | null>(null)
+  const startTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  // Oyna yopilsa yoki tugma bilan boşlansa, ovozdan keyingi kutiş ikkinçi marta oçmasin.
+  useEffect(() => () => clearTimeout(startTimer.current), [])
   const mic = useSpeechInput((r) => {
     const ok = speechMatch(npc.replyEn, r.text) >= REPLY_PASS
     setHeard({ text: r.text, ok })
-    if (ok) setTimeout(() => onStart(target), 700)
+    if (ok) startTimer.current = setTimeout(() => onStart(target), 700)
   })
 
   // NPC gapini avtomatik aytadi; oyna yopilsa ovoz to'xtaydi

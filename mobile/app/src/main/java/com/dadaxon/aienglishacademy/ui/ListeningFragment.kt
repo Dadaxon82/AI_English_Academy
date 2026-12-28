@@ -356,6 +356,11 @@ class ListeningFragment : Fragment() {
         return null
     }
 
+    override fun onPause() {
+        super.onPause()
+        if (player?.isPlaying == true) togglePlay()
+    }
+
     override fun onDestroyView() {
         super.onDestroyView()
         releasePlayer()

@@ -134,7 +134,7 @@ export const grammar: GrammarTopic = {
       id: 'b2-ex-g3-06',
       kind: 'translation',
       instructionUz: 'Özbekça gapni ingliz tiliga tarjima qiling.',
-      explanationUz: '“… sangiz edi, … bölardi” (ötmişda) — If you had …, … would have …',
+      explanationUz: '“… ganingizda, … gan bölardim” (ötmişda) — If you had …, … would have …',
       difficulty: 3,
       tags: ['third conditional'],
       source: 'Agar menga aytganingizda, men yordam bergan bölardim.',

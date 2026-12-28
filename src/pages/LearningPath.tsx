@@ -393,8 +393,8 @@ export default function LearningPath() {
         />
         <p className="text-xs muted">
           Har tanga — bitta bölim, kubok belgisi — kun yakuniy testi. Tangani bosing — öşa bölim darsi oçiladi;
-          yakunlangaç ball tanga ustida körinadi. Oltin — bajarilgan, yaşil — oçiq, kulrang — qulflangan. Sandiq — kun
-          yarmi, marra bayroği — keyingi bölim oçiladigan joy.
+          yakunlangaç ball tanga ustida körinadi. Oltin — bajarilgan, yaşil — oçiq, kulrang — qulflangan. Marra
+          bayroği — keyingi bölim oçiladigan joy.
         </p>
           </>
         )}

@@ -19,6 +19,7 @@ import com.dadaxon.aienglishacademy.data.THEME_DARK
 import com.dadaxon.aienglishacademy.data.THEME_LIGHT
 import com.dadaxon.aienglishacademy.data.THEME_SYSTEM
 import com.dadaxon.aienglishacademy.data.clampDailyMinutes
+import com.dadaxon.aienglishacademy.data.sliderMinutes
 import com.dadaxon.aienglishacademy.databinding.FragmentOnboardingBinding
 import com.dadaxon.aienglishacademy.domain.DiagnosticOutcome
 import com.dadaxon.aienglishacademy.domain.diagnose
@@ -101,8 +102,7 @@ class OnboardingFragment : Fragment() {
         theme = base.theme
         syncChips()
 
-        // Slayder qadami 15: oraliqdagi qiymat (masalan 35) istisno beradi.
-        b.minutesSlider.value = (30 + ((minutes - 30) / 15f).roundToInt() * 15).coerceIn(30, 240).toFloat()
+        b.minutesSlider.value = sliderMinutes(minutes).toFloat()
         b.minutesSlider.addOnChangeListener { _, value, _ ->
             minutes = clampDailyMinutes(value.roundToInt())
             b.minutesText.text = getString(R.string.onb_minutes_hint, minutes)

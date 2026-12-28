@@ -242,6 +242,7 @@
     <string name="writing_model">Namuna javob</string>
     <string name="writing_model_show">Namunani körsatiş</string>
     <string name="writing_input_hint">Javobingizni şu yerga yozing…</string>
+    <string name="writing_need_text">Avval javobingizni yozing.</string>
     <string name="writing_words">%1$d söz</string>
     <string name="writing_submit">Tahlil qiliş</string>
     <string name="writing_analyzing">Tahlil qilinmoqda…</string>
@@ -346,7 +347,7 @@
     <string name="progress_export_done">Fayl tayyor: %1$s</string>
     <string name="progress_export_error">Eksport amalga oşmadi.</string>
     <string name="progress_delete_title">Ma’lumotni öçiriş</string>
-    <string name="progress_delete_text">Buning bilan maşq tarixi, sözlar va baho holati qurilmadan öçiriladi. Serverdagi yozuvlar saqlanadi.</string>
+    <string name="progress_delete_text">Maşq tarixi, sözlar va baho holati şu qurilmadan öçiriladi. Hisobingizga kirgan bölsangiz, serverdagi nusxa keyingi sinxronda qaytib keladi: uni ham öçiriş uçun saytdagi Sozlamalardan foydalaning.</string>
     <string name="progress_delete_btn">Öçiriş</string>
     <string name="progress_delete_confirm">Tasdiqlaş</string>
     <string name="progress_delete_yes">Ha, öçirilsin</string>

@@ -333,7 +333,7 @@ export const grammarDay2: GrammarTopic = {
     {
       id: 'a1-ex-g2-08',
       kind: 'word-order',
-      instructionUz: 'Narsa kimniki ekanini söraydigan savol tuzing: “Bu kimning kitobi?”',
+      instructionUz: '“Bu kimning kitobi?” savolini “Whose” bilan tuzing (otni undan keyin darhol qöying).',
       level: 'A1',
       skill: 'grammar',
       explanationUz: 'Whose + ot + is + this?: Whose book is this?',
@@ -341,7 +341,6 @@ export const grammarDay2: GrammarTopic = {
       tags: ['questions', 'possessives'],
       bank: ['is', 'Whose', 'book', 'this'],
       answer: ['Whose', 'book', 'is', 'this'],
-      noteUz: "Javob: Whose book is this? — Bu kimning kitobi?",
     },
   ],
   commonMistakes: [

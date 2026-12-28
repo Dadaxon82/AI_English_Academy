@@ -484,7 +484,7 @@ export const test: SectionTest = {
       id: 'c1-ex-t4-02',
       kind: 'multiple-choice',
       instructionUz: 'Mos şaklni tanlang.',
-      explanationUz: 'Ötmiş şart, hozirgi natija: would + be.',
+      explanationUz: 'Ötmiş şart, hozirgi natija: would + fe’l.',
       difficulty: 2,
       question: 'If I had accepted that job, I ___ in Dubai now.',
       options: ['would live', 'would have lived', 'will live', 'lived'],

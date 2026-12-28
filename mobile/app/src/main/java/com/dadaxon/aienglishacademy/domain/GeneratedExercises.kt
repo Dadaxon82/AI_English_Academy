@@ -181,6 +181,10 @@ private fun splitIndexed(rest: String): Pair<String, Int>? {
 
 private fun low(s: String) = s.trim().lowercase()
 
+private val APOSTROPHES = Regex("['‘’`´ʻ]")
+
+private fun bare(s: String) = low(s).replace(APOSTROPHES, "")
+
 /** Veb `remixExercise`: xato mashqni boshqa formatda. Mos kelmasa `null`. */
 fun remixExercise(ex: Exercise, lastGiven: String = ""): Exercise? {
     val id = "$REMIX_PREFIX${ex.id}"
@@ -193,7 +197,9 @@ fun remixExercise(ex: Exercise, lastGiven: String = ""): Exercise? {
             val choices = answers.mapIndexed { i, ans ->
                 val pool = mutableListOf(ans)
                 val g = (given.getOrNull(i) ?: "").trim()
-                if (g.isNotEmpty() && low(g) != low(ans)) pool.add(g)
+                // Qabul qilinadigan variant (yoki faqat apostrofi boşqaça javob) çalğituvçi bölmaydi.
+                val right = listOf(ans) + (ex.acceptAlternatives?.getOrNull(i) ?: emptyList())
+                if (g.isNotEmpty() && right.none { bare(it) == bare(g) }) pool.add(g)
                 for (w in bank + answers) {
                     if (pool.size >= 3) break
                     if (pool.none { low(it) == low(w) }) pool.add(w)
