@@ -2,7 +2,7 @@
  * Sahifa darajasidagi regressiyalar (haqiqiy komponentlar + store, soxta soat).
  */
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
-import type { ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { aiRuntimeEnabled } from '../lib/ai'
@@ -88,10 +88,10 @@ describe('Mock imtihon — kundalik hisobga faqat oçiq turgan bölim vaqti yozi
     finishExam()
     await advance()
     expect(screen.getByTestId('today-seconds')).toHaveTextContent('300')
-    // Baholanmagan bo'limlar (Writing/Speaking) "zaif" deb ko'rsatilmaydi
-    const weak = screen.getByText('Zaif:').parentElement!
-    expect(weak).toHaveTextContent('reading')
-    expect(weak).not.toHaveTextContent(/writing|speaking/)
+    // Javob berilmagan bölim 0% yoki "zaif" emas — açiq aytiladi
+    expect(screen.getAllByText('Javob berilmagan')).toHaveLength(4)
+    expect(screen.queryByText('0%')).toBeNull()
+    expect(screen.getByText('Zaif:').parentElement).toHaveTextContent('hali aniqlanmadi')
   })
 
   it('böş yoziş javobi saqlanmaydi (soxta past ball dalili qöşilmaydi)', async () => {
@@ -138,6 +138,124 @@ describe('Mock imtihon — xatolar tahlili', () => {
     finishExam()
     await advance()
     expect(screen.getByText(/Sizning javobingiz:/)).toHaveTextContent('Sizning javobingiz: Not Given · Töğri: True')
+  })
+})
+
+describe('Mock imtihon — Yoziş va Gapiriş natijasi', () => {
+  const EMAIL =
+    'Dear Miss Sarah, last weekend I visited my grandparents in Samarkand and we cooked plov together. It was delicious. ' +
+    'Now I am doing my homework because I have a test. Can we have the next lesson on Friday at five? Best wishes, Malika'
+  const DAY = 'I usually wake up at six and I go to school by bus. I am happy because my friends are there. In the evening I can help my mother.'
+  const open = async (name: string) => {
+    fireEvent.click(screen.getByRole('button', { name }))
+    await advance()
+  }
+  const type = (label: string, value: string) => fireEvent.change(screen.getByLabelText(label), { target: { value } })
+  const row = (skill: string) => screen.getByText(skill, { selector: 'b' }).parentElement!
+
+  it('ESKI BUG: yozilgan javob «0/0 javob, — ball» bölib çiqardi — endi baholanadi, saqlaş bosilmasa ham', async () => {
+    renderPage(<MockExam />)
+    await advance()
+    await open('Imtihonni boşlaş')
+    await open('Writing')
+    type('Imtihon javobi', EMAIL)
+    await open('Speaking') // bölimni yakunlamasdan ötildi — matn yöqolmasligi kerak
+    type('Gapiriş bölimi javobi', DAY)
+    await open('Writing')
+    expect(screen.getByLabelText('Imtihon javobi')).toHaveValue(EMAIL)
+    finishExam()
+    await advance()
+    expect(screen.getByTestId('writing-count')).toHaveTextContent('1')
+    for (const skill of ['Yoziş', 'Gapiriş']) {
+      expect(row(skill)).toHaveTextContent('1/1 javob')
+      expect(row(skill)).toHaveTextContent(/\d+ ball/)
+    }
+    expect(screen.getByText('Yoziş: javobingiz tahlili')).toBeInTheDocument()
+    expect(screen.getByText('Gapiriş: javobingiz tahlili')).toBeInTheDocument()
+    // Gapiriş umumiy ballga kirmaydi, javobsiz bölimlar oçiq aytiladi
+    expect(screen.getByText(/Umumiy ball: Yoziş bölimi böyiça/)).toHaveTextContent('Baholanmagan: Öqiş, Tinglaş.')
+  })
+
+  it('vaqt tugasa yozilgan matn saqlanib qoladi va baholanadi', async () => {
+    renderPage(<MockExam />)
+    await advance()
+    await open('Imtihonni boşlaş')
+    await open('Writing')
+    type('Imtihon javobi', EMAIL)
+    await advance(20 * 60_000 + 1000)
+    expect(screen.queryByLabelText('Imtihon javobi')).toBeNull()
+    finishExam()
+    await advance()
+    expect(row('Yoziş')).toHaveTextContent(/\d+ ball/)
+  })
+
+  it('oxirgi bölimdan keyin ötkazib yuborilgan bölimga qaytadi, hammasi tugagaç natija taklif qilinadi', async () => {
+    renderPage(<MockExam />)
+    await advance()
+    await open('Imtihonni boşlaş')
+    await open('Speaking')
+    await open('Javobsiz yakunlaş')
+    expect(screen.getByRole('button', { name: 'Reading' })).toHaveAttribute('aria-current', 'step')
+    await advance(16 * 60_000) // Reading vaqti tugaydi → Listening
+    await advance(16 * 60_000) // → Writing
+    await open('Javobsiz yakunlaş')
+    await open('Natijani köriş')
+    await open('Ha, yakunlaş')
+    expect(screen.getByText('Imtihon natijasi')).toBeInTheDocument()
+  })
+
+  it('javobi körsatilgan savol bölimga qaytganda qayta oçilmaydi; xato daftarga tuşadi', async () => {
+    const seen = vi.fn()
+    function Spy() {
+      const { data } = useStore()
+      useEffect(() => {
+        seen(data.attempts)
+      }, [data.attempts])
+      return null
+    }
+    renderPage(<><MockExam /><Spy /></>)
+    await advance()
+    await open('Imtihonni boşlaş')
+    fireEvent.click(screen.getAllByRole('radio')[0]!) // xato javob
+    fireEvent.click(screen.getByRole('button', { name: /Tekşiriş/ }))
+    await advance()
+    expect(seen).toHaveBeenLastCalledWith([expect.objectContaining({ source: 'mock_exam', correct: false })])
+    await open('Listening')
+    await open('Reading')
+    expect(screen.queryByText('What does Tom do on Sundays?')).toBeNull()
+    expect(screen.getByText('The bookshop opens at 9:00 in the morning.')).toBeInTheDocument()
+  })
+
+  it('mikrofon: aytilgan gaplar matnga tuşadi va ovozli javob deb baholanadi', async () => {
+    interface Rec { onresult: (e: unknown) => void; onend: () => void; continuous: boolean }
+    const started: Rec[] = []
+    vi.stubGlobal(
+      'webkitSpeechRecognition',
+      class {
+        onresult = () => {}
+        onend = () => {}
+        continuous = false
+        start() {
+          started.push(this)
+        }
+        stop() {
+          this.onend()
+        }
+      },
+    )
+    renderPage(<MockExam />)
+    await advance()
+    await open('Imtihonni boşlaş')
+    await open('Speaking')
+    await open('Gapirişni boşlaş')
+    expect(started[0]!.continuous).toBe(true)
+    await advance(30_000)
+    act(() => started[0]!.onresult({ resultIndex: 0, results: [{ 0: { transcript: DAY }, isFinal: true }] }))
+    await open('Töxtatiş')
+    expect(screen.getByLabelText('Gapiriş bölimi javobi')).toHaveValue(DAY)
+    finishExam()
+    await advance()
+    expect(screen.getByText(/^Ravonlik:/)).toHaveTextContent(/Ravonlik: \d\/5/)
   })
 })
 

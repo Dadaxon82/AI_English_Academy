@@ -520,10 +520,13 @@ fun skillEvidence(
     Skills.CORE.map { skill ->
         val samples = mutableListOf<ScoreSample>()
         for (a in data.attempts) {
-            if (a.skill != skill) continue
+            // Mock imtihon javoblari pastda bo'lim balli sifatida bir marta sanaladi.
+            if (a.skill != skill || a.source == "mock_exam") continue
             samples.add(ScoreSample(if (a.correct) 100.0 else Math.round(a.partial * 100).toDouble(), a.at, a.source))
         }
         for (m in data.mockAttempts) {
+            // Imtihondagi yozma/og'zaki ish `data.writing` / `data.speaking`da ham bor — o'sha yerda sanaladi.
+            if (skill == Skills.WRITING || skill == Skills.SPEAKING) break
             for (s in m.sections) {
                 val sc = s.score
                 if (s.skill == skill && sc != null) samples.add(ScoreSample(sc, m.completedAt, "mock_exam"))

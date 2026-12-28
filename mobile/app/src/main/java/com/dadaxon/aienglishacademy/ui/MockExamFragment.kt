@@ -164,7 +164,7 @@ class MockExamFragment : Fragment() {
         speaking: List<SpeakingSession>,
     ) {
         val results = spec.sections.map { sectionOutcome(it, attempts, writing, speaking) }
-        val scored = results.mapNotNull { it.score }
+        val total = totalScore(results)
 
         b.mockRows.addView(Rows.sectionTitle(ctx, getString(R.string.mock_result_title)))
         if (results.all { it.answered == 0 }) {
@@ -173,10 +173,9 @@ class MockExamFragment : Fragment() {
             return
         }
 
-        if (scored.isEmpty()) {
+        if (total == null) {
             b.mockTotal.text = getString(R.string.mock_total_score, getString(R.string.mock_score_na))
         } else {
-            val total = Math.round(scored.average()).toDouble()
             b.mockTotal.text = getString(R.string.mock_total_score, getString(R.string.skillbar_percent, total.toInt()))
         }
         b.mockTotal.visibility = View.VISIBLE
@@ -200,8 +199,8 @@ class MockExamFragment : Fragment() {
                     trailing = if (r.score == null) getString(R.string.mock_score_na) else getString(R.string.skillbar_percent, r.score!!.toInt()),
                 ),
             )
-            if (spec1.writingTask != null || spec1.speakingTask != null) {
-                b.mockRows.addView(Rows.small(ctx, getString(R.string.mock_speaking_advisory, spec.disclaimerUz)))
+            if (spec1.speakingTask != null) {
+                b.mockRows.addView(Rows.small(ctx, getString(R.string.mock_speaking_advisory)))
             }
         }
     }
@@ -222,13 +221,18 @@ class MockExamFragment : Fragment() {
             b.mockEmpty.visibility = View.VISIBLE
             return
         }
-        val scored = results.mapNotNull { it.score }
+        // Oxirgi yakunlashdan keyin yangi javob bo'lmasa, natija va vaqt ikkinchi marta yozilmaydi.
+        val lastDone = container().store.mocksAll().filter { it.examId == spec.id }.maxOfOrNull { it.completedAt } ?: 0L
+        if (results.none { it.finishedAt > lastDone }) {
+            Toast.makeText(ctx, R.string.mock_nothing_new, Toast.LENGTH_SHORT).show()
+            return
+        }
         val attempt = MockExamAttempt(
             id = "m-" + UUID.randomUUID().toString().replace("-", "").take(12),
             examId = spec.id,
             sections = results,
-            totalScore = if (scored.isEmpty()) null else Math.round(scored.average()).toDouble(),
-            speakingAdvisory = spec.disclaimerUz,
+            totalScore = totalScore(results),
+            speakingAdvisory = getString(R.string.mock_speaking_advisory),
             completedAt = System.currentTimeMillis(),
         )
         container().store.dispatch(StoreAction.MockAdd(attempt))
@@ -236,6 +240,8 @@ class MockExamFragment : Fragment() {
         // Mockda sarflangan vaqt kundalik hisobga yoziladi (skill → sekund).
         val times = LinkedHashMap<String, Int>()
         for (r in results) {
+            // Savollarga ketgan vaqt har javob bilan allaqachon yozilgan; eski ish ham qayta sanalmaydi.
+            if (r.exerciseResults.isNotEmpty() || r.finishedAt <= lastDone) continue
             val used = r.secondsUsed ?: 0
             if (used > 0) times[r.skill] = (times[r.skill] ?: 0) + used
         }
@@ -246,6 +252,11 @@ class MockExamFragment : Fragment() {
         // `render()` tarixni ham qayta chizadi — ikki marta qo'shilmasin.
         render()
     }
+
+    /** Umumiy ball — veb bilan bir xil: baholangan bo'limlar o'rtachasi, gapirish kirmaydi. */
+    private fun totalScore(results: List<MockSectionResult>): Double? =
+        results.filter { it.skill != Skills.SPEAKING }.mapNotNull { it.score }
+            .takeIf { it.isNotEmpty() }?.let { Math.round(it.average()).toDouble() }
 
     /**
      * Bo'lim natijasi — haqiqiy yozuvlardan: mashqlar `attempts`dan,

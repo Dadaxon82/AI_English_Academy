@@ -76,10 +76,11 @@ export function Chip({ children, tone = 'default' }: { children: ReactNode; tone
   return <span className={`chip ${map[tone]}`}>{children}</span>
 }
 
-export function ProgressRing({ value, size = 88, label }: { value: number; size?: number; label?: string }) {
+/** `value: null` — natija yo'q: «0%» emas, chiziqcha ko'rsatiladi. */
+export function ProgressRing({ value, size = 88, label }: { value: number | null; size?: number; label?: string }) {
   const r = (size - 10) / 2
   const c = 2 * Math.PI * r
-  const pct = Math.max(0, Math.min(1, value))
+  const pct = Math.max(0, Math.min(1, value ?? 0))
   return (
     <div className="relative inline-grid place-items-center" style={{ width: size, height: size }}>
       <svg width={size} height={size} className="-rotate-90" aria-hidden>
@@ -91,13 +92,13 @@ export function ProgressRing({ value, size = 88, label }: { value: number; size?
           fill="none"
           stroke="var(--accent)"
           strokeWidth={7}
-          strokeLinecap="round"
+          strokeLinecap={pct > 0 ? 'round' : 'butt'}
           strokeDasharray={`${c * pct} ${c}`}
           style={{ transition: 'stroke-dasharray .5s ease' }}
         />
       </svg>
       <div className="absolute text-center">
-        <div className="text-lg font-bold tabular-nums">{Math.round(pct * 100)}%</div>
+        <div className="text-lg font-bold tabular-nums">{value === null ? '—' : `${Math.round(pct * 100)}%`}</div>
         {label && <div className="text-[10px] muted">{label}</div>}
       </div>
     </div>

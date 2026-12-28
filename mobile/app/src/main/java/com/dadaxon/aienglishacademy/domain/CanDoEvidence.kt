@@ -27,7 +27,8 @@ fun canDoEvidence(
 ): CanDoEvidenceResult {
     val samples = ArrayList<ScoreSample>()
     for (a in attempts) {
-        if (a.level != st.level || a.skill != st.skill) continue
+        // Mock imtihon javoblari pastda bo'lim balli sifatida bir marta sanaladi.
+        if (a.level != st.level || a.skill != st.skill || a.source == "mock_exam") continue
         samples += ScoreSample(if (a.correct) 100.0 else Math.round(a.partial * 100).toDouble(), a.at, a.source)
     }
     for (m in mockAttempts) {

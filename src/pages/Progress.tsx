@@ -173,7 +173,7 @@ export default function Progress() {
             [...data.mockAttempts].reverse().map((m) => (
               <div key={m.id} className="rounded-xl border p-3 grid gap-2">
                 <div className="flex flex-wrap items-center gap-2">
-                  <ProgressRing value={(m.totalScore ?? 0) / 100} size={54} />
+                  <ProgressRing value={m.totalScore === null ? null : m.totalScore / 100} size={54} />
                   <div>
                     <div className="font-semibold">{new Date(m.completedAt).toLocaleString('uz')}</div>
                     <div className="text-xs muted">{m.examId}</div>

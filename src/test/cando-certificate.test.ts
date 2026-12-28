@@ -8,6 +8,7 @@ import type { CefrLevel } from '../content/types'
 import { canDoEvidence } from '../lib/canDoEvidence'
 import { CERTIFICATE_DISCLAIMER_UZ, certificateInfo } from '../lib/certificate'
 import { MIN_EVIDENCE_PER_SKILL, PROMOTION_THRESHOLD } from '../lib/skillScoring'
+import { skillEvidence } from '../lib/selectors'
 import { emptyData, type AttemptRecord, type MockExamAttempt } from '../lib/types'
 
 const NOW = Date.UTC(2026, 10, 10, 9)
@@ -44,6 +45,11 @@ describe('canDoEvidence', () => {
     })
     expect(canDoEvidence(readA1, [], [mock('a1-mock-exam')], NOW, examLevel).count).toBe(1)
     expect(canDoEvidence(readA1, [], [mock('boşqa')], NOW, examLevel).count).toBe(0)
+    // Imtihon savoliga javob bölim bali içida — ikki marta sanalmaydi
+    const answer = att({ skill: 'reading', source: 'mock_exam' })
+    expect(canDoEvidence(readA1, [answer], [mock('a1-mock-exam')], NOW, examLevel).count).toBe(1)
+    const d = { ...emptyData('u'), attempts: [answer], mockAttempts: [mock('a1-mock-exam')] }
+    expect(skillEvidence(d).find((e) => e.skill === 'reading')!.evidenceCount).toBe(1)
   })
 })
 

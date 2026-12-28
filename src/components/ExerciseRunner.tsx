@@ -50,10 +50,9 @@ export interface ExerciseRunProps {
    * yozadi, ya'ni o'yin holati (`game.combo`) SHU MASHQLAR hisobidan
    * yangilanadi. Combo chipi faqat shunday holda ko'rsatiladi.
    *
-   * Nega prop kerak (SOXTA SONGA QARSHI): `MockExam.tsx` va `Onboarding.tsx`
-   * mashq natijasini o'z hisoblariga yozadi, lekin `recordAttempt`
-   * CHAQIRMAYDI — demak `data.game.combo` u yerda o'smaydi. Comboni u
-   * yerda ko'rsatish o'tgan darsning eski sonini ko'rsatish bo'lardi.
+   * Nega prop kerak (SOXTA SONGA QARSHI): `Onboarding.tsx` mashq natijasini
+   * o'z hisobiga yozadi, lekin `recordAttempt` CHAQIRMAYDI — demak
+   * `data.game.combo` u yerda o'smaydi. Comboni u yerda ko'rsatish o'tgan darsning eski sonini ko'rsatish bo'lardi.
    * Standart `false` — himoyaviy: yangi sahifa qo'shilsa chip chiqmaydi.
    */
   comboTracked?: boolean

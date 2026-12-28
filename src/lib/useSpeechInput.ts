@@ -1,5 +1,6 @@
 /**
- * Brauzer nutqni tanish (Web Speech API) — bitta gap uchun.
+ * Brauzer nutqni tanish (Web Speech API) — bitta gap uchun; `continuous` bilan
+ * o'quvchi to'xtatguncha (uzun og'zaki javob).
  *
  * Qo'llanmasa (`supported: false` — Safari/Firefox'ning ko'p versiyalari)
  * SABAB oldindan aytiladi; natija ixtiro qilinmaydi. Audio hech qayerga
@@ -45,7 +46,7 @@ export interface SpeechResult {
   confidence: number | null
 }
 
-export function useSpeechInput(onFinal: (r: SpeechResult) => void) {
+export function useSpeechInput(onFinal: (r: SpeechResult) => void, continuous = false) {
   const supported = speechRecognizer() !== null
   const [listening, setListening] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -65,7 +66,7 @@ export function useSpeechInput(onFinal: (r: SpeechResult) => void) {
     }
     const r = new C()
     r.lang = 'en-US'
-    r.continuous = false
+    r.continuous = continuous
     r.interimResults = false
     r.maxAlternatives = 1
     r.onresult = (e) => {
@@ -92,7 +93,7 @@ export function useSpeechInput(onFinal: (r: SpeechResult) => void) {
       setListening(false)
       setError(speechErrorUz(undefined))
     }
-  }, [])
+  }, [continuous])
 
   const stop = useCallback(() => {
     recRef.current?.stop()

@@ -295,7 +295,8 @@
     <string name="mock_total_score">Umumiy baho: %1$s</string>
     <string name="mock_score_na">baho hisoblanmadi</string>
     <string name="mock_section_score">%1$s — %2$d/%3$d</string>
-    <string name="mock_speaking_advisory">Gapiriş bölimi: %1$s</string>
+    <string name="mock_speaking_advisory">Gapiriş bahosi maşq uçun: u umumiy ballga kirmaydi va rasmiy imtihon natijasi emas.</string>
+    <string name="mock_nothing_new">Yangi javob yöq. Avval kamida bitta bölimni bajaring.</string>
     <string name="mock_history">Imtihon tarixi</string>
     <string name="mock_history_empty">Hali mock imtihon topşirilmagan.</string>
     <string name="mock_saved">Natija saqlandi.</string>
