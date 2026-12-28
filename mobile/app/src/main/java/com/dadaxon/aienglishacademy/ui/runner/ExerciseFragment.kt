@@ -663,7 +663,7 @@ class ExerciseFragment : Fragment() {
         bankTokens = bank
         orderChosen.clear()
 
-        b.orderNote.setText(R.string.ex_word_hint)
+        b.orderNote.text = listOfNotNull(getString(R.string.ex_word_hint), e.noteUz).joinToString(" ")
         b.orderBank.removeAllViews()
         for ((i, token) in bank.withIndex()) {
             val chip = orderChip(token)

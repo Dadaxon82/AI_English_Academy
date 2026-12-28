@@ -217,7 +217,7 @@ export const reading: ReadingPassage = {
       id: 'b1-ex-r3-03',
       kind: 'true-false-notgiven',
       instructionUz: 'Fikr matnga köra true, false yoki notgiven?',
-      explanationUz: 'Uçinçi paragraf: idişlar Urganççadagi qayta işlaş markaziga olib boriladi.',
+      explanationUz: 'Uçinçi paragraf: idişlar Urgançdagi qayta işlaş markaziga olib boriladi.',
       difficulty: 1,
       tags: ['true false notgiven'],
       passageId: 'b1-r3-text-01',

@@ -50,6 +50,15 @@ const PLAN_TABLE = 'learning_plans'
  * har safar O'SHA 80 ta yuborilib, qolganlari (lug'at, kunlik faollik, yozish,
  * mock…) serverga hech qachon yetmasdi. Endi butun navbat bo'shatiladi.
  */
+/** Kutubxona bölagi yuklanmasa (internet uzilgan) — istisno emas, «ulanib bölmadi» sababi qaytadi. */
+async function clientOrNull() {
+  try {
+    return await getSupabase()
+  } catch {
+    return null
+  }
+}
+
 export async function syncNow(userId: string, opts: { only?: ReadonlySet<string>; planVersion?: string | null } = {}): Promise<SyncResult> {
   const { only, planVersion = null } = opts
   const empty = { attempted: 0, done: 0, failed: 0, rejected: 0, retry: true, conflict: false }
@@ -59,7 +68,7 @@ export async function syncNow(userId: string, opts: { only?: ReadonlySet<string>
   if (networkStatus() === 'offline') {
     return { ok: false, ...empty, reasonUz: 'Internet yöq. Navbat saqlandi, ulaniş qaytganda yuboriladi.' }
   }
-  const sb = await getSupabase()
+  const sb = await clientOrNull()
   if (!sb) return { ok: false, ...empty, reasonUz: 'Supabase mijoziga ulanib bölmadi.' }
 
   const { data: sess, error: authErr } = await sb.auth.getSession()
@@ -309,7 +318,7 @@ const PERSONAL_TABLES = [
 export async function deleteRemoteData(userId: string): Promise<{ ok: boolean; reasonUz: string | null }> {
   if (!supabaseConfigured) return { ok: true, reasonUz: null }
   if (networkStatus() === 'offline') return { ok: false, reasonUz: 'Internet yöq — serverdagi ma’lumot öçirilmadi.' }
-  const sb = await getSupabase()
+  const sb = await clientOrNull()
   if (!sb) return { ok: false, reasonUz: 'Supabase mijoziga ulanib bölmadi.' }
   const { data: sess, error: authErr } = await sb.auth.getSession()
   if (authErr || !sess.session || sess.session.user.id !== userId) {
@@ -358,7 +367,7 @@ export interface PullResult {
 export async function pullRemote(userId: string): Promise<PullResult> {
   if (!supabaseConfigured) return { ok: false, snapshot: null, planVersion: null, reasonUz: 'Supabase sozlanmagan.' }
   if (networkStatus() === 'offline') return { ok: false, snapshot: null, planVersion: null, reasonUz: 'Internet yöq.' }
-  const sb = await getSupabase()
+  const sb = await clientOrNull()
   if (!sb) return { ok: false, snapshot: null, planVersion: null, reasonUz: 'Supabase mijoziga ulanib bölmadi.' }
   const { data: sess, error: authErr } = await sb.auth.getSession()
   // Boshqa foydalanuvchining sessiyasi bilan o'qilgan ma'lumot bu holatga aralashmasin.

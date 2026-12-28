@@ -226,7 +226,7 @@ export function analyzeSpeaking(transcript: string, durationSec: number, task: {
   if (wpm > 0 && wpm < 60) notesUz.push('Gapiriş sekin — gaplar orasidagi pauzalarni kamaytiring, kunni şu mavzuda 1 daqiqa maşq qilib köring.')
   if (unique.size <= 8 && words > 0) notesUz.push('Kam söz işlatdingiz — kunlik luğatdan 3–4 ta yangi sözni şu javobga qöşib köring.')
   if (sents.length < 3) notesUz.push('Fikrlarni alohida gaplarga böling: kim, nima, qaçon, nega.')
-  if (notesUz.length === 0) notesUz.push('Yaxşi javob: davomiylik va tuziliş A1 me’yoriga mos.')
+  if (notesUz.length === 0) notesUz.push('Yaxşi javob: davomiylik va tuziliş topşiriq me’yoriga mos.')
 
   return {
     engine: 'rule-based',

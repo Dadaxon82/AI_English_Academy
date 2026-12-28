@@ -8,6 +8,7 @@ import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
+import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.widget.NestedScrollView
@@ -259,7 +260,19 @@ object Rows {
      * Hafta diagrammasi — ustunlar `lastNDays` sekundlariga proportsional.
      * Har ustun ostida daqiqa yozilgan: grafik o'qilmasa ham son yo'qolmaydi.
      */
-    fun weekBar(ctx: Context, days: List<ActivityDay>): LinearLayout {
+    fun weekBar(ctx: Context, days: List<ActivityDay>): LinearLayout = bars(ctx, days, wide = false)
+
+    /** 30 kun va butun davr bitta qatorga siğmaydi: maşq qilingan kunlar sanasi bilan, yonga suriladi. */
+    fun activityChart(ctx: Context, days: List<ActivityDay>): View {
+        val active = days.filter { it.seconds > 0 }
+        if (days.size <= 7 || active.isEmpty()) return weekBar(ctx, days.takeLast(7))
+        return HorizontalScrollView(ctx).apply {
+            addView(bars(ctx, active, wide = true))
+            post { fullScroll(View.FOCUS_RIGHT) } // eng yangi kunlar öngda
+        }
+    }
+
+    private fun bars(ctx: Context, days: List<ActivityDay>, wide: Boolean): LinearLayout {
         val box = LinearLayout(ctx).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.BOTTOM
@@ -279,7 +292,9 @@ object Rows {
             val col = LinearLayout(ctx).apply {
                 orientation = LinearLayout.VERTICAL
                 gravity = Gravity.CENTER_HORIZONTAL
-                layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+                layoutParams =
+                    if (wide) LinearLayout.LayoutParams(dp(ctx, 52), ViewGroup.LayoutParams.WRAP_CONTENT)
+                    else LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
             }
             val trackH = ctx.resources.getDimensionPixelSize(R.dimen.weekbar_height)
             val h = (trackH * (d.seconds.toFloat() / maxSec.toFloat())).toInt()
@@ -305,7 +320,7 @@ object Rows {
             col.addView(TextView(ctx).apply {
                 setTextAppearance(R.style.Text_Aea_Small)
                 gravity = Gravity.CENTER
-                text = ctx.getString(labels[dayIndex(d.date)])
+                text = if (wide) d.date.takeLast(2) + "." + d.date.substring(5, 7) else ctx.getString(labels[dayIndex(d.date)])
                 setTypeface(typeface, if (d.date == today) Typeface.BOLD else Typeface.NORMAL)
             })
             box.addView(col)

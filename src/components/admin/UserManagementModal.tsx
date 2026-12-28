@@ -44,7 +44,8 @@ export default function UserManagementModal({ user, currentUserId, onClose, onSa
   const [deleting, setDeleting] = useState(false)
   const isSelf = user.id === currentUserId
 
-  const nameErr = validateFullName(fullName)
+  // Ismi hali böş hisobning roli yoki holatini ham saqlaş mumkin bölsin.
+  const nameErr = fullName === user.full_name ? null : validateFullName(fullName)
   const avatarErr = validateAvatarUrl(avatar)
   const changed =
     fullName.trim() !== user.full_name || avatar.trim() !== (user.avatar_url ?? '') || role !== user.role || status !== user.status
@@ -53,9 +54,9 @@ export default function UserManagementModal({ user, currentUserId, onClose, onSa
 
   const save = async () => {
     setBusy(true)
-    const r = await updateUser(user.id, { full_name: fullName, avatar_url: avatar, role, status })
+    const r = await updateUser(user.id, { full_name: fullName === user.full_name ? null : fullName, avatar_url: avatar, role, status })
     setBusy(false)
-    if (r.ok) onSaved(`«${fullName.trim()}» ma’lumotlari saqlandi.`, { role })
+    if (r.ok) onSaved(`«${fullName.trim() || confirmTarget}» ma’lumotlari saqlandi.`, { role })
     else onError(r.reasonUz)
   }
 
@@ -102,8 +103,8 @@ export default function UserManagementModal({ user, currentUserId, onClose, onSa
         </Field>
 
         <div className="grid grid-cols-2 gap-3">
-          <Field label="Rol" htmlFor={`${id}-role`}>
-            <select id={`${id}-role`} className={inputCls} value={role} onChange={(e) => setRole(e.target.value as AdminRole)}>
+          <Field label="Rol" htmlFor={`${id}-role`} hint={isSelf ? 'Öz rolingiz jadvalda özgartiriladi' : undefined}>
+            <select id={`${id}-role`} className={inputCls} value={role} disabled={isSelf} onChange={(e) => setRole(e.target.value as AdminRole)}>
               {ROLES.map((r) => (
                 <option key={r.id} value={r.id}>
                   {r.labelUz}

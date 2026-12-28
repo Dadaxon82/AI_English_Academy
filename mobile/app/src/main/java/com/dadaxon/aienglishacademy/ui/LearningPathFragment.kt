@@ -261,7 +261,7 @@ class LearningPathFragment : Fragment() {
             getString(R.string.path_day_title, day.dayNumber, day.titleUz),
             day.goalUz.ifBlank { null },
             trailing,
-            enabled = !done || isCurrent,
+            enabled = done || isCurrent,
             // Ochiladigan kun: joriy yoki allaqachon ochilgan (qayta mashq uchun).
             onClick = { openDay(bundle, day) },
         )

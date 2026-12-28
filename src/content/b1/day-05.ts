@@ -28,7 +28,7 @@ export const vocab: VocabularyItem[] = [
   word('b1-v5-fresh', 'fresh', 'yangi, sarxil', 'Recently made, picked or bought; not old.', '/freʃ/', 'adjective', 'food', 'We buy fresh vegetables at the bazaar.', 'Biz bozordan sarxil sabzavotlar olamiz.'),
   word('b1-v5-avoid', 'avoid', 'qoçmoq, saqlanmoq', 'To try not to do or eat something.', '/əˈvɔɪd/', 'verb', 'health', 'My doctor told me to avoid sugar.', 'Şifokorim şakardan saqlanişni aytdi.'),
   word('b1-v5-unless', 'unless', 'agar … masa', 'Except if; if not.', '/ʌnˈles/', 'conjunction', 'grammar words', 'You won’t lose weight unless you change your diet.', 'Ovqatlaniş tartibingizni özgartirmasangiz, ozmaysiz.'),
-  word('b1-v5-as-soon-as', 'as soon as', '… bilanoq, … zahoti', 'Immediately after something happens.', '/əz ˈsuːn əz/', 'conjunction', 'grammar words', 'I’ll call you as soon as the plov is ready.', 'Palov tayyor bölişi bilanoq sizga qöngiroq qilaman.'),
+  word('b1-v5-as-soon-as', 'as soon as', '… bilanoq, … zahoti', 'Immediately after something happens.', '/əz ˈsuːn əz/', 'conjunction', 'grammar words', 'I’ll call you as soon as the plov is ready.', 'Palov tayyor bölişi bilanoq sizga qönğiroq qilaman.'),
 ]
 
 export const grammar: GrammarTopic = {
@@ -50,7 +50,7 @@ export const grammar: GrammarTopic = {
   ],
   examples: [
     { en: 'If you put the rice in now, it will be ready in twenty minutes.', uz: 'Guruçni hozir solsangiz, yigirma daqiqada tayyor böladi.' },
-    { en: 'I will call you as soon as the dough is ready.', uz: 'Xamir tayyor bölişi bilanoq sizga qöngiroq qilaman.' },
+    { en: 'I will call you as soon as the dough is ready.', uz: 'Xamir tayyor bölişi bilanoq sizga qönğiroq qilaman.' },
     { en: 'Unless you stir it, the milk will burn.', uz: 'Aralaştirib turmasangiz, sut kuyib qoladi.' },
     { en: 'When my mother comes home, we will make manti together.', uz: 'Onam uyga kelganda, birga manti tugamiz.' },
     { en: 'If you eat too much sugar, you might have problems with your teeth.', uz: 'Juda köp şakar yesangiz, tişlaringiz bilan muammo bölişi mumkin.' },
@@ -381,7 +381,7 @@ export const listening: ListeningTask = {
       id: 'b1-ex-l5-05',
       kind: 'true-false-notgiven',
       instructionUz: 'Fikr suhbatga köra true, false yoki notgiven?',
-      explanationUz: 'Bosh oğriği töxtamasa, tahlillar qilinadi.',
+      explanationUz: 'Boş oğriği töxtamasa, tahlillar qilinadi.',
       difficulty: 1,
       tags: ['listening true false'],
       passageId: 'b1-l5-audio-01',
@@ -398,7 +398,7 @@ export const listening: ListeningTask = {
       difficulty: 1,
       tags: ['listening vocabulary'],
       pairs: [
-        { left: 'headache', right: 'bosh oğriği' },
+        { left: 'headache', right: 'boş oğriği' },
         { left: 'skip', right: 'taşlab ketmoq (ovqatni)' },
         { left: 'tired', right: 'çarçagan' },
         { left: 'test', right: 'tahlil' },
@@ -584,7 +584,7 @@ export const extraGrammar: Exercise[] = [
     text: 'If you ___ the dough for ten minutes, it ___ soft. Don’t open the oven until the bread ___ ready.',
     choices: [
       ['knead', 'will knead', 'kneaded'],
-      ['becomes', 'will become', 'became'],
+      ['become', 'will become', 'became'],
       ['will be', 'is', 'was'],
     ],
     answers: ['knead', 'will become', 'is'],

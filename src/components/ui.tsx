@@ -240,8 +240,8 @@ export function Field({ label, hint, children, htmlFor, group }: { label: string
       {hint && <span className="text-[11px] muted">{hint}</span>}
     </>
   )
-  if (group) return <div role="group" aria-label={label} className="grid gap-1.5">{body}</div>
-  return <label htmlFor={htmlFor} className="grid gap-1.5">{body}</label>
+  if (group) return <div role="group" aria-label={label} className="grid gap-1.5 content-start">{body}</div>
+  return <label htmlFor={htmlFor} className="grid gap-1.5 content-start">{body}</label>
 }
 
 export const inputCls =

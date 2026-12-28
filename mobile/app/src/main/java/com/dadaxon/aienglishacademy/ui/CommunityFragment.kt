@@ -19,6 +19,7 @@ import com.dadaxon.aienglishacademy.domain.PEER_REPORT_REASONS
 import com.dadaxon.aienglishacademy.domain.PeerLimits
 import com.dadaxon.aienglishacademy.domain.PeerReview
 import com.dadaxon.aienglishacademy.domain.PeerSubmission
+import androidx.core.widget.doAfterTextChanged
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -59,6 +60,7 @@ class CommunityFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, saved: Bundle?) {
+        busy = false // oldingi körinişdagi sörov u bilan birga bekor bölgan
         b.shellTitle.setText(R.string.com_title)
         b.shellSubtitle.setText(R.string.com_intro)
         b.shellMascot.setMood(MascotView.Mood.HAPPY)
@@ -253,13 +255,14 @@ class CommunityFragment : Fragment() {
             minLines = 3
             filters = arrayOf(InputFilter.LengthFilter(PeerLimits.COMMENT_MAX))
             contentDescription = getString(R.string.com_comment_hint, PeerLimits.COMMENT_MIN)
+            // Yulduz bosilganda ekran qayta çiziladi — yozilgan izoh yöqolmasin.
+            doAfterTextChanged { comment = it?.toString().orEmpty() }
         }
         b.rows.addView(input)
         b.rows.addView(
             Rows.primaryButton(ctx, getString(R.string.com_review_send)).apply {
                 isEnabled = !busy
                 setOnClickListener {
-                    comment = input.text.toString()
                     busy = true
                     io({ container().peer.review(t.id, score, comment) }) { r ->
                         busy = false

@@ -78,7 +78,7 @@ export const grammar: GrammarTopic = {
       id: 'b2-ex-g4-02',
       kind: 'gap-fill',
       instructionUz: 'Qavsdagi fe’llarni Past Continuous yoki Past Simple şaklida yozing.',
-      explanationUz: 'Davom etayotgan jarayon — was walking; uni uzgan qisqa voqea — started.',
+      explanationUz: 'Davom etayotgan jarayon — were walking (ega we); uni uzgan qisqa voqea — started.',
       difficulty: 2,
       tags: ['past continuous', 'past simple'],
       text: 'We ___ (walk) through the bazaar when it suddenly ___ (start) to rain.',

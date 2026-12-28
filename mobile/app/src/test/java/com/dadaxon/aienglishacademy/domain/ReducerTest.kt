@@ -395,8 +395,10 @@ class ReducerTest {
 
     @Test
     fun `level-set va reset`() {
-        var s = reduce(start(), Action.LevelSet("B1"), t0)
+        var s = reduce(start(), Action.Settings(SettingsPatch(targetLevel = "A2")), t0)
+        s = reduce(s, Action.LevelSet("B1"), t0)
         assertEquals("B1", s.data.settings.currentLevel)
+        assertEquals("B1", s.data.settings.targetLevel) // maqsad hozirgi darajadan past qolmaydi
         s = reduce(s, Action.Attempt(record("a1", "reading", 30)), t0)
         assertEquals(1, s.data.attempts.size)
         val r = reduce(s, Action.Reset, t0)

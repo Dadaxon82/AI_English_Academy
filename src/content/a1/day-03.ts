@@ -180,9 +180,9 @@ export const grammarDay3: GrammarTopic = {
   level: 'A1',
   explanationUz: [
     'Har kuni takrorlanadigan işlarimizni Present Simple zamoni bilan aytamiz: I get up at six. She goes to school at eight. Bu zamon “men odatda şunday qilaman” degan ma’noni beradi, şuning uçun “every day”, “usually”, “never”, “on Monday” kabi sözlar köp işlatiladi.',
-    'Ega uçinçi şaxs yagona bölsa (he, she, it, my mother, Bekzod), fe’lga -s yoki -es qöşiladi: he plays, she goes, he watches, she has. “have” → “has”, “go” → “goes”, “do” → “does” şakllarini alohida eslab qoliş kerak. Boşqa şaxslarda fe’l özgarmaydi: I play, you play, we play, they play.',
+    'Ega uçinçi şaxs birlik bölsa (he, she, it, my mother, Bekzod), fe’lga -s yoki -es qöşiladi: he plays, she goes, he watches, she has. “have” → “has”, “go” → “goes”, “do” → “does” şakllarini alohida eslab qoliş kerak. Boşqa şaxslarda fe’l özgarmaydi: I play, you play, we play, they play.',
     'Inkor va söroq gaplarda yordamçi fe’l do / does keladi va asosiy fe’l -siz qoladi: I do not (don’t) watch TV. He does not (doesn’t) get up late. Do you go to school by bus? Does she like English? “He doesn’t goes” deb ikki marta -s qöyilmaydi.',
-    'Vaqt bildirişda prepozitsiyalarni çalkaştirmang: soat bilan — at (at eight o’clock, at half past six); hafta kuni bilan — on (on Monday, on Friday); kunduz qismlari bilan — in (in the morning, in the evening). “half past six” — oltidan yarim ötgan, 6:30; “a quarter past seven” — 7:15; “a quarter to nine” — sakkizdan çorak qoldi, 8:45. Kunlar katta harf bilan yoziladi: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.',
+    'Vaqt bildirişda prepozitsiyalarni çalkaştirmang: soat bilan — at (at eight o’clock, at half past six); hafta kuni bilan — on (on Monday, on Friday); kunduz qismlari bilan — in (in the morning, in the evening). “half past six” — oltidan yarim ötgan, 6:30; “a quarter past seven” — 7:15; “a quarter to nine” — töqqizga çorak qoldi, 8:45. Kunlar katta harf bilan yoziladi: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.',
   ],
   formula: [
     { form: 'I / you / we / they + fe’l (V)', noteUz: 'I go to school at eight.' },
@@ -240,7 +240,7 @@ export const grammarDay3: GrammarTopic = {
       instructionUz: 'Faqat bitta gap töğri. Uni belgilang.',
       level: 'A1',
       skill: 'grammar',
-      explanationUz: 'Uçinçi şaxs yagona: She starts at eight. Boşqa variantlarda -s tuşib qolgan.',
+      explanationUz: 'Uçinçi şaxs birlik: She starts at eight. Boşqa variantlarda -s tuşib qolgan.',
       difficulty: 2,
       tags: ['present simple'],
       question: 'Which sentence is correct?',
@@ -263,7 +263,7 @@ export const grammarDay3: GrammarTopic = {
       tags: ['questions', 'what time'],
       bank: ['does', 'What time', 'she', 'get up'],
       answer: ['What time', 'does', 'she', 'get up'],
-      noteUz: 'Uç bölak bittalik holda berilgan: “What time” va “get up” — bitta belgi.',
+      noteUz: '“What time” va “get up” — yaxlit bölaklar, ajratilmaydi.',
     },
     {
       id: 'a1-ex-g3-05',
@@ -720,7 +720,7 @@ export const testDay3: SectionTest = {
       instructionUz: 'Test: uçinçi şaxs şakli qöllangan gapni toping.',
       level: 'A1',
       skill: 'grammar',
-      explanationUz: 'My sister — uçinçi şaxs yagona: watches.',
+      explanationUz: 'My sister — uçinçi şaxs birlik: watches.',
       difficulty: 2,
       tags: ['present simple'],
       question: 'My sister ___ TV in the evening.',

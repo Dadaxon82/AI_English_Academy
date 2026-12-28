@@ -66,7 +66,7 @@ export const grammar: GrammarTopic = {
       id: 'b1-ex-g2-01',
       kind: 'multiple-choice',
       instructionUz: 'Gapga eng mos modal fe’lni tanlang.',
-      explanationUz: 'Dalil kuçli (ekran qoronği, zaryadlovçi yöq) — deyarli aniq: must.',
+      explanationUz: 'Dalil kuçli (ekran qoronği, telefon zaryadlanmagan) — deyarli aniq: must.',
       difficulty: 1,
       tags: ['modals', 'deduction'],
       question: 'The screen is black and I didn’t charge it. The battery ___ be empty.',

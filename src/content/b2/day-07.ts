@@ -51,7 +51,7 @@ export const grammar: GrammarTopic = {
     { en: 'This time next year I will be studying in Seoul.', uz: 'Kelasi yil aynan şu paytda Seulda öqiyotgan bölaman.' },
     { en: 'By the end of the month we will have paid off the loan.', uz: 'Oy oxirigaça kreditni tölab bölgan bölamiz.' },
     { en: 'Will you be using your laptop tonight? I need to print something.', uz: 'Bugun keçqurun noutbukingizdan foydalanasizmi? Bir narsa çop etişim kerak edi.' },
-    { en: 'Don’t call at nine — we’ll be having dinner.', uz: 'Soat töqqizda qöngiroq qilmang — keçki ovqat qilayotgan bölamiz.' },
+    { en: 'Don’t call at nine — we’ll be having dinner.', uz: 'Soat töqqizda qönğiroq qilmang — keçki ovqat qilayotgan bölamiz.' },
     { en: 'By 2035 the new metro line will have been built.', uz: '2035-yilgaça yangi metro liniyasi qurib bölingan böladi.' },
   ],
   forms: {
@@ -162,9 +162,9 @@ export const grammar: GrammarTopic = {
       source: 'Don’t call at seven — we’ll be having dinner.',
       sourceLang: 'en',
       accepted: [
-        'Soat yettida qöngiroq qilmang — keçki ovqat qilayotgan bölamiz',
-        'Yettida qöngiroq qilmang, keçki ovqat qilayotgan bölamiz',
-        'Soat yettida qöngiroq qilmang, biz keçki ovqatlanayotgan bölamiz',
+        'Soat yettida qönğiroq qilmang — keçki ovqat qilayotgan bölamiz',
+        'Yettida qönğiroq qilmang, keçki ovqat qilayotgan bölamiz',
+        'Soat yettida qönğiroq qilmang, biz keçki ovqatlanayotgan bölamiz',
       ],
     },
   ],

@@ -96,9 +96,10 @@ type Ready = { ok: true; client: SupabaseClient; userId: string } | { ok: false;
 /** Hamjamiyat ishlay oladimi: server sozlanganmi va foydalanuvchi kirganmi. */
 export async function peerReady(): Promise<Ready> {
   if (!supabaseConfigured) return { ok: false, reasonUz: 'Server (Supabase) ulanmagan — hamjamiyat tekşiruvi faqat server bilan işlaydi.' }
-  const client = await getSupabase()
-  if (!client) return { ok: false, reasonUz: 'Server (Supabase) ulanmagan.' }
   try {
+    // Kutubxona bölagi internetsiz yuklanmasa ham sabab qaytadi (sahifa «yuklanmoqda»da qolib ketmasin).
+    const client = await getSupabase()
+    if (!client) return { ok: false, reasonUz: 'Server (Supabase) ulanmagan.' }
     const { data, error } = await client.auth.getSession()
     if (error) return { ok: false, reasonUz: peerErrorUz(error) }
     const userId = data.session?.user?.id

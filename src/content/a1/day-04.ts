@@ -639,7 +639,7 @@ export const speakingDay4: SpeakingTask[] = [
   {
     id: 'a1-s4-rooms-in-my-home',
     level: 'A1',
-    topicUz: 'Uyidagi xonalar soni va ularning nomi',
+    topicUz: 'Uyingizdagi xonalar soni va ularning nomi',
     questionEn: 'How many rooms are there in your home? What can you do in each room?',
     hintUz: '“There are five rooms: a living room, ...” deb sanang, keyin har xonada nima qilişini ayting.',
     minSeconds: 30,

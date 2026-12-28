@@ -66,7 +66,7 @@ export default function AdminSupport() {
     return () => {
       alive = false
     }
-  }, [selected])
+  }, [selected, reload])
 
   const row = list?.ok ? list.data.find((r) => r.id === selected) : undefined
 
@@ -185,7 +185,7 @@ export default function AdminSupport() {
           ) : !thread ? (
             <TableSkeleton />
           ) : !thread.ok ? (
-            <ErrorState message={thread.reasonUz} />
+            <ErrorState message={thread.reasonUz} retry={refreshList} />
           ) : (
             <Card className="grid gap-3 min-w-0">
               <div className="flex flex-wrap items-start justify-between gap-2">

@@ -77,7 +77,7 @@ export const grammar: GrammarTopic = {
       id: 'c1-ex-g5-02',
       kind: 'gap-fill',
       instructionUz: 'Böş joylarni appear, tend yoki arguably bilan töldiring.',
-      explanationUz: 'appear to + fe’l; tend to + fe’l; arguably — ravişdoş.',
+      explanationUz: 'appear to + fe’l; tend to + fe’l; arguably — raviş.',
       difficulty: 2,
       tags: ['hedging'],
       text: 'Large firms ___ to recover from scandals more quickly. The new rules ___ to have reduced fraud. This is ___ the best solution so far.',
@@ -402,7 +402,7 @@ export const listening: ListeningTask = {
       id: 'c1-ex-l5-06',
       kind: 'matching',
       instructionUz: 'Yiğilişdagi sözlarni özbekça ma’nosi bilan boğlang.',
-      explanationUz: 'audit — taftiş, supplier — yetkazib beruvçi, contract — şartnoma, reputation — obröy.',
+      explanationUz: 'audit — taftiş, supplier — yetkazib beruvçi, contract — şartnoma, middle way — murosali yöl.',
       difficulty: 1,
       tags: ['listening vocabulary'],
       pairs: [

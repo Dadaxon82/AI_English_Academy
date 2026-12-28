@@ -99,11 +99,11 @@ object AuthErrors {
     fun safe(status: Int, body: String): String {
         val msg = body.lowercase()
         return when {
-            status == 401 || msg.contains("invalid login") || msg.contains("invalid credentials") ->
+            msg.contains("invalid login") || msg.contains("invalid credentials") ->
                 "Email yoki parol notöğri."
             msg.contains("network") || msg.contains("failed to fetch") || msg.contains("unable to resolve host") ->
                 "Internet aloqasi yöq. Ulanişni tekşiring."
-            msg.contains("rate") || msg.contains("twice an hour") ->
+            status == 429 || msg.contains("rate limit") || msg.contains("security purposes") || msg.contains("twice an hour") ->
                 "Juda köp uriniş. Birozdan keyin qayta urinib köring."
             msg.contains("already registered") || msg.contains("already exists") ->
                 "Bu email allaqaçon röyxatdan ötgan."

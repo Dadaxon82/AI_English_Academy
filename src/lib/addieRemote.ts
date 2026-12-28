@@ -39,9 +39,10 @@ type Ready = { ok: true; client: SupabaseClient; userId: string } | { ok: false;
 
 async function ready(): Promise<Ready> {
   if (!supabaseConfigured) return { ok: false, reasonUz: 'Server (Supabase) ulanmagan — bu imkoniyat faqat server bilan işlaydi.' }
-  const client = await getSupabase()
-  if (!client) return { ok: false, reasonUz: 'Server (Supabase) ulanmagan.' }
   try {
+    // Kutubxona bölagi internetsiz yuklanmasa ham sabab qaytadi (sahifa «yuklanmoqda»da qolib ketmasin).
+    const client = await getSupabase()
+    if (!client) return { ok: false, reasonUz: 'Server (Supabase) ulanmagan.' }
     const { data, error } = await client.auth.getSession()
     if (error) return { ok: false, reasonUz: addieErrorUz(error) }
     const userId = data.session?.user?.id

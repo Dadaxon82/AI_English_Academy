@@ -34,6 +34,7 @@ import com.dadaxon.aienglishacademy.domain.roleplayRequestJson
 import com.dadaxon.aienglishacademy.domain.scriptTurns
 import com.dadaxon.aienglishacademy.store.StoreAction
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -69,6 +70,7 @@ class ConversationFragment : Fragment() {
     private var pos = 0
     private var draft = ""
     private var busy = false
+    private var request: Job? = null
     private var error: String? = null
     private var finished = false
     private val words = ArrayList<RoleplayWord>()
@@ -100,6 +102,8 @@ class ConversationFragment : Fragment() {
 
     override fun onDestroyView() {
         super.onDestroyView()
+        draft = input?.text?.toString() ?: draft
+        cancelRequest()
         input = null
         _b = null
     }
@@ -110,7 +114,16 @@ class ConversationFragment : Fragment() {
         return BuildConfig.AI_ENABLED && c.store.settings().aiEnabled && c.network.isOnline() && c.supabase != null && !c.auth.isGuest()
     }
 
+    /** Kutilayotgan javob bekor qilinadi (keç kelsa boşqa suhbatga qöşilib qolardi), javobsiz gap maydonga qaytadi. */
+    private fun cancelRequest() {
+        if (!busy) return
+        request?.cancel()
+        busy = false
+        if (lines.isNotEmpty()) draft = lines.removeAt(lines.lastIndex).text
+    }
+
     private fun start(d: Dialogue, ai: Boolean) {
+        cancelRequest()
         val s = scriptTurns(d)
         dlg = d
         engineAi = ai
@@ -128,6 +141,7 @@ class ConversationFragment : Fragment() {
     }
 
     private fun finish() {
+        cancelRequest()
         if (!finished) UsageTracker.track(requireContext(), "conversation", started = false)
         finished = true
         render()
@@ -157,7 +171,7 @@ class ConversationFragment : Fragment() {
         error = null
         render()
         val body = roleplayRequestJson(d.level, d.situationUz, d.roles.a, d.roles.b, lines.map { RoleplayLine(it.speaker, it.text) })
-        viewLifecycleOwner.lifecycleScope.launch {
+        request = viewLifecycleOwner.lifecycleScope.launch {
             val r = withContext(Dispatchers.IO) { container().roleplay.request(body) }
             if (_b == null) return@launch
             busy = false
@@ -203,7 +217,7 @@ class ConversationFragment : Fragment() {
 
         b.shellSubtitle.text = d.titleUz
         b.rows.addView(Rows.small(ctx, getString(if (engineAi) R.string.conv_engine_ai else R.string.conv_engine_script) + " · " + d.situationUz))
-        b.rows.addView(Rows.button(ctx, getString(R.string.conv_back)).apply { setOnClickListener { dlg = null; render() } })
+        b.rows.addView(Rows.button(ctx, getString(R.string.conv_back)).apply { setOnClickListener { cancelRequest(); dlg = null; render() } })
         for (l in lines) {
             val who = if (l.speaker == "learner") d.roles.b else d.roles.a
             val sub = buildString {

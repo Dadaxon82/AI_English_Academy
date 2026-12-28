@@ -101,7 +101,7 @@ export const letterA: LetterLesson = {
     {
       kind: 'goal',
       titleUz: 'Bu harf qayerda kerak böladi?',
-      textUz: 'Aziza mehmonxonaga qöngiroq qildi. Xodim ismini harflab aytişini söradi. Aziza birinçi harfni şunday aytdi:',
+      textUz: 'Aziza mehmonxonaga qönğiroq qildi. Xodim ismini harflab aytişini söradi. Aziza birinçi harfni şunday aytdi:',
       audioId: A_AS_IN_APPLE,
       phraseEn: 'A, as in apple.',
       phraseUz: 'A, apple sözidagi A.',
