@@ -41,6 +41,7 @@ const ROUTES = [
   '/progress',
   '/errors',
   '/settings',
+  '/mobile-app',
   '/nope-404',
 ]
 

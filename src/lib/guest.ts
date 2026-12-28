@@ -28,10 +28,10 @@ export function guestDayIds(): Set<string> {
 
 /**
  * Mehmonga ochiq sahifalar: bosh sahifa, o'quv yo'li (A1.1 darslari bilan),
- * bölimlar ro'yxati, sozlamalar (hisobni o'chirish / chiqish uchun),
+ * bölimlar ro'yxati, sozlamalar (hisobni o'chirish / chiqish uchun), mobil ilova,
  * boshlang'ich sozlash va kirish sahifasi.
  */
-const GUEST_PATHS = new Set(['/', '/dashboard', '/path', '/sections', '/settings', '/onboarding', '/login'])
+const GUEST_PATHS = new Set(['/', '/dashboard', '/path', '/sections', '/settings', '/mobile-app', '/onboarding', '/login'])
 
 /** Shu manzil mehmonga ochiqmi. */
 export function isGuestAllowedPath(pathname: string): boolean {

@@ -24,7 +24,7 @@ async function settleAnimations(page: import('@playwright/test').Page): Promise<
 
 const ROUTES = [
   'dashboard', 'path', 'sections', 'vocabulary', 'grammar', 'reading', 'listening',
-  'writing', 'speaking', 'mock-exam', 'progress', 'errors', 'settings', 'onboarding', 'quick', 'dialogues', 'community', 'conversation', 'pronunciation', 'shorts', 'support',
+  'writing', 'speaking', 'mock-exam', 'progress', 'errors', 'settings', 'mobile-app', 'onboarding', 'quick', 'dialogues', 'community', 'conversation', 'pronunciation', 'shorts', 'support',
   'alphabet/a0-p1-letter-a', 'login', 'lang/de', 'yoq-sahifa',
 ]
 

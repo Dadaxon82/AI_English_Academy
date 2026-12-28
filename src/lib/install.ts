@@ -52,7 +52,7 @@ function isStandalone(): boolean {
   return ios || window.matchMedia?.('(display-mode: standalone)').matches === true
 }
 
-function isIos(): boolean {
+export function isIos(): boolean {
   // iPadOS 13+ o'zini Mac deb ko'rsatadi — sensorli ekran bilan ajratiladi.
   return /iphone|ipad|ipod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
 }
