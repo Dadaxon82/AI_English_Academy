@@ -107,6 +107,8 @@ def saved():
 
 def system_install(apk):
     """Foydalanuvçi yöli: Files -> Downloads'dagi fayl -> ruxsat -> tizim oynasida Install."""
+    # Yoqilgandan keyin umumiy xotira bir oz keç oçiladi
+    adb('shell', 'until touch /sdcard/Download/.t 2>/dev/null; do sleep 1; done; rm /sdcard/Download/.t')
     adb('push', str(apk), '/sdcard/Download/app-release.apk')
     adb('shell', 'content', 'call', '--uri', 'content://media', '--method', 'scan_volume', '--arg', 'external_primary', check=False)
     adb('shell', 'am', 'start', '-W', '-a', 'android.intent.action.VIEW_DOWNLOADS')
