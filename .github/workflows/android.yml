@@ -1,0 +1,38 @@
+name: Android
+
+# Kompyuterda Android Studio bo'lmasa ham: unit testlar va telefonga qo'yiladigan
+# sinov APK (Actions sahifasidagi Artifacts bo'limidan yuklab olinadi).
+# shortcut: debug kaliti har yig'ishda yangi, sinov ilovasini yangilash uchun eskisi o'chiriladi;
+# tez-tez yangilansa imzo kalitini Secrets'ga qo'yish kerak.
+on:
+  pull_request:
+    paths: ['mobile/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.5'
+      - run: gradle -p mobile :app:testDebugUnitTest :app:assembleDebug --console=plain
+      - run: mv mobile/app/build/outputs/apk/debug/app-debug.apk ai-english-academy-sinov.apk
+      - uses: actions/upload-artifact@v7
+        with:
+          path: ai-english-academy-sinov.apk
+          archive: false
+          retention-days: 14
