@@ -106,19 +106,15 @@ def saved():
 
 
 def system_install(apk):
-    """Foydalanuvçi yöli: Downloads'dagi faylni oçiş -> tizim oynasi -> Install."""
+    """Foydalanuvçi yöli: Files -> Downloads'dagi fayl -> ruxsat -> tizim oynasida Install."""
     adb('push', str(apk), '/sdcard/Download/app-release.apk')
-    for _ in range(15):  # boot'dan keyin media bazasi bir oz keç tayyor böladi
-        adb('shell', 'content', 'call', '--uri', 'content://media', '--method', 'scan_volume', '--arg', 'external_primary', check=False)
-        rows = adb('shell', 'content', 'query', '--uri', 'content://media/external/file', '--projection', '_id:_data', check=False)
-        row = re.search(r'_id=(\d+), _data=\S*Download/app-release\.apk', rows)
-        if row:
-            break
-        time.sleep(3)
-    else:
-        sys.exit(f"XATO: fayl Downloads'da körinmadi: {rows[-500:]}")
-    adb('shell', 'am', 'start', '-a', 'android.intent.action.VIEW', '-t', 'application/vnd.android.package-archive',
-        '--grant-read-uri-permission', '-d', f'content://media/external/file/{row[1]}')
+    adb('shell', 'content', 'call', '--uri', 'content://media', '--method', 'scan_volume', '--arg', 'external_primary', check=False)
+    adb('shell', 'am', 'start', '-W', '-a', 'android.intent.action.VIEW_DOWNLOADS')
+    tap('app-release.apk', timeout=60)
+    # Files ilovasiga «noma'lum ilovalarni örnatiş» ruxsati hali berilmagan — Android özi söraydi
+    tap('Settings', timeout=40)
+    tap('Allow from this source', timeout=40)
+    adb('shell', 'input', 'keyevent', 'BACK')
     find('Install', timeout=40)
     shot('1-tizim-ornatish-oynasi')
     if PKG in adb('shell', 'pm', 'list', 'packages', PKG):
@@ -128,8 +124,6 @@ def system_install(apk):
     shot('2-ornatildi')
 
 
-adb('root')
-adb('wait-for-device')
 adb('logcat', '-b', 'all', '-c', check=False)
 
 print('1) Tizim oynasi orqali örnatiş')
@@ -176,6 +170,8 @@ launch()
 onboard()
 time.sleep(2)
 adb('shell', 'am', 'force-stop', PKG)
+adb('root')  # yozilgan ma'lumotni öqiş uçun (faqat emulyatorda mumkin)
+adb('wait-for-device')
 before, old_version = saved(), version()
 if 'onboardedAt' not in before:
     sys.exit("XATO: yangilaşdan oldin ma'lumot yozilmagan")
