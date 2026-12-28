@@ -29,8 +29,9 @@ import org.junit.Test
 class ReducerTest {
     private val uid = "u1"
 
-    /** "Hozir" — testlar uchun qattiq qo'yilgan vaqt (lokal zonaga mos kun kaliti olinadi). */
-    private val t0: Long = System.currentTimeMillis()
+    /** "Hozir" — bugun soat 12:00 (lokal): t0 ga qo'shilgan daqiqalar yarim tundan o'tib, boshqa kunga yozilmasin. */
+    private val t0: Long =
+        java.time.LocalDate.now().atTime(12, 0).atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
     private val today: String = todayKey(t0)
 
     private fun start(): State = State(AppData.empty(uid), idleTimer(t0))
