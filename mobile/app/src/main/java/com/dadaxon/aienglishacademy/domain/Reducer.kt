@@ -532,12 +532,15 @@ fun skillEvidence(
                 if (s.skill == skill && sc != null) samples.add(ScoreSample(sc, m.completedAt, "mock_exam"))
             }
         }
+        // ESKI BUG: yozish va gapirish bali to'rttala ko'nikmaga ham qo'shilardi.
         for (w in data.writing) {
+            if (skill != Skills.WRITING) break
             val an = w.analysis ?: continue
             val avg = an.criteriaScores.values.sum() / 5
             samples.add(ScoreSample(Math.round((avg / 5) * 100).toDouble(), w.createdAt, "writing_task"))
         }
         for (sp in data.speaking) {
+            if (skill != Skills.SPEAKING) break
             val an = sp.analysis ?: continue
             samples.add(ScoreSample(speakingScore(an).toDouble(), sp.createdAt, "speaking_task"))
         }

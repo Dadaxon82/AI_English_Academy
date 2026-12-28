@@ -26,12 +26,13 @@ export function skillEvidence(data: AppData): SkillEvidence[] {
         if (s.skill === skill && s.score !== null) samples.push({ score: s.score, at: m.completedAt, kind: 'mock_exam' })
       }
     }
+    // ESKI BUG: yozish va gapirish bali to'rttala ko'nikmaga ham qo'shilardi.
     for (const w of data.writing) {
-      if (!w.analysis) continue
+      if (skill !== 'writing' || !w.analysis) continue
       samples.push({ score: writingScore(w.analysis), at: w.createdAt, kind: 'writing_task' })
     }
     for (const s of data.speaking) {
-      if (!s.analysis) continue
+      if (skill !== 'speaking' || !s.analysis) continue
       samples.push({ score: speakingScore(s.analysis), at: s.createdAt, kind: 'speaking_task' })
     }
     const kinds = new Set(samples.map((s) => s.kind))
