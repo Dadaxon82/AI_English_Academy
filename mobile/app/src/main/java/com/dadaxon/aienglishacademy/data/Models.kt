@@ -70,6 +70,9 @@ const val MAX_DAILY_MINUTES = 240
 /** Veb: `clampDailyMinutes` — DB CHECK (30..240) bilan bir xil. */
 fun clampDailyMinutes(m: Int): Int = m.coerceIn(MIN_DAILY_MINUTES, MAX_DAILY_MINUTES)
 
+/** Slayder qadami 15: vebda tanlangan oraliq qiymat (masalan 35) `Slider`da istisno beradi. */
+fun sliderMinutes(m: Int): Int = clampDailyMinutes(30 + Math.round((m - 30) / 15f) * 15)
+
 /** Attempt manbalari (web: AttemptSource). */
 object Source {
     const val PRACTICE = "practice"

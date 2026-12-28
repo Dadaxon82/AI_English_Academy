@@ -87,8 +87,10 @@ class GrammarTopicFragment : Fragment() {
 
     private fun renderTopic(id: String) {
         val ctx = requireContext()
-        val level = container().store.settings().currentLevel
-        val topic = runCatching { container().content.bundle(level).grammar.firstOrNull { it.id == id } }.getOrNull()
+        // Yöl xaritasi boşqa darajaning kunini ham körsatadi — mavzu barça darajalardan qidiriladi.
+        val cr = container().content
+        val topic = runCatching { cr.levels() }.getOrElse { emptyList() }
+            .firstNotNullOfOrNull { l -> runCatching { cr.bundle(l).grammar.firstOrNull { it.id == id } }.getOrNull() }
         if (topic == null) {
             (activity as? AppCompatActivity)?.supportActionBar?.title = getString(R.string.grammar_title)
             b.shellTitle.setText(R.string.grammar_title)

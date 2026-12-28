@@ -41,7 +41,7 @@ export interface AiDeps {
 }
 
 async function defaultToken(): Promise<string | null> {
-  const sb = await getSupabase()
+  const sb = await getSupabase().catch(() => null)
   if (!sb) return null
   const { data } = await sb.auth.getSession()
   return data.session?.access_token ?? null

@@ -50,6 +50,13 @@ class ErrorLogFragment : Fragment() {
     /** Faol filtr; `null` — barcha ko'nikmalar. */
     private var filterSkill: String? = null
 
+    /** Yuzlab xato birdaniga çizilsa ekran qotadi (`VocabularyFragment.shown` izohi). */
+    private var limit = PAGE
+
+    private companion object {
+        const val PAGE = 20
+    }
+
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, saved: Bundle?): View {
         _b = FragmentShellBinding.inflate(inflater, container, false)
         return b.root
@@ -93,7 +100,17 @@ class ErrorLogFragment : Fragment() {
         }
 
         val df = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault())
-        for (a in shown) renderEntry(ctx, a, df)
+        for (a in shown.take(limit)) renderEntry(ctx, a, df)
+        if (shown.size > limit) {
+            b.rows.addView(
+                Rows.button(ctx, getString(R.string.vocab_show_more, shown.size - limit)).apply {
+                    setOnClickListener {
+                        limit += PAGE
+                        render()
+                    }
+                },
+            )
+        }
     }
 
     /**
@@ -199,6 +216,7 @@ class ErrorLogFragment : Fragment() {
         group.setOnCheckedStateChangeListener { _, checked ->
             val id = checked.firstOrNull()
             filterSkill = if (id == null) null else ids[id]
+            limit = PAGE
             render()
         }
         b.rows.addView(group)

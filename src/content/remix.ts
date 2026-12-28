@@ -38,6 +38,8 @@ function seeded<T>(arr: readonly T[], seed: string): T[] {
 }
 
 const low = (s: string) => s.trim().toLowerCase()
+/** Tekşiruvçi ham apostrofni hisobga olmaydi. */
+const bare = (s: string) => low(s).replace(/['‘’`´ʻ]/g, '')
 
 /**
  * @param lastGiven — o'quvchining oxirgi xato javobi (`AttemptRecord.answerGiven`);
@@ -53,7 +55,8 @@ export function remixExercise(ex: Exercise, lastGiven = ''): Exercise | null {
       const choices = ex.answers.map((ans, i) => {
         const pool = [ans]
         const g = (given[i] ?? '').trim()
-        if (g && low(g) !== low(ans)) pool.push(g)
+        // Qabul qilinadigan variant (yoki faqat apostrofi boşqaça javob) çalğituvçi bölmaydi: ikkita töğri javob çiqardi.
+        if (g && ![ans, ...(ex.acceptAlternatives?.[i] ?? [])].some((a) => bare(a) === bare(g))) pool.push(g)
         for (const w of [...bank, ...ex.answers]) {
           if (pool.length >= 3) break
           if (!pool.some((p) => low(p) === low(w))) pool.push(w)

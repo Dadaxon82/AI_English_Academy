@@ -18,6 +18,7 @@ import com.dadaxon.aienglishacademy.data.AppData
 import com.dadaxon.aienglishacademy.data.AttemptRecord
 import com.dadaxon.aienglishacademy.data.DayActivity
 import com.dadaxon.aienglishacademy.data.DiagnosticResult
+import com.dadaxon.aienglishacademy.data.Levels
 import com.dadaxon.aienglishacademy.data.MockExamAttempt
 import com.dadaxon.aienglishacademy.data.Skills
 import com.dadaxon.aienglishacademy.data.SpeakingSession
@@ -389,7 +390,14 @@ fun reduce(
         }
 
         is Action.LevelSet ->
-            return state.copy(data = st.copy(settings = st.settings.copy(currentLevel = action.level)))
+            return state.copy(
+                data = st.copy(
+                    settings = st.settings.copy(
+                        currentLevel = action.level,
+                        targetLevel = Levels.targetAtLeast(st.settings.targetLevel, action.level),
+                    ),
+                ),
+            )
 
         is Action.Reset -> return State(AppData.empty(st.userId), idleTimer(now))
     }

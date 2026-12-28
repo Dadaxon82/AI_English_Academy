@@ -91,4 +91,15 @@ describe('Boşqa körinişda (remix)', () => {
     expect(r?.kind).toBe('dropdown-cloze')
     if (r?.kind === 'dropdown-cloze') expect(r.choices[0]).toContain('xyzwrong')
   })
+  it('gap-fill → röyxat: qabul qilinadigan variant çalğituvçi bölmaydi', () => {
+    const ex: Exercise = {
+      id: 't', kind: 'gap-fill', level: 'A1', skill: 'grammar', difficulty: 1, instructionUz: '', explanationUz: '', tags: [],
+      text: 'He ___ late. She ___ here.', answers: ["isn't", 'is'], acceptAlternatives: [['is not'], []], wordBank: ['are', 'am'],
+    }
+    for (const given of ['is not / are', 'isn’t / are', 'isnt / are']) {
+      const r = remixExercise(ex, given)
+      if (r?.kind !== 'dropdown-cloze') throw new Error()
+      expect(r.choices[0], given).not.toContain(given.split(' / ')[0])
+    }
+  })
 })

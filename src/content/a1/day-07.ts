@@ -184,7 +184,7 @@ export const grammarDay7: GrammarTopic = {
     'Biror joyga qanday borişni söraş uçun “Excuse me, how do I get to ...?” deyiladi. Javobda yöl körsatiş gaplari işlatiladi: “Go straight ahead” — töğri boring; “Turn left” — çapga buriling; “Turn right” — öngga buriling. Joy yaqin yoki uzoq ekanini “It is near” va “It is far” bilan aytamiz.',
     'Yöl körsatişda 4-kundagi joy predloglari yana kerak böladi: “The station is next to the gate”, “The bus stop is in front of the shop”, “The crossing is under the bridge”. Şuning uçun yöl söraş mavzusi oldingi kunlar bilan bevosita boğlangan.',
     'Keçagi yoki oldingi biror joyda bölganimizni aytiş uçun “to be” fe’lining ötgan zamoni — was va were — işlatiladi. “I was, he was, she was, it was”; “we were, you were, they were”. Özbekçadagi “... edim / ... edik” şu ikki şaklga töğri keladi: I was at home. We were at the station.',
-    'Inkor şakli: was not (wasn’t) va were not (weren’t): I wasn’t at the airport. They weren’t in the train. Söroqda was / were egadan oldinga çiqadi: Where were you yesterday? Was the museum interesting? Qisqa javob: Yes, I was. / No, I wasn’t.',
+    'Inkor şakli: was not (wasn’t) va were not (weren’t): I wasn’t at the airport. They weren’t on the train. Söroqda was / were egadan oldinga çiqadi: Where were you yesterday? Was the museum interesting? Qisqa javob: Yes, I was. / No, I wasn’t.',
     '“Was / were” faqat bitta holat yoki joy haqida işlatiladi, harakat fe’llari bilan emas. A1 darajasida “I was happy”, “We were in Samarkand” kabi gaplar yetarli. Harakatni esa “We went ...” yoki “We were on a train” kabi sodda iboralar bilan ifodalaymiz.',
   ],
   formula: [
@@ -688,7 +688,7 @@ export const testDay7: SectionTest = {
       instructionUz: 'Test: töğri fe’l şaklini belgilang (1-kun: to be).',
       level: 'A1',
       skill: 'grammar',
-      explanationUz: '“She” — uçinçi şaxs yagona, şuning uçun is.',
+      explanationUz: '“She” — uçinçi şaxs birlik, şuning uçun is.',
       difficulty: 1,
       tags: ['to be'],
       question: 'She ___ a teacher and I ___ her student.',

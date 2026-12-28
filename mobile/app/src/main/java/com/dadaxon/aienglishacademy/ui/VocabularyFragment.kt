@@ -91,6 +91,9 @@ class VocabularyFragment : Fragment() {
      */
     private var pageKey = ""
 
+    /** Çizilgan kartalar (söz va uning SRS holati) — saqlaş yoki takrordan keyin eskirganini bilib qayta quriş uçun. */
+    private var drawn: List<Pair<String, SrsState?>> = emptyList()
+
     /** Talaffuz dvigateli — `vocab_speak`; bo'lmasa `vocab_tts_missing`. */
     private var tts: TextToSpeech? = null
     private var ttsReady = false
@@ -107,6 +110,7 @@ class VocabularyFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, saved: Bundle?) {
+        pageKey = "" // ekran qayta qurildi: kartalar röyxati böş
         b.vocabMascot.setMood(MascotView.Mood.NEUTRAL)
         b.vocabMascot.setAvatarMode(true)
 
@@ -171,6 +175,11 @@ class VocabularyFragment : Fragment() {
         Rows.clear(b.vocabRows)
         Rows.clear(b.vocabLevelRow)
         b.vocabEmpty.visibility = View.GONE
+        if (filtered.isEmpty()) {
+            // Aks holda oldingi filtrning kartalari «topilmadi» yozuvi ostida qolardi.
+            Rows.clear(b.vocabCards)
+            pageKey = ""
+        }
 
         if (pool.isEmpty()) {
             // Material yo'q — son/holat ixtir qilinmaydi.
@@ -236,6 +245,10 @@ class VocabularyFragment : Fragment() {
         if (key != pageKey) {
             pageKey = key
             shown = PAGE
+            drawn = emptyList()
+            rendered = 0
+            Rows.clear(b.vocabCards)
+        } else if (filtered.take(rendered).map { it.id to srs[it.id] } != drawn) {
             rendered = 0
             Rows.clear(b.vocabCards)
         }
@@ -250,6 +263,7 @@ class VocabularyFragment : Fragment() {
             b.vocabCards.addView(wordCard(ctx, v, srs[v.id]))
         }
         rendered = take
+        drawn = filtered.take(take).map { it.id to srs[it.id] }
 
         if (take < filtered.size) {
             b.vocabCount.text = getString(R.string.vocab_shown, take, filtered.size)

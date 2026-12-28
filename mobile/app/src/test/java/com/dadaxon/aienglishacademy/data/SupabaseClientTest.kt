@@ -176,6 +176,8 @@ class SupabaseClientTest {
         assertEquals("Juda köp uriniş. Birozdan keyin qayta urinib köring.", AuthErrors.safe(429, "Rate limit"))
         assertEquals("Emailingizni tasdiqlang. Kelgan xatni tekşiring.", AuthErrors.safe(400, "Email not confirmed"))
         assertEquals("Noma'lum xatolik. Qayta urinib köring.", AuthErrors.safe(500, "boom"))
+        // «generated», «operation» içidagi «rate» — çeklov emas; 401 har doim ham parol xatosi emas.
+        assertEquals("Noma'lum xatolik. Qayta urinib köring.", AuthErrors.safe(401, "token was generated for another operation"))
     }
 
     @Test

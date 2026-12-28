@@ -70,8 +70,8 @@ class DashboardFragment : Fragment() {
         b.shellMascot.setMood(MascotView.Mood.HAPPY)
         b.emptyText.visibility = View.GONE
         val store = container().store
-        lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED) {
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 store.state.collect { render(it) }
             }
         }

@@ -1697,7 +1697,7 @@
     "lang": "en-US"
    },
    "exampleEn": "Please remind me to call the bank at three.",
-   "exampleUz": "Iltimos, soat uçda bankka qöngiroq qilişni eslating.",
+   "exampleUz": "Iltimos, soat uçda bankka qönğiroq qilişni eslating.",
    "pos": "verb",
    "topic": "communication",
    "level": "B2"
@@ -3121,7 +3121,7 @@
     },
     {
      "en": "“Please don’t call me after six.” → He asked us not to call him after six.",
-     "uz": "“Iltimos, oltidan keyin qöngiroq qilmang.” → U bizdan oltidan keyin qöngiroq qilmaslikni söradi."
+     "uz": "“Iltimos, oltidan keyin qönğiroq qilmang.” → U bizdan oltidan keyin qönğiroq qilmaslikni söradi."
     },
     {
      "en": "The director told the team that the deal had been signed.",
@@ -3861,7 +3861,7 @@
      "id": "b2-ex-g3-06",
      "kind": "translation",
      "instructionUz": "Özbekça gapni ingliz tiliga tarjima qiling.",
-     "explanationUz": "“… sangiz edi, … bölardi” (ötmişda) — If you had …, … would have …",
+     "explanationUz": "“… ganingizda, … gan bölardim” (ötmişda) — If you had …, … would have …",
      "difficulty": 3,
      "tags": [
       "third conditional"
@@ -4083,7 +4083,7 @@
      "id": "b2-ex-g4-02",
      "kind": "gap-fill",
      "instructionUz": "Qavsdagi fe’llarni Past Continuous yoki Past Simple şaklida yozing.",
-     "explanationUz": "Davom etayotgan jarayon — was walking; uni uzgan qisqa voqea — started.",
+     "explanationUz": "Davom etayotgan jarayon — were walking (ega we); uni uzgan qisqa voqea — started.",
      "difficulty": 2,
      "tags": [
       "past continuous",
@@ -4493,7 +4493,7 @@
      "id": "b2-ex-g5-08",
      "kind": "translation",
      "instructionUz": "Inglizça gapni özbek tiliga tarjima qiling.",
-     "explanationUz": "“Managed to” — “uddasidan çiqdi / … ğa erişdi”.",
+     "explanationUz": "“Managed to” — “uddasidan çiqdi / … ga erişdi”.",
      "difficulty": 2,
      "tags": [
       "manage"
@@ -4903,7 +4903,7 @@
     },
     {
      "en": "Don’t call at nine — we’ll be having dinner.",
-     "uz": "Soat töqqizda qöngiroq qilmang — keçki ovqat qilayotgan bölamiz."
+     "uz": "Soat töqqizda qönğiroq qilmang — keçki ovqat qilayotgan bölamiz."
     },
     {
      "en": "By 2035 the new metro line will have been built.",
@@ -5096,9 +5096,9 @@
      "source": "Don’t call at seven — we’ll be having dinner.",
      "sourceLang": "en",
      "accepted": [
-      "Soat yettida qöngiroq qilmang — keçki ovqat qilayotgan bölamiz",
-      "Yettida qöngiroq qilmang, keçki ovqat qilayotgan bölamiz",
-      "Soat yettida qöngiroq qilmang, biz keçki ovqatlanayotgan bölamiz"
+      "Soat yettida qönğiroq qilmang — keçki ovqat qilayotgan bölamiz",
+      "Yettida qönğiroq qilmang, keçki ovqat qilayotgan bölamiz",
+      "Soat yettida qönğiroq qilmang, biz keçki ovqatlanayotgan bölamiz"
      ]
     },
     {
@@ -6681,7 +6681,7 @@
      "id": "b2-ex-l1-05",
      "kind": "true-false-notgiven",
      "instructionUz": "Fikr suhbatga köra true, false yoki notgiven?",
-     "explanationUz": "Hasanov Bekzoddan beşgaça qayta qöngiroq qilişni söragan.",
+     "explanationUz": "Hasanov Bekzoddan beşgaça qayta qönğiroq qilişni söragan.",
      "difficulty": 1,
      "tags": [
       "listening true false"

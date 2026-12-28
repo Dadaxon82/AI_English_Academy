@@ -157,7 +157,7 @@ export const grammar: GrammarTopic = {
       tags: ['second conditional', 'could'],
       text: 'If the city gave us a room, we ___ teach pottery to children.',
       answers: ['could'],
-      acceptAlternatives: [['could', 'would']],
+      acceptAlternatives: [['could', 'would', 'might']],
       caseSensitive: false,
     },
     {

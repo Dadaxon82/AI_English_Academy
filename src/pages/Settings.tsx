@@ -73,7 +73,7 @@ export default function Settings() {
       const res = await deleteRemoteData(data.userId)
       if (!res.ok) {
         setDeleting(false)
-        setDeleteError(res.reasonUz)
+        setDeleteError(`${res.reasonUz ?? 'Server javob bermadi.'} Qurilmadagi ma’lumotlar özgarmadi.`)
         return
       }
     }
@@ -91,7 +91,10 @@ export default function Settings() {
       }
       setResetDone(true)
     } catch (e) {
-      setSyncMsg({ ok: false, text: safeErrorMessage(e) })
+      // Oyna oçiq qoladi: xato sababi şu yerda körinadi va qayta uriniş mumkin.
+      setDeleting(false)
+      setDeleteError(safeErrorMessage(e))
+      return
     }
     setDeleting(false)
     setConfirmReset(false)
@@ -128,7 +131,7 @@ export default function Settings() {
             <input
               type="range"
               min={30}
-              max={180}
+              max={240}
               step={5}
               value={s.dailyMinutes}
               onChange={(e) => actions.setSettings({ dailyMinutes: Number(e.target.value) })}
@@ -161,7 +164,7 @@ export default function Settings() {
           <Field label="Maqsad daraja">
             <select value={s.targetLevel} onChange={(e) => actions.setSettings({ targetLevel: e.target.value as typeof s.targetLevel })} className={inputCls}>
               {(['A1', 'A2', 'B1', 'B2', 'C1'] as const).map((l) => (
-                <option key={l} value={l}>
+                <option key={l} value={l} disabled={CEFR_LEVELS.indexOf(l) < CEFR_LEVELS.indexOf(s.currentLevel)}>
                   {l}
                 </option>
               ))}
@@ -240,7 +243,7 @@ export default function Settings() {
             </button>
           ))}
         </div>
-        <p className="text-xs muted">Tema brauzer saqlanadi va sahifa yangilanganda saqlanib qoladi.</p>
+        <p className="text-xs muted">Tanlangan tema saqlanadi, sahifa yangilansa ham özgarmaydi.</p>
       </Card>
 
       {/* --- AI holati (halollik) --- */}
@@ -395,7 +398,7 @@ export default function Settings() {
                 const res = actions.placeStreakBet()
                 setBetMsg({
                   ok: res.ok,
-                  text: res.ok ? `Garov tikildi — ${BET_COST_GEMS} gem sarflandi.` : (res.reasonUz ?? 'Garov qöymas böldi.'),
+                  text: res.ok ? `Garov tikildi — ${BET_COST_GEMS} gem sarflandi.` : (res.reasonUz ?? 'Garov tikib bölmadi.'),
                 })
               }}
             >
@@ -541,9 +544,9 @@ export default function Settings() {
           <InfoBanner tone="warn">
             {hasServerCopy
               ? 'Serverdagi barça şaxsiy yozuvlaringiz ham öçiriladi (hisobning özi qoladi), söng şu qurilmadagi keş tozalanadi.'
-              : 'Ma’lumotlar faqat şu qurilmada saqlangan — mahalliy kesh töliq tozalanadi.'}
+              : 'Ma’lumotlar faqat şu qurilmada saqlangan — mahalliy keş töliq tozalanadi.'}
           </InfoBanner>
-          {deleteError && <InfoBanner tone="warn">{deleteError} Qurilmadagi ma’lumotlar özgarmadi.</InfoBanner>}
+          {deleteError && <InfoBanner tone="warn">{deleteError}</InfoBanner>}
           <div className="flex gap-2 justify-end">
             <Button
               variant="ghost"

@@ -89,7 +89,7 @@ export const mockExamA1: MockExamSpec = {
           instructionUz: 'True (töğri), False (notöğri) yoki Not Given (matnda yöq).',
           passageExcerpt:
             'Tom works in a bookshop. He opens the shop at nine and closes it at seven in the evening.',
-          statement: 'Tom earns much money in the bookshop.',
+          statement: 'Tom earns a lot of money in the bookshop.',
           answer: 'notgiven',
           level: 'A1',
           skill: 'reading',

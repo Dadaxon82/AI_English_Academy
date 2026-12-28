@@ -260,6 +260,8 @@ export default function AdminDashboard() {
   const usersData = users && !usersLoading && users.result.ok ? users.result.data : null
   const total = usersData?.total ?? 0
   const pages = pageCount(total)
+  // Oxirgi sahifadagi yagona qator öçsa yoki filtrdan çiqsa — böş sahifada qolib ketmaydi.
+  if (usersData && usersData.rows.length === 0 && page > 0) setPage(page - 1)
 
   return (
     <div className="grid gap-5 min-w-0">

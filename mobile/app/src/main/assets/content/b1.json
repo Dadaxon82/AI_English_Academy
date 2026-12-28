@@ -794,7 +794,7 @@
       "skill": "grammar",
       "id": "b1-ex-t4-03",
       "kind": "gap-fill",
-      "instructionUz": "Böş joyni inkor şaklda töldiring.",
+      "instructionUz": "Böş joyni “used to”ning inkor şakli bilan töldiring.",
       "explanationUz": "Inkor: didn’t use to + fe’l.",
       "difficulty": 2,
       "text": "She ___ (not / like) spicy food, but now she loves it.",
@@ -2639,7 +2639,7 @@
     "lang": "en-US"
    },
    "exampleEn": "I’ll call you as soon as the plov is ready.",
-   "exampleUz": "Palov tayyor bölişi bilanoq sizga qöngiroq qilaman.",
+   "exampleUz": "Palov tayyor bölişi bilanoq sizga qönğiroq qilaman.",
    "pos": "conjunction",
    "topic": "grammar words",
    "level": "B1"
@@ -3107,7 +3107,7 @@
     },
     {
      "en": "I applied for the job on Monday, but they haven’t called me yet.",
-     "uz": "Duşanba kuni işga ariza berdim, lekin hali qöngiroq qilişmadi."
+     "uz": "Duşanba kuni işga ariza berdim, lekin hali qönğiroq qilişmadi."
     }
    ],
    "forms": {
@@ -3474,7 +3474,7 @@
      "id": "b1-ex-g2-01",
      "kind": "multiple-choice",
      "instructionUz": "Gapga eng mos modal fe’lni tanlang.",
-     "explanationUz": "Dalil kuçli (ekran qoronği, zaryadlovçi yöq) — deyarli aniq: must.",
+     "explanationUz": "Dalil kuçli (ekran qoronği, telefon zaryadlanmagan) — deyarli aniq: must.",
      "difficulty": 1,
      "tags": [
       "modals",
@@ -4336,7 +4336,7 @@
     },
     {
      "en": "I will call you as soon as the dough is ready.",
-     "uz": "Xamir tayyor bölişi bilanoq sizga qöngiroq qilaman."
+     "uz": "Xamir tayyor bölişi bilanoq sizga qönğiroq qilaman."
     },
     {
      "en": "Unless you stir it, the milk will burn.",
@@ -4577,7 +4577,7 @@
        "kneaded"
       ],
       [
-       "becomes",
+       "become",
        "will become",
        "became"
       ],
@@ -5155,7 +5155,8 @@
      "acceptAlternatives": [
       [
        "could",
-       "would"
+       "would",
+       "might"
       ]
      ],
      "caseSensitive": false
@@ -5331,7 +5332,7 @@
      "id": "b1-ex-r1-04",
      "kind": "true-false-notgiven",
      "instructionUz": "Fikr matnda tasdiqlanganmi (true), rad etilganmi (false) yoki aytilmaganmi (notgiven)?",
-     "explanationUz": "Nodira lavozimga ötgan oy kötarilgan, hali kötarilmagan emas.",
+     "explanationUz": "Nodira ötgan oy birinçi marta lavozimga kötarilgan, demak fikr xato.",
      "difficulty": 2,
      "tags": [
       "true false notgiven"
@@ -5712,7 +5713,7 @@
      "id": "b1-ex-r3-03",
      "kind": "true-false-notgiven",
      "instructionUz": "Fikr matnga köra true, false yoki notgiven?",
-     "explanationUz": "Uçinçi paragraf: idişlar Urganççadagi qayta işlaş markaziga olib boriladi.",
+     "explanationUz": "Uçinçi paragraf: idişlar Urgançdagi qayta işlaş markaziga olib boriladi.",
      "difficulty": 1,
      "tags": [
       "true false notgiven"
@@ -5927,7 +5928,7 @@
      "id": "b1-ex-r4-04",
      "kind": "true-false-notgiven",
      "instructionUz": "Fikr matnda tasdiqlanganmi, rad etilganmi yoki aytilmaganmi?",
-     "explanationUz": "Eski tandir kiçik novvoyxona bilan almaştirilgan — u hali işlamaydi.",
+     "explanationUz": "Eski tandir kiçik novvoyxona bilan almaştirilgan — u endi işlamaydi.",
      "difficulty": 2,
      "tags": [
       "true false notgiven"
@@ -7545,7 +7546,7 @@
      "id": "b1-ex-l5-05",
      "kind": "true-false-notgiven",
      "instructionUz": "Fikr suhbatga köra true, false yoki notgiven?",
-     "explanationUz": "Bosh oğriği töxtamasa, tahlillar qilinadi.",
+     "explanationUz": "Boş oğriği töxtamasa, tahlillar qilinadi.",
      "difficulty": 1,
      "tags": [
       "listening true false"
@@ -7569,7 +7570,7 @@
      "pairs": [
       {
        "left": "headache",
-       "right": "bosh oğriği"
+       "right": "boş oğriği"
       },
       {
        "left": "skip",
@@ -9061,7 +9062,7 @@
      "skill": "grammar",
      "id": "b1-ex-t4-03",
      "kind": "gap-fill",
-     "instructionUz": "Böş joyni inkor şaklda töldiring.",
+     "instructionUz": "Böş joyni “used to”ning inkor şakli bilan töldiring.",
      "explanationUz": "Inkor: didn’t use to + fe’l.",
      "difficulty": 2,
      "text": "She ___ (not / like) spicy food, but now she loves it.",

@@ -3,7 +3,7 @@
  * `StoreProvider` (store.tsx) dispatch qiladi; testlar to'g'ridan-to'g'ri chaqiradi.
  */
 
-import type { CefrLevel, CoreSkill, Skill } from '../content/types'
+import { CEFR_LEVELS, type CefrLevel, type CoreSkill, type Skill } from '../content/types'
 import { getBundle } from '../content/index'
 import { initialSrsState, review, type SrsGrade } from './srs'
 import { MAX_CONTINUOUS_SEC, currentElapsed, pauseTimer, startTimer, stopTimer } from './timer'
@@ -62,6 +62,8 @@ export type Action =
   | { type: 'coin-buy'; item: CoinItemId }
   /** "Double or Nothing" garovi. */
   | { type: 'game-bet' }
+
+const targetAtLeast = (target: CefrLevel, level: CefrLevel) => (CEFR_LEVELS.indexOf(target) < CEFR_LEVELS.indexOf(level) ? level : target)
 
 /** Kundalik faollikka daqiqa/sekund qo'shish (taymer hisobi uchun umumiy). */
 function addActivitySeconds(state: AppData, seconds: number, skill: Skill): AppData {
@@ -336,7 +338,15 @@ export function reducer(state: AppData, action: Action): AppData {
     case 'onboarded':
       return state.onboardedAt === null ? { ...state, onboardedAt: action.at } : state
     case 'level-set':
-      return { ...state, settings: { ...state.settings, currentLevel: action.level } }
+      // Maqsad hozirgi darajadan past bölib qolmasin (Boşlanğiç sozlaşdagi qoida).
+      return {
+        ...state,
+        settings: {
+          ...state.settings,
+          currentLevel: action.level,
+          targetLevel: targetAtLeast(state.settings.targetLevel, action.level),
+        },
+      }
     case 'reset':
       return emptyData(state.userId)
     case 'game-settle':

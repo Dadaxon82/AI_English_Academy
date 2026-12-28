@@ -27,6 +27,7 @@ import com.google.gson.JsonSyntaxException
 import java.io.File
 import java.nio.charset.StandardCharsets
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Kontent fayllarini o'qish kanali. `ApkAssetSource` — APK asset'lari,
@@ -79,8 +80,8 @@ class ContentRepository {
 
     private var source: AssetSource? = null
 
-    /** Veb `bundleCache` — har daraja bir marta o'qiladi. */
-    private val bundleCache = LinkedHashMap<String, LevelBundle>()
+    /** Veb `bundleCache` — har daraja bir marta o'qiladi (ekran va fon oqimlari birga ishlatadi). */
+    private val bundleCache = ConcurrentHashMap<String, LevelBundle>()
 
     /** `findVocab` uchun indeks (vebda har chaqiruvda `find`, bu yerda kesh). */
     private val vocabIndexCache = LinkedHashMap<String, VocabularyItem>()
@@ -92,7 +93,7 @@ class ContentRepository {
     private var manifestCache: ContentManifest? = null
 
     /** Har daraja mashqlari ro'yxati bir marta tuziladi (veb `bundleCache`). */
-    private val allExercisesCache = LinkedHashMap<String, List<Exercise>>()
+    private val allExercisesCache = ConcurrentHashMap<String, List<Exercise>>()
 
     constructor()
 

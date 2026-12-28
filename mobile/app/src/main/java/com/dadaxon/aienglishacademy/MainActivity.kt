@@ -57,6 +57,8 @@ class MainActivity : AppCompatActivity() {
         // Asosiy ekranlar — panel ko'rinadi va orqaga-qaytish o'rniga "chiqish"
         // qoidasi ishlaydi (pastdagi `installBackHandling` bilan bir xil ro'yxat).
         navController.addOnDestinationChangedListener { _, dest, _ ->
+            // Kod orqali oçilgan ekranda (masalan «Yölga») ham panel töğri bandni belgilaydi.
+            bottom.menu.findItem(dest.id)?.isChecked = true
             bottom.visibility = if (TOP_LEVEL.contains(dest.id)) View.VISIBLE else View.GONE
             // Sarlavha har o'tishda yangilanadi: aks holda oldingi ekran nomi keyingisida
             // turib qolardi. O'z sarlavhasi bor ekran buni keyin ustidan yozadi.

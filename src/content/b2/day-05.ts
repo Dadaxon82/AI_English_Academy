@@ -153,7 +153,7 @@ export const grammar: GrammarTopic = {
       id: 'b2-ex-g5-08',
       kind: 'translation',
       instructionUz: 'Inglizça gapni özbek tiliga tarjima qiling.',
-      explanationUz: '“Managed to” — “uddasidan çiqdi / … ğa erişdi”.',
+      explanationUz: '“Managed to” — “uddasidan çiqdi / … ga erişdi”.',
       difficulty: 2,
       tags: ['manage'],
       source: 'She managed to pay off her debt in two years.',

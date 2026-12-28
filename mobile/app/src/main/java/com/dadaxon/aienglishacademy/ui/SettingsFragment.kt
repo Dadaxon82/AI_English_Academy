@@ -19,6 +19,7 @@ import com.dadaxon.aienglishacademy.data.THEME_LIGHT
 import com.dadaxon.aienglishacademy.data.THEME_SYSTEM
 import com.dadaxon.aienglishacademy.data.UserSettings
 import com.dadaxon.aienglishacademy.data.clampDailyMinutes
+import com.dadaxon.aienglishacademy.data.sliderMinutes
 import com.dadaxon.aienglishacademy.databinding.FragmentShellBinding
 import com.dadaxon.aienglishacademy.domain.computeAllocation
 import com.dadaxon.aienglishacademy.domain.daysUntil
@@ -85,7 +86,7 @@ class SettingsFragment : Fragment() {
             valueFrom = 30f
             valueTo = 240f
             stepSize = 15f
-            value = clampDailyMinutes(st.dailyMinutes).toFloat()
+            value = sliderMinutes(st.dailyMinutes).toFloat()
         }
         slider.addOnChangeListener { _, value, fromUser ->
             if (!fromUser) return@addOnChangeListener
@@ -106,11 +107,11 @@ class SettingsFragment : Fragment() {
         val available = runCatching { c.content.levels() }.getOrElse { emptyList() }
         b.rows.addView(Rows.small(ctx, getString(R.string.settings_level_current)))
         b.rows.addView(levelToggle(Levels.ALL, st.currentLevel, available) { level ->
-            patch { it.copy(currentLevel = level) }
+            patch { it.copy(currentLevel = level, targetLevel = Levels.targetAtLeast(it.targetLevel, level)) }
             c.store.dispatch(StoreAction.LevelSet(level))
         })
         b.rows.addView(Rows.small(ctx, getString(R.string.settings_level_target)))
-        b.rows.addView(levelToggle(Levels.ALL - Levels.A0, st.targetLevel, available) { level ->
+        b.rows.addView(levelToggle(Levels.ALL - Levels.A0, st.targetLevel, available.filter { Levels.targetAtLeast(it, st.currentLevel) == it }) { level ->
             patch { it.copy(targetLevel = level) }
         })
 

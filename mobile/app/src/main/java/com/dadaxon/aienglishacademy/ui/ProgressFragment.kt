@@ -106,7 +106,7 @@ class ProgressFragment : Fragment() {
             ),
         )
         if (total > 0) {
-            b.rows.addView(Rows.weekBar(ctx, lastNDays(d, rangeDaysOrAll())))
+            b.rows.addView(Rows.activityChart(ctx, lastNDays(d, rangeDaysOrAll())))
         } else {
             b.rows.addView(Rows.small(ctx, getString(R.string.dash_errors_empty_no_attempts)))
         }
@@ -405,7 +405,7 @@ class ProgressFragment : Fragment() {
                 .append(csv(a.answerGiven)).append(',')
                 .append(a.at).append("\r\n")
         }
-        writeAndShare("aea_attempts.csv", sb.toString(), "text/csv")
+        if (!writeAndShare("aea_attempts.csv", sb.toString(), "text/csv")) return
         android.widget.Toast.makeText(
             ctx,
             getString(R.string.progress_export_done, "aea_attempts.csv"),
@@ -417,7 +417,7 @@ class ProgressFragment : Fragment() {
         val d = container().store.state.value.data
         val gson = com.google.gson.GsonBuilder().setPrettyPrinting().create()
         val json = gson.toJson(d)
-        writeAndShare("aea_data.json", json, "application/json")
+        if (!writeAndShare("aea_data.json", json, "application/json")) return
         android.widget.Toast.makeText(
             requireContext(),
             getString(R.string.progress_export_done, "aea_data.json"),
@@ -435,9 +435,9 @@ class ProgressFragment : Fragment() {
      * Fayl `cacheDir`ga yoziladi (tarmoq YO'Q) va FileProvider orqali
      * ulashiladi. Xato bo'lsa `progress_export_error` halol aytiladi.
      */
-    private fun writeAndShare(name: String, content: String, mime: String) {
+    private fun writeAndShare(name: String, content: String, mime: String): Boolean {
         val ctx = requireContext()
-        runCatching {
+        return runCatching {
             val f = File(ctx.cacheDir, name)
             f.writeText(content, Charsets.UTF_8)
             val uri = FileProvider.getUriForFile(ctx, ctx.packageName + ".fileprovider", f)
@@ -449,7 +449,7 @@ class ProgressFragment : Fragment() {
             startActivity(Intent.createChooser(send, getString(R.string.progress_export_share)))
         }.onFailure {
             android.widget.Toast.makeText(ctx, R.string.progress_export_error, android.widget.Toast.LENGTH_SHORT).show()
-        }
+        }.isSuccess
     }
 
     /* -------------------------- o'chirish ------------------------------ */
@@ -478,6 +478,7 @@ class ProgressFragment : Fragment() {
 
     override fun onDestroyView() {
         super.onDestroyView()
+        certBitmap = null // daraja özgarsa eski guvohnoma saqlanib qolmasin
         _b = null
     }
 }

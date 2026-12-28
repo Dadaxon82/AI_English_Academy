@@ -66,8 +66,7 @@ class SpeakingFragment : Fragment() {
     private var recordStartedAt = 0L
     private var recordSeconds = 0
 
-    /** Nutqdan olingan matn va maydon shu matndan to'ldimi (rejim shundan bilinadi). */
-    private var recognizedText: String? = null
+    /** Maydon nutqdan olingan matn bilan to'ldimi (rejim shundan bilinadi). */
     private var answerFromSpeech = false
     private var fillingFromSpeech = false
 
@@ -83,7 +82,6 @@ class SpeakingFragment : Fragment() {
             // Tanib olish bo'ldi, lekin matn chiqmadi — ixtir qilinmaydi.
             Toast.makeText(requireContext(), R.string.speaking_no_speech, Toast.LENGTH_SHORT).show()
         } else {
-            recognizedText = heard
             fillingFromSpeech = true
             b.speakingField.setText(heard)
             fillingFromSpeech = false
@@ -184,7 +182,7 @@ class SpeakingFragment : Fragment() {
         b.speakingRecord.setOnClickListener { onRecordClick() }
         b.speakingStop.setOnClickListener { stopRecording() }
         b.speakingRecognize.setOnClickListener { onRecognizeClick() }
-        b.speakingPlay.setOnClickListener { playRecording() }
+        b.speakingPlay.setOnClickListener { if (player != null) playRecordingStop() else playRecording() }
         b.speakingAnalyze.setOnClickListener { analyzeAndSave() }
 
         b.speakingField.addTextChangedListener(watcher)
@@ -263,6 +261,7 @@ class SpeakingFragment : Fragment() {
             // Fayl yozilmadi — "yozildi" deb ko'rsatilmaydi.
             runCatching { recordFile?.delete() }
             recordFile = null
+            recordSeconds = 0
             voiceUnavailable()
         } else {
             b.speakingAudioLabel.text = getString(R.string.speaking_playing, AppStore.formatDuration(recordSeconds))
@@ -290,7 +289,7 @@ class SpeakingFragment : Fragment() {
         playRecordingStop()
         val made = runCatching {
             MediaPlayer.create(requireContext(), Uri.fromFile(file)).apply {
-                setOnCompletionListener { _b?.speakingPlay?.setText(R.string.speaking_play) }
+                setOnCompletionListener { playRecordingStop() }
             }
         }.getOrNull() ?: run {
             Toast.makeText(requireContext(), R.string.listening_audio_missing, Toast.LENGTH_SHORT).show()
@@ -309,8 +308,12 @@ class SpeakingFragment : Fragment() {
     }
 
     private fun onRecognizeClick() {
+        // Mikrofon band bölsa tanib oluvçi eşitmaydi.
+        stopRecording()
+        playRecordingStop()
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE, "en-US") // aks holda telefon tilida (özbekça) eşitadi
             putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
             task?.questionEn?.takeIf { it.isNotBlank() }?.let { putExtra(RecognizerIntent.EXTRA_PROMPT, it) }
         }
@@ -345,8 +348,7 @@ class SpeakingFragment : Fragment() {
         val t = task ?: return
         if (recorder != null) stopRecording()
 
-        val fieldText = b.speakingField.text?.toString()?.trim() ?: ""
-        val text = fieldText.ifBlank { recognizedText ?: "" }
+        val text = b.speakingField.text?.toString()?.trim() ?: ""
         if (text.isBlank() && recordSeconds == 0) {
             // Ne matn, ne ovoz — baho ixtir qilinmaydi, yo'l ko'rsatiladi.
             Toast.makeText(requireContext(), R.string.speaking_text_hint, Toast.LENGTH_SHORT).show()
@@ -468,6 +470,13 @@ class SpeakingFragment : Fragment() {
             runCatching { made.stop() }
             runCatching { made.release() }
         }
+        playRecordingStop()
+    }
+
+    /** Ilova fonga ötsa mikrofon yozişda davom etmasin; yozilgan qismi saqlanadi. */
+    override fun onStop() {
+        super.onStop()
+        stopRecording()
         playRecordingStop()
     }
 

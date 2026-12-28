@@ -89,7 +89,7 @@ export default function World3D({ world, ctrl, onNear }: { world: World; ctrl: C
   useEffect(() => {
     const typing = (e: KeyboardEvent) => e.target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)
     const down = (e: KeyboardEvent) => {
-      if (typing(e) || ctrl.paused) return
+      if (typing(e) || ctrl.paused || e.ctrlKey || e.metaKey || e.altKey) return
       if (/^(Key[WASD]|Arrow(Up|Down|Left|Right))$/.test(e.code)) {
         ctrl.keys.add(e.code)
         if (e.code.startsWith('Arrow')) e.preventDefault()

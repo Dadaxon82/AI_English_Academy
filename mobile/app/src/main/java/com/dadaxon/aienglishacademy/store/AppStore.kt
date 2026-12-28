@@ -10,6 +10,7 @@ import com.dadaxon.aienglishacademy.data.AppData
 import com.dadaxon.aienglishacademy.data.AttemptRecord
 import com.dadaxon.aienglishacademy.data.DayActivity
 import com.dadaxon.aienglishacademy.data.LetterRun
+import com.dadaxon.aienglishacademy.data.Levels
 import com.dadaxon.aienglishacademy.data.MockExamAttempt
 import com.dadaxon.aienglishacademy.data.Skills
 import com.dadaxon.aienglishacademy.data.SpeakingSession
@@ -440,7 +441,7 @@ class AppStore(private val context: Context, private val container: AppContainer
 
             is StoreAction.Onboarded -> if (d.onboardedAt == null) s.copy(data = d.copy(onboardedAt = a.at)) else s
 
-            is StoreAction.LevelSet -> s.copy(data = d.copy(settings = d.settings.copy(currentLevel = a.level)))
+            is StoreAction.LevelSet -> s.copy(data = d.copy(settings = d.settings.copy(currentLevel = a.level, targetLevel = Levels.targetAtLeast(d.settings.targetLevel, a.level))))
 
             /* ---- O'yin qatlami (veb `store.tsx` bandlari bilan bir xil) ---- */
 
