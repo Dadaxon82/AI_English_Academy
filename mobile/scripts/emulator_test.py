@@ -116,7 +116,11 @@ def system_install(apk):
     # Files ilovasiga «noma'lum ilovalarni örnatiş» ruxsati hali berilmagan — Android özi söraydi
     tap('Settings', timeout=40)
     tap('Allow from this source', timeout=40)
-    adb('shell', 'input', 'keyevent', 'BACK')
+    for _ in range(5):  # ruxsat sahifasidan örnatiş oynasiga qaytiş
+        if not any(n['text'] == 'Allow from this source' for n in nodes()):
+            break
+        adb('shell', 'input', 'keyevent', 'BACK')
+        time.sleep(3)
     find('Install', timeout=40)
     shot('1-tizim-ornatish-oynasi')
     if PKG in adb('shell', 'pm', 'list', 'packages', PKG):
