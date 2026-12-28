@@ -135,3 +135,18 @@ describe('analyzeSpeakingText — matnli muqobil javob ham baholanadi', () => {
     expect(speakingScore(a)).toBe(Math.round(((a.fluency + a.grammar + a.lexis) / 3 / 5) * 100))
   })
 })
+
+describe('analyzeWriting — töğri jumla xato deb belgilanmasin', () => {
+  const kinds = (t: string) => analyzeWriting(t, stubTask).errors.filter((e) => e.kind !== 'content').map((e) => e.correction)
+  it('yordamçi fe’ldan keyin boş şakl töğri', () => {
+    expect(kinds('Does she like tea? Can he go home? It didn’t rain, did it want to? Let it go.')).toEqual([])
+    expect(kinds('She Like tea and it want milk.')).toEqual(['She likes', 'it wants'])
+  })
+  it('“i’m” (egri apostrof) va “i.e.” yakka “i” emas', () => {
+    expect(kinds('We drink tea, i.e. green tea, and i’m happy.')).toEqual([])
+  })
+  it('-ed fe’llar ötgan zamon deb sanaladi, “need” esa yöq', () => {
+    const range = (t: string) => analyzeWriting(t, stubTask).criteriaScores.grammatical_range
+    expect(range('We visited our aunt.')).toBe(range('We need our aunt.') + 1)
+  })
+})

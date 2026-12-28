@@ -204,6 +204,7 @@ function PassageDetail({ passage, onBack }: { passage: ReadingPassage; onBack: (
   }
 
   const stopTimed = () => {
+    setTimedMode(false)
     setDeadline(null)
     autoStopped.current = false
     actions.stopTimer()
@@ -246,7 +247,7 @@ function PassageDetail({ passage, onBack }: { passage: ReadingPassage; onBack: (
 
   const takeSelection = () => {
     const sel = window.getSelection()?.toString() ?? ''
-    setSelection(sel)
+    if (sel.trim()) setSelection(sel)
   }
 
   // Matn ichidan ajratib olingan so'z/dastur: glossariy va lug'at bo'yicha tekshiriladi.
@@ -356,12 +357,12 @@ function PassageDetail({ passage, onBack }: { passage: ReadingPassage; onBack: (
           <h2 className="font-bold">Matn</h2>
           <span className="text-[11px] muted">Sözni ajratib oling — pastdagi panelga qöşiladi</span>
         </div>
-        <div className="grid gap-4 text-[15px] sm:text-base leading-9 sm:leading-10 selection:bg-navy-200 dark:selection:bg-navy-800">
+        <div onMouseUp={takeSelection} onTouchEnd={takeSelection} className="grid gap-4 text-[15px] sm:text-base leading-9 sm:leading-10 selection:bg-navy-200 dark:selection:bg-navy-800">
           {passage.paragraphs.map((par, i) => (
             <p key={i}>{par}</p>
           ))}
         </div>
-        <div onMouseUp={takeSelection} onKeyDown={takeSelection} className="grid gap-2">
+        <div className="grid gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <Button variant="secondary" size="sm" onClick={takeSelection} title="Matndan ajratib olingan sözni tekşiriş">
               Ajratib olingan sözni aniqlaş
@@ -458,7 +459,6 @@ function PassageDetail({ passage, onBack }: { passage: ReadingPassage; onBack: (
               size="sm"
               onClick={() => {
                 if (timedMode) {
-                  setTimedMode(false)
                   stopTimed()
                 } else {
                   setTimedMode(true)

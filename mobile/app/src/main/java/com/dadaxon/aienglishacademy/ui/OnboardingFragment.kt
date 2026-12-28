@@ -18,7 +18,6 @@ import com.dadaxon.aienglishacademy.data.Levels
 import com.dadaxon.aienglishacademy.data.THEME_DARK
 import com.dadaxon.aienglishacademy.data.THEME_LIGHT
 import com.dadaxon.aienglishacademy.data.THEME_SYSTEM
-import com.dadaxon.aienglishacademy.data.UserSettings
 import com.dadaxon.aienglishacademy.data.clampDailyMinutes
 import com.dadaxon.aienglishacademy.databinding.FragmentOnboardingBinding
 import com.dadaxon.aienglishacademy.domain.DiagnosticOutcome
@@ -94,15 +93,29 @@ class OnboardingFragment : Fragment() {
             b.levelChips.addView(makeChip(lvl, label, available.contains(lvl)) { currentLevel = lvl })
             if (lvl != Levels.A0) b.targetChips.addView(makeChip(lvl, lvl, available.contains(lvl)) { targetLevel = lvl })
         }
+        // Serverdan kelgan yoki avval tanlangan sozlama standart qiymat bilan bosilmasin.
+        val base = c.store.settings()
+        currentLevel = base.currentLevel
+        targetLevel = base.targetLevel
+        minutes = base.dailyMinutes
+        theme = base.theme
         syncChips()
 
+        // Slayder qadami 15: oraliqdagi qiymat (masalan 35) istisno beradi.
+        b.minutesSlider.value = (30 + ((minutes - 30) / 15f).roundToInt() * 15).coerceIn(30, 240).toFloat()
         b.minutesSlider.addOnChangeListener { _, value, _ ->
             minutes = clampDailyMinutes(value.roundToInt())
             b.minutesText.text = getString(R.string.onb_minutes_hint, minutes)
         }
         b.minutesText.text = getString(R.string.onb_minutes_hint, minutes)
 
-        b.themeGroup.check(R.id.themeSystem)
+        b.themeGroup.check(
+            when (theme) {
+                THEME_LIGHT -> R.id.themeLight
+                THEME_DARK -> R.id.themeDark
+                else -> R.id.themeSystem
+            },
+        )
         b.themeGroup.addOnButtonCheckedListener { _, checkedId, isChecked ->
             if (!isChecked) return@addOnButtonCheckedListener
             theme = when (checkedId) {
@@ -602,19 +615,12 @@ class OnboardingFragment : Fragment() {
     private fun commit() {
         val c = container()
         val base = c.store.settings()
-        val patched = UserSettings(
+        // `copy` — bu yerda söralmagan sozlamalar (harakat, yuraklar, XP maqsadi …) özgarmaydi.
+        val patched = base.copy(
             dailyMinutes = clampDailyMinutes(minutes),
-            // O'yin sozlamalari onboarding'da YO'QOTILADI — foydalanuvchi
-            // Sozlamalar'da tanlagan XP maqsadi va yurak kaliti saqlanadi
-            // (veb `updateSettings` qisman yangilanish qiladi).
-            xpGoalXp = base.xpGoalXp,
-            heartsEnabled = base.heartsEnabled,
             currentLevel = currentLevel,
             targetLevel = targetLevel,
-            examDate = base.examDate,
-            allocation = base.allocation,
             theme = theme,
-            aiEnabled = base.aiEnabled,
         )
         c.store.dispatch(StoreAction.Settings(patched))
         // Diagnostika natijasi ham saqlanadi va sinxronlanadi

@@ -178,6 +178,9 @@ class SupabaseClient(
             LEARNING_PLANS,
             USER_SETTINGS,
             WEEKLY_XP,
+            "user_progress",
+            "adaptive_plans",
+            "ai_chat_logs",
         )
     }
 

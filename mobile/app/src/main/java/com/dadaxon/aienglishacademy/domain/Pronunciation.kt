@@ -18,7 +18,7 @@ private val NUM = mapOf(
     "6" to "six", "7" to "seven", "8" to "eight", "9" to "nine", "10" to "ten",
 )
 
-private fun canon(w: String): String = NUM[w] ?: w
+internal fun canon(w: String): String = NUM[w] ?: w
 
 fun comparePronunciation(target: String, said: String): PronunciationResult {
     val tWords = target.split(Regex("\\s+")).filter { normWord(it).isNotEmpty() }

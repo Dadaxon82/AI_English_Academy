@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { checkAnswer, normalize } from '../lib/check'
+import { checkAnswer, looseEquals, normalize } from '../lib/check'
 import type { Exercise } from '../content/types'
 
 const base = {
@@ -248,5 +248,20 @@ describe('A1 öquvçi klaviaturasi — apostrof va böşliq bardoşliligi', () =
     }
     expect(checkAnswer(mc, 0).correct).toBe(true)
     expect(checkAnswer(mc, '1').correct).toBe(false)
+  })
+})
+
+describe('checkAnswer — söz tartibi izohi va defis', () => {
+  const wo = {
+    id: 'wo-ny', skill: 'grammar', level: 'A1', difficulty: 1, tags: [], explanationUz: 'Izoh.',
+    kind: 'word-order', instructionUz: '', bank: ['live', 'New York', 'I', 'in', 'on'], answer: ['I', 'live', 'in', 'New York'],
+  } as unknown as Exercise
+  it('ortiqça plitka va köp sözli plitka tuşunarli izoh oladi', () => {
+    expect(checkAnswer(wo, ['I', 'live', 'in', 'New York', 'on']).whyUz).toBe('Ortiqça söz bor: “on”. Izoh.')
+    expect(checkAnswer(wo, ['I', 'live', 'in', 'on', 'New York']).whyUz).toContain('4-örinda “New” turişi kerak edi, sizda “on”')
+  })
+  it('“part time” = “part-time”', () => {
+    expect(looseEquals('She has a part-time job.', 'she has a part time job')).toBe(true)
+    expect(looseEquals('part-time', 'full time')).toBe(false)
   })
 })

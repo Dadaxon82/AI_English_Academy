@@ -87,7 +87,12 @@ export function stopsRun(code: string | undefined): boolean {
  */
 
 /** Migratsiyaga bog'liq jadvallar: jadval bo'lmasa yozuv/liga imkonsiz. */
-export const TABLE_REQUIRES_MIGRATION: Record<string, string> = { weekly_xp: '0004_weekly_xp.sql' }
+export const TABLE_REQUIRES_MIGRATION: Record<string, string> = {
+  weekly_xp: '0004_weekly_xp.sql',
+  user_progress: '0010_addie.sql',
+  adaptive_plans: '0010_addie.sql',
+  ai_chat_logs: '0010_addie.sql',
+}
 
 /** Migratsiya qo'shgan IXTIYORIY ustunlar: yo'q bo'lsa so'rovdan tushiriladi. */
 export const OPTIONAL_COLUMNS: Record<string, Record<string, string>> = {

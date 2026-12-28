@@ -51,8 +51,9 @@ export default function Progress() {
   const ll = levelLabel(data.settings.currentLevel)
   const target = levelLabel(data.settings.targetLevel)
   const examLeft = daysUntil(data.settings.examDate)
-  const pathDone = data.path.completedDays.length
-  const pathTotal = getBundle(data.settings.currentLevel).days.length
+  const pathDays = getBundle(data.settings.currentLevel).days
+  const pathDone = pathDays.filter((d) => data.path.completedDays.includes(d.id)).length
+  const pathTotal = pathDays.length
 
   // BUG: ma'lumotlar yuklanmasa ham sahifa hisoblab, 0/bo'sh holat ko'rsatardi.
   if (!ready) return <LoadingBlock label="Progress ma'lumotlari yuklanmoqda…" />

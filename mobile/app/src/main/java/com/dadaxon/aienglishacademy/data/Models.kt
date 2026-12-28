@@ -446,7 +446,7 @@ data class AppData(
 
 /** Lokal sana kaliti (YYYY-MM-DD) — veb: `todayKey`. */
 fun todayKey(millis: Long = System.currentTimeMillis()): String =
-    java.time.LocalDate.ofInstant(java.time.Instant.ofEpochMilli(millis), java.time.ZoneId.systemDefault()).toString()
+    java.time.Instant.ofEpochMilli(millis).atZone(java.time.ZoneId.systemDefault()).toLocalDate().toString()
 
 fun dayKeyAddDays(key: String, delta: Long): String =
     java.time.LocalDate.parse(key).plusDays(delta).toString()

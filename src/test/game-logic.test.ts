@@ -57,6 +57,7 @@ import {
   settleLeaguePrize,
   streakWithFreezes,
   weeklyXp,
+  achievementValue,
   xpGain,
 } from '../lib/game'
 import { emptyData, nearestXpGoal, type AppData, type AttemptRecord, type DayActivity, type GameState } from '../lib/types'
@@ -721,5 +722,14 @@ describe('Eski/buzilgan saqlanganmadan öyin holatini xavfsizlaştiriş', () => 
     // Bo'sh `startDay` — garov YO'Q degani (mobil `jBet` `null` qaytaradi).
     const noBet = normalizeGame({ bet: { startDay: '', streakAtStart: 4, gems: 50 } } as unknown as Partial<GameState>, DAY)
     expect(noBet.bet).toBeNull()
+  })
+})
+
+describe('attempts_total — cheklangan tarix yutuqni tösmaydi', () => {
+  it('kunlik hisoblar yiğindisi olinadi', () => {
+    const d = fresh()
+    const day = { seconds: 60, attempts: 2600, correct: 0, newWords: 0, reviewedWords: 0, skills: {} }
+    d.activity = { '2026-11-01': { ...day, date: '2026-11-01' }, '2026-11-02': { ...day, date: '2026-11-02' } }
+    expect(achievementValue(d, 'attempts_total', 0)).toBe(5200)
   })
 })

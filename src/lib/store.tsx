@@ -152,15 +152,25 @@ export function StoreProvider({
   }, [])
 
   // Yozilgandan keyin saqlash (debounce, bir necha yuz ms)
-  const saveTimer = useRef<number | null>(null)
   useEffect(() => {
     if (!ready || loadedFor.current !== userId) return
-    if (saveTimer.current) window.clearTimeout(saveTimer.current)
-    saveTimer.current = window.setTimeout(() => {
+    let saved = false
+    const save = () => {
+      if (saved) return
+      saved = true
       void saveData(data)
-    }, 350)
+    }
+    const t = window.setTimeout(save, 350)
+    // Sahifa yopilsa yoki telefon qulflansa kutilmaydi — oxirgi javob yöqolmasin.
+    const onHide = () => {
+      if (document.visibilityState === 'hidden') save()
+    }
+    window.addEventListener('pagehide', save)
+    document.addEventListener('visibilitychange', onHide)
     return () => {
-      if (saveTimer.current) window.clearTimeout(saveTimer.current)
+      window.clearTimeout(t)
+      window.removeEventListener('pagehide', save)
+      document.removeEventListener('visibilitychange', onHide)
     }
   }, [data, ready, userId])
 

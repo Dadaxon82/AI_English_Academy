@@ -147,6 +147,6 @@ describe('computeAllocation — interfeys xabari haqiqiy özgarişni aks ettirad
   it('90 daqiqalik rejada zaif könikma haqiqatan oşadi va xabar çiqadi', () => {
     const a = computeAllocation({ ...DEFAULT_SETTINGS, dailyMinutes: 90, examDate: null }, [ev('listening', 40)], WED)
     expect(a.minutes.listening).toBeGreaterThan(15)
-    expect(a.reasonUz.some((r) => r.includes('listening'))).toBe(true)
+    expect(a.reasonUz.some((r) => r.includes('Tinglaş'))).toBe(true)
   })
 })

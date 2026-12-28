@@ -17,9 +17,6 @@ import { useStore } from '../lib/storeContext'
 export default function LeaguePanel() {
   const { data, streak, hearts, goal, quests, league } = useStore()
   const cur = leagueById(league.leagueId)
-  const nextIdx = cur.promoteTop > 0 ? 1 : 0
-  const next = nextIdx ? leagueById(cur.id) : null
-  void next
 
   return (
     <div className="grid gap-4">

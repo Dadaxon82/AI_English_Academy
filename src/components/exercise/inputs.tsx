@@ -148,13 +148,13 @@ export function AnswerInput({
                   <button
                     key={`${w}-${bi}`}
                     type="button"
-                    disabled={locked || used}
+                    disabled={locked || used || arr.every((x) => String(x).trim() !== '')}
                     // Tugma ENG BIRINCHI BO'SH bo'shliqqa yozadi.
                     onClick={() => {
                       const next = [...arr]
                       const slot = next.findIndex((x) => String(x).trim() === '')
-                      if (slot > -1) next[slot] = w
-                      else next.push(w)
+                      if (slot === -1) return
+                      next[slot] = w
                       onChange(next)
                     }}
                     className={`${tileCls} ${used ? 'opacity-40' : 'hover:bg-[var(--panel-2)]'}`}

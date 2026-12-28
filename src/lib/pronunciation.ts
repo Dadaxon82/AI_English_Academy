@@ -34,7 +34,7 @@ const norm = (w: string) =>
 const NUM: Record<string, string> = {
   '0': 'zero', '1': 'one', '2': 'two', '3': 'three', '4': 'four', '5': 'five', '6': 'six', '7': 'seven', '8': 'eight', '9': 'nine', '10': 'ten',
 }
-const canon = (w: string) => NUM[w] ?? w
+export const canon = (w: string) => NUM[w] ?? w
 
 export function comparePronunciation(target: string, said: string): PronunciationResult {
   const tWords = target.split(/\s+/).filter((w) => norm(w).length > 0)

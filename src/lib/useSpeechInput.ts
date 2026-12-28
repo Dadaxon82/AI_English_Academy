@@ -55,9 +55,20 @@ export function useSpeechInput(onFinal: (r: SpeechResult) => void, continuous = 
   useEffect(() => {
     cbRef.current = onFinal
   })
-  useEffect(() => () => recRef.current?.stop(), [])
+
+  /** Töxtatadi va kutilayotgan natijani TAŞLAYDI (gap yoki suhbat almaşdi, sahifa yopildi). */
+  const cancel = useCallback(() => {
+    const r = recRef.current
+    if (!r) return
+    recRef.current = null
+    r.onresult = r.onerror = r.onend = null
+    r.stop()
+    setListening(false)
+  }, [])
+  useEffect(() => cancel, [cancel])
 
   const start = useCallback(() => {
+    if (recRef.current) return // allaqaçon tinglayapti
     const C = speechRecognizer()
     setError(null)
     if (!C) {
@@ -90,6 +101,7 @@ export function useSpeechInput(onFinal: (r: SpeechResult) => void, continuous = 
       r.start()
       setListening(true)
     } catch {
+      recRef.current = null
       setListening(false)
       setError(speechErrorUz(undefined))
     }
@@ -99,5 +111,5 @@ export function useSpeechInput(onFinal: (r: SpeechResult) => void, continuous = 
     recRef.current?.stop()
   }, [])
 
-  return { supported, listening, error, start, stop }
+  return { supported, listening, error, start, stop, cancel }
 }

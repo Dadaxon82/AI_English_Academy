@@ -48,22 +48,24 @@ export function speechText(text: string): string {
   )
 }
 
-let cachedVoice: SpeechSynthesisVoice | null | undefined
+const cachedVoice = new Map<string, SpeechSynthesisVoice | null>()
 
 /** Inglizcha ovoz: en-US > en-GB > istalgan en-*. Topilmasa — `lang` bo'yicha brauzer tanlaydi. */
 function englishVoice(lang: string): SpeechSynthesisVoice | null {
-  if (cachedVoice !== undefined) return cachedVoice
+  const cached = cachedVoice.get(lang)
+  if (cached !== undefined) return cached
   const voices = window.speechSynthesis.getVoices()
   if (voices.length === 0) return null // ro'yxat hali yuklanmagan — keyingi safar
   const en = voices.filter((v) => v.lang.toLowerCase().replace('_', '-').startsWith('en'))
   const exact = (l: string) => en.find((v) => v.lang.toLowerCase().replace('_', '-') === l)
-  cachedVoice = exact(lang.toLowerCase()) ?? exact('en-us') ?? exact('en-gb') ?? en[0] ?? null
-  return cachedVoice
+  const voice = exact(lang.toLowerCase()) ?? exact('en-us') ?? exact('en-gb') ?? en[0] ?? null
+  cachedVoice.set(lang, voice)
+  return voice
 }
 
 if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
   window.speechSynthesis?.addEventListener?.('voiceschanged', () => {
-    cachedVoice = undefined
+    cachedVoice.clear()
   })
 }
 

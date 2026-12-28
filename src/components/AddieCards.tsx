@@ -109,7 +109,7 @@ export function AdaptivePlanCard() {
                 </Button>
               ) : (
                 <Link to={act.to} className="text-xs font-semibold underline underline-offset-2 shrink-0 self-center">
-                  Öçiş
+                  Oçiş
                 </Link>
               )}
             </li>
@@ -179,7 +179,7 @@ export function AnalyticsCard() {
           </ul>
         )}
         <Link to="/errors" className="text-xs font-semibold underline underline-offset-2 justify-self-start">
-          Xatolar daftarini öçiş
+          Xatolar daftarini oçiş
         </Link>
       </div>
     </Card>
@@ -231,7 +231,7 @@ export function LevelExamCard() {
       </div>
       <p className="muted text-sm">
         {a.days.length} kunning har biridan savollar, jami {buildLevelExam(a.days).length} ta. Ötiş çegarasi — {LEVEL_EXAM_PASS}%, birinçi javoblar hisoblanadi.
-        {next ? ` Ötsangiz, ${next} darajasiga öçişni taklif qilamiz.` : ' Bu oxirgi daraja.'}
+        {next ? ` Ötsangiz, ${next} darajasiga ötişni taklif qilamiz.` : ' Bu oxirgi daraja.'}
       </p>
       {result && (
         <InfoBanner tone={result.score >= LEVEL_EXAM_PASS ? 'info' : 'warn'}>
@@ -247,7 +247,7 @@ export function LevelExamCard() {
         </Button>
         {result && result.score >= LEVEL_EXAM_PASS && next && data.settings.currentLevel === result.level && (
           <Button size="sm" variant="success" onClick={() => actions.setLevel(next)}>
-            {next} darajasiga öçiş
+            {next} darajasiga ötiş
           </Button>
         )}
         {!a.examReady && remaining > 0 && <span className="muted text-xs">Tavsiya: avval qolgan {remaining} kunni tugating.</span>}
