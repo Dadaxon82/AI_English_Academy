@@ -72,8 +72,10 @@ export function fingerprintOf(value: unknown): string {
   return (h >>> 0).toString(36)
 }
 
+/** Oxirgi SAQLANGAN qiymat izi (foydalanuvchi bo'yicha). Iz faqat server qabul qilgach yoziladi — xato bo'lsa qayta uriniladi. */
 const memo = new Map<string, string>()
-function changed(key: string, value: unknown): boolean {
+
+async function saveIfChanged(key: string, value: unknown, save: () => PromiseLike<{ error: unknown }>): Promise<RemoteResult<'saved' | 'unchanged'>> {
   const fp = fingerprintOf(value)
   let prev = memo.get(key)
   try {
@@ -81,14 +83,16 @@ function changed(key: string, value: unknown): boolean {
   } catch {
     /* saqlash yopiq — xotiradagisi yetadi */
   }
-  if (prev === fp) return false
+  if (prev === fp) return { ok: true, data: 'unchanged' }
+  const { error } = await save()
+  if (error) return { ok: false, reasonUz: addieErrorUz(error) }
   memo.set(key, fp)
   try {
     localStorage.setItem(key, fp)
   } catch {
     /* e'tiborsiz */
   }
-  return true
+  return { ok: true, data: 'saved' }
 }
 
 export interface ProgressSnapshot {
@@ -113,15 +117,11 @@ export function snapshotRow(s: ProgressSnapshot, day: string) {
 /** Kunlik surat — o'zgarmagan bo'lsa yuborilmaydi. */
 export function saveProgressSnapshot(s: ProgressSnapshot, day: string): Promise<RemoteResult<'saved' | 'unchanged'>> {
   const row = snapshotRow(s, day)
-  if (!changed(`aea:addie:progress:${day}`, row)) return Promise.resolve({ ok: true, data: 'unchanged' })
-  return run(async (c, uid) => {
-    const { error } = await c.from('user_progress').upsert({ ...row, user_id: uid, updated_at: new Date().toISOString() }, { onConflict: 'user_id,day' })
-    if (error) {
-      memo.delete(`aea:addie:progress:${day}`)
-      return { ok: false, reasonUz: addieErrorUz(error) }
-    }
-    return { ok: true, data: 'saved' }
-  })
+  return run((c, uid) =>
+    saveIfChanged(`aea:addie:progress:${uid}`, row, () =>
+      c.from('user_progress').upsert({ ...row, user_id: uid, updated_at: new Date().toISOString() }, { onConflict: 'user_id,day' }),
+    ),
+  )
 }
 
 /** Reja tarixi — tavsiyalar o'zgarganda bitta yangi qator. */
@@ -132,15 +132,11 @@ export function saveAdaptivePlan(plan: AdaptivePlan): Promise<RemoteResult<'save
     actions: plan.actions.map((a) => ({ id: a.id, to: a.to })),
     difficultyReasonUz: plan.difficultyReasonUz,
   }
-  if (!changed('aea:addie:plan', { level: plan.level, d: plan.targetDifficulty, body })) return Promise.resolve({ ok: true, data: 'unchanged' })
-  return run(async (c) => {
-    const { error } = await c.from('adaptive_plans').insert({ level: plan.level, target_difficulty: plan.targetDifficulty, plan: body })
-    if (error) {
-      memo.delete('aea:addie:plan')
-      return { ok: false, reasonUz: addieErrorUz(error) }
-    }
-    return { ok: true, data: 'saved' }
-  })
+  return run((c, uid) =>
+    saveIfChanged(`aea:addie:plan:${uid}`, { level: plan.level, d: plan.targetDifficulty, body }, () =>
+      c.from('adaptive_plans').insert({ level: plan.level, target_difficulty: plan.targetDifficulty, plan: body }),
+    ),
+  )
 }
 
 /* ------------------------------ suhbat yozuvi ------------------------------ */

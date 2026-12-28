@@ -118,7 +118,7 @@ fun computeAllocation(
         val others = SKILL_ORDER.filter { !weak.contains(it) }.map { minutes[it] ?: 0 }
         val baseline = if (others.isNotEmpty()) others.maxOrNull() ?: 0 else 0
         val boosted = weak.filter { (minutes[it] ?: 0) > baseline }
-        if (boosted.isNotEmpty()) reasons2.add("Zaif könikmalar kuçaytirildi: ${boosted.joinToString(", ")}.")
+        if (boosted.isNotEmpty()) reasons2.add("Zaif könikmalar kuçaytirildi: ${boosted.joinToString(", ") { skillLabelUz(it) }}.")
     }
 
     return Allocation(

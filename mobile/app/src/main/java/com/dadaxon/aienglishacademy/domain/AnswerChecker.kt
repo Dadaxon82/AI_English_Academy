@@ -72,8 +72,9 @@ fun normalize(value: String): String =
  * @param b o'quvchi yozgani
  */
 fun looseEquals(a: String, b: String): Boolean {
-    val expected = normalize(a)
-    val given = normalize(b)
+    // Defis va bo'sh joy bir xil: "part-time" = "part time".
+    val expected = normalize(a.replace('-', ' '))
+    val given = normalize(b.replace('-', ' '))
     if (expected == given || expected.replace("'", "") == given.replace("'", "")) return true
     return fullForm(expected) in readings(fullForm(given))
 }
@@ -322,19 +323,18 @@ fun checkWordOrder(exercise: Exercise, answer: Any?): CheckOutcome {
     var why = exercise.explanationUz
     if (!correct) {
         // Qaysi so'z noto'g'ri joyda — buni ko'rsatamiz (tuzilish xatosini tushuntirish).
-        var firstWrong = -1
-        for (i in expectedList.indices) {
-            if (normalize(given.getOrNull(i) ?: "") != normalize(expectedList[i])) {
-                firstWrong = i
-                break
+        // Plitka bir necha so'zli bo'lishi mumkin ("New York") — javob kabi so'zlarga ajratiladi.
+        val expected = expectedSeq.split(tokens).filter { it.isNotEmpty() }
+        val firstWrong = expected.indices.firstOrNull { normalize(given.getOrNull(it) ?: "") != normalize(expected[it]) }
+        val sizda = firstWrong?.let { given.getOrNull(it) }
+        val what =
+            if (firstWrong == null) {
+                "Ortiqça söz bor: “${given.drop(expected.size).joinToString(" ")}”."
+            } else {
+                "Tartibda xato bor: ${firstWrong + 1}-örinda “${expected[firstWrong]}” turişi kerak edi" +
+                    (if (sizda.isNullOrEmpty()) "." else ", sizda “$sizda”.")
             }
-        }
-        val pos = firstWrong + 1
-        val sizda = given.getOrNull(firstWrong)
-        why =
-            "Tartibda xato bor: $pos-örinda “${expectedList.getOrNull(firstWrong) ?: "—"}” turişi kerak edi" +
-                (if (!sizda.isNullOrEmpty()) ", sizda “$sizda”." else ".") +
-                " ${exercise.noteUz ?: ""} ${exercise.explanationUz}".trim()
+        why = listOf(what, exercise.noteUz, exercise.explanationUz).filter { !it.isNullOrEmpty() }.joinToString(" ")
     }
 
     return CheckOutcome(

@@ -237,6 +237,19 @@ class AnswerCheckerTest {
     }
 
     @Test
+    fun `word-order - ortiqcha va ko'p so'zli plitka`() {
+        val ny = wo.copy(bank = listOf("live", "New York", "I", "in", "on"), answers = listOf("I", "live", "in", "New York"), noteUz = null)
+        assertEquals("Ortiqça söz bor: “on”. Izoh.", checkAnswer(ny, listOf("I", "live", "in", "New York", "on")).whyUz)
+        assertTrue(checkAnswer(ny, listOf("I", "live", "in", "on", "New York")).whyUz.contains("4-örinda “New” turişi kerak edi, sizda “on”"))
+    }
+
+    @Test
+    fun `defis va bo'sh joy teng`() {
+        assertTrue(looseEquals("She has a part-time job.", "she has a part time job"))
+        assertFalse(looseEquals("part-time", "full time"))
+    }
+
+    @Test
     fun `word-order - qator korinishidagi javob tokenlarga ajratiladi`() {
         val r = checkAnswer(wo, "She  is a doctor.")
         assertTrue(r.correct)

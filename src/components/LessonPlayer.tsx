@@ -12,7 +12,7 @@
  */
 
 import { speakEnglish } from '../lib/speech'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import type { Exercise } from '../content/types'
 import type { CheckResult } from '../lib/check'
 import { SPEECH_PASS, isGraded, speechMatch, type LessonStep } from '../lib/lessons'
@@ -236,6 +236,16 @@ function SpeakStep({
   const [result, setResult] = useState<{ correct: boolean; score: number } | null>(null)
   const [startedAt] = useState(() => Date.now())
   const blocked = hearts.blocked
+  // Mikrofon oçiq payt qadam tark etilsa: kelgan natija keyin yozilib qolmasin.
+  const recRef = useRef<RecognitionLike | null>(null)
+  const dropMic = useCallback(() => {
+    const r = recRef.current
+    recRef.current = null
+    if (!r) return
+    r.onresult = r.onerror = r.onend = null
+    r.stop()
+  }, [])
+  useEffect(() => dropMic, [dropMic])
 
   if (mode === 'tiles') {
     return (
@@ -284,10 +294,12 @@ function SpeakStep({
         setError(e.error === 'not-allowed' ? 'Mikrofonga ruxsat berilmadi.' : 'Ovoz tanilmadi — qayta urinib köring.')
       }
       rec.onend = () => {
+        recRef.current = null
         setListening(false)
         if (finalText.trim()) finish(finalText)
       }
       rec.start()
+      recRef.current = rec
       setListening(true)
     } catch {
       setError('Ovozni taniş işga tuşmadi.')
@@ -343,7 +355,10 @@ function SpeakStep({
           {!result ? (
             <button
               type="button"
-              onClick={() => setMode('tiles')}
+              onClick={() => {
+                dropMic()
+                setMode('tiles')
+              }}
               className="rounded-2xl border-2 border-b-4 px-3 sm:px-4 py-2.5 text-[11px] sm:text-xs font-extrabold uppercase tracking-wide muted bg-[var(--panel)] hover:bg-[var(--panel-2)]"
             >
               Hozir gapira olmayman

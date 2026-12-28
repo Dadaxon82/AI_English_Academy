@@ -134,7 +134,7 @@ class PlanningTest {
     fun `90 daqiqalik rejada zaif ko'nikma haqiqatan oshadi va xabar chiqadi`() {
         val a = computeAllocation(settings(dailyMinutes = 90), listOf(ev("listening", 40.0)), wed)
         assertTrue(a.minutes.getValue("listening") > 15)
-        assertTrue(a.reasonUz.any { it.contains("listening") })
+        assertTrue(a.reasonUz.any { it.contains("Tinglaş") })
     }
 
     /* ---------------- kun vazifalari va o'quv yo'li ---------------- */

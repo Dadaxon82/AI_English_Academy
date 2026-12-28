@@ -106,7 +106,7 @@ export function computeAllocation(
     const others = SKILL_ORDER.filter((s) => !weak.includes(s)).map((s) => minutes[s])
     const baseline = others.length ? Math.max(...others) : 0
     const boosted = weak.filter((w) => minutes[w] > baseline)
-    if (boosted.length) reasons2.push(`Zaif könikmalar kuçaytirildi: ${boosted.join(', ')}.`)
+    if (boosted.length) reasons2.push(`Zaif könikmalar kuçaytirildi: ${boosted.map(skillLabelUz).join(', ')}.`)
   }
 
   return {

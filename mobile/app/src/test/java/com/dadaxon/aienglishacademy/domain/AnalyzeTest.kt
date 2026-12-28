@@ -233,4 +233,15 @@ class AnalyzeTest {
         assertEquals(0.0, txt.wpm, 1e-9)
         assertEquals(overTask.lexis, txt.lexis, 1e-9)
     }
+
+    /** Veb `analyze-rules.test.ts` bilan bir xil holatlar. */
+    @Test
+    fun `to'g'ri jumla xato deb belgilanmaydi`() {
+        fun fixes(t: String) = analyzeWriting(t, stubTask).errors.filter { it.kind != "content" }.map { it.correction }
+        assertEquals(emptyList<String>(), fixes("Does she like tea? Can he go home? It didn’t rain, did it want to? Let it go."))
+        assertEquals(listOf("She likes", "it wants"), fixes("She Like tea and it want milk."))
+        assertEquals(emptyList<String>(), fixes("We drink tea, i.e. green tea, and i’m happy."))
+        val range = { t: String -> analyzeWriting(t, stubTask).criteriaScores.getValue("grammatical_range") }
+        assertEquals(range("We need our aunt.") + 1, range("We visited our aunt."), 1e-9)
+    }
 }

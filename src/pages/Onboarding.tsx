@@ -14,7 +14,8 @@ import { diagnosticTest, diagnose } from '../content/diagnostic'
 import { useStore } from '../lib/storeContext'
 import { CEFR_LEVELS, type CefrLevel } from '../content/types'
 import { LOADED_LEVELS } from '../content'
-import { MIN_DAILY_MINUTES, clampDailyMinutes } from '../lib/types'
+import { skillLabelUz } from '../lib/planning'
+import { MIN_DAILY_MINUTES, clampDailyMinutes, todayKey } from '../lib/types'
 
 export default function Onboarding() {
   const { data, actions } = useStore()
@@ -22,10 +23,16 @@ export default function Onboarding() {
   const [step, setStep] = useState(0)
   const steps = ['Maqsadlar', 'Kundalik reja', 'Diagnostika', 'Tayyor']
 
-  const [level, setLevel] = useState<CefrLevel>('A1')
-  const [target, setTarget] = useState<CefrLevel>('C1')
+  const [level, setLevel] = useState<CefrLevel>(data.settings.currentLevel)
+  const [target, setTarget] = useState<CefrLevel>(data.settings.targetLevel)
   const [minutes, setMinutes] = useState(data.settings.dailyMinutes)
   const [examDate, setExamDate] = useState(data.settings.examDate ?? '')
+
+  // Maqsad hozirgi darajadan past bölmasin.
+  const pickLevel = (l: CefrLevel) => {
+    setLevel(l)
+    if (CEFR_LEVELS.indexOf(target) < CEFR_LEVELS.indexOf(l)) setTarget(l)
+  }
 
   // ESKI BUG: bu yerda to'g'ridan-to'g'ri setStep(2) qilardi — "Kundalik reja"
   // bosqichi (Schedule) HECH QACHON ochilmaydi, daqiqa/imtihon sanasi
@@ -61,7 +68,7 @@ export default function Onboarding() {
           </ol>
         </header>
 
-        {step === 0 && <Basics level={level} setLevel={setLevel} target={target} setTarget={setTarget} onNext={saveBasics} />}
+        {step === 0 && <Basics level={level} setLevel={pickLevel} target={target} setTarget={setTarget} onNext={saveBasics} />}
         {step === 1 && <Schedule minutes={minutes} setMinutes={setMinutes} examDate={examDate} setExamDate={setExamDate} onNext={saveSchedule} onBack={() => setStep(0)} />}
         {step === 2 && (
           <DiagnosticStep
@@ -86,7 +93,7 @@ export default function Onboarding() {
             {data.diagnostic && <InfoBanner>{data.diagnostic.labelUz}</InfoBanner>}
             {!data.diagnostic && (
               <InfoBanner tone="muted">
-                Diagnostika ötkazilmadi — A1 bosqiçidan boşlaysiz. Testni Progress bölimidan keyin ham topşirişingiz
+                Diagnostika ötkazilmadi — özingiz tanlagan {data.settings.currentLevel} darajasidan boşlaysiz. Testni Progress bölimidan keyin ham topşirişingiz
                 mumkin.
               </InfoBanner>
             )}
@@ -146,7 +153,8 @@ function Basics({
               type="button"
               aria-pressed={target === l}
               onClick={() => setTarget(l)}
-              className={`px-4 py-2 rounded-xl border font-bold ${target === l ? 'border-[var(--accent)] bg-navy-50 dark:bg-navy-900/40' : 'hover:bg-[var(--panel-2)]'}`}
+              disabled={CEFR_LEVELS.indexOf(l) < CEFR_LEVELS.indexOf(level)}
+              className={`px-4 py-2 rounded-xl border font-bold disabled:opacity-50 ${target === l ? 'border-[var(--accent)] bg-navy-50 dark:bg-navy-900/40' : 'hover:bg-[var(--panel-2)]'}`}
             >
               {l}
             </button>
@@ -155,8 +163,8 @@ function Basics({
       </Field>
       <Field group label="Asosiy könikmalar">
         <div className="flex flex-wrap gap-1.5">
-          {['Reading', 'Listening', 'Writing', 'Speaking'].map((s) => (
-            <Chip key={s} tone="brand">{s}</Chip>
+          {(['reading', 'listening', 'writing', 'speaking'] as const).map((s) => (
+            <Chip key={s} tone="brand">{skillLabelUz(s)}</Chip>
           ))}
         </div>
       </Field>
@@ -183,12 +191,12 @@ function Schedule({
 }) {
   const split = { voc: 10, gr: 15, rd: 15, ls: 15, wr: 20, sp: 15 }
   const factors = [
-    ['Vocabulary', split.voc],
-    ['Grammar', split.gr],
-    ['Reading', split.rd],
-    ['Listening', split.ls],
-    ['Writing', split.wr],
-    ['Speaking', split.sp],
+    ['vocabulary', split.voc],
+    ['grammar', split.gr],
+    ['reading', split.rd],
+    ['listening', split.ls],
+    ['writing', split.wr],
+    ['speaking', split.sp],
   ] as const
   return (
     <Card className="grid gap-4">
@@ -202,13 +210,13 @@ function Schedule({
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
         {factors.map(([name, m]) => (
           <div key={name} className="rounded-xl border p-2.5 text-center">
-            <div className="text-[11px] muted font-semibold">{name}</div>
+            <div className="text-[11px] muted font-semibold">{skillLabelUz(name)}</div>
             <div className="font-bold tabular-nums">{Math.round((m / 90) * minutes)}′</div>
           </div>
         ))}
       </div>
       <Field label="Imtihon sanangiz (agar ma'lum bölsa)" hint="Milliy CEFR / Multilevel imtihoniga tayyorgarlik rejasi şu sanaga moslaşadi.">
-        <input type="date" className={inputCls} value={examDate} onChange={(e) => setExamDate(e.target.value)} min={new Date().toISOString().slice(0, 10)} />
+        <input type="date" className={inputCls} value={examDate} onChange={(e) => setExamDate(e.target.value)} min={todayKey()} />
       </Field>
       <div className="flex gap-2">
         <Button variant="ghost" onClick={onBack}>Orqaga</Button>

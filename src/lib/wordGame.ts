@@ -87,9 +87,11 @@ export function buildWordGame(
   const steps: GameStep[] = []
   let sentenceFlip = false
 
+  // Ikki söz bir xil tarjimali yoki takror bölsa variantlar ham takrorlanardi.
+  const distinct = pool.filter((o, i) => pool.findIndex((x) => key(x.word) === key(o.word) || key(x.translationUz) === key(o.translationUz)) === i)
   for (const v of picked) {
     const isNew = !srs[v.id] || srs[v.id]!.learnedAt === null
-    const others = pool.filter((o) => key(o.word) !== key(v.word) && key(o.translationUz) !== key(v.translationUz))
+    const others = distinct.filter((o) => key(o.word) !== key(v.word) && key(o.translationUz) !== key(v.translationUz))
 
     if (isNew && others.length >= 2) {
       const opts = shuffled([v.translationUz, ...shuffled(others, rand).slice(0, 2).map((o) => o.translationUz)], rand)

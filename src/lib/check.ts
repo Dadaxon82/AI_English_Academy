@@ -49,7 +49,8 @@ export function normalize(value: string): string {
  * @param b o'quvchi yozgani
  */
 export function looseEquals(a: string, b: string): boolean {
-  const [expected, given] = [norm(a), norm(b)]
+  // Defis va bo'sh joy bir xil: "part-time" = "part time".
+  const [expected, given] = [a, b].map((s) => norm(s.replace(/-/g, ' '))) as [string, string]
   if (expected === given || expected.replace(/'/g, '') === given.replace(/'/g, '')) return true
   return readings(fullForm(given)).includes(fullForm(expected))
 }
@@ -426,12 +427,15 @@ function checkWordOrder(exercise: Extract<Exercise, { kind: 'word-order' }>, ans
   let why = exercise.explanationUz
   if (!correct) {
     // Qaysi so'z noto'g'ri joyda — buni ko'rsatamiz (tuzilish xatosini tushuntirish).
-    const firstWrong = exercise.answer.findIndex((w, i) => norm(given[i] ?? '') !== norm(w))
-    const pos = firstWrong + 1
-    why =
-      `Tartibda xato bor: ${pos}-örinda “${exercise.answer[firstWrong] ?? '—'}” turişi kerak edi` +
-      (given[firstWrong] ? `, sizda “${given[firstWrong]}”.` : '.') +
-      ` ${exercise.noteUz ?? ''} ${exercise.explanationUz}`.trim()
+    // Plitka bir necha so'zli bo'lishi mumkin ("New York") — javob kabi so'zlarga ajratiladi.
+    const expected = expectedSeq.split(/\s+/).filter((t) => t.length > 0)
+    const firstWrong = expected.findIndex((w, i) => norm(given[i] ?? '') !== norm(w))
+    const what =
+      firstWrong === -1
+        ? `Ortiqça söz bor: “${given.slice(expected.length).join(' ')}”.`
+        : `Tartibda xato bor: ${firstWrong + 1}-örinda “${expected[firstWrong]}” turişi kerak edi` +
+          (given[firstWrong] ? `, sizda “${given[firstWrong]}”.` : '.')
+    why = [what, exercise.noteUz, exercise.explanationUz].filter(Boolean).join(' ')
   }
 
   return { correct, given: correctSeq, expected: expectedSeq, whyUz: why, partial: correct ? 1 : 0 }

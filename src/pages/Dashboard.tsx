@@ -132,7 +132,7 @@ export default function Dashboard() {
               )}
             </p>
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1 text-xs muted">
-              <span>Öquv yöli: <b>{data.path.completedDays.length}/{bundle.days.length || '—'}</b> kun yakunlangan</span>
+              <span>Öquv yöli: <b>{bundle.days.filter((d) => data.path.completedDays.includes(d.id)).length}/{bundle.days.length || '—'}</b> kun yakunlangan</span>
               <span>·</span>
               <span>Streak: <b>{streak} kun</b></span>
               {dueCount > 0 && (

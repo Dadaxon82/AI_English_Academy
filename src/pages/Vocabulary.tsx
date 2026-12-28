@@ -655,10 +655,8 @@ function buildQuiz(pool: readonly VocabularyItem[], srs: Record<string, SrsState
   const picked = order.slice(0, Math.min(limit, pool.length))
 
   return picked.map((v) => {
-    const distractors = shuffle(pool.filter((o) => o.id !== v.id && flat(o.translationUz) !== flat(v.translationUz)))
-      .slice(0, 3)
-      .map((o) => o.translationUz)
-    const options = shuffle([v.translationUz, ...distractors])
+    const others = new Map(pool.filter((o) => flat(o.translationUz) !== flat(v.translationUz)).map((o) => [flat(o.translationUz), o.translationUz]))
+    const options = shuffle([v.translationUz, ...shuffle([...others.values()]).slice(0, 3)])
     // Savol tuzilishi content/index'dagi bilan bir xil — Xatolar daftari uni id bo'yicha tiklaydi.
     return { exercise: vocabQuizExercise(v, options), vocab: v }
   })

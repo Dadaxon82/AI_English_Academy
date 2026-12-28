@@ -39,14 +39,14 @@ function sentences(text: string): string[] {
 export function analyzeWriting(text: string, task: WritingTask): WritingAnalysis {
   const words = countWords(text)
   const sents = sentences(text)
-  const unique = new Set(text.toLowerCase().match(/[a-z']+/g) ?? [])
+  const unique = uniqueWords(text)
   const errors: WritingAnalysis['errors'] = []
   const strengthsUz: string[] = []
   const weaknessesUz: string[] = []
 
   // --- 1. Aniq, tez tekshiriladigan xatolar ---
-  const rules: { re: RegExp; kind: string; fix: (m: RegExpExecArray) => string; why: string }[] = [
-    { re: /\bi\b(?!')/g, kind: 'capitalization', fix: () => 'I', why: 'Ingliz tilida “I” har doim katta harf bilan yoziladi.' },
+  const rules: { re: RegExp; kind: string; fix: (m: RegExpExecArray) => string | null; why: string }[] = [
+    { re: /\bi\b(?!['’]|\.e\b)/g, kind: 'capitalization', fix: () => 'I', why: 'Ingliz tilida “I” har doim katta harf bilan yoziladi.' },
     { re: /\bdont\b/gi, kind: 'punctuation', fix: () => "don't", why: 'Apostrof tuşib qolgan.' },
     { re: /\bcant\b/gi, kind: 'punctuation', fix: () => "can't", why: 'Apostrof tuşib qolgan.' },
     { re: /\bim\b(?=\s)/gi, kind: 'contraction', fix: () => "I'm", why: 'Qisqartirma apostrof bilan yoziladi.' },
@@ -64,11 +64,12 @@ export function analyzeWriting(text: string, task: WritingTask): WritingAnalysis
       // FaqAT uchinchi shaxs birlikdagi xato tutadi: "he go" → "he goes".
       // Birinchi/ikkinchi shaxs ("I go", "we like") AVTODAN TO'G'RI — ularni
       // xato deb sanash toza A1 matnini sun'iy pasaytirardi (ESKI BUG).
-      re: /\b(he|she|it)\s+(go|do|have|like|want|need)\b(?!e?s\b|n't)/gi,
+      // Oldida yordamchi fe'l bo'lsa bosh shakl TO'G'RI: "Does she like…", "Can he go…", "Let it go".
+      re: /\b(?:(do|does|did|can|could|will|would|shall|should|must|may|might|let|make|makes|made|help|helped)(?:n['’]?t)?\s+)?(he|she|it)\s+(go|do|have|like|want|need)\b(?!e?s\b|n['’]t)/gi,
       kind: 'agreement',
       fix: (m) => {
         const map: Record<string, string> = { go: 'goes', do: 'does', have: 'has', like: 'likes', want: 'wants', need: 'needs' }
-        return `${m[1]} ${map[m[2]] ?? m[2]}`
+        return m[1] ? null : `${m[2]} ${map[m[3]!.toLowerCase()]}`
       },
       why: 'Uçinçi şaxs birlikda fe’lga -s/-es qöşiladi.',
     },
@@ -79,13 +80,15 @@ export function analyzeWriting(text: string, task: WritingTask): WritingAnalysis
     let m: RegExpExecArray | null
     r.re.lastIndex = 0
     while ((m = r.re.exec(text)) !== null) {
+      const correction = r.fix(m)
+      if (correction === null) continue
       const key = `${r.kind}:${m[0].toLowerCase()}`
       if (seen.has(key)) continue
       seen.add(key)
       errors.push({
         excerpt: sliceAround(text, m.index, m[0].length),
         kind: r.kind,
-        correction: r.fix(m),
+        correction,
         whyUz: r.why,
       })
       if (errors.length >= 12) break
@@ -122,7 +125,7 @@ export function analyzeWriting(text: string, task: WritingTask): WritingAnalysis
     /\b(was|were)\b/i.test(text),
     /\b[a-z]+ing\b/i.test(text),
     /\b(can|must|should|will|would|could)\b/i.test(text),
-    /\b(ed|gone|been|done|had|went|saw)\b/i.test(text),
+    /\b(?!(?:need|feed|speed|seed|weed|hundred|indeed|embed|naked|wicked|sacred)\b)([a-z]{2,}ed|gone|been|done|had|went|saw)\b/i.test(text),
   ].filter(Boolean).length
   const grammarRange = clamp(1 + tenses, 0, 5)
 
@@ -291,7 +294,7 @@ export function speakingScore(a: SpeakingAnalysis): number {
 }
 
 function uniqueWords(text: string): Set<string> {
-  return new Set(text.toLowerCase().match(/[a-z']+/g) ?? [])
+  return new Set(text.toLowerCase().replace(/’/g, "'").match(/[a-z']+/g) ?? [])
 }
 
 function speakingLexis(unique: Set<string>, words: number): number {

@@ -16,6 +16,7 @@ import com.dadaxon.aienglishacademy.data.todayKey
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
 import java.time.LocalDate
+import java.time.ZoneId
 import kotlin.math.ceil
 import kotlin.math.floor
 import kotlin.math.max
@@ -475,7 +476,8 @@ object GameLogic {
         "lessons_perfect" -> data.game.perfectLessonsTotal
         // Faqat o'zlashtirilgan so'zlar (`learnedAt` bor) sanaladi.
         "words_learned" -> data.srs.count { (id, s) -> LearningEvents.isWordSrs(id) && s.learnedAt != null }
-        "attempts_total" -> data.attempts.size
+        // Urinishlar tarixi cheklangan, kunlik hisob esa yo'q — aks holda 5000 ga yetib bo'lmasdi.
+        "attempts_total" -> maxOf(data.attempts.size, data.activity.values.sumOf { it.attempts })
         "minutes_total" -> data.activity.values.sumOf { floor(it.seconds / 60.0).toInt() }
         else -> 0
     }
@@ -660,8 +662,10 @@ object GameLogic {
      * hisoblanadigan qism yuboriladi (ikki qurilma bir xil son yuborishi uchun).
      */
     fun weeklyXp(data: AppData, weekStart: String): Int {
-        val from = dayToMillis(weekStart)
-        val to = from + 7 * DAY_MS
+        // Mahalliy yarim tun: hafta kaliti ham mahalliy sana (UTC bo'lsa Toshkentda dushanba 00:00–05:00 yo'qolardi).
+        val start = LocalDate.parse(weekStart)
+        val from = start.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
+        val to = start.plusDays(7).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
         var sum = 0
         for (a in data.attempts) {
             if (a.at < from || a.at >= to || LearningEvents.isFreeAttempt(a)) continue

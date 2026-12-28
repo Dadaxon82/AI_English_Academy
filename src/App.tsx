@@ -4,7 +4,7 @@ import { AuthContext } from './lib/authContext'
 import Layout from './components/Layout'
 import { StoreProvider } from './lib/store'
 import { useStore } from './lib/storeContext'
-import { getSupabase, localGuestId, supabaseConfigured, type AuthState } from './lib/supabase'
+import { getSupabase, localGuestId, storedUser, supabaseConfigured, takeAuthLinkError, type AuthState } from './lib/supabase'
 import { LoadingBlock, InfoBanner, Button } from './components/ui'
 import Login from './pages/Login'
 import ResetPassword from './pages/ResetPassword'
@@ -57,6 +57,9 @@ const useHashRoutes =
   Boolean((import.meta as ImportMeta).env?.VITE_HASH_ROUTES)
 const Router = useHashRoutes ? HashRouter : BrowserRouter
 
+// Router va Supabase mijozi manzilni öqişidan OLDIN: aks holda HashRouter «404» körsatardi.
+const authLinkError = takeAuthLinkError()
+
 function Shell({
   auth,
   onAuth,
@@ -93,7 +96,7 @@ function Shell({
 
   // Kirish talab qilinadi (mahalliy rejimda ham mehmon hisobi ochiladi)
   if (auth.kind === 'signed-out' || auth.kind === 'checking') {
-    return <Login authState={auth} onAuth={onAuth} />
+    return <Login authState={auth} onAuth={onAuth} linkError={authLinkError} />
   }
 
   return (
@@ -204,23 +207,18 @@ export default function App() {
         if (alive) setAuth({ kind: 'local-only', userId: localGuestId() })
         return
       }
+      const keepStored = () => {
+        const u = storedUser()
+        if (u && alive) setAuth({ kind: 'signed-in', userId: u.id, email: u.email })
+        return u !== null
+      }
+      // Internetsiz token yangilanişini (yarim daqiqagaça) kutmaymiz: qurilmadagi darslar darhol oçiladi.
+      if (!navigator.onLine) keepStored()
       const sb = await getSupabase()
-      if (!sb) {
-        if (alive) setAuth({ kind: 'local-only', userId: localGuestId() })
-        return
-      }
-      const { data } = await sb.auth.getSession()
-      if (!alive) return
-      if (data.session?.user) {
-        setAuth({ kind: 'signed-in', userId: data.session.user.id, email: data.session.user.email ?? null })
-      } else if (guestRemembered()) {
-        // Avval «Mehmon sifatida davom etiş» tanlangan — mehmon hisobi (faqat A1.1).
-        setAuth({ kind: 'local-only', userId: localGuestId() })
-      } else {
-        setAuth({ kind: 'signed-out' })
-      }
+      if (!sb || !alive) return
+      // Tinglovçi `getSession` dan OLDIN ulanadi — tiklaş havolasining `PASSWORD_RECOVERY` hodisasi ötib ketmasin.
       const { data: sub } = sb.auth.onAuthStateChange((event, session) => {
-        if (!alive) return
+        if (!alive || event === 'INITIAL_SESSION') return // boşlanğiç holat pastda aniqlanadi
         if (event === 'PASSWORD_RECOVERY') {
           setRecovering(true)
           return
@@ -234,8 +232,25 @@ export default function App() {
         }
       })
       cleanup.push(() => sub.subscription.unsubscribe())
+      const { data } = await sb.auth.getSession()
+      if (!alive) return
+      if (data.session?.user) {
+        setAuth({ kind: 'signed-in', userId: data.session.user.id, email: data.session.user.email ?? null })
+      } else if (keepStored()) {
+        return
+      } else if (guestRemembered()) {
+        // Avval «Mehmon sifatida davom etiş» tanlangan — mehmon hisobi (faqat A1.1).
+        setAuth({ kind: 'local-only', userId: localGuestId() })
+      } else {
+        setAuth({ kind: 'signed-out' })
+      }
     }
-    void boot()
+    boot().catch(() => {
+      // Supabase kutubxonasi yuklanmadi: saqlangan hisob yoki kiriş sahifasi (abadiy «tekşirilmoqda» emas).
+      if (!alive) return
+      const u = storedUser()
+      setAuth(u ? { kind: 'signed-in', userId: u.id, email: u.email } : guestRemembered() ? { kind: 'local-only', userId: localGuestId() } : { kind: 'signed-out' })
+    })
     return () => {
       alive = false
       for (const fn of cleanup) fn()

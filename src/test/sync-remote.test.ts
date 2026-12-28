@@ -368,11 +368,13 @@ describe('deleteRemoteData — serverdagi şaxsiy yozuvlar öçiriladi', () => {
   it('barça şaxsiy jadvallar tozalanadi, boşqa foydalanuvçiniki qoladi', async () => {
     await queueAllData(richData(UID))
     await syncNow(UID)
+    server.put('user_progress', { id: 'p1', user_id: UID })
+    server.put('ai_chat_logs', { id: 'c1', user_id: UID })
     server.tables.get('exercise_attempts')?.set('other', { id: 'other', user_id: 'someone-else' })
     expect(server.rows('writing_submissions')).toHaveLength(1)
 
     expect(await deleteRemoteData(UID)).toEqual({ ok: true, reasonUz: null })
-    for (const t of ['exercise_attempts', 'user_vocabulary', 'daily_activity', 'writing_submissions', 'speaking_sessions', 'mock_exam_attempts', 'learning_plans', 'user_settings']) {
+    for (const t of ['exercise_attempts', 'user_vocabulary', 'daily_activity', 'writing_submissions', 'speaking_sessions', 'mock_exam_attempts', 'learning_plans', 'user_settings', 'user_progress', 'ai_chat_logs']) {
       expect(server.rows(t).filter((r) => r.user_id === UID), t).toHaveLength(0)
     }
     expect(server.rows('exercise_attempts')).toEqual([{ id: 'other', user_id: 'someone-else' }])
