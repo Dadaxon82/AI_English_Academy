@@ -22,8 +22,8 @@ from pathlib import Path
 PKG = 'com.dadaxon.aienglishacademy'
 OUT = Path(sys.argv[1])
 SHOTS = OUT / 'shots'
-RES = Path(__file__).resolve().parents[1] / 'app/src/main/res/values/strings.xml'
-S = {e.get('name'): ''.join(e.itertext()) for e in ET.parse(RES).getroot().iter('string')}
+RES = Path(__file__).resolve().parents[1] / 'app/src/main/res/values'
+S = {e.get('name'): ''.join(e.itertext()).replace("\\'", "'") for f in RES.glob('*.xml') for e in ET.parse(f).getroot().iter('string')}
 
 
 def adb(*args, check=True):
