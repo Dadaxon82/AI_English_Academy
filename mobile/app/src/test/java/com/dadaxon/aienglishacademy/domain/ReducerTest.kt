@@ -479,7 +479,7 @@ class ReducerTest {
     }
 
     @Test
-    fun `skillEvidence - yozish va gapirish tahlillari har asosiy ko'nikmaga qo'shiladi`() {
+    fun `skillEvidence - yozish va gapirish tahlili faqat o'z ko'nikmasiga yoziladi`() {
         val data =
             AppData.empty(uid).copy(
                 writing =
@@ -507,7 +507,7 @@ class ReducerTest {
             )
         val ev = skillEvidence(data, t0)
         for (e in ev) {
-            assertEquals(e.skill, 2, e.evidenceCount)
+            assertEquals(e.skill, if (e.skill == Skills.WRITING || e.skill == Skills.SPEAKING) 1 else 0, e.evidenceCount)
         }
     }
 }

@@ -123,6 +123,8 @@ describe('analyzeSpeakingText — matnli muqobil javob ham baholanadi', () => {
         { id: 'sp-1', taskId: 't', audioBlobStored: false, durationSec: 0, transcript: null, transcriptionEngine: 'none' as const, analysis: a, textAnswer: text, createdAt: Date.now() },
       ],
     }
+    // Faqat öz könikmasiga: öqiş, tinglaş va yoziş dalili özgarmaydi
+    expect(skillEvidence(data).map((e) => [e.skill, e.evidenceCount])).toEqual([['reading', 0], ['listening', 0], ['writing', 0], ['speaking', 1]])
     const sp = skillEvidence(data).find((e) => e.skill === 'speaking')!
     expect(sp.evidenceCount).toBe(1)
     expect(sp.score).toBe(speakingScore(a))
