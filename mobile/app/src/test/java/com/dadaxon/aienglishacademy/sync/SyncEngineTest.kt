@@ -435,7 +435,7 @@ class SyncEngineTest {
     fun pullParsesRemoteRowsAndMerges() {
         val rows = mapOf(
             "user_settings" to "[{\"user_id\":\"u-1\",\"daily_minutes\":120,\"current_level\":\"A2\",\"target_level\":\"B1\",\"theme\":\"dark\",\"ai_enabled\":false}]",
-            "learning_plans" to "[{\"id\":\"p1\",\"plan\":{\"path\":{\"completedDays\":[\"a1-day-01\"],\"passedTests\":{\"t1\":80},\"currentDayId\":\"a1-day-02\"},\"xp\":340,\"onboardedAt\":1000}}]",
+            "learning_plans" to "[{\"id\":\"u-1\",\"updated_at\":\"2026-11-02T00:00:00+00:00\",\"plan\":{\"path\":{\"completedDays\":[\"a1-day-01\"],\"passedTests\":{\"t1\":80},\"currentDayId\":\"a1-day-02\"},\"xp\":340,\"onboardedAt\":1000}}]",
             "exercise_attempts" to "[{\"id\":\"r1\",\"exercise_id\":\"ex1\",\"skill\":\"reading\",\"level\":\"A1\",\"correct\":true,\"partial_score\":1,\"difficulty\":1,\"seconds_spent\":9,\"source\":\"practice\",\"answer_text\":\"b\",\"created_at\":\"2026-11-01T10:00:00.000Z\"}]",
             "user_vocabulary" to "[{\"vocabulary_id\":\"v9\",\"due_at\":\"2026-12-01T00:00:00.000Z\",\"interval_days\":4,\"ease\":2.5,\"reps\":3,\"lapses\":0,\"updated_at\":\"2026-11-02T00:00:00.000Z\"}]",
             "daily_activity" to "[{\"day\":\"2026-11-01\",\"seconds\":600,\"attempts\":5,\"correct\":4,\"new_words\":2,\"reviewed_words\":1,\"skills\":{\"reading\":600}}]",
@@ -444,7 +444,8 @@ class SyncEngineTest {
             "mock_exam_attempts" to "[]",
         )
         val h = Harness(handler = { method, url, _ ->
-            if (method != "GET") HttpResp(201, "", null)
+            if (method == "PATCH") HttpResp(200, "[{\"id\":\"u-1\"}]", null)
+            else if (method != "GET") HttpResp(201, "", null)
             else {
                 val t = rows.entries.firstOrNull { url.contains("/rest/v1/${it.key}?") }
                 if (t == null) HttpResp(404, "{}", null) else HttpResp(200, t.value, null)

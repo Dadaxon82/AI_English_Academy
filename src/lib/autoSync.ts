@@ -3,8 +3,9 @@
  * (Android: `AppStore.scheduleSync`). ESKI KAMCHILIK: veb faqat Sozlamalardagi tugma yoki
  * chiqishda yuborardi, shuning uchun oflayn berilgan javob ulanish qaytganda ham telefonda ko'rinmasdi.
  *
- * Yuboriladigan qator bo'lmasa so'rov ham ketmaydi. Server rad etgan qatorlar har daqiqada
- * qayta urinilmaydi: ular yangi javob bilan yoki internet qaytganda yana yuboriladi.
+ * Yuboriladigan qator bo'lmasa so'rov ham ketmaydi. Vaqtinchalik xatodan keyin (server javob
+ * bermadi, boshqa qurilma bilan to'qnashdi) o'zi qayta uriniladi. Server rad etgan qatorlar esa
+ * har daqiqada qayta urinilmaydi: ular yangi javob bilan yoki internet qaytganda yana yuboriladi.
  */
 import { useEffect, useRef, type RefObject } from 'react'
 import { pendingRows } from './sync'
@@ -14,10 +15,10 @@ import type { AppData } from './types'
 export const AUTO_SYNC_DELAY_MS = 6_000
 /** Ikki sinxron boshlanishi orasidagi eng kam vaqt. */
 export const AUTO_SYNC_GAP_MS = 60_000
-/** Serverni o'qib bo'lmasa keyingi urinish. */
+/** Vaqtinchalik xatodan keyingi urinish. */
 export const AUTO_SYNC_RETRY_MS = 5 * 60_000
 
-export function useAutoSync(data: AppData, active: boolean, sync: () => Promise<{ pulled: boolean }>, lastSyncAt: RefObject<number>): void {
+export function useAutoSync(data: AppData, active: boolean, sync: () => Promise<{ retry: boolean }>, lastSyncAt: RefObject<number>): void {
   const latest = useRef({ data, sync })
   const onChange = useRef(() => {})
 
@@ -30,18 +31,22 @@ export function useAutoSync(data: AppData, active: boolean, sync: () => Promise<
     let closed = false
     let timer: number | undefined
     let dueAt = Infinity
-    let refused = new Set<string>()
+    /** Yetmagan yozuvlar va ular qachongacha qayta yuborilmasligi (server rad etgani — `Infinity`). */
+    let held = new Map<string, number>()
 
     const run = async () => {
       window.clearTimeout(timer)
       dueAt = Infinity
       const rows = await pendingRows(latest.current.data)
-      if (closed || rows.every((r) => refused.has(r))) return
-      const { pulled } = await latest.current.sync()
       if (closed) return
-      if (!pulled) return later(AUTO_SYNC_RETRY_MS)
+      const free = Math.min(...rows.map((r) => held.get(r) ?? 0)) - Date.now()
+      if (free > 0) return free < Infinity ? later(free) : undefined
+      const { retry } = await latest.current.sync()
+      if (closed) return
+      const until = retry ? Date.now() + AUTO_SYNC_RETRY_MS : Infinity
       const tried = new Set(rows)
-      refused = new Set((await pendingRows(latest.current.data)).filter((r) => tried.has(r)))
+      held = new Map((await pendingRows(latest.current.data)).filter((r) => tried.has(r)).map((r) => [r, until]))
+      if (retry && !closed) later(AUTO_SYNC_RETRY_MS)
     }
     /** Ertaroq belgilangan vaqt surilmaydi: uzluksiz mashqda ham yuboriladi. */
     const later = (ms: number) => {

@@ -12,6 +12,12 @@ class AuthStore(
     private val KEY = "aea:auth:session"
     private val GUEST_KEY = "aea-guest-id"
 
+    /** Bir vaqtda bitta yangilash: server har `refresh_token` ni bir marta qabul qiladi. */
+    private val refreshLock = Any()
+
+    /** Saqlangan sessiyani almashtirish. So'rov paytida ushlab turilmaydi: chiqish tarmoqni kutib qolmaydi. */
+    private val sessionLock = Any()
+
     fun session(): Session? {
         val raw = store.get(KEY) ?: return null
         val s = try {
@@ -38,10 +44,10 @@ class AuthStore(
             addProperty("userId", s.userId)
             if (s.email != null) addProperty("email", s.email) else add("email", com.google.gson.JsonNull.INSTANCE)
         }
-        store.put(KEY, obj.toString())
+        synchronized(sessionLock) { store.put(KEY, obj.toString()) }
     }
 
-    fun clear() = store.remove(KEY)
+    fun clear() = synchronized(sessionLock) { store.remove(KEY) }
 
     /** Sessiya muddati o'tganmi? (yarim daqiqa zaxira bilan) */
     fun isExpired(): Boolean = session()?.isExpired() ?: true
@@ -66,25 +72,39 @@ class AuthStore(
     fun isGuest(): Boolean = session() == null
 
     /**
-     * Access token muddati o'tsa — `refresh_token` bilan yangilash.
-     * Muvaffaqiyatsiz bo'lsa sessiya O'CHIRILADI (halol: mehmaonga qaytish),
-     * sababi qaytariladi.
+     * Access token muddati o'tsa — `refresh_token` bilan yangilash. Bo'lmasa sababi qaytariladi.
+     *
+     * Sessiya faqat server uni RAD ETSA o'chiriladi (halol: mehmonga qaytish). ESKI XATO: internet
+     * yoki server nosozligida ham o'chirilardi va o'quvchi qayta kirmaguncha natijasini ko'rmasdi.
      */
     fun ensureFresh(): Pair<Session?, String?> {
         val s = session() ?: return null to null
         if (!s.isExpired()) return s to null
         val c = client ?: return null to "Supabase sozlanmagan."
-        if (s.refreshToken.isBlank()) {
-            clear()
-            return null to "Sessiya muddati tugadi — qaytadan kiring."
+        return synchronized(refreshLock) { refresh(c) }
+    }
+
+    private fun refresh(c: SupabaseClient): Pair<Session?, String?> {
+        // Navbat kutilguncha boshqa oqim yangilagan yoki foydalanuvchi chiqqan bo'lishi mumkin.
+        val old = session() ?: return null to null
+        if (!old.isExpired()) return old to null
+        val r = if (old.refreshToken.isBlank()) null else c.refreshSession(old.refreshToken)
+        return synchronized(sessionLock) {
+            val now = session()
+            when {
+                // So'rov paytida chiqilgan yoki boshqa hisobga kirilgan: javob endi bu sessiyaga tegishli emas.
+                now?.refreshToken != old.refreshToken -> now?.takeIf { !it.isExpired() } to null
+                r?.session != null -> {
+                    save(r.session)
+                    r.session to null
+                }
+                r == null || r.rejected -> {
+                    clear()
+                    null to "Sessiya muddati tugadi — qaytadan kiring."
+                }
+                r.status == 0 -> null to r.errorUz
+                else -> null to "Server hozir javob bermayapti. Birozdan keyin qayta urinib köring."
+            }
         }
-        val r = c.refreshSession(s.refreshToken)
-        val news = r.session
-        if (news == null) {
-            clear()
-            return null to (r.errorUz ?: "Sessiya muddati tugadi — qaytadan kiring.")
-        }
-        save(news)
-        return news to null
     }
 }

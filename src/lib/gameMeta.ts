@@ -285,6 +285,15 @@ export function settleLeaguePrize(data: AppData, today = todayKey()): AppData {
 /* ------------------------------ Birlashtiruvchi nuqta ------------------------------ */
 
 /**
+ * Soati oldinda bo'lgan qurilma yozgan kelajak vaqt hozirgi paytga keltiriladi: aks
+ * holda soat to'g'rilangach yurak tiklanmas, yangi javoblar esa «eski» sanalardi.
+ */
+function notInFuture(g: GameState, now: number): GameState {
+  if (Math.max(g.heartsAt, g.changedAt, g.eventsFloor) <= now) return g
+  return { ...g, heartsAt: Math.min(g.heartsAt, now), changedAt: Math.min(g.changedAt, now), eventsFloor: Math.min(g.eventsFloor, now) }
+}
+
+/**
  * Har qanday o'zgarishdan keyin chaqiriladigan "yig'uvchi": kunni
  * yangilaydi, yuraklarni vaqt bo'yicha tiklaydi, quest/maqsad/sandiq/qalqon/
  * yutuq/garov/liga sovg'alarini beradi. Qayta-qaeta chaqirilsa HAM natija
@@ -293,7 +302,7 @@ export function settleLeaguePrize(data: AppData, today = todayKey()): AppData {
 export function settle(data: AppData, now = Date.now(), today = todayKey()): AppData {
   // Hech narsa o'zgarmasa SAYO BILAN BIR XIL obyek qaytamiz — chaqiruvchi
   // (store) shu orqali qayta render va saqlashni OLDINI OLADI.
-  const fresh = ensureFreshDay(refillHearts(data.game, now), today)
+  const fresh = ensureFreshDay(refillHearts(notInFuture(data.game, now), now), today)
   let d: AppData = fresh === data.game ? data : { ...data, game: fresh }
   d = settleQuests(d, now)
   d = settleGoal(d, now)
@@ -312,7 +321,7 @@ export function settle(data: AppData, now = Date.now(), today = todayKey()): App
  * yetishmovchi maydonlar standart, sonlar chegara ichida. `migrate()` va
  * `mergeRemote()` shu funksiya orqali o'tadi — ilova qulamaydi.
  */
-export function normalizeGame(raw: Partial<GameState> | undefined, day = todayKey()): GameState {
+export function normalizeGame(raw: Partial<GameState> | undefined, day = todayKey(), now = Date.now()): GameState {
   const base = emptyGame(day)
   if (!raw) return base
   const next: GameState = {
@@ -359,7 +368,7 @@ export function normalizeGame(raw: Partial<GameState> | undefined, day = todayKe
   // hozirgi vaqtni qo‘yadi). 0 qolsa tiklanish hisobi «mangu vaqt o‘tgan»
   // bo‘lib, yuraklar darhol to‘lib qolardi (mobil `normalizeGame` ham shu
   // qoidani qiladi — ikki tomon bir xil bo‘lishi shart).
-  next.heartsAt = Number.isFinite(next.heartsAt) && next.heartsAt > 0 ? next.heartsAt : Date.now()
+  next.heartsAt = Number.isFinite(next.heartsAt) && next.heartsAt > 0 ? next.heartsAt : now
   next.boostUntil = Number.isFinite(next.boostUntil) ? next.boostUntil : 0
   next.changedAt = Math.max(0, Number(next.changedAt) || 0)
   next.eventsFloor = Math.max(0, Number(next.eventsFloor) || 0)
@@ -381,7 +390,7 @@ export function normalizeGame(raw: Partial<GameState> | undefined, day = todayKe
       leagueId: leagueById(String(l.leagueId ?? 'bronze')).id,
       rank: Math.max(0, Math.floor(Number(l.rank) || 0)),
       boardSize: Math.max(1, Math.floor(Number(l.boardSize) || LEAGUE_BOARD_SIZE)),
-      at: Number.isFinite(l.at) ? l.at : Date.now(),
+      at: Number.isFinite(l.at) ? l.at : now,
       entries: Array.isArray(l.entries)
         ? l.entries
             .filter((e) => e && typeof e === 'object' && typeof (e as { userId?: unknown }).userId === 'string')
@@ -404,7 +413,7 @@ export function normalizeGame(raw: Partial<GameState> | undefined, day = todayKe
           }
         : null
   }
-  return next
+  return notInFuture(next, now)
 }
 
 /** Quest turlari — test tekshiradi (mobil tomonda ham shu ro'yxat). */

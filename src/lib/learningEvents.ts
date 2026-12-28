@@ -13,8 +13,8 @@
  * Android jufti: `domain/LearningEvents.kt`. Ikkalasi bitta fixture bilan
  * tekshiriladi (`letter-parity.json`).
  */
-import { HEARTS_COST_WRONG, HEARTS_MAX, HEART_COMBO_STREAK, HEART_PRACTICE_REVIEWS, LESSON_BONUS_XP } from './gameConfig'
-import { bumpToday, refillHearts, xpGain } from './gameCore'
+import { HEARTS_COST_WRONG, HEARTS_MAX, HEART_COMBO_STREAK, HEART_PRACTICE_REVIEWS, HEART_REFILL_MINUTES, LESSON_BONUS_XP, XP_BOOST_MINUTES } from './gameConfig'
+import { MINUTE_MS, bumpToday, refillHearts, xpGain } from './gameCore'
 import type { AttemptRecord, GameState } from './types'
 import { todayKey } from './types'
 
@@ -129,11 +129,24 @@ export function finishesTask(e: LearningEvent, rewarded: boolean): boolean {
   return e.completes === 'task' && e.correct && !e.helped && !rewarded
 }
 
-/** XP miqdori amaldagi konfiguratsiyadan: bepul rejimda 0, yakunda dars bonusi. */
+/**
+ * XP miqdori amaldagi konfiguratsiyadan: bepul rejimda 0, yakunda dars bonusi.
+ * Byust sotib olinishidan oldin berilgan (kechikib kelgan) javobga byust tegmaydi.
+ */
 function eventXp(g: GameState, e: LearningEvent, rewarded: boolean): number {
   if (isFree(e)) return 0
-  return xpGain(g, e.correct, e.difficulty, e.at) + (finishesTask(e, rewarded) ? LESSON_BONUS_XP : 0)
+  const early = e.at < g.boostUntil - XP_BOOST_MINUTES * MINUTE_MS
+  return xpGain(early ? { ...g, boostUntil: 0 } : g, e.correct, e.difficulty, e.at) + (finishesTask(e, rewarded) ? LESSON_BONUS_XP : 0)
 }
+
+/** Xato bitta yurak oladi; tiklanish soati yuraklar 5 dan tushgan paytdan yuradi. */
+const loseHeart = (g: GameState, at: number): GameState => ({
+  ...g,
+  hearts: Math.max(0, g.hearts - HEARTS_COST_WRONG),
+  heartsAt: g.hearts === HEARTS_MAX ? at : g.heartsAt,
+})
+/** Bonus bitta yurak beradi, to'la yurakda qarz yozilmaydi. */
+const winHeart = (g: GameState): GameState => (g.hearts < HEARTS_MAX ? { ...g, hearts: g.hearts + 1 } : g)
 
 /**
  * Bitta hodisani qo'llash.
@@ -159,12 +172,7 @@ export function applyLearningEvent(g: GameState, e: LearningEvent, rewarded: boo
   let reviews = false
   if (!isFree(e)) {
     if (!e.correct) {
-      n = {
-        ...n,
-        hearts: Math.max(0, n.hearts - HEARTS_COST_WRONG),
-        heartsAt: n.hearts === HEARTS_MAX ? e.at : n.heartsAt,
-        combo: late ? n.combo : 0,
-      }
+      n = { ...loseHeart(n, e.at), combo: late ? n.combo : 0 }
     } else if (!e.helped && !late) {
       n = { ...n, combo: n.combo + 1 }
       streak = n.combo % HEART_COMBO_STREAK === 0
@@ -178,7 +186,7 @@ export function applyLearningEvent(g: GameState, e: LearningEvent, rewarded: boo
 
   const bonus: BonusKind | null =
     e.completes === 'recovery' && e.correct ? 'recovery' : finishesTask(e, rewarded) ? 'task' : reviews ? 'reviews' : streak ? 'streak' : null
-  if (bonus && n.hearts < HEARTS_MAX) n = { ...n, hearts: n.hearts + 1 }
+  if (bonus) n = winHeart(n)
   n = remember({ ...n, changedAt: Math.max(n.changedAt, e.at) }, { [e.id]: e.at })
   return { game: n, xp, bonus, heartDelta: n.hearts - before }
 }
@@ -202,6 +210,89 @@ export function isWordSrs(id: string): boolean {
   return !id.startsWith(LETTER_KEY)
 }
 
+/* -------------------------- kechikib kelgan javoblar -------------------------- */
+
+/** Bitta javobning yurakka ta'siri. */
+interface HeartStep {
+  at: number
+  wrong: boolean
+  bonus: BonusKind | null
+}
+
+/** Shu nusxada hisoblangan javoblar yurakka qanday ta'sir qilgani (takrorlash bonusidan tashqari). */
+function heartSteps(copy: GameState, events: readonly LearningEvent[]): Map<string, HeartStep> {
+  const steps = new Map<string, HeartStep>()
+  const done = new Set<string>()
+  let combo = 0
+  for (const e of events) {
+    if (!eventApplied(copy, e)) continue
+    const alone = !isFree(e) && e.correct && !e.helped
+    if (alone) combo += 1
+    else if (!isFree(e) && !e.correct) combo = 0
+    const task = finishesTask(e, done.has(e.taskId))
+    if (task) done.add(e.taskId)
+    const streak = alone && combo % HEART_COMBO_STREAK === 0
+    const bonus = e.completes === 'recovery' && e.correct ? 'recovery' : task ? 'task' : streak ? 'streak' : null
+    steps.set(e.id, { at: e.at, wrong: !isFree(e) && !e.correct, bonus })
+  }
+  return steps
+}
+
+/** Javoblarni faqat yurak bo'yicha qayta hisoblash: `until` paytidagi son va tiklanish soati. */
+function replayHearts(start: GameState, steps: readonly HeartStep[], until: number): GameState {
+  let g = start
+  for (const s of steps) {
+    g = refillHearts(g, s.at)
+    if (s.wrong) g = loseHeart(g, s.at)
+    if (s.bonus) g = winHeart(g)
+  }
+  return refillHearts(g, until)
+}
+
+const sameHearts = (a: GameState, b: GameState) => a.hearts === b.hearts && (a.hearts === HEARTS_MAX || a.heartsAt === b.heartsAt)
+
+/**
+ * Yangi nusxadagi (`from`) yuraklarga kechikkan javoblarni (`late`) o'z vaqti
+ * bilan qo'shish: natija hamma javob bitta qurilmada berilgandek chiqadi. Hozirgi
+ * sondan shunchaki ayirib bo'lmaydi — ertalabki xatolarning yuragi kechgacha
+ * tiklanib bo'lgan.
+ *
+ * Avval ikki nusxa ajralgan paytdagi son topiladi: undan boshlab hisoblansa eski
+ * nusxadagi (`older`), iloji bo'lsa yangi nusxadagi son ham chiqishi kerak.
+ * Topilmasa (orada boshqa qoidadagi mashq yoki xarid bo'lgan) 5 deb olinadi va
+ * faqat farq qo'llanadi. Bir nechtasi mos kelsa o'quvchi uchun foydalirog'i olinadi.
+ */
+function heartsWithLate(from: GameState, older: GameState, late: readonly HeartStep[], events: readonly LearningEvent[]): GameState {
+  const split = events.find((e) => eventApplied(from, e) !== eventApplied(older, e))
+  const t0 = Math.min(late[0]!.at, split?.at ?? Infinity)
+  const until = gameChangedAt(from)
+  const since = (g: GameState) => [...heartSteps(g, events).values()].filter((s) => s.at >= t0)
+  const mine = since(from).filter((s) => s.at <= until)
+  const theirs = since(older)
+
+  // Soat yarim soatlab suriladi, shuning uchun uning `t0` dan oldingi holati ikkala nusxadan ham tiklanadi.
+  const period = HEART_REFILL_MINUTES * MINUTE_MS
+  const clockBefore = (at: number) => at - Math.max(0, Math.ceil((at - t0) / period)) * period
+  const full: GameState = { ...from, hearts: HEARTS_MAX, heartsAt: t0 }
+  const starts = [full]
+  for (let hearts = HEARTS_MAX - 1; hearts >= 0; hearts--)
+    for (const g of [older, from]) starts.push({ ...from, hearts, heartsAt: clockBefore(g.heartsAt) })
+  const fitsOld = starts.filter((s) => sameHearts(replayHearts(s, theirs, gameChangedAt(older)), older))
+  const fitsBoth = fitsOld.filter((s) => sameHearts(replayHearts(s, mine, until), from))
+  const every = [...mine, ...late].sort((a, b) => a.at - b.at)
+  return (fitsBoth.length > 0 ? fitsBoth : fitsOld.length > 0 ? fitsOld : [full])
+    .map((s) => {
+      const without = replayHearts(s, mine, until)
+      const all = replayHearts(s, every, until)
+      return {
+        ...from,
+        hearts: Math.min(HEARTS_MAX, Math.max(0, from.hearts + all.hearts - without.hearts)),
+        heartsAt: from.hearts === HEARTS_MAX || sameHearts(without, from) ? all.heartsAt : from.heartsAt,
+      }
+    })
+    .reduce((a, b) => (b.hearts > a.hearts || (b.hearts === a.hearts && b.heartsAt < a.heartsAt) ? b : a))
+}
+
 /* ------------------------- ikki nusxani birlashtirish ------------------------- */
 
 /** Bitta qurilmadagi (yoki serverdagi) hisob. */
@@ -216,6 +307,8 @@ export interface MergeInput {
   merged: GameState
   /** Yurak hisobi olinadigan nusxa (yangirog'i). */
   hearts: Ledger
+  /** Ikkinchi, eskiroq nusxa. */
+  older: GameState
   /** Kunlik hisob olinadigan nusxa. */
   today: Ledger
   /** Umumiy XP olinadigan nusxa (kattarog'i). */
@@ -246,11 +339,29 @@ export function mergeLedgers(input: MergeInput): { game: GameState; xp: number }
     eventsFloor: from.eventsFloor,
   }
   const heartsDone = new Set(Object.keys(input.hearts.passedTests))
-  for (const e of input.events) {
-    if (eventApplied(g, e)) continue
-    g = applyLearningEvent(g, e, rewardedIn(heartsDone, e)).game
+  const add = (e: LearningEvent): EventOutcome => {
+    const out = applyLearningEvent(g, e, rewardedIn(heartsDone, e))
     if (finishesTask(e, false)) heartsDone.add(letterDoneKey(e.taskId))
+    return out
   }
+  const until = gameChangedAt(from)
+  const missing = input.events.filter((e) => !eventApplied(from, e))
+  const oldSteps = heartSteps(input.older, input.events)
+  const late: HeartStep[] = []
+  for (const e of missing) {
+    if (e.at >= until) break
+    const out = add(e)
+    // Boshqa qurilmada ketma-ket javoblar uchun olingan yurak ham saqlanadi.
+    const streak = oldSteps.get(e.id)?.bonus === 'streak' ? 'streak' : null
+    late.push({ at: e.at, wrong: !isFree(e) && !e.correct, bonus: out.bonus ?? streak })
+    g = { ...out.game, hearts: from.hearts, heartsAt: from.heartsAt }
+  }
+  if (late.length > 0) {
+    const { hearts, heartsAt } = heartsWithLate(from, input.older, late, input.events)
+    // Birlashtirish ham o'zgarish: natija ikkala nusxadan yangiroq bo'lib qoladi.
+    g = { ...g, hearts, heartsAt, changedAt: until + 1 }
+  }
+  for (const e of missing.slice(late.length)) g = add(e).game
 
   let xp = input.xp.xp
   const xpDone = new Set(Object.keys(input.xp.passedTests))

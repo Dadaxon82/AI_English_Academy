@@ -237,6 +237,22 @@ class SupabaseClient(
         return parseRows(resp)
     }
 
+    /** Faqat [filter] ga mos qatorni yangilaydi. `rows` — haqiqatda yozilgani: hech qaysi mos kelmasa bo'sh. */
+    fun update(table: String, filter: String, row: JsonElement, session: String?): DbResult {
+        val headers = baseHeaders(session) + mapOf("Content-Type" to "application/json", "Prefer" to "return=representation")
+        return parseRows(transport.request("PATCH", config.rest(table) + "?$filter&select=id", headers, row.toString()))
+    }
+
+    /** Shu kalitli qator hali yo'q bo'lsagina qo'shadi. `rows` — qo'shilgani: allaqachon bor bo'lsa bo'sh. */
+    fun insertIfAbsent(table: String, row: JsonElement, session: String?): DbResult {
+        val headers = baseHeaders(session) + mapOf(
+            "Content-Type" to "application/json",
+            "Prefer" to "return=representation,resolution=ignore-duplicates",
+        )
+        val url = config.rest(table) + "?on_conflict=" + (Tables.ON_CONFLICT[table] ?: "id") + "&select=id"
+        return parseRows(transport.request("POST", url, headers, row.toString()))
+    }
+
     /** `POST rest/v1/rpc/<fn>` — Postgres funksiyasi (masalan `peer_claim`). */
     fun rpc(fn: String, args: JsonObject, session: String?): DbResult {
         val headers = baseHeaders(session) + mapOf(
@@ -290,7 +306,8 @@ class SupabaseClient(
 
     /* -------------------------------- auth -------------------------------- */
 
-    data class AuthResult(val session: Session?, val errorUz: String?, val status: Int)
+    /** [rejected] — server `refresh_token` ni rad etdi: bu sessiya bilan davom etib bo'lmaydi. */
+    data class AuthResult(val session: Session?, val errorUz: String?, val status: Int, val rejected: Boolean = false)
 
     fun signUp(email: String, password: String, displayName: String?): AuthResult {
         val payload = JsonObject().apply {
@@ -330,8 +347,16 @@ class SupabaseClient(
             baseHeaders(null) + mapOf("Content-Type" to "application/json"),
             gson.toJson(payload),
         )
-        return sessionFrom(resp)
+        return sessionFrom(resp).copy(rejected = isRejection(resp))
     }
+
+    /**
+     * Rad etish — faqat auth serverining o'z JSON javobi. 401 (ilova kaliti xatosi), 408 va 429 (band server),
+     * HTML (kafe yoki mehmonxona Wi-Fi sahifasi) sessiya tugaganini bildirmaydi.
+     */
+    private fun isRejection(resp: HttpResp): Boolean =
+        resp.status in 400..499 && resp.status !in listOf(401, 408, 429) &&
+            runCatching { JsonParser.parseString(resp.body).isJsonObject }.getOrDefault(false)
 
     fun signOut(accessToken: String): Boolean {
         val resp = transport.request("POST", config.auth("logout"), baseHeaders(accessToken), "{}")

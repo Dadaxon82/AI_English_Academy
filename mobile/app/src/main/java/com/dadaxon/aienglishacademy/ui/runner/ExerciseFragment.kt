@@ -247,7 +247,7 @@ class ExerciseFragment : Fragment() {
      */
     private fun showCombo() {
         val data = container().store.state.value.data
-        val combo = data.game.combo
+        val combo = GameLogic.dayCombo(data.game)
         if (combo < 2) {
             b.exCombo.visibility = View.GONE
             b.exCombo.text = ""

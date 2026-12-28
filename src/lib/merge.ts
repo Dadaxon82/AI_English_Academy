@@ -86,7 +86,7 @@ function pickSrs(local: SrsState, remote: SrsState): SrsState {
  *    uchun). Yangi qurilmada (`pristine`) hali hech narsa bo'lmagani uchun
  *    serverdagi son olinadi: aks holda qayta kirish yuraklarni to'ldirib qo'yardi;
  *  - kunlik hisoblar (`today`, `questsDay`) — `today.day` kechroq bo'lgan tara;
- *  - `frozenDays`, `chestsWeeks`, `questsDone` — BIRLASHMA (kalit bo'yicha);
+ *  - `frozenDays`, `chestsWeeks` — BIRLASHMA; `questsDone` — faqat bir xil kunda;
  *  - liga snapshoti — eng yangi `at`;
  *  - `combo` — qurilmadagisi (bu shu moslashuvdagi ketma-ketlik, serverda
  *    ma'nosi yo'q).
@@ -97,9 +97,10 @@ export function mergeGame(local: GameState, remoteRaw: GameState | undefined | n
   const r = normalizeGame(remoteRaw, local.today.day)
   const heartsFrom = heartsSide(local, r, pristine)
   const remoteDayNewer = todaySide(local, r, pristine) === r
-  const questsDone = [...r.questsDone]
+  // Vazifalar ro'yxati kunga bog'liq: boshqa kunniki qo'shilsa bugungi vazifa bajarilgan bo'lib qolardi.
+  const questsDone = [...(remoteDayNewer || r.questsDay === local.questsDay ? r : local).questsDone]
   const qSeen = new Set(questsDone.map((q) => q.id))
-  for (const q of local.questsDone) if (!qSeen.has(q.id)) questsDone.push(q)
+  if (r.questsDay === local.questsDay) for (const q of local.questsDone) if (!qSeen.has(q.id)) questsDone.push(q)
   const achievementLevels: Record<string, number> = { ...local.achievementLevels }
   for (const [k, v] of Object.entries(r.achievementLevels)) achievementLevels[k] = Math.max(achievementLevels[k] ?? 0, Number(v) || 0)
   // Garov: ikkalasi bo'lsa — yangiroq boshlangan saqlanadi (eski garov allaqachon
@@ -215,9 +216,11 @@ export function mergeRemote(local: AppData, remote: RemoteSnapshot): AppData {
     const mine: Ledger = { game: local.game, xp: local.xp, passedTests: local.path.passedTests }
     const theirs: Ledger = remoteGame ? { game: remoteGame, xp: remoteXp, passedTests: rp?.passedTests ?? {} } : mine
     const from = (g: GameState) => (g === remoteGame ? theirs : mine)
+    const hearts = from(heartsSide(local.game, theirs.game, pristine))
     const out = mergeLedgers({
       merged: game,
-      hearts: from(heartsSide(local.game, theirs.game, pristine)),
+      hearts,
+      older: (hearts === theirs ? mine : theirs).game,
       today: from(todaySide(local.game, theirs.game, pristine)),
       xp: remoteXp > local.xp ? theirs : mine,
       events,
