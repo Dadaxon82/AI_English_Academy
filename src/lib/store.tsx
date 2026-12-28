@@ -56,6 +56,8 @@ export function StoreProvider({
   const [netOnline, setNetOnline] = useState(typeof navigator !== 'undefined' ? navigator.onLine : true)
   const [tick, setTick] = useState(0)
   const loadedFor = useRef<string | null>(null)
+  /** Ilova ochilgandan beri server hali bir marta ham o'qilmagan (internet yo'q edi yoki javob kelmadi). */
+  const unread = useRef(false)
 
   // yuklash: userId o'zgarsa — yangi foydalanuvchining keshi (aralashmaydi).
   // Hisobga kirgan foydalanuvchi uchun serverdagi progress ham o'qiladi —
@@ -63,9 +65,12 @@ export function StoreProvider({
   // shuning uchun qayta kirganda yoki boshqa qurilmada hammasi noldan edi.
   useEffect(() => {
     let alive = true
+    unread.current = remoteSync
     const applyLate = (pull: Promise<PullResult>) =>
       void pull.then((res) => {
-        if (alive && res.snapshot) dispatch({ type: 'merge-remote', userId, remote: res.snapshot })
+        if (!alive || !res.snapshot) return
+        unread.current = false
+        dispatch({ type: 'merge-remote', userId, remote: res.snapshot })
       })
     void (async () => {
       // Kontent darajalari (A2 … alohida chunk) ma'lumot bilan PARALLEL yuklanadi.
@@ -79,6 +84,7 @@ export function StoreProvider({
         const pull = pullRemote(userId)
         const res = await Promise.race([pull, new Promise<null>((r) => window.setTimeout(() => r(null), FIRST_PULL_WAIT_MS))])
         if (!alive) return
+        if (res?.snapshot) unread.current = false
         dispatch({ type: 'hydrate', data: res?.snapshot ? mergeRemote(d, res.snapshot) : d })
         setReadyFor(userId)
         if (res === null) applyLate(pull)
@@ -352,28 +358,29 @@ export function StoreProvider({
       for (let tries = 1; ; tries++) {
         let base = data
         let planVersion: string | null = null
-        let unread: string | null = null
+        let unreadReason: string | null = null
         if (remoteSync) {
           const pr = await pullRemote(userId)
           if (pr.snapshot) {
             base = mergeRemote(data, pr.snapshot)
             planVersion = pr.planVersion
+            unread.current = false
             dispatch({ type: 'merge-remote', userId, remote: pr.snapshot })
           } else {
-            unread = pr.reasonUz ?? 'Serverdagi ma’lumotni öqib bölmadi.'
-            if (isPristine(data)) return { ok: false, reasonUz: unread, done: 0, pulled: false, retry: true }
+            unreadReason = pr.reasonUz ?? 'Serverdagi ma’lumotni öqib bölmadi.'
+            if (isPristine(data)) return { ok: false, reasonUz: unreadReason, done: 0, pulled: false, retry: true }
           }
         }
         await queueAllData(base)
-        const res = await syncNow(userId, unread === null ? { planVersion } : { only: APPEND_ONLY })
+        const res = await syncNow(userId, unreadReason === null ? { planVersion } : { only: APPEND_ONLY })
         // O'qish va yozish orasida boshqa qurilma saqlagan: uning natijasini ham qo'shib qayta yuboramiz.
         if (res.conflict && tries < CONFLICT_TRIES) continue
         return {
-          ok: res.ok && unread === null,
-          reasonUz: [res.reasonUz, unread].filter(Boolean).join(' ') || null,
+          ok: res.ok && unreadReason === null,
+          reasonUz: [res.reasonUz, unreadReason].filter(Boolean).join(' ') || null,
           done: res.done,
-          pulled: remoteSync && unread === null,
-          retry: res.retry || unread !== null,
+          pulled: remoteSync && unreadReason === null,
+          retry: res.retry || unreadReason !== null,
         }
       }
     }
@@ -385,7 +392,7 @@ export function StoreProvider({
       syncInFlight.current = null
     }
   }, [data, userId, netOnline, remoteSync])
-  useAutoSync(data, ready && remoteSync && netOnline && supabaseConfigured, sync, lastSyncAt)
+  useAutoSync(data, ready && remoteSync && netOnline && supabaseConfigured, sync, lastSyncAt, unread)
 
   // --- Derived ---
   const evidence = useMemo(() => skillEvidence(data), [data])

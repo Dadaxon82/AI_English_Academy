@@ -202,6 +202,25 @@ describe('avtomatik sinxron', () => {
     expect(server.calls.length).toBe(calls) // bir marta öqildi, keyin server bezovta qilinmaydi
   })
 
+  it('birinçi oçilişda server javob bermasa, natijasi bor qurilma ham uni keyinroq özi öqiydi', async () => {
+    await open()
+    await answer()
+    await wait(AUTO_SYNC_DELAY_MS + 200)
+    cleanup()
+    const row = server.rows('learning_plans')[0]!
+    const plan = row.plan as { path: { completedDays: string[] } }
+    server.put('learning_plans', { ...row, plan: { ...plan, path: { ...plan.path, completedDays: ['a1-day-01'] } } })
+    server.failRead = true
+    await open()
+    await wait(AUTO_SYNC_DELAY_MS + 200)
+    const calls = server.calls.length
+    await wait(AUTO_SYNC_GAP_MS * 3)
+    expect(server.calls.length).toBe(calls) // server nosoz paytda har daqiqada soralmaydi
+    server.failRead = false
+    await wait(AUTO_SYNC_RETRY_MS)
+    expect(live.store.data.path.completedDays).toEqual(['a1-day-01'])
+  })
+
   it('yangi qurilmada server birinçi oçilişda javob bermasa, natija keyinroq özi keladi', async () => {
     await open()
     await answer()
