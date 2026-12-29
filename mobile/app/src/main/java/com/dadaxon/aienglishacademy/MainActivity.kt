@@ -13,9 +13,9 @@ import androidx.navigation.fragment.NavHostFragment
 import com.dadaxon.aienglishacademy.data.THEME_DARK
 import com.dadaxon.aienglishacademy.data.THEME_LIGHT
 import com.dadaxon.aienglishacademy.data.THEME_SYSTEM
+import com.dadaxon.aienglishacademy.domain.GameLogic
 import com.dadaxon.aienglishacademy.store.StoreState
 import com.dadaxon.aienglishacademy.store.SyncStatus
-import com.dadaxon.aienglishacademy.ui.MascotView
 import kotlinx.coroutines.launch
 
 /**
@@ -52,36 +52,34 @@ class MainActivity : AppCompatActivity() {
             navController.navigate(item.itemId)
             true
         }
-        // Panel faqat 5 ta asosiy ekranda ko'rinadi — mashq/matn ekranlarida
-        // butun balandlik o'quv materialiga beriladi.
-        // Asosiy ekranlar — panel ko'rinadi va orqaga-qaytish o'rniga "chiqish"
-        // qoidasi ishlaydi (pastdagi `installBackHandling` bilan bir xil ro'yxat).
+        val hud = findViewById<View>(R.id.hud)
+        val toolbar = findViewById<View>(R.id.toolbar)
         navController.addOnDestinationChangedListener { _, dest, _ ->
+            val top = TOP_LEVEL.contains(dest.id)
             // Kod orqali oçilgan ekranda (masalan «Yölga») ham panel töğri bandni belgilaydi.
             bottom.menu.findItem(dest.id)?.isChecked = true
-            bottom.visibility = if (TOP_LEVEL.contains(dest.id)) View.VISIBLE else View.GONE
+            bottom.visibility = if (top) View.VISIBLE else View.GONE
+            hud.visibility = if (top) View.VISIBLE else View.GONE
+            toolbar.visibility = if (top || dest.id in FULL_SCREEN) View.GONE else View.VISIBLE
             // Sarlavha har o'tishda yangilanadi: aks holda oldingi ekran nomi keyingisida
             // turib qolardi. O'z sarlavhasi bor ekran buni keyin ustidan yozadi.
-            supportActionBar?.title = when (dest.id) {
-                R.id.dashboardFragment, R.id.onboardingFragment -> getString(R.string.app_name)
-                else -> dest.label ?: getString(R.string.app_name)
-            }
-            // Batafsil ekranda orqaga tugmasi — panel yonida.
-            supportActionBar?.setDisplayHomeAsUpEnabled(!TOP_LEVEL.contains(dest.id) &&
-                dest.id != R.id.authFragment && dest.id != R.id.onboardingFragment)
-            syncPillVisible(TOP_LEVEL.contains(dest.id) || dest.id == R.id.dashboardFragment)
+            supportActionBar?.title = dest.label ?: getString(R.string.app_name)
+            supportActionBar?.setDisplayHomeAsUpEnabled(true)
             // Auth/onboarding'da orqaga qaytish YO'Q (skipping auth xavfi) —
             // shu sababli u yerda ham bizning "chiqish" qoidamiz ishlaydi.
-            setBackMode(
-                TOP_LEVEL.contains(dest.id) ||
-                    dest.id == R.id.authFragment ||
-                    dest.id == R.id.onboardingFragment,
-            )
+            setBackMode(top || dest.id == R.id.authFragment || dest.id == R.id.onboardingFragment)
         }
         installBackHandling()
-        findViewById<View>(R.id.syncPill).setOnClickListener {
-            val stats = container().store.syncNow()
-            toastSync(stats)
+        findViewById<View>(R.id.hudSync).setOnClickListener { toastSync(container().store.syncNow()) }
+        for ((id, target) in listOf(
+            R.id.hudLevel to R.id.sectionsFragment,
+            R.id.hudStreak to R.id.dashboardFragment,
+            R.id.hudGems to R.id.leagueFragment,
+            R.id.hudHearts to R.id.leagueFragment,
+        )) {
+            findViewById<View>(id).setOnClickListener {
+                if (navController.currentDestination?.id != target) navController.navigate(target)
+            }
         }
 
         val store = container().store
@@ -92,27 +90,35 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    /** Yuqori panel: sinxron holati + qahramon (har ekranda — 3-vazifa talabi). */
+    /** Holat qatori: hamma son store'dan, sinxron holati bulut rangi va yozuvida. */
     private fun render(state: StoreState) {
-        val text = when (state.syncStatus) {
-            SyncStatus.IDLE -> getString(R.string.sync_idle)
-            SyncStatus.SYNCING -> getString(R.string.sync_busy)
-            SyncStatus.OFFLINE -> getString(R.string.sync_offline)
-            SyncStatus.ERROR -> state.lastSyncMessage ?: getString(R.string.sync_error)
-            SyncStatus.GUEST -> getString(R.string.sync_guest)
+        val store = container().store
+        val d = state.data
+        val hearts = GameLogic.heartsView(d, System.currentTimeMillis())
+        val streak = store.streakValue()
+        hud(R.id.hudLevel, R.id.hudLevelText, d.settings.currentLevel, getString(R.string.hud_level, d.settings.currentLevel))
+        hud(R.id.hudStreak, R.id.hudStreakText, streak.toString(), getString(R.string.hud_streak, streak))
+        hud(R.id.hudGems, R.id.hudGemsText, d.game.gems.toString(), getString(R.string.hud_gems, d.game.gems))
+        hud(R.id.hudHearts, R.id.hudHeartsText, hearts.count.toString(), getString(R.string.hud_hearts, hearts.count, hearts.max))
+        findViewById<View>(R.id.hudHearts).visibility = if (hearts.enabled) View.VISIBLE else View.GONE
+
+        val (text, color) = when (state.syncStatus) {
+            SyncStatus.IDLE -> getString(R.string.sync_idle) to R.color.ok
+            SyncStatus.SYNCING -> getString(R.string.sync_busy) to R.color.teal
+            SyncStatus.OFFLINE -> getString(R.string.sync_offline) to R.color.locked_icon
+            SyncStatus.ERROR -> (state.lastSyncMessage ?: getString(R.string.sync_error)) to R.color.err_text
+            SyncStatus.GUEST -> getString(R.string.sync_guest) to R.color.locked_icon
         }
-        findViewById<android.widget.TextView>(R.id.syncText).text = text
-        findViewById<MascotView>(R.id.toolbarMascot).setMood(
-            when (state.syncStatus) {
-                SyncStatus.ERROR, SyncStatus.OFFLINE -> MascotView.Mood.SAD
-                SyncStatus.SYNCING -> MascotView.Mood.NEUTRAL
-                else -> MascotView.Mood.HAPPY
-            },
-        )
+        findViewById<android.widget.ImageButton>(R.id.hudSync).apply {
+            contentDescription = text
+            tooltipText = text
+            imageTintList = android.content.res.ColorStateList.valueOf(getColor(color))
+        }
     }
 
-    private fun syncPillVisible(show: Boolean) {
-        findViewById<View>(R.id.syncPill).visibility = if (show) View.VISIBLE else View.GONE
+    private fun hud(box: Int, label: Int, value: String, description: String) {
+        findViewById<android.widget.TextView>(label).text = value
+        findViewById<View>(box).contentDescription = description
     }
 
     fun toastSync(stats: com.dadaxon.aienglishacademy.sync.SyncStats) {
@@ -183,22 +189,17 @@ class MainActivity : AppCompatActivity() {
     }
 
     private companion object {
-        /**
-         * Pastki panel ko'rinadigan 5 ta asosiy ekran (`bottom_nav.xml` bilan bir xil).
-         *
-         * Bo'limlar (`sectionsFragment`) bu ro'yxatda EMAS va panelda ham YO'Q:
-         * Material pastki paneli 5 banddan ko'pini ko'tarmaydi (o'lchangan —
-         * `IllegalArgumentException`). Bo'limlar BATAFSIL ekran kabi ochiladi
-         * (banner yoki "Barcha bo'limlar" havolasi orqali) — orqaga tugma
-         * chatda qaytadi, "ikki marta bosib chiqish" qoidasi ishlamaydi.
-         */
+        /** Pastki panel va holat qatori ko'rinadigan ekranlar (`bottom_nav.xml` bilan bir xil). */
         val TOP_LEVEL = setOf(
-            R.id.dashboardFragment,
             R.id.learningPathFragment,
+            R.id.practiceFragment,
             R.id.vocabularyFragment,
+            R.id.leagueFragment,
             R.id.progressFragment,
-            R.id.settingsFragment,
         )
+
+        /** Tepada hech qanday panel yo'q: pleyerning o'z tepa qatori bor, kirishda orqaga yo'l yo'q. */
+        val FULL_SCREEN = setOf(R.id.exerciseFragment, R.id.authFragment, R.id.onboardingFragment)
 
         /** "Chiqish" uchun ikkinchi bosishga ruxsat beriladigan oynа (ms). */
         const val EXIT_WINDOW_MS = 2500L

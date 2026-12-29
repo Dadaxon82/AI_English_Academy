@@ -7,10 +7,10 @@
     <color name="accent">#0EA5E9</color>
     <color name="accent_dark">#0369A1</color>
 
-    <color name="bg_light">#F8FAFC</color>
-    <color name="bg_dark">#0F172A</color>
+    <color name="bg_light">#FFFFFF</color>
+    <color name="bg_dark">#0F1B2D</color>
     <color name="card_light">#FFFFFF</color>
-    <color name="card_dark">#1E293B</color>
+    <color name="card_dark">#16243A</color>
 
     <color name="text_primary_light">#0F172A</color>
     <color name="text_secondary_light">#475569</color>
@@ -40,6 +40,32 @@
     <color name="gem_dark">#6d9dff</color>
     <color name="star_dark">#ffc53d</color>
     <color name="league_dark">#a78bfa</color>
+
+    <!-- Tugma va plitkalar: yuzi, pastki qirrasi, çiziği. Mavzuga bog'liqlari `values-night/colors.xml`da ham bor. -->
+    <color name="teal">#0E7C87</color>
+    <color name="teal_edge">#095861</color>
+    <color name="teal_soft">#E0F5F7</color>
+    <color name="node">#0E8C98</color>
+    <color name="node_edge">#095861</color>
+    <color name="gold_icon">#5B3A00</color>
+    <color name="gold">#F2B01E</color>
+    <color name="gold_edge">#C98708</color>
+    <color name="ok_edge">#036C4B</color>
+    <color name="err_edge">#991B1B</color>
+    <color name="ok_soft">#D9F5E9</color>
+    <color name="err_soft">#FDE4E4</color>
+    <color name="ok_text">#036C4B</color>
+    <color name="err_text">#B91C1C</color>
+    <color name="bg_soft">#F1F5F9</color>
+    <color name="face">#FFFFFF</color>
+    <color name="line">#E2E8F0</color>
+    <color name="locked">#E2E8F0</color>
+    <color name="locked_edge">#C3CEDB</color>
+    <color name="locked_icon">#94A3B8</color>
+    <color name="hud_streak">#C2410C</color>
+    <color name="hud_gem">#2563EB</color>
+    <color name="hud_heart">#C81E50</color>
+    <color name="muted">#5B6B80</color>
 
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>

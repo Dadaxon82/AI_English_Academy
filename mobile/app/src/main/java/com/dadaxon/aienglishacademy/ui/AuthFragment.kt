@@ -143,7 +143,7 @@ class AuthFragment : Fragment() {
         if (c.store.state.value.data.onboardedAt == null) {
             findNavController().navigate(R.id.onboardingFragment)
         } else {
-            findNavController().navigate(R.id.dashboardFragment)
+            findNavController().navigate(R.id.learningPathFragment)
             // Mehmon holatida store holatini yangilash kerak (banner "mehmon").
             c.store.dispatch(StoreAction.Hydrate(c.store.state.value.data))
         }

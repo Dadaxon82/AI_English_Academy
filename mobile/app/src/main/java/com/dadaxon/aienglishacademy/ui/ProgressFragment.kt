@@ -12,6 +12,7 @@ import android.widget.LinearLayout
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.FileProvider
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import com.dadaxon.aienglishacademy.R
 import com.dadaxon.aienglishacademy.container
 import com.dadaxon.aienglishacademy.databinding.FragmentShellBinding
@@ -53,8 +54,8 @@ class ProgressFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, saved: Bundle?) {
-        (activity as? AppCompatActivity)?.supportActionBar?.title = getString(R.string.progress_title)
-        b.shellTitle.setText(R.string.progress_title)
+        (activity as? AppCompatActivity)?.supportActionBar?.title = getString(R.string.nav_profile)
+        b.shellTitle.setText(R.string.nav_profile)
         b.shellMascot.setMood(MascotView.Mood.HAPPY)
         b.emptyText.visibility = View.GONE
         render()
@@ -66,7 +67,28 @@ class ProgressFragment : Fragment() {
         val d = c.store.state.value.data
         Rows.clear(b.rows)
 
-        b.shellSubtitle.text = getString(R.string.path_subtitle, d.settings.currentLevel, lastNDays(d, rangeDaysOrAll()).size)
+        val email = runCatching { c.auth.session()?.email }.getOrNull()
+        b.shellSubtitle.text =
+            (if (email.isNullOrBlank()) getString(R.string.sync_guest) else email) + "\n" +
+            getString(R.string.profile_levels, d.settings.currentLevel, d.settings.targetLevel)
+        b.rows.addView(
+            Rows.statRow(
+                ctx,
+                Rows.statTile(ctx, c.store.streakValue().toString(), getString(R.string.dash_stat_streak)),
+                Rows.statTile(ctx, d.xp.toString(), getString(R.string.dash_stat_xp)),
+            ),
+        )
+        b.rows.addView(
+            Rows.row(ctx, getString(R.string.today_title), getString(R.string.today_hint), icon = R.drawable.ic_clock to R.color.node) {
+                findNavController().navigate(R.id.dashboardFragment)
+            },
+        )
+        b.rows.addView(
+            Rows.row(ctx, getString(R.string.nav_settings), getString(R.string.profile_settings_hint), icon = R.drawable.ic_gear to R.color.brand_blue) {
+                findNavController().navigate(R.id.settingsFragment)
+            },
+        )
+        b.rows.addView(Rows.sectionTitle(ctx, getString(R.string.progress_title)))
 
         /* ---- oraliq tanlash ---- */
         val chips = ChipGroup(ctx).apply {

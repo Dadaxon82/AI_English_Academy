@@ -8,63 +8,181 @@
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorPrimaryContainer">@color/brand_blue</item>
         <item name="colorOnPrimaryContainer">@color/white</item>
-        <item name="colorSecondary">@color/accent</item>
+        <item name="colorSecondary">@color/teal</item>
         <item name="colorOnSecondary">@color/white</item>
-        <item name="colorSecondaryContainer">@color/accent</item>
-        <item name="colorOnSecondaryContainer">@color/white</item>
+        <item name="colorSecondaryContainer">@color/teal_soft</item>
+        <item name="colorOnSecondaryContainer">@color/teal</item>
+        <item name="colorSurfaceVariant">@color/bg_soft</item>
         <item name="android:colorBackground">@color/bg_light</item>
         <item name="colorSurface">@color/card_light</item>
         <item name="colorOnSurface">@color/text_primary_light</item>
         <item name="colorOnSurfaceVariant">@color/text_secondary_light</item>
         <item name="colorError">@color/err</item>
-        <item name="android:statusBarColor" tools:targetApi="l">@color/brand_blue</item>
+        <item name="android:statusBarColor" tools:targetApi="l">@color/bg_light</item>
         <item name="android:navigationBarColor" tools:targetApi="l">@color/bg_light</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
+        <item name="android:fontFamily">@font/nunito</item>
+        <item name="fontFamily">@font/nunito</item>
+        <item name="textAppearanceHeadlineSmall">@style/Text.Aea.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/Text.Aea.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/Text.Aea.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/Text.Aea.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/Text.Aea.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/Text.Aea.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/Text.Aea.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/Text.Aea.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/Text.Aea.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/Text.Aea.LabelSmall</item>
+        <item name="materialButtonStyle">@style/Widget.Aea.Button</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.Aea.Button.Outlined</item>
+        <item name="segmentButtonStyle">@style/Widget.Aea.Button.Segment</item>
+        <item name="linearProgressIndicatorStyle">@style/Widget.Aea.Progress</item>
+        <item name="chipStyle">@style/Widget.Aea.Chip</item>
+        <item name="colorOutline">@color/line</item>
+        <item name="colorOutlineVariant">@color/line</item>
     </style>
 
-    <!-- Kartalar: radius 16dp, elevation 2dp (loyiha talabi). -->
-    <style name="Widget.Aea.Card" parent="Widget.Material3.CardView.Filled">
+    <!-- Material matn uslublari: şrift Nunito, qolgani Material'niki. -->
+    <style name="Text.Aea.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="fontFamily">@font/nunito</item>
+        <item name="android:fontFamily">@font/nunito</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Text.Aea.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="fontFamily">@font/nunito</item>
+        <item name="android:fontFamily">@font/nunito</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Text.Aea.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="fontFamily">@font/nunito</item>
+        <item name="android:fontFamily">@font/nunito</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Text.Aea.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
+        <item name="fontFamily">@font/nunito</item>
+        <item name="android:fontFamily">@font/nunito</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Text.Aea.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="fontFamily">@font/nunito</item>
+        <item name="android:fontFamily">@font/nunito</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="Text.Aea.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+        <item name="fontFamily">@font/nunito</item>
+        <item name="android:fontFamily">@font/nunito</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="Text.Aea.BodySmall" parent="TextAppearance.Material3.BodySmall">
+        <item name="fontFamily">@font/nunito</item>
+        <item name="android:fontFamily">@font/nunito</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="Text.Aea.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="fontFamily">@font/nunito</item>
+        <item name="android:fontFamily">@font/nunito</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Text.Aea.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
+        <item name="fontFamily">@font/nunito</item>
+        <item name="android:fontFamily">@font/nunito</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Text.Aea.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
+        <item name="fontFamily">@font/nunito</item>
+        <item name="android:fontFamily">@font/nunito</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Kartalar: radius 16dp, 2dp çiziq, soyasiz. -->
+    <style name="Widget.Aea.Card" parent="Widget.Material3.CardView.Outlined">
         <item name="cardCornerRadius">@dimen/card_radius</item>
-        <item name="cardElevation">@dimen/card_elevation</item>
-        <item name="cardBackgroundColor">?attr/colorSurface</item>
+        <item name="cardElevation">0dp</item>
+        <item name="cardBackgroundColor">@color/face</item>
+        <item name="strokeColor">@color/line</item>
+        <item name="strokeWidth">2dp</item>
         <item name="contentPadding">@dimen/gap_l</item>
     </style>
 
-    <style name="Widget.Aea.Card.Flat" parent="Widget.Material3.CardView.Outlined">
-        <item name="cardCornerRadius">@dimen/card_radius</item>
-        <item name="cardElevation">0dp</item>
-        <item name="contentPadding">@dimen/gap_m</item>
-    </style>
-
-    <style name="Text.Aea.Title" parent="TextAppearance.Material3.TitleLarge">
+    <style name="Text.Aea.Title" parent="Text.Aea.TitleLarge">
         <item name="android:textSize">@dimen/text_title</item>
-        <item name="android:textStyle">bold</item>
     </style>
 
-    <style name="Text.Aea.Section" parent="TextAppearance.Material3.TitleMedium">
+    <style name="Text.Aea.Section" parent="Text.Aea.TitleMedium">
         <item name="android:textSize">@dimen/text_section</item>
-        <item name="android:textStyle">bold</item>
     </style>
 
-    <style name="Text.Aea.Body" parent="TextAppearance.Material3.BodyMedium" />
+    <style name="Text.Aea.Body" parent="Text.Aea.BodyMedium">
+        <item name="android:textSize">@dimen/text_body</item>
+    </style>
 
-    <style name="Text.Aea.Small" parent="TextAppearance.Material3.BodySmall">
+    <style name="Text.Aea.Small" parent="Text.Aea.BodySmall">
+        <item name="android:textSize">@dimen/text_small</item>
         <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
     </style>
 
-    <style name="Text.Aea.Number" parent="TextAppearance.Material3.HeadlineSmall">
+    <style name="Text.Aea.Number" parent="Text.Aea.HeadlineSmall">
         <item name="android:textSize">@dimen/text_big_number</item>
-        <item name="android:textStyle">bold</item>
     </style>
 
+    <!-- «Baland» tugma: pastki qirra fonda çizilgan (bg_btn_*), şuning uçun tint va inset yöq. -->
     <style name="Widget.Aea.Button" parent="Widget.Material3.Button">
+        <item name="android:background">@drawable/bg_btn_primary</item>
+        <item name="backgroundTint">@null</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:textColor">@color/btn_text_on_solid</item>
+        <item name="iconTint">@color/btn_text_on_solid</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">16dp</item>
+    </style>
+
+    <style name="Widget.Aea.Button.Outlined">
+        <item name="android:background">@drawable/bg_tile</item>
+        <item name="android:textColor">@color/tile_text</item>
+        <item name="iconTint">@color/tile_text</item>
+    </style>
+
+    <style name="Widget.Aea.Button.Text" parent="Widget.Material3.Button.TextButton">
         <item name="android:minHeight">48dp</item>
     </style>
 
-    <style name="Widget.Aea.Button.Text" parent="Widget.Material3.Button.TextButton" />
+    <style name="Widget.Aea.Button.Segment" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">48dp</item>
+        <item name="strokeWidth">2dp</item>
+        <item name="strokeColor">@color/line</item>
+    </style>
 
-    <style name="Widget.Aea.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton" />
+    <style name="Widget.Aea.Progress" parent="Widget.Material3.LinearProgressIndicator">
+        <item name="indicatorColor">@color/teal</item>
+        <item name="trackColor">@color/line</item>
+        <item name="trackCornerRadius">8dp</item>
+    </style>
 
-    <style name="Widget.Aea.Chip" parent="Widget.Material3.Chip.Assist" />
+    <style name="Widget.Aea.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipMinHeight">44dp</item>
+        <item name="chipCornerRadius">12dp</item>
+        <item name="chipStrokeWidth">2dp</item>
+        <item name="chipStrokeColor">@color/line</item>
+        <item name="android:textSize">15sp</item>
+        <item name="checkedIconVisible">false</item>
+    </style>
 
-    <style name="Widget.Aea.Field" parent="Widget.Material3.TextInputLayout.OutlinedBox" />
+    <style name="Widget.Aea.Field" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+    </style>
 </resources>

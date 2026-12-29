@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="teal">#2BB8C4</color>
+    <color name="teal_edge">#0E7C87</color>
+    <color name="teal_soft">#123A46</color>
+    <color name="ok_soft">#0F3B33</color>
+    <color name="err_soft">#46202B</color>
+    <color name="ok_text">#6EE7B7</color>
+    <color name="err_text">#FCA5A5</color>
+    <color name="bg_soft">#1D2D45</color>
+    <color name="face">#16243A</color>
+    <color name="line">#2B3B52</color>
+    <color name="locked">#2B3B52</color>
+    <color name="locked_edge">#1D2A3D</color>
+    <color name="locked_icon">#62758E</color>
+    <color name="hud_streak">#FB923C</color>
+    <color name="hud_gem">#7FB0FF</color>
+    <color name="hud_heart">#FF7A9F</color>
+    <color name="muted">#9FB1C6</color>
+</resources>

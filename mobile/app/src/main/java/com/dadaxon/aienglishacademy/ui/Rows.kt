@@ -94,9 +94,11 @@ object Rows {
     fun card(ctx: Context): MaterialCardView = MaterialCardView(ctx).apply {
         radius = ctx.resources.getDimension(R.dimen.card_radius)
         cardElevation = 0f
-        strokeWidth = dp(ctx, 1)
+        strokeWidth = dp(ctx, 2)
+        strokeColor = ctx.getColor(R.color.line)
+        setCardBackgroundColor(ctx.getColor(R.color.face))
         // `setPadding` CardView'da ishlamaydi: matn karta chetiga yopishib qolardi.
-        setContentPadding(dp(ctx, 12), dp(ctx, 12), dp(ctx, 12), dp(ctx, 12))
+        setContentPadding(dp(ctx, 16), dp(ctx, 14), dp(ctx, 16), dp(ctx, 14))
         layoutParams = LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -110,9 +112,17 @@ object Rows {
         sub: CharSequence? = null,
         trailing: CharSequence? = null,
         enabled: Boolean = true,
+        /** Chapdagi rangli belgi: (drawable, fon rangi). */
+        icon: Pair<Int, Int>? = null,
         onClick: (() -> Unit)? = null,
     ): MaterialCardView {
         val c = card(ctx)
+        if (onClick != null && enabled) {
+            // Bosiladigan qator tugma kabi «baland»: pastki qirrasi bor.
+            c.strokeWidth = 0
+            c.setBackgroundResource(R.drawable.bg_tile)
+            c.setContentPadding(dp(ctx, 16), dp(ctx, 14), dp(ctx, 16), dp(ctx, 18))
+        }
         c.isEnabled = enabled
         c.isClickable = onClick != null && enabled
         c.alpha = if (enabled) 1f else 0.55f
@@ -125,6 +135,7 @@ object Rows {
                 ViewGroup.LayoutParams.WRAP_CONTENT,
             )
         }
+        if (icon != null) box.addView(iconTile(ctx, icon.first, icon.second))
         val texts = LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
@@ -153,13 +164,22 @@ object Rows {
         return c
     }
 
+    /** Rangli kvadrat ichida oq belgi. */
+    private fun iconTile(ctx: Context, icon: Int, color: Int): View = android.widget.ImageView(ctx).apply {
+        setImageResource(icon)
+        imageTintList = android.content.res.ColorStateList.valueOf(ctx.getColor(R.color.white))
+        background = GradientDrawable().apply {
+            cornerRadius = dp(ctx, 12).toFloat()
+            setColor(ctx.getColor(color))
+        }
+        val pad = dp(ctx, 10)
+        setPadding(pad, pad, pad, pad)
+        layoutParams = LinearLayout.LayoutParams(dp(ctx, 44), dp(ctx, 44)).apply { marginEnd = dp(ctx, 14) }
+    }
+
     /** Statistika plitkasi: katta son + nom + (ixtiyoriy) izoh. */
     fun statTile(ctx: Context, value: CharSequence, label: CharSequence, hint: CharSequence? = null): MaterialCardView {
-        val c = MaterialCardView(ctx).apply {
-            radius = ctx.resources.getDimension(R.dimen.card_radius)
-            cardElevation = 0f
-            setContentPadding(dp(ctx, 10), dp(ctx, 12), dp(ctx, 10), dp(ctx, 12))
-        }
+        val c = card(ctx).apply { setContentPadding(dp(ctx, 12), dp(ctx, 12), dp(ctx, 12), dp(ctx, 12)) }
         val box = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
         box.addView(TextView(ctx).apply {
             setTextAppearance(R.style.Text_Aea_Number)
@@ -235,7 +255,7 @@ object Rows {
         )
         box.addView(LinearProgressIndicator(ctx).apply {
             setProgressCompat(scorePercent.coerceIn(0, 100), true)
-            trackThickness = dp(ctx, 10)
+            trackThickness = dp(ctx, 12)
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -304,9 +324,9 @@ object Rows {
                     cornerRadius = dp(ctx, 3).toFloat()
                     setColor(
                         when {
-                            mins == 0 -> 0xFFCBD5E1.toInt()
-                            d.date == today -> 0xFF1D4ED8.toInt()
-                            else -> 0xFF0EA5E9.toInt()
+                            mins == 0 -> ctx.getColor(R.color.line)
+                            d.date == today -> ctx.getColor(R.color.teal)
+                            else -> ctx.getColor(R.color.gold)
                         },
                     )
                 }
@@ -371,9 +391,7 @@ object Rows {
      * mobildagi ko'rinishi: "A1.1-BO'LIM · 2-KUN" + kun nomi + "Bo'limlar"
      * tugmasi. MA'LUMOT `domain/currentSectionInfo()`dan — son ixtir EMAS.
      *
-     * RANG: mavzudagi `ok` (#059669) — veb'dagi `bg-emerald-600` BILAN BIR
-     * XIL son (ikkalasi ham #059669); yangi rang qo'shilmadi. Vebdagi qalin
-     * pastki chegara (4dp) shu yerda ham saqlanadi.
+     * Fon `bg_banner` — ko'k plita, qalin pastki qirra bilan.
      */
     fun sectionBanner(
         ctx: Context,
@@ -383,12 +401,8 @@ object Rows {
         val box = LinearLayout(ctx).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(ctx, 16), dp(ctx, 12), dp(ctx, 12), dp(ctx, 12))
-            background = GradientDrawable().apply {
-                setColor(ctx.getColor(R.color.ok))
-                cornerRadius = dp(ctx, 14).toFloat()
-            }
-            contentDescription = ctx.getString(R.string.sec_banner_alt)
+            setPadding(dp(ctx, 16), dp(ctx, 10), dp(ctx, 8), dp(ctx, 15))
+            setBackgroundResource(R.drawable.bg_banner)
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -405,19 +419,19 @@ object Rows {
             text = ctx.getString(R.string.sec_banner_current, info.section.label, info.unitNumber)
         })
         texts.addView(TextView(ctx).apply {
-            setTextAppearance(R.style.Text_Aea_Body)
-            setTypeface(typeface, Typeface.BOLD)
+            setTextAppearance(R.style.Text_Aea_Section)
             setTextColor(ctx.getColor(R.color.white))
-            maxLines = 1
+            maxLines = 2
             text = info.day.titleUz
         })
         box.addView(texts)
         box.addView(
-            MaterialButton(ctx, null, com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
-                text = ctx.getString(R.string.nav_sections)
-                setTextColor(ctx.getColor(R.color.white))
-                strokeColor = android.content.res.ColorStateList.valueOf(ctx.getColor(R.color.white))
-                isAllCaps = true
+            android.widget.ImageButton(ctx).apply {
+                setImageResource(R.drawable.ic_book)
+                imageTintList = android.content.res.ColorStateList.valueOf(ctx.getColor(R.color.white))
+                background = ripple(ctx)
+                contentDescription = ctx.getString(R.string.nav_sections)
+                layoutParams = LinearLayout.LayoutParams(dp(ctx, 48), dp(ctx, 48))
                 setOnClickListener { onOpen() }
             },
         )

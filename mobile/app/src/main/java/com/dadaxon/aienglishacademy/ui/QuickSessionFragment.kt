@@ -408,7 +408,7 @@ class QuickSessionFragment : Fragment() {
         )
         b.rows.addView(
             Rows.button(ctx, getString(R.string.quick_home)).apply {
-                setOnClickListener { findNavController().navigate(R.id.dashboardFragment) }
+                setOnClickListener { findNavController().navigate(R.id.learningPathFragment) }
             },
         )
     }

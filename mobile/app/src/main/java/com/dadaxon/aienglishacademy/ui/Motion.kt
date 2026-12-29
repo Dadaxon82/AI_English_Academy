@@ -14,7 +14,6 @@ import android.os.VibratorManager
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.DecelerateInterpolator
-import android.view.animation.OvershootInterpolator
 import android.widget.FrameLayout
 import android.widget.TextView
 import com.dadaxon.aienglishacademy.AeaApp
@@ -253,36 +252,6 @@ object Motion {
                     })
                     .start()
             }
-            .start()
-    }
-
-    /**
-     * Zanjir kataгинi to'ldirish (o'quv yo'lidagi "darslar ketma-ketligi"
-     * kartasi). Rangi bajarilgan/bajarilmagan holatini bildiradi; harakat
-     * o'chirilgan bo'lsa katak darhol to'la ko'rinadi.
-     */
-    fun fillChainCell(cell: View, filled: Boolean, order: Int) {
-        val ctx = cell.context
-        val sp = spec(ctx)
-        cell.animate().cancel()
-        if (!enabled(ctx) || sp.chainMs <= 0) {
-            cell.alpha = 1f
-            cell.scaleX = 1f
-            cell.scaleY = 1f
-            return
-        }
-        cell.alpha = if (filled) 0f else 1f
-        if (filled) {
-            cell.scaleX = 0.6f
-            cell.scaleY = 0.6f
-        }
-        cell.animate()
-            .alpha(1f)
-            .scaleX(1f)
-            .scaleY(1f)
-            .setStartDelay(order * sp.chainMs / 4)
-            .setDuration(sp.chainMs)
-            .setInterpolator(OvershootInterpolator(1.6f))
             .start()
     }
 

@@ -22,12 +22,24 @@
     <fragment
         android:id="@+id/dashboardFragment"
         android:name="com.dadaxon.aienglishacademy.ui.DashboardFragment"
-        android:label="@string/nav_dashboard" />
+        android:label="@string/today_title" />
 
     <fragment
         android:id="@+id/learningPathFragment"
         android:name="com.dadaxon.aienglishacademy.ui.LearningPathFragment"
         android:label="@string/nav_path" />
+
+    <!-- Maşq turlari bir joyda (ilgari Boşqaruv ekranida sochilgan edi). -->
+    <fragment
+        android:id="@+id/practiceFragment"
+        android:name="com.dadaxon.aienglishacademy.ui.PracticeFragment"
+        android:label="@string/nav_practice" />
+
+    <!-- Haftalik liga, kunlik topşiriqlar, dökon. -->
+    <fragment
+        android:id="@+id/leagueFragment"
+        android:name="com.dadaxon.aienglishacademy.ui.LeagueFragment"
+        android:label="@string/nav_league" />
 
     <!-- Bo'limlar (veb `/sections`, `src/pages/Sections.tsx`) — A1.1 … C1.2
          kartalari va sakrash testi. Pastki panelda Yo'l yonida (veb chap

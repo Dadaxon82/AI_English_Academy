@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false">
+        <layer-list>
+            <item><shape><corners android:radius="16dp" /><solid android:color="@color/locked_edge" /></shape></item>
+            <item android:bottom="4dp"><shape><corners android:radius="16dp" /><solid android:color="@color/locked" /></shape></item>
+        </layer-list>
+    </item>
+    <item android:state_pressed="true">
+        <layer-list>
+            <item android:top="4dp"><shape><corners android:radius="16dp" /><solid android:color="@color/err" /></shape></item>
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <item><shape><corners android:radius="16dp" /><solid android:color="@color/err_edge" /></shape></item>
+            <item android:bottom="4dp"><shape><corners android:radius="16dp" /><solid android:color="@color/err" /></shape></item>
+        </layer-list>
+    </item>
+</selector>

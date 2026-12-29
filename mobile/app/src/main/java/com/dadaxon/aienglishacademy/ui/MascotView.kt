@@ -33,6 +33,7 @@ class MascotView @JvmOverloads constructor(
 
     private var mood = Mood.NEUTRAL
     private var avatar = true
+    private var plain = false
 
     private val ringPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
     private val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -92,6 +93,13 @@ class MascotView @JvmOverloads constructor(
         invalidate()
     }
 
+    /** Fonsiz va halqasiz, tik turgan to'liq bo'y: yo'l, mashq va dars yakunida. */
+    fun setPlain() {
+        setAvatarMode(false)
+        plain = true
+        invalidate()
+    }
+
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         val wanted = resources.getDimensionPixelSize(R.dimen.mascot_md)
         val w = resolveSize(wanted, widthMeasureSpec)
@@ -127,6 +135,17 @@ class MascotView @JvmOverloads constructor(
         val w = width.toFloat()
         val h = height.toFloat()
         if (w <= 0f || h <= 0f) return
+        if (plain) {
+            val b = loadBitmap(Math.max(w, h).toInt().coerceAtLeast(24)) ?: return
+            // `mascot.png`da qahramon atrofida katta bo'sh joy bor: faqat o'zi olinadi.
+            val k = b.width / 1024f
+            val src = Rect((BODY.left * k).toInt(), (BODY.top * k).toInt(), (BODY.right * k).toInt(), (BODY.bottom * k).toInt())
+            val scale = Math.min(w / src.width(), h / src.height())
+            val dw = src.width() * scale
+            val dh = src.height() * scale
+            canvas.drawBitmap(b, src, RectF((w - dw) / 2, h - dh, (w + dw) / 2, h), imgPaint)
+            return
+        }
         val side = Math.min(w, h)
         val cx = w / 2f
         val cy = h / 2f
@@ -206,6 +225,9 @@ class MascotView @JvmOverloads constructor(
     }
 
     companion object {
+        /** `mascot.png` (1024 px) ichida qahramon egallagan joy. */
+        private val BODY = Rect(256, 45, 767, 979)
+
         fun moodFromCorrect(correct: Boolean, partial: Double = if (correct) 1.0 else 0.0): Mood = when {
             correct && partial >= 0.999 -> Mood.CHEER
             correct -> Mood.HAPPY

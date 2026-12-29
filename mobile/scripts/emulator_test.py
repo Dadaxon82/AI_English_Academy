@@ -9,15 +9,22 @@ Tekşiriladi:
   1. live.apk Android'ning öz örnatiş oynasi orqali, «Install» bosilib örnatiladi;
   2. ilova oçiladi, mehmon röyxatdan ötadi, asosiy ekranlar oçiladi, qulamaydi;
   3. eski kalitli 1.3.0 ustiga live.apk örnatilMAYDI (saytdagi ogohlantiriş rost);
-  4. base -> next yangilanişida saqlangan ma'lumot bayt-ma-bayt qoladi.
+  4. base (şu kod): bandlar, bitta dars boşidan oxirigaça, kun testi, tungi körinişda ham;
+  5. base -> next yangilanişida saqlangan ma'lumot bayt-ma-bayt qoladi; oxirida monkey.
+Şu koddagi ekran rasmlari logga ham yoziladi: «SHOT nom» bilan «ENDSHOT» orasida base64 webp.
 Ovoz sifati, mikrofon va hisob bilan sinxronlaş bu yerda sinalmaydi.
 """
+import base64
+import io
+import json
 import re
 import subprocess
 import sys
 import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
+
+from PIL import Image
 
 PKG = 'com.dadaxon.aienglishacademy'
 OUT = Path(sys.argv[1])
@@ -48,21 +55,37 @@ def shot(name):
     SHOTS.mkdir(exist_ok=True)
     png = subprocess.run(['adb', 'exec-out', 'screencap', '-p'], capture_output=True, timeout=60).stdout
     (SHOTS / f'{name}.png').write_bytes(png)
+    return png
 
 
-def find(text, timeout=20, scroll=False):
-    """Matni aynan şunday elementning markazi; topilmasa sinov yiqiladi."""
+def logshot(name):
+    """Rasm logga ham çiqadi: artefakt yuklab olinmaydigan joydan ham körinadi."""
+    img = Image.open(io.BytesIO(shot(name))).convert('RGB')
+    img.thumbnail((480, 1100))
+    out = io.BytesIO()
+    img.save(out, 'WEBP', quality=60)
+    raw = base64.b64encode(out.getvalue()).decode()
+    print(f'SHOT {name}')
+    for i in range(0, len(raw), 4000):
+        print(raw[i:i + 4000])
+    print('ENDSHOT', flush=True)
+
+
+def find(text, timeout=20, scroll=False, part=False, last=False):
+    """Matni aynan şunday (`part` bölsa içida bor) elementning markazi; topilmasa sinov yiqiladi."""
     end = time.time() + timeout
     while time.time() < end:
-        for n in nodes():
-            if text.lower() in (n['text'].lower(), n['content-desc'].lower()):
+        ns = nodes()
+        for n in reversed(ns) if last else ns:  # panel daraxt oxirida: ekrandagi bir xil sözdan oldin topilsin
+            have = (n['text'].lower(), n['content-desc'].lower())
+            if any(text.lower() in h for h in have) if part else text.lower() in have:
                 x1, y1, x2, y2 = map(int, re.findall(r'\d+', n['bounds']))
                 if x2 > x1 and y2 > y1:
                     return (x1 + x2) // 2, (y1 + y2) // 2
         if scroll:
             adb('shell', 'input', 'swipe', '500', '1300', '500', '700', '400')
         time.sleep(0.5)
-    shot('xato')
+    logshot('xato')
     sys.exit(f'XATO: «{text}» ekranda topilmadi. Bor: {[n["text"] for n in nodes() if n["text"]]}')
 
 
@@ -93,8 +116,150 @@ def onboard():
     tap(S['onb_diag_skip'], scroll=True)
     tap(S['next'], scroll=True)
     tap(S['onb_begin'], scroll=True)
-    find(S['nav_progress'])
+    home()
     alive('röyxatdan ötiş')
+
+
+def is_home():
+    """1.6.0 gaça panelda «Progress», keyin «Liga» bor."""
+    texts = {n['text'] for n in nodes()}
+    return S['nav_league'] in texts or S['nav_progress'] in texts and S['nav_vocab'] in {n['content-desc'] or n['text'] for n in nodes()}
+
+
+def home(timeout=20):
+    end = time.time() + timeout
+    while time.time() < end:
+        if is_home():
+            return
+        time.sleep(0.5)
+    logshot('xato')
+    sys.exit(f'XATO: boş sahifa oçilmadi. Bor: {[n["text"] for n in nodes() if n["text"]]}')
+
+
+def back():
+    for _ in range(4):  # klaviatura oçiq bölsa, birinçi «orqaga» faqat uni yopadi
+        adb('shell', 'input', 'keyevent', 'BACK')
+        time.sleep(1)
+        if is_home():
+            return
+    home()
+
+
+def rows(names, prefix, log=False):
+    for i, row in enumerate(names):
+        tap(S[row], scroll=True, timeout=60)
+        time.sleep(1.5)
+        (logshot if log else shot)(f'{prefix}-{i}-{row}')
+        alive(S[row])
+        back()
+        for _ in range(3):
+            adb('shell', 'input', 'swipe', '500', '700', '500', '1700', '100')
+
+
+def walk_old():
+    """1.6.0 gaça bölgan körinişning ekranlari."""
+    for i, tab in enumerate(['nav_path', 'nav_vocab', 'nav_progress', 'nav_settings', 'nav_dashboard']):
+        tap(S[tab])
+        time.sleep(1)
+        shot(f'5-{i}-{tab}')
+        alive(S[tab])
+    rows(['quick_dash_start', 'dlg_dash_title', 'com_title', 'conv_title', 'pron_title'], '6')
+
+
+TABS = ['nav_path', 'nav_practice', 'nav_vocab', 'nav_league', 'nav_profile']
+
+
+def tabs(prefix):
+    for i, tab in enumerate(TABS):
+        tap(S[tab], last=True)
+        time.sleep(1.5)
+        logshot(f'{prefix}-{i}-{tab}')
+        alive(S[tab])
+
+
+def lesson():
+    """Birinçi qadam (luğat savollari) oxirigaça: bitta ataylab xato, qolgani töğri."""
+    content = json.loads((RES.parents[1] / 'assets/content/a1.json').read_text())
+    words = {v['word']: v['translationUz'] for v in content['vocab']}
+    tap(S['nav_path'], last=True)
+    tap(S['path_chain_state_current'], part=True)
+    for q in range(40):
+        time.sleep(1)
+        ns = nodes()
+        if any(n['text'] == S['ex_done_title'] for n in ns):
+            break
+        options = [n for n in ns if n['class'].endswith('RadioButton')]
+        if not options:
+            logshot('xato')
+            sys.exit(f'XATO: variant yöq: {[n["text"] for n in ns if n["text"]]}')
+        right = next((t for w, t in words.items() if any(f'“{w}”' in n['text'] for n in ns)), '')
+        hit = [n for n in options if n['text'] == right]
+        pick = next(n for n in options if n not in hit) if q == 1 or not hit else hit[0]
+        x1, y1, x2, y2 = map(int, re.findall(r'\d+', pick['bounds']))
+        adb('shell', 'input', 'tap', str((x1 + x2) // 2), str((y1 + y2) // 2))
+        if q == 0:
+            logshot('dars-1-savol')
+        tap(S['ex_check'])
+        if q < 2:
+            logshot(f'dars-2-natija-{q}')
+        ns = nodes()
+        tap(S['ex_finish'] if any(n['text'].lower() == S['ex_finish'].lower() for n in ns) else S['next'])
+        alive('dars')
+    time.sleep(1)
+    logshot('dars-3-yakun')
+    find(S['ex_done_title'])
+    tap(S['next'])
+    home()
+    logshot('dars-4-yolga-qaytish')
+
+
+def test_kinds():
+    """Kun testi: har maşq turining körinişi (javobsiz, «ötkazib yuboriş» bilan)."""
+    tap(S['nav_path'], last=True)
+    tap(S['path_chain_test'], scroll=True, part=True, timeout=60)
+    for q in range(12):
+        time.sleep(1)
+        logshot(f'test-{q:02}')
+        alive('kun testi')
+        if not any(n['text'].lower() == S['ex_skip'].lower() for n in nodes()):
+            break
+        tap(S['ex_skip'])
+    adb('shell', 'input', 'keyevent', 'BACK')
+    home()
+
+
+def walk_new():
+    logshot('0-yol')
+    lesson()
+    tabs('1')
+    tap(S['nav_practice'], last=True)
+    rows(['quick_dash_start', 'errlog_title', 'conv_title', 'pron_title', 'dlg_dash_title', 'skill_speaking', 'skill_listening',
+          'skill_reading', 'skill_writing', 'skill_grammar', 'mock_title', 'com_title'], '2', log=True)
+    tap(S['nav_profile'], last=True)
+    rows(['today_title', 'nav_settings'], '3', log=True)
+    test_kinds()
+    adb('shell', 'cmd', 'uimode', 'night', 'yes')
+    time.sleep(3)
+    home()
+    tabs('4-tungi')
+    tap(S['nav_path'], last=True)
+    tap(S['path_chain_state_current'], part=True)
+    time.sleep(1.5)
+    logshot('4-tungi-qadam')
+    adb('shell', 'input', 'keyevent', 'BACK')
+    home()
+    adb('shell', 'cmd', 'uimode', 'night', 'no')
+    time.sleep(3)
+    alive('tungi köriniş')
+
+
+def monkey():
+    print('   tasodifiy 2000 ta harakat (monkey)')
+    out = adb('shell', 'monkey', '-p', PKG, '-s', '42', '--throttle', '40', '--pct-syskeys', '0', '2000')
+    if 'Events injected: 2000' not in out:
+        sys.exit(f'XATO: monkey tugamadi:\n{out[-3000:]}')
+    if PKG in adb('logcat', '-d', '-b', 'crash'):
+        sys.exit('XATO: monkey paytida ilova quladi:\n' + adb('logcat', '-d', '-b', 'crash'))
 
 
 def version():
@@ -143,29 +308,11 @@ launch()
 shot('3-kirish')
 onboard()
 shot('4-bosh-sahifa')
-for i, tab in enumerate(['nav_path', 'nav_vocab', 'nav_progress', 'nav_settings', 'nav_dashboard']):
-    tap(S[tab])
-    time.sleep(1)
-    shot(f'5-{i}-{tab}')
-    alive(S[tab])
-for i, row in enumerate(['quick_dash_start', 'dlg_dash_title', 'com_title', 'conv_title', 'pron_title']):
-    tap(S[row], scroll=True, timeout=60)
-    time.sleep(1)
-    shot(f'6-{i}-{row}')
-    alive(S[row])
-    for _ in range(3):  # klaviatura oçiq bölsa, birinçi «orqaga» faqat uni yopadi
-        adb('shell', 'input', 'keyevent', 'BACK')
-        time.sleep(1)
-        if any(n['text'] == S['nav_progress'] for n in nodes()):
-            break
-    find(S['nav_progress'])
-    adb('shell', 'input', 'swipe', '500', '700', '500', '1500', '150')
-print('   tasodifiy 2000 ta harakat (monkey)')
-out = adb('shell', 'monkey', '-p', PKG, '-s', '42', '--throttle', '40', '--pct-syskeys', '0', '2000')
-if 'Events injected: 2000' not in out:
-    sys.exit(f'XATO: monkey tugamadi:\n{out[-3000:]}')
-if PKG in adb('logcat', '-d', '-b', 'crash'):
-    sys.exit('XATO: monkey paytida ilova quladi:\n' + adb('logcat', '-d', '-b', 'crash'))
+if any(n['text'] == S['nav_league'] for n in nodes()):
+    tabs('5')
+else:
+    walk_old()
+monkey()
 adb('uninstall', PKG)
 
 print('3) Eski kalitli 1.3.0 ustiga örnatiş rad etilişi')
@@ -175,10 +322,14 @@ if 'INSTALL_FAILED_UPDATE_INCOMPATIBLE' not in out:
     sys.exit(f'XATO: kutilgan rad etiş kelmadi: {out}')
 adb('uninstall', PKG)
 
-print("4) Yangilanişda ma'lumot saqlanişi")
+print('4) Şu kod: ekranlar, dars, tungi köriniş')
 adb('install', str(OUT / 'base.apk'))
 launch()
+logshot('kirish')
 onboard()
+walk_new()
+
+print("5) Yangilanişda ma'lumot saqlanişi")
 time.sleep(2)
 adb('shell', 'am', 'force-stop', PKG)
 adb('root')  # yozilgan ma'lumotni öqiş uçun (faqat emulyatorda mumkin)
@@ -193,8 +344,9 @@ if saved() != before:
     sys.exit("XATO: yangilanişda ma'lumot özgardi")
 launch()
 tap(S['auth_btn_guest'], scroll=True)
-find(S['nav_progress'])  # röyxatdan ötiş qayta söralmaydi
+home()  # röyxatdan ötiş qayta söralmaydi
 shot('7-yangilangandan-keyin')
 alive('yangilanişdan keyin')
 print(f"   {old_version} -> {version()}: ma'lumot saqlandi")
+monkey()
 print('HAMMASI ÖTDI')
