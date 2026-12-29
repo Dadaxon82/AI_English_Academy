@@ -404,6 +404,7 @@ class SyncEngineTest {
         assertEquals(0, h.local.queueSize("u-1"))
         assertNotNull(st.reasonUz)
         assertTrue(st.reasonUz!!.contains("qabul qilmadi"))
+        assertTrue(st.reasonUz!!.contains("user_settings PGRST204"))
         assertFalse(st.reasonUz!!.contains("migratsiya"))
     }
 

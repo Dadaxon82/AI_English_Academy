@@ -22,6 +22,7 @@ import java.time.OffsetDateTime
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import kotlin.math.roundToInt
 
 /**
  * AppData → DB yozuvlari (table, op, payload) — veb `src/lib/sync.ts::toQueueItems`
@@ -271,7 +272,8 @@ class SyncProtocol(
                 // Ovoz fayli rozilikisiz serverga yuborilmaydi.
                 put("audio_stored", false)
                 putOrNull("transcript", s.transcript)
-                put("transcription_engine", s.transcriptionEngine)
+                // DB CHECK faqat 'browser-speech' | 'ai' | 'none' ni biladi; "device-speech" bilan qator har safar rad etilardi (23514).
+                put("transcription_engine", if (s.transcriptionEngine == "device-speech") "browser-speech" else s.transcriptionEngine)
                 put("analysis", tree(s.analysis))
                 putOrNull("text_answer", s.textAnswer)
                 put("created_at", IsoTime.of(s.createdAt))
@@ -288,7 +290,8 @@ class SyncProtocol(
                 put("user_id", uid)
                 put("exam_id", m.examId)
                 put("sections", tree(m.sections))
-                putNumberOrNull("total_score", m.totalScore)
+                // Ustun integer: `85.0` ko'rinishidagi son rad etiladi (22P02).
+                putNumberOrNull("total_score", m.totalScore?.roundToInt())
                 put("speaking_advisory", m.speakingAdvisory)
                 put("completed_at", IsoTime.of(m.completedAt))
             }),
@@ -388,7 +391,7 @@ class SyncProtocol(
         if (value == null) add(key, JsonNull.INSTANCE) else addProperty(key, value)
     }
 
-    private fun JsonObject.putNumberOrNull(key: String, value: Double?) {
+    private fun JsonObject.putNumberOrNull(key: String, value: Number?) {
         if (value == null) add(key, JsonNull.INSTANCE) else addProperty(key, value)
     }
 
