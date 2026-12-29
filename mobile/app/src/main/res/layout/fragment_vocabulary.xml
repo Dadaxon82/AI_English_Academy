@@ -78,60 +78,56 @@
                 android:maxLines="1" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- SRS filtrlari: barchasi / yangi / takror navbatida / o'zlashtirilgan.
-             Tanlangan tugma matnida "•" belgisi qo'yiladi (MockExamFragment'dagi
-             tanlov belgisi bilan bir xil usul). -->
-        <LinearLayout
+        <!-- SRS filtrlari sonlari bilan, bitta suriladigan qatorda. -->
+        <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/gap_s"
-            android:orientation="horizontal">
+            android:scrollbars="none">
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/vocabFilterAll"
-                style="@style/Widget.Aea.Button.Segment"
-                android:checkable="true"
-                android:layout_width="0dp"
+            <LinearLayout
+                android:id="@+id/vocabRows"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="@dimen/gap_s"
-                android:layout_weight="1"
-                android:text="@string/vocab_filter_all" />
+                android:orientation="horizontal">
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/vocabFilterNew"
-                style="@style/Widget.Aea.Button.Segment"
-                android:checkable="true"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/vocab_filter_new" />
-        </LinearLayout>
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/vocabFilterAll"
+                    style="@style/Widget.Aea.Button.Segment"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/gap_s"
+                    android:checkable="true"
+                    android:text="@string/vocab_filter_all" />
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:orientation="horizontal">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/vocabFilterNew"
+                    style="@style/Widget.Aea.Button.Segment"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/gap_s"
+                    android:checkable="true"
+                    android:text="@string/vocab_filter_new" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/vocabFilterDue"
-                style="@style/Widget.Aea.Button.Segment"
-                android:checkable="true"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="@dimen/gap_s"
-                android:layout_weight="1"
-                android:text="@string/vocab_filter_due" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/vocabFilterDue"
+                    style="@style/Widget.Aea.Button.Segment"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/gap_s"
+                    android:checkable="true"
+                    android:text="@string/vocab_filter_due" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/vocabFilterLearned"
-                style="@style/Widget.Aea.Button.Segment"
-                android:checkable="true"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/vocab_filter_learned" />
-        </LinearLayout>
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/vocabFilterLearned"
+                    style="@style/Widget.Aea.Button.Segment"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/gap_s"
+                    android:checkable="true"
+                    android:text="@string/vocab_filter_learned" />
+            </LinearLayout>
+        </HorizontalScrollView>
 
         <!-- Daraja filtri — tugmalar `ContentRepository.levels()` dan yasaladi,
              ya'ni soni ixtir qilinmaydi (faqat kontentda bor darajalar). -->
@@ -157,14 +153,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/gap_s" />
-
-        <!-- Statistika plitalari va daraja tugmalari — bitta sig'im. -->
-        <LinearLayout
-            android:id="@+id/vocabRows"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/gap_s"
-            android:orientation="vertical" />
 
         <!-- So'z kartalari — ALOHIDA sig'im: ro'yxat bo'laklab to'ldiriladi,
              "Ko'proq ko'rsatish" bosilganda statistika qayta qurilmaydi. -->

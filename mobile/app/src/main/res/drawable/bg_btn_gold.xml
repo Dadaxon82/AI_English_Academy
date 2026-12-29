@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false">
+        <layer-list>
+            <item android:top="2dp"><shape><corners android:radius="16dp" /><solid android:color="@color/locked_edge" /></shape></item>
+            <item android:bottom="4dp"><shape><corners android:radius="16dp" /><solid android:color="@color/locked" /></shape></item>
+        </layer-list>
+    </item>
+    <item android:state_pressed="true">
+        <layer-list>
+            <item android:top="4dp"><shape><corners android:radius="16dp" /><solid android:color="#B8730C" /></shape></item>
+            <item android:bottom="2dp" android:left="2dp" android:right="2dp" android:top="6dp"><shape><corners android:radius="14dp" /><gradient android:angle="270" android:startColor="#FFE083" android:centerColor="#FFC641" android:endColor="#F2A51F" /></shape></item>
+            <item android:width="16dp" android:height="3dp" android:gravity="top|start" android:start="12dp" android:top="10dp"><shape><corners android:radius="2dp" /><solid android:color="#FFFBE6" /></shape></item>
+            <item android:width="5dp" android:height="3dp" android:gravity="top|start" android:start="31dp" android:top="10dp"><shape><corners android:radius="2dp" /><solid android:color="#FFFBE6" /></shape></item>
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <item android:top="2dp"><shape><corners android:radius="16dp" /><solid android:color="@color/gold_btn_edge" /></shape></item>
+            <item android:bottom="4dp"><shape><corners android:radius="16dp" /><solid android:color="#B8730C" /></shape></item>
+            <item android:bottom="6dp" android:left="2dp" android:right="2dp" android:top="2dp"><shape><corners android:radius="14dp" /><gradient android:angle="270" android:startColor="#FFE083" android:centerColor="#FFC641" android:endColor="#F2A51F" /></shape></item>
+            <item android:width="16dp" android:height="3dp" android:gravity="top|start" android:start="12dp" android:top="6dp"><shape><corners android:radius="2dp" /><solid android:color="#FFFBE6" /></shape></item>
+            <item android:width="5dp" android:height="3dp" android:gravity="top|start" android:start="31dp" android:top="6dp"><shape><corners android:radius="2dp" /><solid android:color="#FFFBE6" /></shape></item>
+        </layer-list>
+    </item>
+</selector>

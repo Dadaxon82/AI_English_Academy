@@ -37,8 +37,8 @@ class ExerciseProgressTest {
             xml.contains("""android:id="@+id/exBar""""),
         )
         assertTrue(
-            "`exBar` Material `LinearProgressIndicator` bölişi kerak — YANGI boğliqlik qöşilmaydi",
-            xml.contains("com.google.android.material.progressindicator.LinearProgressIndicator"),
+            "`exBar` platformaning öz `ProgressBar`i bölişi kerak — YANGI boğliqlik qöşilmaydi",
+            xml.contains("<ProgressBar") && xml.contains("@drawable/bar_lesson"),
         )
         // Qoida: bar sonning O'RNINI bosadi (Duolingo jarayoni). Aks holda
         // ekranda ikkita jarayon ko'rsatkichi qoladi.

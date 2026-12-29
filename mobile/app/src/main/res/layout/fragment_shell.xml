@@ -5,12 +5,30 @@
     soni statik emas (kunlar, mavzular, xatolar…). Qahramon HAR ekranda
     (3-vazifa talabi).
 -->
-<androidx.core.widget.NestedScrollView
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/shellScroll"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical">
+
+<androidx.core.widget.NestedScrollView
+    android:id="@+id/shellScroll"
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1"
     android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+    <!-- Ekran eniga teng bezak (Profil manzarasi, Liga qalqonlari). -->
+    <FrameLayout
+        android:id="@+id/shellTop"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -78,4 +96,17 @@
             android:layout_marginTop="@dimen/gap_m"
             android:visibility="gone" />
     </LinearLayout>
+    </LinearLayout>
 </androidx.core.widget.NestedScrollView>
+
+    <!-- Doim körinib turadigan asosiy tugma (Grammatika mavzusi). -->
+    <LinearLayout
+        android:id="@+id/shellFooter"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/screen_pad"
+        android:paddingEnd="@dimen/screen_pad"
+        android:paddingBottom="@dimen/gap_m"
+        android:visibility="gone" />
+</LinearLayout>

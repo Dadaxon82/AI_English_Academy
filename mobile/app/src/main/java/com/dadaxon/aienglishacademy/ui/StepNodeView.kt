@@ -3,98 +3,76 @@ package com.dadaxon.aienglishacademy.ui
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Canvas
-import android.graphics.CornerPathEffect
-import android.graphics.Paint
-import android.graphics.Path
-import android.graphics.RectF
+import android.graphics.ColorMatrix
+import android.graphics.ColorMatrixColorFilter
 import android.graphics.drawable.Drawable
 import android.view.View
 import com.dadaxon.aienglishacademy.R
-import kotlin.math.PI
-import kotlin.math.cos
-import kotlin.math.sin
 
 /**
- * Yo'ldagi bitta qadam: sakkiz qirrali girih yulduzi shaklidagi «baland» tugma.
- * Oltin — bajarilgan, feruza — ochiq, kulrang — hali yopiq.
+ * Yöldagi bitta qadam: girih yulduzi şaklidagi nişon. Oltin — bajarilgan yoki
+ * joriy (atrofida nur), kumuş — keyingi qadam. Kun testi — sandiq.
  */
 @SuppressLint("ViewConstructor")
-class StepNodeView(ctx: Context, state: State, icon: Int, private val ring: Float?) : View(ctx) {
+class StepNodeView(ctx: Context, private val state: State, icon: Int, private val current: Boolean, private val chest: Boolean) : View(ctx) {
 
     enum class State { DONE, OPEN, LOCKED }
 
-    private val face = ctx.getColor(
-        when (state) { State.DONE -> R.color.gold; State.OPEN -> R.color.node; State.LOCKED -> R.color.locked },
-    )
-    private val edge = ctx.getColor(
-        when (state) { State.DONE -> R.color.gold_edge; State.OPEN -> R.color.node_edge; State.LOCKED -> R.color.locked_edge },
-    )
-    private val drawable: Drawable = requireNotNull(ctx.getDrawable(icon)).mutate().apply {
-        setTint(
-            ctx.getColor(
-                when (state) { State.DONE -> R.color.gold_icon; State.OPEN -> R.color.white; State.LOCKED -> R.color.locked_icon },
-            ),
-        )
-    }
-    private val u = resources.displayMetrics.density
-    private val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { pathEffect = CornerPathEffect(8 * u) }
-    private val line = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.STROKE
-        strokeCap = Paint.Cap.ROUND
-    }
-    private val outer = star(36 * u)
-    private val inner = star(27 * u)
+    private val gold = state == State.DONE || current
+    private val face = image(if (chest) R.drawable.chest else if (gold) R.drawable.badge_gold else R.drawable.badge_silver)
+    private val glow = if (current) image(R.drawable.badge_glow) else null
+    private val sign = if (chest && state != State.DONE) null else image(icon)
+    private val coloured = icon == R.drawable.c_book
 
     init {
         isFocusable = true
+        if (state == State.LOCKED) {
+            alpha = 0.7f
+            if (chest) face.colorFilter = ColorMatrixColorFilter(ColorMatrix().apply { setSaturation(0f) })
+        }
     }
 
-    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) =
-        setMeasuredDimension((92 * u).toInt(), (96 * u).toInt())
+    private fun image(id: Int): Drawable = requireNotNull(context.getDrawable(id)).mutate()
 
     override fun drawableStateChanged() {
         super.drawableStateChanged()
         invalidate()
     }
 
+    /** Ölçam: kvadrat, 96 birlik; nur 136 birlik böladi va çetga çiqadi (ota `clipChildren=false`). */
     override fun onDraw(canvas: Canvas) {
-        val depth = 7 * u
+        val u = width / 96f
         val cx = width / 2f
-        val cy = 45 * u
-        if (ring != null) {
-            val box = RectF(cx - 43 * u, cy + depth / 2 - 43 * u, cx + 43 * u, cy + depth / 2 + 43 * u)
-            line.strokeWidth = 5 * u
-            line.color = context.getColor(R.color.line)
-            canvas.drawArc(box, 0f, 360f, false, line)
-            line.color = context.getColor(R.color.gold)
-            if (ring > 0f) canvas.drawArc(box, -90f, 360f * ring, false, line)
+        val cy = 46 * u
+        fun Drawable.at(x: Float, y: Float, half: Float) {
+            setBounds((x - half).toInt(), (y - half).toInt(), (x + half).toInt(), (y + half).toInt())
+            draw(canvas)
         }
-        val down = if (isPressed) depth else 0f
+        glow?.at(cx, cy, 68 * u)
         canvas.save()
-        canvas.translate(cx, cy + depth)
-        fill.color = edge
-        canvas.drawPath(outer, fill)
-        canvas.translate(0f, down - depth)
-        fill.color = face
-        canvas.drawPath(outer, fill)
-        line.strokeWidth = 1.5f * u
-        line.color = edge
-        line.alpha = 90
-        canvas.drawPath(inner, line)
-        val half = (15 * u).toInt()
-        drawable.setBounds(-half, -half, half, half)
-        drawable.draw(canvas)
+        if (isPressed) canvas.translate(0f, 4 * u)
+        face.at(cx, height / 2f, 48 * u)
+        sign?.let { s ->
+            if (chest) {
+                s.setTintList(null)
+                s.at(width - 20 * u, height - 26 * u, 14 * u)
+            } else if (coloured) {
+                s.at(cx, cy, 19 * u)
+            } else {
+                // Belgi atrofida töq hoşiya: oltin yuzada oq belgi aniq körinsin
+                if (gold) {
+                    s.setTint(context.getColor(R.color.gold_icon))
+                    val o = 1.7f * u
+                    for ((dx, dy) in RING) s.at(cx + dx * o, cy + dy * o, 16 * u)
+                }
+                s.setTint(context.getColor(if (gold) R.color.white else R.color.silver_icon))
+                s.at(cx, cy, 16 * u)
+            }
+        }
         canvas.restore()
     }
 
-    private fun star(r: Float) = Path().apply {
-        for (i in 0 until 16) {
-            val a = PI * i / 8 - PI / 2
-            val d = if (i % 2 == 0) r else r * 0.84f
-            val x = (d * cos(a)).toFloat()
-            val y = (d * sin(a)).toFloat()
-            if (i == 0) moveTo(x, y) else lineTo(x, y)
-        }
-        close()
+    private companion object {
+        val RING = listOf(-1f to 0f, 1f to 0f, 0f to -1f, 0f to 1f, -.7f to -.7f, .7f to -.7f, -.7f to .7f, .7f to .7f)
     }
 }

@@ -95,6 +95,10 @@ class ExerciseFragment : Fragment() {
     private var finished = false
     private var exerciseStart = 0L
     private var xpGained = 0
+    private var secondsSpent = 0
+
+    /** Dars boşidagi zanjir: tugaganda uzaysa, «ketma-ket kunlar» oynasi çiqadi. */
+    private var streakBefore = 0
     private val tried = HashSet<String>()
 
     // Joriy mashq interfeys holati (turiga qarab bittasi faol).
@@ -171,6 +175,10 @@ class ExerciseFragment : Fragment() {
             Nav.titleArg(this, R.string.ex_title)
         b.exMascot.setMood(MascotView.Mood.NEUTRAL)
         b.summaryMascot.setMood(MascotView.Mood.CHEER)
+        b.summaryLeft.setHero(MascotView.Hero.LOLA)
+        b.summaryRight.setHero(MascotView.Hero.TRAVELER)
+        b.streakHero.setHero(MascotView.Hero.QOPLON)
+        streakBefore = container().store.streakValue()
 
         b.exCheck.setOnClickListener { onCheck() }
         b.exNext.setOnClickListener { onNext() }
@@ -287,8 +295,8 @@ class ExerciseFragment : Fragment() {
      * `contentDescription` bo'lib qoldi, ekranni o'qiydigan dastur shu
      * sonni o'qiydi.
      *
-     * `animate` — harakat byudjeti ichida siljiydi (`LinearProgressIndicator`
-     * Material'ning o'z animatsiyasi; yangi ms soni kiritilmagan). Harakat
+     * `animate` — harakat byudjeti ichida siljiydi (`ProgressBar`ning
+     * o'z animatsiyasi; yangi ms soni kiritilmagan). Harakat
      * o'chirilganda (`Motion.enabled` false) birdan joyiga o'tadi — vebdagi
      * `html.no-motion` qoidasi bilan BIR xil xulq.
      */
@@ -297,7 +305,7 @@ class ExerciseFragment : Fragment() {
         val done = if (checked) index + 1 else index
         b.exBar.visibility = View.VISIBLE
         val pct = if (total > 0) (done.coerceIn(0, total) * 100 / total) else 0
-        b.exBar.setProgressCompat(pct, animate && Motion.enabled(requireContext()))
+        b.exBar.setProgress(pct, animate && Motion.enabled(requireContext()))
         b.exBar.contentDescription = getString(R.string.ex_index, done, total)
     }
 
@@ -385,7 +393,10 @@ class ExerciseFragment : Fragment() {
 
         val gateBlocked = heartsGateBlocked()
         finished = false
+        b.exTop.visibility = View.VISIBLE
         b.exBody.visibility = View.VISIBLE
+        b.resultMascot.visibility = View.INVISIBLE
+        b.exMascot.setHero(SPEAKERS[Math.floorMod(e.id.hashCode(), SPEAKERS.size)])
         b.exBottom.setBackgroundResource(R.drawable.bg_nav_top)
         b.summaryCard.visibility = View.GONE
         b.exEmpty.visibility = View.GONE
@@ -488,15 +499,15 @@ class ExerciseFragment : Fragment() {
         return true
     }
 
-    /** Variant — butun qatori bosiladigan plitka; tanlangani feruza rangda. */
+    /** Variant — butun qatori bosiladigan plitka; oltin rangda, tanlangani yaşil. */
     private fun asOption(v: CompoundButton) {
         val ctx = v.context
         v.buttonDrawable = null
         v.setTextAppearance(R.style.Text_Aea_Body)
         v.setTypeface(v.typeface, android.graphics.Typeface.BOLD)
-        v.setTextColor(ctx.getColorStateList(R.color.tile_text))
-        v.setBackgroundResource(R.drawable.bg_tile)
-        v.gravity = android.view.Gravity.CENTER_VERTICAL
+        v.setTextColor(ctx.getColorStateList(R.color.answer_text))
+        v.setBackgroundResource(R.drawable.bg_answer)
+        v.gravity = android.view.Gravity.CENTER
         v.minHeight = Rows.dp(ctx, 56)
         v.setPadding(Rows.dp(ctx, 16), Rows.dp(ctx, 14), Rows.dp(ctx, 16), Rows.dp(ctx, 18))
         v.layoutParams = RadioGroup.LayoutParams(
@@ -519,7 +530,8 @@ class ExerciseFragment : Fragment() {
             val ok = i in right
             if (!ok && !v.isChecked) continue
             v.setBackgroundResource(if (ok) R.drawable.bg_tile_ok else R.drawable.bg_tile_err)
-            v.setTextColor(v.context.getColor(if (ok) R.color.ok_text else R.color.err_text))
+            v.setTextColor(if (ok) MINT_TEXT else v.context.getColor(R.color.white))
+            v.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, if (ok) R.drawable.mark_ok else R.drawable.mark_err, 0)
         }
     }
 
@@ -629,6 +641,8 @@ class ExerciseFragment : Fragment() {
             text = label
             isAllCaps = false
             textSize = 15f
+            setBackgroundResource(R.drawable.bg_answer)
+            setTextColor(ctx.getColorStateList(R.color.answer_text))
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT,
             ).apply { topMargin = Rows.dp(ctx, 6) }
@@ -687,12 +701,7 @@ class ExerciseFragment : Fragment() {
         } else {
             b.wordBank.visibility = View.VISIBLE
             for (w in bank.shuffled(java.util.Random(e.id.hashCode().toLong() + 5L))) {
-                val chip = Chip(ctx).apply {
-                    text = w
-                    isClickable = true
-                    isCheckable = false
-                    pressOnTouch(this)
-                }
+                val chip = orderChip(w)
                 chip.setOnClickListener { fillFirstEmptyGap(w) }
                 b.wordBank.addView(chip)
             }
@@ -725,14 +734,14 @@ class ExerciseFragment : Fragment() {
         return true
     }
 
-    private fun orderChip(token: String): Chip {
-        return Chip(requireContext()).apply {
-            text = token
-            isClickable = true
-            isCheckable = false
-            textSize = 15f
-            pressOnTouch(this)
-        }
+    /** Söz plitkasi: matn eniga teng oltin tugma. */
+    private fun orderChip(token: String): MaterialButton = outlineButton(token).apply {
+        val pad = Rows.dp(context, 14)
+        minWidth = 0
+        minimumWidth = 0
+        setPadding(pad, Rows.dp(context, 9), pad, Rows.dp(context, 13))
+        textSize = 17f
+        layoutParams = ViewGroup.MarginLayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT)
     }
 
     private fun takeToken(i: Int) {
@@ -762,7 +771,7 @@ class ExerciseFragment : Fragment() {
             b.orderAnswer.addView(v)
         }
         for (i in 0 until b.orderBank.childCount) {
-            b.orderBank.getChildAt(i).visibility = if (i in orderChosen) View.INVISIBLE else View.VISIBLE
+            b.orderBank.getChildAt(i).isEnabled = i !in orderChosen // öçirilgani böş katak bölib körinadi
         }
     }
 
@@ -967,6 +976,7 @@ class ExerciseFragment : Fragment() {
             }
         }
         xpGained += gain
+        secondsSpent += seconds
 
         container().store.dispatch(
             StoreAction.Attempt(
@@ -1008,6 +1018,22 @@ class ExerciseFragment : Fragment() {
         b.exNext.setText(if (index + 1 >= pool.size) R.string.ex_finish else R.string.next)
     }
 
+    /** Bolakay natija paneli ustidan qaraydi — javoblarni yopmasa. */
+    private fun peek(correct: Boolean) {
+        b.resultMascot.setMood(if (correct) MascotView.Mood.CHEER else MascotView.Mood.SAD)
+        b.resultCard.post {
+            val box = _b ?: return@post
+            if (!checked || finished || box.exBody.bottom + box.resultMascot.height > box.exScroll.height) return@post
+            box.resultMascot.visibility = View.VISIBLE
+            Motion.pop(box.resultMascot)
+        }
+    }
+
+    private fun nextStyle(background: Int, text: Int) {
+        b.exNext.setBackgroundResource(background)
+        b.exNext.setTextColor(text)
+    }
+
     /**
      * «Javobni körsatiş»: to'g'ri javob va izoh chiqadi, natija esa yozilmaydi.
      *
@@ -1026,7 +1052,8 @@ class ExerciseFragment : Fragment() {
         b.resultWhy.text = listOf(e.explanationUz, getString(R.string.ex_shown_note)).filter { it.isNotBlank() }.joinToString("\n")
         b.resultXp.text = ""
         b.resultTitle.setTextColor(Rows.themeColor(requireContext(), com.google.android.material.R.attr.colorOnSurface))
-        b.exNext.setBackgroundResource(R.drawable.bg_btn_primary)
+        b.resultTitle.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, 0, 0)
+        nextStyle(R.drawable.bg_btn_primary, requireContext().getColor(R.color.white))
         b.resultCard.visibility = View.VISIBLE
         b.transGiveUp.visibility = View.GONE
         showNextButton()
@@ -1062,8 +1089,13 @@ class ExerciseFragment : Fragment() {
         val tone = requireContext().getColor(if (out.correct) R.color.ok_text else R.color.err_text)
         b.resultTitle.setTextColor(tone)
         b.resultXp.setTextColor(tone)
-        b.exBottom.setBackgroundResource(if (out.correct) R.color.ok_soft else R.color.err_soft)
-        b.exNext.setBackgroundResource(if (out.correct) R.drawable.bg_btn_ok else R.drawable.bg_btn_err)
+        b.resultTitle.setCompoundDrawablesRelativeWithIntrinsicBounds(if (out.correct) R.drawable.mark_ok else R.drawable.mark_err, 0, 0, 0)
+        b.resultExpected.setTextColor(tone)
+        b.resultWhy.setTextColor(tone)
+        b.exTimer.setTextColor(tone)
+        b.exBottom.setBackgroundResource(if (out.correct) R.drawable.panel_ok else R.drawable.panel_err)
+        nextStyle(if (out.correct) R.drawable.bg_btn_ok else R.drawable.bg_btn_err, if (out.correct) MINT_TEXT else requireContext().getColor(R.color.white))
+        peek(out.correct)
 
         /* ---- harakat qatlami (klonlangan mexanika) ----
            1. natija kartasi kiradi (`stepIn`) — DULO natija qatlamining
@@ -1102,7 +1134,8 @@ class ExerciseFragment : Fragment() {
 
     private fun onNext() {
         if (finished) {
-            findNavController().popBackStack()
+            if (container().store.streakValue() > streakBefore && b.streakCard.visibility != View.VISIBLE) showStreak()
+            else findNavController().popBackStack()
             return
         }
         if (index + 1 >= pool.size) {
@@ -1121,18 +1154,75 @@ class ExerciseFragment : Fragment() {
         if (index + 1 >= pool.size) onFinish() else showExercise(index + 1)
     }
 
+    /** Zanjir uzaydi: haqiqiy son va şu haftaning maşq qilingan kunlari. */
+    private fun showStreak() {
+        val ctx = requireContext()
+        b.streakNumber.text = container().store.streakValue().toString()
+        b.streakWeek.removeAllViews()
+        val active = GameLogic.activeDayKeys(container().store.state.value.data).toSet()
+        val today = java.time.LocalDate.now()
+        val monday = today.minusDays((today.dayOfWeek.value - 1).toLong())
+        val names = listOf(R.string.wd_du, R.string.wd_se, R.string.wd_chor, R.string.wd_pay, R.string.wd_jum, R.string.wd_shan, R.string.wd_yak)
+        for ((i, name) in names.withIndex()) {
+            val done = monday.plusDays(i.toLong()).toString() in active
+            val col = LinearLayout(ctx).apply {
+                orientation = LinearLayout.VERTICAL
+                gravity = android.view.Gravity.CENTER_HORIZONTAL
+                addView(TextView(ctx).apply {
+                    setTextAppearance(R.style.Text_Aea_LabelMedium)
+                    setText(name)
+                })
+                addView(
+                    Rows.image(ctx, if (done) R.drawable.badge_gold else R.drawable.day_empty),
+                    LinearLayout.LayoutParams(Rows.dp(ctx, 38), Rows.dp(ctx, 38)).apply { topMargin = Rows.dp(ctx, 4) },
+                )
+            }
+            b.streakWeek.addView(col, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        }
+        b.summaryCard.visibility = View.GONE
+        b.streakCard.visibility = View.VISIBLE
+        b.exScroll.scrollTo(0, 0)
+        Motion.stepIn(b.streakCard, enter = true)
+    }
+
+    /** Dars yakunidagi rangli plitka: tepada nomi, içida soni. */
+    private fun resultTile(color: String, label: String, value: String): View {
+        val ctx = requireContext()
+        fun round(r: Int, c: Int) = android.graphics.drawable.GradientDrawable().apply { cornerRadius = Rows.dp(ctx, r).toFloat(); setColor(c) }
+        return LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            background = round(17, android.graphics.Color.parseColor(color))
+            setPadding(Rows.dp(ctx, 3), Rows.dp(ctx, 5), Rows.dp(ctx, 3), Rows.dp(ctx, 3))
+            addView(TextView(ctx).apply {
+                setTextAppearance(R.style.Text_Aea_LabelMedium)
+                text = label
+                isAllCaps = true
+                gravity = android.view.Gravity.CENTER
+                setTextColor(0xFF0B1526.toInt())
+            })
+            addView(TextView(ctx).apply {
+                setTextAppearance(R.style.Text_Aea_TitleLarge)
+                text = value
+                gravity = android.view.Gravity.CENTER
+                background = round(14, ctx.getColor(R.color.card_top))
+                setPadding(0, Rows.dp(ctx, 12), 0, Rows.dp(ctx, 12))
+            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = Rows.dp(ctx, 4) })
+        }
+    }
+
     private fun onFinish() {
         hideAllInputs()
         clips?.stop()
         finished = true
-        b.exBar.setProgressCompat(b.exBar.max, false)
+        b.exTop.visibility = View.GONE
+        b.resultMascot.visibility = View.INVISIBLE
         b.exBody.visibility = View.GONE
         b.exHearts.visibility = View.GONE
         b.exCheck.visibility = View.GONE
         b.exSkip.visibility = View.GONE
         b.resultCard.visibility = View.GONE
         b.exBottom.setBackgroundResource(R.drawable.bg_nav_top)
-        b.exNext.setBackgroundResource(R.drawable.bg_btn_primary)
+        nextStyle(R.drawable.bg_btn_primary, requireContext().getColor(R.color.white))
         b.exNext.setText(R.string.next)
         // Sakrash testida o'z tugmalari bor (`finishJump`).
         b.exNext.visibility = if (jumpSectionId == null) View.VISIBLE else View.GONE
@@ -1165,9 +1255,9 @@ class ExerciseFragment : Fragment() {
         b.summaryTiles.addView(
             Rows.statRow(
                 ctx,
-                Rows.statTile(ctx, "+$xpGained", getString(R.string.dash_stat_xp)),
-                Rows.statTile(ctx, "$percent%", getString(R.string.ex_done_accuracy)),
-                Rows.statTile(ctx, container().store.streakValue().toString(), getString(R.string.ex_done_streak)),
+                resultTile("#F5AB1F", getString(R.string.dash_stat_xp), "+$xpGained"),
+                resultTile("#1FB892", getString(R.string.ex_done_accuracy), "$percent%"),
+                resultTile("#3B8CFF", getString(R.string.ex_done_time), AppStore.formatDuration(secondsSpent)),
             ),
         )
 
@@ -1265,6 +1355,7 @@ class ExerciseFragment : Fragment() {
         testOutcomes.clear()
         tried.clear()
         xpGained = 0
+        secondsSpent = 0
         b.jumpResultCard.visibility = View.GONE
         // Tugmalar holatini `showExercise` o'zi belgilaydi (310–313-satrlar) —
         // burada qayta yozilmaydi: bitta manba, ikki xil xulq bo'lmasligi uchun.
@@ -1299,5 +1390,13 @@ class ExerciseFragment : Fragment() {
         clips?.release()
         clips = null
         _b = null
+    }
+
+    private companion object {
+        /** Savolni «aytadigan» qahramonlar: maşq id'siga qarab tanlanadi. */
+        val SPEAKERS = listOf(MascotView.Hero.LOLA, MascotView.Hero.TEACHER, MascotView.Hero.TRAVELER, MascotView.Hero.BOBO)
+
+        /** Yaşil tugma ustidagi matn: ikkala mavzuda ham bir xil. */
+        const val MINT_TEXT = 0xFF063F33.toInt()
     }
 }

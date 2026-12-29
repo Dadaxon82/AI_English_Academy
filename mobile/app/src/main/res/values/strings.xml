@@ -55,7 +55,7 @@
     <string name="auth_btn_login">Kiriş</string>
     <string name="auth_btn_register">Hisob yaratiş</string>
     <string name="auth_btn_guest">Mehmon sifatida davom etiş</string>
-    <string name="auth_hint_guest">Hisob şart emas — ma’lumotlar şu qurilmada saqlanadi, keyin hisobga boğlaş mumkin.</string>
+    <string name="auth_hint_guest">Hisob şart emas: ma’lumotlar şu qurilmada saqlanadi, keyin hisobga boğlaş mumkin.</string>
     <string name="auth_not_configured">Supabase ulanmagan. Ilova töliq işlaydi, ma’lumotlar şu qurilmada saqlanadi. Hisob yaratiş istalsangiz BuildConfig’dagi SUPABASE_URL / SUPABASE_ANON_KEY ni töldiring.</string>
     <string name="auth_signed_in">Ulaniş: %1$s</string>
     <string name="auth_change_account">Hisobni almaştiriş</string>
@@ -194,7 +194,6 @@
     <!-- ============ Grammatika ============ -->
     <string name="grammar_title">Grammatika</string>
     <string name="grammar_pick_hint">Mavzuni tanlang — izoh, formulalar va maşqlar oçiladi.</string>
-    <string name="grammar_explanation">Tuşuntiriş</string>
     <string name="grammar_formula">Formula</string>
     <string name="grammar_examples">Namunalar</string>
     <string name="grammar_forms_aff">Tasdiq holat</string>
@@ -392,7 +391,7 @@
     <string name="ex_next">Keyingi maşq</string>
     <string name="ex_skip">Ötkazib yuboriş</string>
     <string name="ex_finish">Yakunlaş</string>
-    <string name="ex_correct">Töğri! 🎉</string>
+    <string name="ex_correct">Töğri!</string>
     <string name="ex_wrong">Notöğri</string>
     <string name="ex_partial">%1$d/%2$d qismi töğri</string>
     <string name="ex_result_title">Natija</string>

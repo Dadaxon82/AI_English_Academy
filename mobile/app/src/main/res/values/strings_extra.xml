@@ -128,9 +128,9 @@
     <string name="quick_streak">Ketma-ket kun: %1$d</string>
     <string name="quick_more">Yana 5 daqiqa</string>
     <string name="quick_home">Boş sahifa</string>
-    <string name="quick_dash_title">Vaqtingiz kammi? 5 daqiqa yetadi</string>
-    <string name="quick_dash_body">%1$d ta takror + bitta mavzudan yangi sözlar. Kunlik zanjir saqlanadi.</string>
-    <string name="quick_dash_body_empty">Takror navbati böş + bitta mavzudan yangi sözlar. Kunlik zanjir saqlanadi.</string>
+    <string name="quick_dash_title">5 daqiqa yetadi</string>
+    <string name="quick_dash_body">%1$d ta takror va yangi sözlar</string>
+    <string name="quick_dash_body_empty">Bitta mavzudan yangi sözlar</string>
     <string name="quick_dash_start">5 daqiqa boşlaş</string>
     <!-- Real hayot suhbatlari va Takrorlash menejeri (2-bosqich) — veb
          `src/pages/Dialogues.tsx` va `ErrorLog.tsx` bilan bir xil matnlar. -->
@@ -225,7 +225,6 @@
     <string name="conv_words_saved">Luğatga saqlandi (%1$d ta)</string>
     <string name="conv_words_none">Bu sözlar luğatimizda yöq — takrorlaş jadvaliga qöşilmaydi.</string>
     <string name="conv_again">Qaytadan</string>
-    <string name="conv_dash_body">Kafe, vokzal, şifokor — hamsuhbat bilan gaplaşing.</string>
     <!-- Talaffuz mashqi, Immersion (5-bosqich) va foydalanish o'lchovi (6-bosqich) —
          veb `Pronunciation.tsx`, Sozlamalar, `UsageCard.tsx` bilan bir xil. -->
     <string name="pron_title">Talaffuz maşqi</string>
@@ -264,16 +263,21 @@
     <string name="path_day_short">%1$d-kun · %2$s</string>
     <string name="path_node_start">Boşlaş</string>
     <string name="path_node_locked">Bu kun hali yopiq. Avval joriy kunni tugating.</string>
+    <string name="path_panel_step">%1$d-qadam</string>
+    <string name="path_panel_minutes">%1$d daqiqa</string>
+    <string name="path_panel_again">Takrorlaş</string>
+    <string name="ex_done_time">Vaqt</string>
+    <string name="ex_streak_days">kun ketma-ket!</string>
+    <string name="profile_words">örganilgan söz</string>
+    <string name="profile_league">liga</string>
     <string name="path_chain_state_open">Oçiq</string>
     <string name="today_title">Bugun</string>
     <string name="today_hint">Taymer, kunlik vaqt va sönggi 7 kun</string>
     <string name="profile_levels">Hozir %1$s, maqsad %2$s</string>
     <string name="profile_settings_hint">Daraja, kunlik vaqt, mavzu, hisob</string>
     <string name="practice_subtitle">Yöldan taşqari maşqlar: xohlaganingizni tanlang.</string>
-    <string name="practice_review">Takrorlaş</string>
     <string name="practice_mistakes">%1$d ta xato tuzatilişini kutyapti</string>
     <string name="practice_mistakes_none">Tuzatilmagan xato yöq</string>
-    <string name="practice_speak">Gapiriş va suhbat</string>
     <string name="practice_skills">Könikmalar</string>
     <string name="practice_check">Bilimni tekşiriş</string>
     <string name="practice_mock">Hamma könikma böyiça sinov imtihoni</string>
@@ -294,5 +298,4 @@
     <string name="ex_close_stay">Darsda qolaman</string>
     <string name="ex_done_title">Dars tugadi!</string>
     <string name="ex_done_accuracy">Aniqlik</string>
-    <string name="ex_done_streak">Ketma-ket kun</string>
 </resources>

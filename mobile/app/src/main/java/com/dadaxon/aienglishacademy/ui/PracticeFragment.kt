@@ -1,9 +1,11 @@
 package com.dadaxon.aienglishacademy.ui
 
 import android.os.Bundle
+import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.fragment.app.Fragment
@@ -31,26 +33,29 @@ class PracticeFragment : Fragment() {
         b.shellTitle.setText(R.string.nav_practice)
         b.shellSubtitle.setText(R.string.practice_subtitle)
         b.shellMascot.setMood(MascotView.Mood.HAPPY)
+        b.shellMascot.visibility = View.GONE // bolakay «5 daqiqa» kartasida
         val d = container().store.state.value.data
         addQuick(countDue(LearningEvents.wordSrs(d.srs)))
 
         val mistakes = unresolvedMistakes(d.attempts) { container().content.findExercise(it) }.size
-        section(R.string.practice_review)
+        grid(
+            world(getString(R.string.conv_title), MascotView.Hero.LOLA, R.drawable.bg_world_teal, R.drawable.c_chat, R.id.conversationFragment),
+            world(Rows.skillName(requireContext(), Skills.GRAMMAR), MascotView.Hero.TEACHER, R.drawable.bg_world_pink, R.drawable.c_abc, R.id.grammarTopicFragment),
+        )
+        grid(
+            world(Rows.skillName(requireContext(), Skills.READING), MascotView.Hero.BOBO, R.drawable.bg_world_violet, R.drawable.c_book, R.id.readingFragment),
+            world(Rows.skillName(requireContext(), Skills.LISTENING), MascotView.Hero.TRAVELER, R.drawable.bg_world_orange, R.drawable.c_ear, R.id.listeningFragment),
+        )
         row(
             R.string.errlog_title,
             if (mistakes == 0) getString(R.string.practice_mistakes_none) else getString(R.string.practice_mistakes, mistakes),
-            R.drawable.ic_repeat, R.color.err, R.id.errorLogFragment,
+            R.drawable.c_fix, 0, R.id.errorLogFragment,
         )
-        section(R.string.practice_speak)
-        row(R.string.conv_title, getString(R.string.conv_dash_body), R.drawable.ic_chat, R.color.node, R.id.conversationFragment)
+        section(R.string.practice_skills)
         row(R.string.pron_title, getString(R.string.pron_dash_body), R.drawable.ic_mic, R.color.node, R.id.pronunciationFragment)
         row(R.string.dlg_dash_title, getString(R.string.dlg_dash_body), R.drawable.ic_people, R.color.node, R.id.dialoguesFragment)
         skill(Skills.SPEAKING, R.id.speakingFragment, R.color.node)
-        section(R.string.practice_skills)
-        skill(Skills.LISTENING, R.id.listeningFragment, R.color.brand_blue)
-        skill(Skills.READING, R.id.readingFragment, R.color.brand_blue)
         skill(Skills.WRITING, R.id.writingFragment, R.color.brand_blue)
-        skill(Skills.GRAMMAR, R.id.grammarTopicFragment, R.color.brand_blue)
         section(R.string.practice_check)
         row(R.string.mock_title, getString(R.string.practice_mock), R.drawable.ic_trophy_line, R.color.league, R.id.mockExamFragment)
         row(R.string.com_title, getString(R.string.com_dash_body), R.drawable.ic_people, R.color.league, R.id.communityFragment)
@@ -61,26 +66,75 @@ class PracticeFragment : Fragment() {
         val ctx = requireContext()
         val box = LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundResource(R.drawable.bg_banner)
-            setPadding(Rows.dp(ctx, 16), Rows.dp(ctx, 14), Rows.dp(ctx, 16), Rows.dp(ctx, 21))
-            layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
-                topMargin = Rows.dp(ctx, 12)
+            layoutParams = FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+                setMargins(Rows.dp(ctx, 16), Rows.dp(ctx, 12), Rows.dp(ctx, 132), Rows.dp(ctx, 10))
             }
         }
-        fun line(style: Int, value: String) = TextView(ctx).apply {
-            setTextAppearance(style)
-            setTextColor(ctx.getColor(R.color.white))
-            text = value
-        }
-        box.addView(line(R.style.Text_Aea_Section, getString(R.string.quick_dash_title)))
-        box.addView(line(R.style.Text_Aea_Small, if (due > 0) getString(R.string.quick_dash_body, due) else getString(R.string.quick_dash_body_empty)))
+        box.addView(onColor(R.style.Text_Aea_TitleLarge, getString(R.string.quick_dash_title)))
+        box.addView(onColor(R.style.Text_Aea_Small, if (due > 0) getString(R.string.quick_dash_body, due) else getString(R.string.quick_dash_body_empty)))
         box.addView(
-            Rows.button(ctx, getString(R.string.quick_dash_start)).apply {
-                (layoutParams as LinearLayout.LayoutParams).topMargin = Rows.dp(ctx, 12)
+            Rows.goldButton(ctx, getString(R.string.quick_dash_start)).apply {
+                (layoutParams as LinearLayout.LayoutParams).topMargin = Rows.dp(ctx, 10)
                 setOnClickListener { findNavController().navigate(R.id.quickSessionFragment) }
             },
         )
-        b.rows.addView(box)
+        b.rows.addView(
+            FrameLayout(ctx).apply {
+                setBackgroundResource(R.drawable.bg_hero)
+                setPadding(0, 0, 0, Rows.dp(ctx, 7))
+                addView(Rows.peeking(ctx, MascotView.Hero.BOY, 124, 12, 124))
+                addView(box)
+                layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+            },
+        )
+    }
+
+    /** Rangli fon ustidagi oq yozuv. */
+    private fun onColor(style: Int, value: String) = TextView(requireContext()).apply {
+        setTextAppearance(style)
+        setTextColor(context.getColor(R.color.white))
+        text = value
+    }
+
+    /** Qahramonli rangli karta. */
+    private fun world(title: String, hero: MascotView.Hero, background: Int, icon: Int, dest: Int): View {
+        val ctx = requireContext()
+        return FrameLayout(ctx).apply {
+            setBackgroundResource(background)
+            setPadding(0, 0, 0, Rows.dp(ctx, 6))
+            addView(Rows.peeking(ctx, hero, 88, 34, 90))
+            addView(
+                onColor(R.style.Text_Aea_Section, title),
+                FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+                    setMargins(Rows.dp(ctx, 14), Rows.dp(ctx, 10), Rows.dp(ctx, 8), 0)
+                },
+            )
+            addView(
+                Rows.image(ctx, icon).apply {
+                    setBackgroundResource(R.drawable.bg_icon_white)
+                    val pad = Rows.dp(ctx, 7)
+                    setPadding(pad, pad, pad, pad)
+                },
+                FrameLayout.LayoutParams(Rows.dp(ctx, 38), Rows.dp(ctx, 38), Gravity.BOTTOM or Gravity.START).apply {
+                    setMargins(Rows.dp(ctx, 14), 0, 0, Rows.dp(ctx, 12))
+                },
+            )
+            contentDescription = title
+            setOnClickListener { findNavController().navigate(dest) }
+        }
+    }
+
+    private fun grid(left: View, right: View) {
+        val ctx = requireContext()
+        b.rows.addView(
+            LinearLayout(ctx).apply {
+                addView(left, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = Rows.dp(ctx, 12) })
+                addView(right, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+                layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+                    topMargin = Rows.dp(ctx, 12)
+                }
+            },
+        )
     }
 
     private fun section(title: Int) = b.rows.addView(Rows.sectionTitle(requireContext(), getString(title)))

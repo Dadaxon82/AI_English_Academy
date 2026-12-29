@@ -37,13 +37,15 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:background="@drawable/bg_hud_level"
+                android:background="@drawable/bg_hud"
                 android:importantForAccessibility="no"
                 android:minWidth="44dp"
                 android:gravity="center"
-                android:paddingHorizontal="8dp"
-                android:paddingVertical="4dp"
-                android:textColor="@color/white"
+                android:paddingStart="12dp"
+                android:paddingTop="5dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="7dp"
+                android:textColor="@color/label_text"
                 tools:text="A1" />
         </FrameLayout>
 
@@ -60,11 +62,16 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
+                android:background="@drawable/bg_hud"
                 android:drawablePadding="4dp"
                 android:gravity="center_vertical"
                 android:importantForAccessibility="no"
-                android:textColor="@color/hud_streak"
-                app:drawableStartCompat="@drawable/ic_flame" />
+                android:paddingStart="8dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="11dp"
+                android:paddingBottom="6dp"
+                android:textColor="?attr/colorOnSurface"
+                app:drawableStartCompat="@drawable/c_fire" />
         </FrameLayout>
 
         <FrameLayout
@@ -80,11 +87,16 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
+                android:background="@drawable/bg_hud"
                 android:drawablePadding="4dp"
                 android:gravity="center_vertical"
                 android:importantForAccessibility="no"
-                android:textColor="@color/hud_gem"
-                app:drawableStartCompat="@drawable/ic_gem" />
+                android:paddingStart="8dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="11dp"
+                android:paddingBottom="6dp"
+                android:textColor="?attr/colorOnSurface"
+                app:drawableStartCompat="@drawable/c_gem" />
         </FrameLayout>
 
         <FrameLayout
@@ -100,11 +112,16 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
+                android:background="@drawable/bg_hud"
                 android:drawablePadding="4dp"
                 android:gravity="center_vertical"
                 android:importantForAccessibility="no"
-                android:textColor="@color/hud_heart"
-                app:drawableStartCompat="@drawable/ic_heart" />
+                android:paddingStart="8dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="11dp"
+                android:paddingBottom="6dp"
+                android:textColor="?attr/colorOnSurface"
+                app:drawableStartCompat="@drawable/c_heart" />
         </FrameLayout>
 
         <ImageButton
@@ -144,7 +161,9 @@
         android:background="@drawable/bg_nav_top"
         android:visibility="gone"
         app:elevation="0dp"
-        app:itemIconTint="@color/nav_item"
+        app:itemActiveIndicatorStyle="@null"
+        app:itemBackground="@drawable/bg_nav_item"
+        app:itemIconSize="28dp"
         app:itemTextColor="@color/nav_item"
         app:labelVisibilityMode="labeled"
         app:menu="@menu/bottom_nav" />

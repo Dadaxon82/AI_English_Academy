@@ -47,6 +47,8 @@ class MainActivity : AppCompatActivity() {
         supportActionBar?.setDisplayShowTitleEnabled(false) // sarlavha ekranning özida, ikki marta yozilmaydi
 
         val bottom = findViewById<com.google.android.material.bottomnavigation.BottomNavigationView>(R.id.bottomNav)
+        bottom.itemIconTintList = null // belgilar rangli rasm
+        bottom.isItemActiveIndicatorEnabled = false
         bottom.setOnItemSelectedListener { item ->
             if (item.itemId == navController.currentDestination?.id) return@setOnItemSelectedListener true
             navController.navigate(item.itemId)
@@ -59,7 +61,8 @@ class MainActivity : AppCompatActivity() {
             // Kod orqali oçilgan ekranda (masalan «Yölga») ham panel töğri bandni belgilaydi.
             bottom.menu.findItem(dest.id)?.isChecked = true
             bottom.visibility = if (top) View.VISIBLE else View.GONE
-            hud.visibility = if (top) View.VISIBLE else View.GONE
+            // Profilda örniga keng manzara va statistika bor
+            hud.visibility = if (top && dest.id != R.id.progressFragment) View.VISIBLE else View.GONE
             toolbar.visibility = if (top || dest.id in FULL_SCREEN) View.GONE else View.VISIBLE
             // Sarlavha har o'tishda yangilanadi: aks holda oldingi ekran nomi keyingisida
             // turib qolardi. O'z sarlavhasi bor ekran buni keyin ustidan yozadi.

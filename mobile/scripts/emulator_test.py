@@ -191,6 +191,9 @@ def lesson():
     words = {v['word']: v['translationUz'] for v in content['vocab']}
     tap(S['nav_path'], last=True)
     tap(S['path_chain_state_current'], part=True)
+    time.sleep(1)
+    logshot('dars-0-panel')
+    tap(S['path_node_start'], last=True)
     for q in range(40):
         time.sleep(1)
         ns = nodes()
@@ -217,6 +220,9 @@ def lesson():
     logshot('dars-3-yakun')
     find(S['ex_done_title'])
     tap(S['next'])
+    find(S['ex_streak_days'])  # birinçi dars zanjirni 1 ga uzaytiradi
+    logshot('dars-3-zanjir')
+    tap(S['next'])
     home()
     logshot('dars-4-yolga-qaytish')
 
@@ -225,6 +231,9 @@ def test_kinds():
     """Kun testi: har maşq turining körinişi (javobsiz, «ötkazib yuboriş» bilan)."""
     tap(S['nav_path'], last=True)
     tap(S['path_chain_test'], scroll=True, part=True, timeout=60)
+    time.sleep(1)
+    logshot('test-panel')
+    tap(S['path_node_start'], last=True)
     for q in range(12):
         time.sleep(1)
         logshot(f'test-{q:02}')
@@ -252,6 +261,7 @@ def walk_new():
     tabs('4-tungi')
     tap(S['nav_path'], last=True)
     tap(S['path_chain_state_current'], part=True)
+    tap(S['path_node_start'], last=True)
     time.sleep(1.5)
     logshot('4-tungi-qadam')
     adb('shell', 'input', 'keyevent', 'BACK')

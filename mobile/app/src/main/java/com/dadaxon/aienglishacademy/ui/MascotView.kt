@@ -6,28 +6,48 @@ import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
-import android.graphics.Rect
 import android.graphics.RectF
 import android.util.AttributeSet
 import android.view.View
 import com.dadaxon.aienglishacademy.R
 
 /**
- * Qahramon (`mascot.png`) — veb `components/Mascot.tsx`
- * ning mobil moslamasi. Har ekranda bor: bo'sh, xato va muvaffaqiyat hollarida.
+ * Qahramon: asosiy bolakay va yordamçi qahramonlar (`Hero`). Bolakayning rasmi
+ * kayfiyatga qarab almaşadi, holat matni ekran öquvçisiga ham aytiladi.
  *
- * XOTIRA: bitmap BIR marta, ko'ringan o'lchamga mos `inSampleSize` bilan
- * dekodlanadi — 1024px PNG butunlay xotiraga yuklanmaydi (RAM cheklangan
- * mashina). O'lcham o'zgarsa keyin dekodlanadi.
- *
- * Fonsiz, to'liq bo'y. Mood (`NEUTRAL / HAPPY / SAD / CHEER`) ekran o'quvchisiga
- * aytiladi; rasm bitta, holatni yonidagi matn bildiradi.
+ * XOTIRA: bitmap körinadigan ölçamga mos `inSampleSize` bilan bir marta dekodlanadi.
  */
 class MascotView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
     defStyleAttr: Int = 0,
 ) : View(context, attrs, defStyleAttr) {
+
+    /** Qahramonlar: Lola, Karim bobo, Qoplon, öqituvçi va sayohatçi. */
+    enum class Hero(val image: Int) {
+        BOY(R.drawable.hero_boy),
+        LOLA(R.drawable.hero_lola),
+        TEACHER(R.drawable.hero_teacher),
+        TRAVELER(R.drawable.hero_traveler),
+        BOBO(R.drawable.hero_bobo),
+        QOPLON(R.drawable.hero_qoplon),
+    }
+
+    private var hero = Hero.BOY
+
+    /** Yordamçi qahramon — bezak: ekran öquvçisi uni ötkazib yuboradi. */
+    fun setHero(h: Hero) {
+        hero = h
+        importantForAccessibility = if (h == Hero.BOY) IMPORTANT_FOR_ACCESSIBILITY_AUTO else IMPORTANT_FOR_ACCESSIBILITY_NO
+        invalidate()
+    }
+
+    private fun image(): Int = if (hero != Hero.BOY) hero.image else when (mood) {
+        Mood.NEUTRAL -> R.drawable.hero_boy
+        Mood.HAPPY -> R.drawable.hero_boy_wave
+        Mood.SAD -> R.drawable.hero_boy_sad
+        Mood.CHEER -> R.drawable.hero_boy_cheer
+    }
 
     enum class Mood { NEUTRAL, HAPPY, SAD, CHEER }
 
@@ -41,6 +61,7 @@ class MascotView @JvmOverloads constructor(
     /** Dekodlangan bitmap va u qaysi px chegarasi bilan olingani. */
     private var bmp: Bitmap? = null
     private var bmpForMaxPx: Int = -1
+    private var bmpRes = 0
 
     init {
         // `setMood` birinchi chaqiruvda NEUTRAL bo'lsa darrov qaytadi —
@@ -88,8 +109,8 @@ class MascotView @JvmOverloads constructor(
 
     /** Bitmapni kerakli chegaragacha kichraytirib dekodlash (RAM cheklovi). */
     private fun loadBitmap(maxPx: Int): Bitmap? {
-        if (bmp != null && bmpForMaxPx >= maxPx) return bmp
-        val res = R.drawable.mascot
+        val res = image()
+        if (bmp != null && bmpRes == res && bmpForMaxPx >= maxPx) return bmp
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeResource(resources, res, bounds)
         if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
@@ -107,6 +128,7 @@ class MascotView @JvmOverloads constructor(
         bmp?.takeIf { it !== made && !it.isRecycled }?.recycle()
         bmp = made
         bmpForMaxPx = maxPx
+        bmpRes = res
         return made
     }
 
@@ -119,13 +141,10 @@ class MascotView @JvmOverloads constructor(
             drawFallbackFace(canvas, w / 2, h / 2, Math.min(w, h))
             return
         }
-        // `mascot.png`da qahramon atrofida katta bo'sh joy bor: faqat o'zi olinadi.
-        val k = b.width / 1024f
-        val src = Rect((BODY.left * k).toInt(), (BODY.top * k).toInt(), (BODY.right * k).toInt(), (BODY.bottom * k).toInt())
-        val scale = Math.min(w / src.width(), h / src.height())
-        val dw = src.width() * scale
-        val dh = src.height() * scale
-        canvas.drawBitmap(b, src, RectF((w - dw) / 2, h - dh, (w + dw) / 2, h), imgPaint)
+        val scale = Math.min(w / b.width, h / b.height)
+        val dw = b.width * scale
+        val dh = b.height * scale
+        canvas.drawBitmap(b, null, RectF((w - dw) / 2, h - dh, (w + dw) / 2, h), imgPaint)
     }
 
     /** Bitmap o'rniga oddiy yuz — hech qachon "bo'sh kvadrat" bo'lmasligi uchun. */
@@ -155,9 +174,6 @@ class MascotView @JvmOverloads constructor(
     }
 
     companion object {
-        /** `mascot.png` (1024 px) ichida qahramon egallagan joy. */
-        private val BODY = Rect(256, 45, 767, 979)
-
         fun moodFromCorrect(correct: Boolean, partial: Double = if (correct) 1.0 else 0.0): Mood = when {
             correct && partial >= 0.999 -> Mood.CHEER
             correct -> Mood.HAPPY

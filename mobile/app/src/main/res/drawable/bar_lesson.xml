@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dars çiziği: sariqdan puştiga ötadi. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background"><shape><corners android:radius="9dp" /><solid android:color="@color/line" /></shape></item>
+    <item android:id="@android:id/progress">
+        <scale android:scaleWidth="100%" android:scaleGravity="start">
+            <shape><corners android:radius="9dp" /><gradient android:angle="0" android:startColor="#FFD257" android:centerColor="#FF8A5C" android:endColor="#F0569A" /></shape>
+        </scale>
+    </item>
+</layer-list>

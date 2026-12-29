@@ -9,9 +9,11 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/lesson_bg"
     android:orientation="vertical">
 
     <LinearLayout
+        android:id="@+id/exTop"
         android:layout_width="match_parent"
         android:layout_height="56dp"
         android:gravity="center_vertical"
@@ -29,14 +31,15 @@
             app:tint="@color/muted" />
 
         <!-- Son matni yo'qolmagan: `contentDescription`da `R.string.ex_index`. -->
-        <com.google.android.material.progressindicator.LinearProgressIndicator
+        <ProgressBar
             android:id="@+id/exBar"
+            style="@android:style/Widget.ProgressBar.Horizontal"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="17dp"
             android:layout_marginStart="4dp"
             android:layout_weight="1"
             android:max="100"
-            app:trackThickness="@dimen/skillbar_height" />
+            android:progressDrawable="@drawable/bar_lesson" />
 
         <TextView
             android:id="@+id/exHearts"
@@ -48,14 +51,18 @@
             android:gravity="center_vertical"
             android:textColor="@color/hud_heart"
             android:visibility="gone"
-            app:drawableStartCompat="@drawable/ic_heart" />
+            app:drawableStartCompat="@drawable/c_heart" />
     </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/exScroll"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
+        android:layout_height="match_parent"
         android:fillViewport="true">
 
         <LinearLayout
@@ -83,7 +90,7 @@
                     android:textColor="@color/hud_streak"
                     android:textStyle="bold"
                     android:visibility="gone"
-                    app:drawableStartCompat="@drawable/ic_flame" />
+                    app:drawableStartCompat="@drawable/c_fire" />
 
                 <!-- Yurak darvozasi — yuraklar tugaganda TEKŞIRIŞ yopiladi (`heartsGateBlocked`). -->
                 <com.google.android.material.card.MaterialCardView
@@ -136,7 +143,8 @@
                     android:id="@+id/exSkill"
                     style="@style/Text.Aea.Small"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
+                    android:layout_height="wrap_content"
+                    android:visibility="gone" />
 
                 <TextView
                     android:id="@+id/exInstruction"
@@ -153,8 +161,8 @@
 
                     <com.dadaxon.aienglishacademy.ui.MascotView
                         android:id="@+id/exMascot"
-                        android:layout_width="68dp"
-                        android:layout_height="120dp"
+                        android:layout_width="96dp"
+                        android:layout_height="150dp"
                         android:contentDescription="@string/mascot_alt" />
 
                     <TextView
@@ -363,12 +371,39 @@
                 android:orientation="vertical"
                 android:visibility="gone">
 
-                <com.dadaxon.aienglishacademy.ui.MascotView
-                    android:id="@+id/summaryMascot"
-                    android:layout_width="150dp"
-                    android:layout_height="260dp"
-                    android:layout_marginTop="@dimen/gap_l"
-                    android:contentDescription="@string/mascot_alt" />
+                <!-- Bayram sahnasi: bolakay örtada, dostlari yonida. -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="340dp">
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:importantForAccessibility="no"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/scene_party" />
+
+                    <com.dadaxon.aienglishacademy.ui.MascotView
+                        android:id="@+id/summaryLeft"
+                        android:layout_width="112dp"
+                        android:layout_height="196dp"
+                        android:layout_gravity="bottom|center_horizontal"
+                        android:translationX="-104dp" />
+
+                    <com.dadaxon.aienglishacademy.ui.MascotView
+                        android:id="@+id/summaryRight"
+                        android:layout_width="112dp"
+                        android:layout_height="206dp"
+                        android:layout_gravity="bottom|center_horizontal"
+                        android:translationX="104dp" />
+
+                    <com.dadaxon.aienglishacademy.ui.MascotView
+                        android:id="@+id/summaryMascot"
+                        android:layout_width="140dp"
+                        android:layout_height="250dp"
+                        android:layout_gravity="bottom|center_horizontal"
+                        android:contentDescription="@string/mascot_alt" />
+                </FrameLayout>
 
                 <TextView
                     android:id="@+id/summaryTitle"
@@ -377,7 +412,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/gap_l"
                     android:gravity="center"
-                    android:text="@string/ex_done_title" />
+                    android:text="@string/ex_done_title"
+                    android:textColor="@color/value_text" />
 
                 <TextView
                     android:id="@+id/summaryText"
@@ -401,6 +437,66 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/gap_l"
                     android:gravity="center" />
+            </LinearLayout>
+
+            <!-- Ketma-ket kunlar: faqat şu dars zanjirni uzaytirsa çiqadi (`showStreak`). -->
+            <LinearLayout
+                android:id="@+id/streakCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <FrameLayout
+                    android:layout_width="300dp"
+                    android:layout_height="275dp">
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/scene_flame" />
+
+                    <TextView
+                        android:id="@+id/streakNumber"
+                        style="@style/Text.Aea.Number"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="bottom|center_horizontal"
+                        android:layout_marginBottom="48dp"
+                        android:includeFontPadding="false"
+                        android:shadowColor="#A8320A"
+                        android:shadowRadius="14"
+                        android:textColor="@color/white"
+                        android:textSize="64sp" />
+                </FrameLayout>
+
+                <TextView
+                    style="@style/Text.Aea.Title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="@string/ex_streak_days"
+                    android:textColor="@color/flame_text" />
+
+                <LinearLayout
+                    android:id="@+id/streakWeek"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_l"
+                    android:background="@drawable/bg_card"
+                    android:orientation="horizontal"
+                    android:paddingStart="6dp"
+                    android:paddingTop="10dp"
+                    android:paddingEnd="6dp"
+                    android:paddingBottom="14dp" />
+
+                <com.dadaxon.aienglishacademy.ui.MascotView
+                    android:id="@+id/streakHero"
+                    android:layout_width="120dp"
+                    android:layout_height="190dp"
+                    android:layout_marginTop="@dimen/gap_l" />
             </LinearLayout>
 
             <!-- Sakraş testi natijasi — FAQAT bo'lim sakraş testida (`finishJump`). -->
@@ -458,6 +554,16 @@
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
+        <!-- Natija paneli ustidan bolakay qaraydi; joy bölmasa körinmaydi (`peek`). -->
+        <com.dadaxon.aienglishacademy.ui.MascotView
+            android:id="@+id/resultMascot"
+            android:layout_width="64dp"
+            android:layout_height="96dp"
+            android:layout_gravity="bottom|end"
+            android:layout_marginEnd="@dimen/gap_l"
+            android:visibility="invisible" />
+    </FrameLayout>
+
     <!-- ===================== pastki panel: natija va tugma ================== -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/exBottom"
@@ -498,7 +604,9 @@
                         style="@style/Text.Aea.Title"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1" />
+                        android:layout_weight="1"
+                        android:drawablePadding="10dp"
+                        android:gravity="center_vertical" />
 
                     <TextView
                         android:id="@+id/resultXp"

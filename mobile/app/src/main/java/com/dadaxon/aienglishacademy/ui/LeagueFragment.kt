@@ -5,8 +5,8 @@ import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.fragment.app.Fragment
 import com.dadaxon.aienglishacademy.R
 import com.dadaxon.aienglishacademy.container
@@ -16,7 +16,6 @@ import com.dadaxon.aienglishacademy.data.todayKey
 import com.dadaxon.aienglishacademy.databinding.FragmentShellBinding
 import com.dadaxon.aienglishacademy.domain.GameLogic
 import com.dadaxon.aienglishacademy.store.StoreAction
-import com.google.android.material.progressindicator.LinearProgressIndicator
 
 /**
  * Liga bandi: shu haftadagi liga va XP, kunlik maqsad va topşiriqlar, yurak va
@@ -38,6 +37,9 @@ class LeagueFragment : Fragment() {
 
     override fun onViewCreated(view: View, saved: Bundle?) {
         b.shellMascot.setMood(MascotView.Mood.CHEER)
+        b.shellMascot.visibility = View.GONE // tepada liga qalqonlari
+        b.shellTitle.gravity = Gravity.CENTER
+        b.shellSubtitle.gravity = Gravity.CENTER
         render()
     }
 
@@ -61,13 +63,7 @@ class LeagueFragment : Fragment() {
         addShop(d)
 
         b.rows.addView(Rows.sectionTitle(ctx, getString(R.string.league_achievements)))
-        for (a in GameLogic.achievementViews(d, container().store.streakValue())) {
-            val next = a.nextTarget
-            addTask(
-                a.spec.titleUz + if (a.level > 0) " · " + getString(R.string.league_achievement_level, a.level) else "",
-                a.value, next ?: a.value, if (next == null) getString(R.string.league_achievement_max) else null,
-            )
-        }
+        for (a in GameLogic.achievementViews(d, container().store.streakValue())) b.rows.addView(Rows.achievement(ctx, a))
     }
 
     private fun addLeague(d: AppData) {
@@ -77,64 +73,69 @@ class LeagueFragment : Fragment() {
         b.shellTitle.text = getString(R.string.league_name, league.titleUz)
         b.shellSubtitle.text = getString(R.string.league_week_xp, week.xp)
 
-        // Ligalar qatori: joriysi rangli, qolganlari kulrang.
-        val cups = LinearLayout(ctx).apply {
-            gravity = Gravity.CENTER
-            layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
-                topMargin = Rows.dp(ctx, 12)
-            }
-            contentDescription = getString(R.string.league_place, GameConfig.leagueIndexOf(league.id) + 1, GameConfig.LEAGUES.size)
-        }
-        for ((i, l) in GameConfig.LEAGUES.withIndex()) {
-            val here = l.id == league.id
-            val side = Rows.dp(ctx, if (here) 44 else 24)
-            cups.addView(
-                ImageView(ctx).apply {
-                    setImageResource(R.drawable.ic_trophy)
-                    imageTintList = android.content.res.ColorStateList.valueOf(
-                        ctx.getColor(if (i <= GameConfig.leagueIndexOf(league.id)) R.color.gold else R.color.locked_edge),
+        // Oldingi liga, joriysi (katta) va hali yetilmagan keyingi ikkitasi.
+        val at = GameConfig.leagueIndexOf(league.id)
+        b.shellTop.removeAllViews()
+        b.shellTop.visibility = View.VISIBLE
+        b.shellTop.contentDescription = getString(R.string.league_place, at + 1, GameConfig.LEAGUES.size)
+        b.shellTop.addView(
+            LinearLayout(ctx).apply {
+                gravity = Gravity.CENTER
+                setPadding(0, Rows.dp(ctx, 8), 0, 0)
+                for (i in at - 1..at + 2) {
+                    val l = GameConfig.LEAGUES.getOrNull(i) ?: continue
+                    val side = Rows.dp(ctx, if (i == at) 104 else 66)
+                    addView(
+                        Rows.image(ctx, if (i <= at) SHIELDS[l.id] ?: R.drawable.league_off else R.drawable.league_off),
+                        LinearLayout.LayoutParams(side, side).apply { marginStart = Rows.dp(ctx, 6); marginEnd = Rows.dp(ctx, 6) },
                     )
-                },
-                LinearLayout.LayoutParams(side, side).apply { marginEnd = Rows.dp(ctx, 4) },
-            )
-        }
-        b.rows.addView(cups)
+                }
+            },
+        )
 
         val snap = d.game.league?.takeIf { it.weekStart == week.weekStart && it.entries.isNotEmpty() }
         if (snap == null) {
             b.rows.addView(Rows.body(ctx, getString(R.string.league_no_board)))
             return
         }
-        for ((i, r) in snap.entries.sortedByDescending { it.xp }.take(GameConfig.LEAGUE_BOARD_SIZE).withIndex()) {
-            val me = r.userId == d.userId
-            b.rows.addView(
-                Rows.row(ctx, "${i + 1}. " + r.name, if (me) getString(R.string.league_you) else null, getString(R.string.league_xp, r.xp)).apply {
-                    if (me) strokeColor = ctx.getColor(R.color.teal)
-                },
-            )
-        }
+        for ((i, r) in snap.entries.sortedByDescending { it.xp }.take(GameConfig.LEAGUE_BOARD_SIZE).withIndex()) addPlace(i + 1, r.name, r.xp, r.userId, r.userId == d.userId)
         if (league.promoteTop > 0) b.rows.addView(Rows.small(ctx, getString(R.string.league_promote, league.promoteTop)))
     }
 
-    /** Topşiriq: nomi, haqiqiy soni va chizig'i bitta kartada. */
-    private fun addTask(title: String, value: Int, target: Int, mark: String?) {
+    /** Jadval qatori: örni, qahramon rasmi, ismi va XP. Odam rasmi yöq — qahramon id'dan tanlanadi. */
+    private fun addPlace(place: Int, name: String, xp: Int, userId: String, me: Boolean) {
         val ctx = requireContext()
-        val card = Rows.card(ctx)
-        val box = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
-        box.addView(Rows.body(ctx, title))
-        box.addView(Rows.small(ctx, "$value / $target" + if (mark != null) " · $mark" else ""))
-        box.addView(
-            LinearProgressIndicator(ctx).apply {
-                trackThickness = Rows.dp(ctx, 12)
-                setProgressCompat(if (target <= 0) 100 else (100L * value / target).toInt().coerceIn(0, 100), false)
-                layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
-                    topMargin = Rows.dp(ctx, 8)
-                }
+        val card = Rows.card(ctx).apply {
+            if (me) setBackgroundResource(R.drawable.bg_card_me)
+            setContentPadding(Rows.dp(ctx, 10), Rows.dp(ctx, 6), Rows.dp(ctx, 14), Rows.dp(ctx, 11))
+        }
+        val line = LinearLayout(ctx).apply { gravity = Gravity.CENTER_VERTICAL }
+        val rank = LinearLayout.LayoutParams(Rows.dp(ctx, 36), Rows.dp(ctx, 36)).apply { marginEnd = Rows.dp(ctx, 10) }
+        fun text(value: String, color: Int?) = TextView(ctx).apply {
+            setTextAppearance(R.style.Text_Aea_TitleMedium)
+            text = value
+            if (color != null) setTextColor(ctx.getColor(color))
+        }
+        if (place <= RANKS.size) {
+            line.addView(Rows.image(ctx, RANKS[place - 1]).apply { contentDescription = place.toString(); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES }, rank)
+        } else {
+            line.addView(text(place.toString(), null).apply { gravity = Gravity.CENTER }, rank)
+        }
+        line.addView(Rows.avatar(ctx, if (me) MascotView.Hero.BOY else OTHERS[Math.floorMod(userId.hashCode(), OTHERS.size)], 44))
+        line.addView(
+            text(if (me) getString(R.string.league_you) else name, null).apply {
+                maxLines = 1
+                ellipsize = android.text.TextUtils.TruncateAt.END
             },
+            LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f),
         )
-        card.addView(box)
+        line.addView(text(getString(R.string.league_xp, xp), R.color.value_text))
+        card.addView(line)
         b.rows.addView(card)
     }
+
+    private fun addTask(title: String, value: Int, target: Int, mark: String?) =
+        b.rows.addView(Rows.achievement(requireContext(), null, title, value, target, mark))
 
     private fun addShop(d: AppData) {
         val ctx = requireContext()
@@ -197,5 +198,22 @@ class LeagueFragment : Fragment() {
     override fun onDestroyView() {
         super.onDestroyView()
         _b = null
+    }
+
+    private companion object {
+        val SHIELDS = mapOf(
+            "bronze" to R.drawable.league_bronze,
+            "silver" to R.drawable.league_silver,
+            "gold" to R.drawable.league_gold,
+            "sapphire" to R.drawable.league_sapphire,
+            "ruby" to R.drawable.league_ruby,
+            "emerald" to R.drawable.league_emerald,
+            "amethyst" to R.drawable.league_amethyst,
+            "pearl" to R.drawable.league_pearl,
+            "obsidian" to R.drawable.league_obsidian,
+            "diamond" to R.drawable.league_diamond,
+        )
+        val RANKS = listOf(R.drawable.rank_1, R.drawable.rank_2, R.drawable.rank_3)
+        val OTHERS = MascotView.Hero.values().filter { it != MascotView.Hero.BOY }
     }
 }

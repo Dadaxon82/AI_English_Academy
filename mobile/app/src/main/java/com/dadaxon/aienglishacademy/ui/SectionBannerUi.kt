@@ -7,6 +7,7 @@ import androidx.navigation.fragment.findNavController
 import com.dadaxon.aienglishacademy.R
 import com.dadaxon.aienglishacademy.container
 import com.dadaxon.aienglishacademy.domain.CurrentSectionInfo
+import com.dadaxon.aienglishacademy.domain.buildSections
 import com.dadaxon.aienglishacademy.domain.currentSectionInfo
 
 /**
@@ -38,6 +39,16 @@ object SectionBannerUi {
                 f.findNavController().navigate(R.id.sectionsFragment)
             },
         )
+    }
+
+    /** Kun → (bölim, bölimdagi tartibi): yöl surilganda banner körinib turgan kunni aytadi. */
+    fun infoByDay(f: Fragment): Map<String, CurrentSectionInfo> {
+        val cr = f.container().content
+        val data = f.container().store.state.value.data
+        val cards = runCatching {
+            buildSections(data.path, { lvl -> runCatching { cr.bundle(lvl).days }.getOrDefault(emptyList()) }, data.settings.currentLevel)
+        }.getOrDefault(emptyList())
+        return cards.flatMap { c -> c.days.mapIndexed { i, day -> day.id to CurrentSectionInfo(c, i + 1, day) } }.toMap()
     }
 
     /** Banner ma'lumoti — kontent provayderlari `ContentRepository`dan. */

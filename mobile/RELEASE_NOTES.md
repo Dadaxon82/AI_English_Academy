@@ -7,8 +7,9 @@
 
 ## 1.6.1 dan keyin nima özgardi
 
-- Ilova öquv yöli bilan oçiladi: darslar bitta yölda, navbatdagisi belgilangan.
-- Dars butun ekranda: tepada jarayon va yuraklar, pastda doim körinadigan «Tekşiriş», natija yaşil yoki qizil panelda.
-- Dars oxirida XP, aniqlik va ketma-ket kunlar.
-- Pastda beşta band: Yöl, Maşq, Luğat, Liga, Profil. Taymer va statistika Profildagi «Bugun» ekranida.
-- Yangi şrift, yirikroq matn va tugmalar, tungi ranglar.
+- Yangi körinişdagi öquv yöli: egri yöl, daraxtlar, oltin va kumuş nişonlar, bölim oxirida sandiq. Nişon bosilsa, dars haqida qisqa ma’lumot va «Boşlaş» çiqadi.
+- Bolakay yoniga yangi qahramonlar qöşildi: Lola, Karim bobo, öqituvçi, sayohatçi va qoplon.
+- Dars butun ekranda: savolni qahramon beradi, javoblar oltin tugmalarda, natija yaşil yoki qizil panelda.
+- Dars oxirida XP, aniqlik va vaqt; kunlar zanjiri uzaysa, şu haftaning kunlari alohida ekranda.
+- Pastda beşta band: Yöl, Maşq, Luğat, Liga, Profil. Taymer va batafsil statistika Profildagi «Bugun» ekranida.
+- Yangi şrift, yirikroq matn, yoruğ va tungi köriniş.

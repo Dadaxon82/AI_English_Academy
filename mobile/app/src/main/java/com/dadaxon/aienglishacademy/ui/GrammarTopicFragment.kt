@@ -43,6 +43,7 @@ class GrammarTopicFragment : Fragment() {
     override fun onViewCreated(view: View, saved: Bundle?) {
         val id = Nav.idArg(this)
         b.shellMascot.setMood(MascotView.Mood.NEUTRAL)
+        b.shellMascot.setHero(MascotView.Hero.TEACHER)
         if (id == null) renderList() else renderTopic(id)
     }
 
@@ -103,14 +104,16 @@ class GrammarTopicFragment : Fragment() {
         (activity as? AppCompatActivity)?.supportActionBar?.title = title
         b.shellTitle.text = title
         b.shellSubtitle.text = topic.titleEn + " · " + topic.level
-        b.shellMascot.setMood(MascotView.Mood.HAPPY)
+        b.shellMascot.visibility = View.GONE // öqituvçi quyida, izoh yonida
         b.emptyText.visibility = View.GONE
 
         if (topic.explanationUz.isEmpty()) {
             b.rows.addView(Rows.body(ctx, getString(R.string.content_empty)))
         } else {
-            b.rows.addView(Rows.sectionTitle(ctx, getString(R.string.grammar_explanation)))
-            for (p in topic.explanationUz) b.rows.addView(Rows.body(ctx, p))
+            // Birinçi gapni öqituvçi aytadi, qolgani pastda matn bölib davom etadi.
+            val first = topic.explanationUz.first().split(SENTENCE_END, limit = 2)
+            addTeacher(first[0])
+            for (p in first.drop(1) + topic.explanationUz.drop(1)) b.rows.addView(Rows.body(ctx, p))
         }
 
         if (topic.formula.isNotEmpty()) {
@@ -136,7 +139,8 @@ class GrammarTopicFragment : Fragment() {
 
         // Mashq — mavzuning o'z mashqlari (bo'sh bo'lsa tugma o'chiriladi).
         if (topic.exercises.isNotEmpty()) {
-            b.rows.addView(
+            b.shellFooter.visibility = View.VISIBLE
+            b.shellFooter.addView(
                 Rows.primaryButton(ctx, getString(R.string.grammar_practice)).apply {
                     setOnClickListener {
                         // Veb dars rejimi bilan bir xil tartib (`domain/Lessons.kt::grammarLesson`):
@@ -158,15 +162,38 @@ class GrammarTopicFragment : Fragment() {
         }
     }
 
+    /** Öqituvçi va uning gapi. */
+    private fun addTeacher(line: String) {
+        val ctx = requireContext()
+        val pad = Rows.dp(ctx, 14)
+        b.rows.addView(
+            LinearLayout(ctx).apply {
+                gravity = android.view.Gravity.CENTER_VERTICAL
+                addView(MascotView(ctx).apply { setHero(MascotView.Hero.TEACHER) }, LinearLayout.LayoutParams(Rows.dp(ctx, 84), Rows.dp(ctx, 168)))
+                addView(
+                    android.widget.TextView(ctx).apply {
+                        setTextAppearance(R.style.Text_Aea_TitleMedium)
+                        setBackgroundResource(R.drawable.bg_bubble)
+                        setPadding(pad, pad, pad, pad)
+                        text = line
+                    },
+                    LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginStart = Rows.dp(ctx, 12) },
+                )
+            },
+        )
+    }
+
     private fun addExample(e: ExampleEn) {
         val ctx = requireContext()
         val card = Rows.card(ctx)
         val box = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
         box.addView(android.widget.TextView(ctx).apply {
             setTextAppearance(R.style.Text_Aea_Body)
+            setTextColor(ctx.getColor(R.color.title_text))
+            setTypeface(typeface, android.graphics.Typeface.BOLD)
             text = e.en
         })
-        if (e.uz.isNotBlank()) box.addView(Rows.small(ctx, getString(R.string.vocab_example_uz, e.uz)))
+        if (e.uz.isNotBlank()) box.addView(Rows.small(ctx, e.uz))
         card.addView(box)
         b.rows.addView(card)
     }
@@ -215,5 +242,9 @@ class GrammarTopicFragment : Fragment() {
     override fun onDestroyView() {
         super.onDestroyView()
         _b = null
+    }
+
+    private companion object {
+        val SENTENCE_END = Regex("(?<=[.!?])\\s+")
     }
 }

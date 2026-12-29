@@ -5,10 +5,12 @@ import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
-import android.widget.Toast
+import androidx.core.widget.NestedScrollView
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import com.dadaxon.aienglishacademy.R
 import com.dadaxon.aienglishacademy.container
 import com.dadaxon.aienglishacademy.data.ContentRepository
@@ -30,14 +32,20 @@ import com.dadaxon.aienglishacademy.domain.stepDoneChecker
 /**
  * O'quv yo'li — ilovaning bosh ekrani (veb `LearningPath.tsx`).
  *
- * Darajadagi kunlar ketma-ket, har kunning bo'limlari bitta yo'lda qadam bo'lib
- * turadi. Joriy kunning hamma qadami ochiq (veb qoidasi), birinchi
- * bajarilmagani belgilab ko'rsatiladi (`stepDoneChecker`).
+ * Darajadagi kunlar egri yöl bo'ylab ketma-ket turadi (`RoadView`), har kunning
+ * bo'limlari — qadam. Joriy kunning hamma qadami ochiq (veb qoidasi), birinchi
+ * bajarilmagani belgilanadi (`stepDoneChecker`). Qadam bosilsa ostida oyna oçiladi.
  */
 class LearningPathFragment : Fragment() {
 
     private var _b: FragmentPathBinding? = null
     private val b get() = requireNotNull(_b)
+
+    /** Rasm birligi → px: manzara eni 360 birlik, keng ekranda 480 dp dan oşmaydi. */
+    private var unit = 1f
+
+    /** Oçiq qadam oynasi va uning uçi. */
+    private var panel: List<View> = emptyList()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, saved: Bundle?): View {
         _b = FragmentPathBinding.inflate(inflater, container, false)
@@ -46,8 +54,20 @@ class LearningPathFragment : Fragment() {
 
     override fun onViewCreated(view: View, saved: Bundle?) {
         b.pathMascot.setMood(MascotView.Mood.HAPPY)
+        unit = resources.configuration.screenWidthDp.coerceAtMost(480) * resources.displayMetrics.density / RoadView.WIDTH
         render()
     }
+
+    private fun px(v: Float) = (v * unit).toInt()
+
+    /** Manzaraga markazi (x, y) da turadigan element qöşadi; ölçam birliklarda. */
+    private fun put(v: View, x: Float, y: Float, w: Float, h: Float) = b.pathScene.addView(
+        v,
+        FrameLayout.LayoutParams(px(w), px(h)).apply {
+            leftMargin = px(x - w / 2)
+            topMargin = px(y - h / 2)
+        },
+    )
 
     private fun render() {
         val ctx = requireContext()
@@ -63,13 +83,21 @@ class LearningPathFragment : Fragment() {
             b.emptyText.visibility = View.VISIBLE
             return
         }
-        SectionBannerUi.show(this, b.bannerBox)
-        if (level == Levels.A0) LetterLessonFragment.addCards(this, b.rows)
+        if (level == Levels.A0) {
+            LetterLessonFragment.addCards(this, b.pathTop)
+            b.pathTop.visibility = View.VISIBLE
+        }
 
         val currentDayId = nextDayId(level, days.map { it.id }, d.path.completedDays)
         val isDone = stepDoneChecker(d)
-        var current: View? = null
-        var turn = 0
+        val road = RoadView(ctx)
+        b.pathScene.addView(road, 0)
+        road.setOnClickListener { closePanel() }
+        road.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+
+        val dayStarts = ArrayList<Int>()
+        var slot = 0
+        var currentSlot = 0
         days.forEachIndexed { i, day ->
             val chain = buildChain(
                 day = day,
@@ -78,139 +106,195 @@ class LearningPathFragment : Fragment() {
                 isCurrent = day.id == currentDayId,
                 isDone = day.id in d.path.completedDays,
             )
-            b.rows.addView(dayTitle(chain))
+            dayStarts += slot
+            if (i > 0) dayTitle(chain, slot++) // birinçi kun nomi bannerda turibdi
             val done = chain.steps.map { isDone(it, day) }
             val next = if (chain.isCurrent) done.indexOf(false) else -1
+            if (chain.isCurrent) currentSlot = slot + next.coerceAtLeast(0)
             chain.steps.forEachIndexed { n, step ->
                 val state = when {
                     done[n] -> StepNodeView.State.DONE
                     chain.isCurrent -> StepNodeView.State.OPEN
                     else -> StepNodeView.State.LOCKED
                 }
-                val ring = if (n == next) done.count { it }.toFloat() / done.size else null
-                val shift = TURNS[turn++ % TURNS.size]
-                val cell = stepCell(day, step, state, ring)
-                cell.translationX = Rows.dp(ctx, shift).toFloat()
-                b.rows.addView(cell)
-                if (n == next) {
-                    current = cell
-                    cell.tag = shift
-                }
+                stepNode(day, step, state, n == next, slot++)
             }
         }
+        val height = RoadView.roadY(slot) + 40f
+        road.layoutParams = FrameLayout.LayoutParams(px(RoadView.WIDTH), px(height))
+        b.pathScene.layoutParams = b.pathScene.layoutParams.apply { width = px(RoadView.WIDTH) }
+        placeHeroes(currentSlot, slot)
 
         // Mock imtihon — daraja oxirida (veb: `mockExam` bo'limi).
         bundle.mockExam?.let { spec ->
-            b.rows.addView(
+            b.pathBottom.addView(
                 Rows.row(ctx, getString(R.string.path_mock) + " — " + spec.titleUz, spec.descriptionUz, icon = R.drawable.ic_trophy_line to R.color.league) {
                     Nav.open(this, R.id.mockExamFragment, spec.id, spec.titleUz)
                 },
             )
         }
-        current?.let { cell -> b.pathScroll.post { if (_b != null) placeMascot(cell) } }
-    }
 
-    /** Qahramon joriy qadamning bo'sh tomonida turadi, ekran shu joydan ochiladi. */
-    private fun placeMascot(cell: View) {
-        val ctx = requireContext()
-        val edge = Rows.dp(ctx, 12)
-        val m = b.pathMascot
-        m.translationX = if ((cell.tag as Int) > 0) edge.toFloat() else (b.rows.width - m.width - edge).toFloat()
-        m.translationY = (cell.bottom - m.height - Rows.dp(ctx, 28)).toFloat().coerceAtLeast(0f)
-        m.visibility = View.VISIBLE
-        b.pathScroll.scrollTo(0, (cell.top - b.pathScroll.height / 3).coerceAtLeast(0))
-    }
-
-    /** Kun nomi — ikki chiziq orasida. */
-    private fun dayTitle(chain: DayChain): View {
-        val ctx = requireContext()
-        fun line() = View(ctx).apply {
-            setBackgroundResource(R.color.line)
-            layoutParams = LinearLayout.LayoutParams(0, Rows.dp(ctx, 2), 1f)
+        val info = SectionBannerUi.infoByDay(this)
+        var shown = -1
+        fun banner(scrollY: Int) {
+            val y = scrollY + b.pathScroll.height / 3 - b.pathScene.top
+            val i = dayStarts.indexOfLast { px(RoadView.roadY(it)) <= y }.coerceAtLeast(0)
+            if (i == shown) return
+            shown = i
+            Rows.clear(b.bannerBox)
+            val day = info[days[i].id] ?: return
+            b.bannerBox.addView(Rows.sectionBanner(ctx, day, alt = i % 2 == 1) { findNavController().navigate(R.id.sectionsFragment) })
         }
-        return LinearLayout(ctx).apply {
-            gravity = Gravity.CENTER_VERTICAL
-            layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
-                topMargin = Rows.dp(ctx, if (chain.dayIndex == 0) 12 else 28)
-                bottomMargin = Rows.dp(ctx, 16)
+        b.pathScroll.setOnScrollChangeListener(NestedScrollView.OnScrollChangeListener { _, _, y, _, _ -> if (_b != null) banner(y) })
+        b.pathScroll.post {
+            if (_b == null) return@post
+            b.pathScroll.scrollTo(0, (b.pathScene.top + px(RoadView.roadY(currentSlot)) - b.pathScroll.height / 2).coerceAtLeast(0))
+            banner(b.pathScroll.scrollY)
+        }
+    }
+
+    /** Har burilişning böş tomonida bitta qahramon; joriy qadam yonida — bolakay. */
+    private fun placeHeroes(currentSlot: Int, slots: Int) {
+        val boyBend = currentSlot / 5 * 2 + if (currentSlot % 5 > 2) 1 else 0
+        val others = MascotView.Hero.entries - MascotView.Hero.BOY
+        val bends = (slots * RoadView.STEP / BEND).toInt()
+        val at = 1 // manzara ustida, nişonlar ostida
+        var n = 0
+        for (bend in 0..maxOf(bends, boyBend)) {
+            val y = RoadView.TOP + 156 + bend * BEND
+            val x = if (bend % 2 == 0) 78f else 282f
+            if (bend == boyBend) {
+                b.pathScene.removeView(b.pathMascot)
+                b.pathMascot.visibility = View.VISIBLE
+                b.pathScene.addView(b.pathMascot, at, heroParams(x, y, 136f, 196f))
+            } else {
+                b.pathScene.addView(MascotView(requireContext()).apply { setHero(others[n++ % others.size]) }, at, heroParams(x, y, 120f, 168f))
             }
-            addView(line())
-            addView(
-                TextView(ctx).apply {
-                    setTextAppearance(R.style.Text_Aea_Section)
-                    setTextColor(ctx.getColor(R.color.muted))
-                    text = getString(R.string.path_day_short, chain.day.dayNumber, chain.day.titleUz)
-                    gravity = Gravity.CENTER
-                    maxWidth = Rows.dp(ctx, 260)
-                    setPadding(Rows.dp(ctx, 12), 0, Rows.dp(ctx, 12), 0)
-                },
-            )
-            addView(line())
         }
     }
 
-    /** Bitta qadam: (joriy bo'lsa) «Boşlaş» yorlig'i, yulduz tugma va nomi. */
-    private fun stepCell(day: DailyPlanDay, step: ChainStep, state: StepNodeView.State, ring: Float?): View {
+    private fun heroParams(x: Float, y: Float, w: Float, h: Float) = FrameLayout.LayoutParams(px(w), px(h)).apply {
+        leftMargin = px(x - w / 2)
+        topMargin = px(y - h / 2)
+    }
+
+    /** Kunlar orasidagi yorliq: «2-kun · Oila va egalik». */
+    private fun dayTitle(chain: DayChain, slot: Int) {
+        val ctx = requireContext()
+        put(
+            TextView(ctx).apply {
+                setTextAppearance(R.style.Text_Aea_TitleSmall)
+                text = getString(R.string.path_day_short, chain.day.dayNumber, chain.day.titleUz)
+                gravity = Gravity.CENTER
+                maxLines = 2
+                ellipsize = android.text.TextUtils.TruncateAt.END
+                setBackgroundResource(R.drawable.bg_hud)
+                setPadding(Rows.dp(ctx, 12), Rows.dp(ctx, 4), Rows.dp(ctx, 12), Rows.dp(ctx, 7))
+            },
+            RoadView.roadX(slot).coerceIn(114f, 246f), RoadView.roadY(slot), 200f, 56f,
+        )
+    }
+
+    /** Bitta qadam nişoni; joriysining ustida «Boşlaş» yorliği turadi. */
+    private fun stepNode(day: DailyPlanDay, step: ChainStep, state: StepNodeView.State, current: Boolean, slot: Int) {
         val ctx = requireContext()
         val title = if (step.isTest) getString(R.string.path_chain_test) else step.titleUz.ifBlank { Rows.skillName(ctx, step.skill) }
         val minutes = if (step.minutes > 0) " · " + getString(R.string.path_chain_minutes, step.minutes) else ""
-        val open = View.OnClickListener {
-            if (state == StepNodeView.State.LOCKED) {
-                Toast.makeText(ctx, R.string.path_node_locked, Toast.LENGTH_SHORT).show()
-            } else {
-                openStep(day, step, title)
-            }
-        }
         val icon = when {
-            state == StepNodeView.State.DONE -> R.drawable.ic_check
-            step.isTest -> R.drawable.ic_trophy_line
+            state == StepNodeView.State.DONE -> if (step.isTest) R.drawable.mark_ok else R.drawable.ic_check
+            step.skill == Skills.READING && current -> R.drawable.c_book
             else -> skillIcon(step.skill)
         }
-        return LinearLayout(ctx).apply {
-            orientation = LinearLayout.VERTICAL
-            gravity = Gravity.CENTER_HORIZONTAL
-            layoutParams = LinearLayout.LayoutParams(Rows.dp(ctx, 148), ViewGroup.LayoutParams.WRAP_CONTENT).apply {
-                gravity = Gravity.CENTER_HORIZONTAL
-                bottomMargin = Rows.dp(ctx, 10)
-            }
-            if (ring != null) {
-                addView(
-                    TextView(ctx).apply {
-                        setTextAppearance(R.style.Text_Aea_Section)
-                        setTextColor(ctx.getColor(R.color.teal))
-                        setText(R.string.path_node_start)
-                        isAllCaps = true
-                        setBackgroundResource(R.drawable.bg_bubble)
-                        setPadding(Rows.dp(ctx, 16), Rows.dp(ctx, 8), Rows.dp(ctx, 16), Rows.dp(ctx, 8))
-                        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-                        setOnClickListener(open)
+        val x = RoadView.roadX(slot)
+        val y = RoadView.roadY(slot)
+        val open = View.OnClickListener { openPanel(day, step, title, state, x, y) }
+        put(
+            StepNodeView(ctx, state, icon, current, step.isTest).apply {
+                contentDescription = title + minutes + " · " + getString(
+                    when (state) {
+                        StepNodeView.State.DONE -> R.string.path_chain_state_done
+                        StepNodeView.State.OPEN -> if (current) R.string.path_chain_state_current else R.string.path_chain_state_open
+                        StepNodeView.State.LOCKED -> R.string.path_chain_state_locked
                     },
-                    LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { bottomMargin = Rows.dp(ctx, 6) },
                 )
-            }
-            addView(
-                StepNodeView(ctx, state, icon, ring).apply {
-                    contentDescription = title + minutes + " · " + getString(
-                        when (state) {
-                            StepNodeView.State.DONE -> R.string.path_chain_state_done
-                            StepNodeView.State.OPEN -> if (ring != null) R.string.path_chain_state_current else R.string.path_chain_state_open
-                            StepNodeView.State.LOCKED -> R.string.path_chain_state_locked
-                        },
-                    )
-                    setOnClickListener(open)
-                },
-            )
-            addView(
+                setOnClickListener(open)
+            },
+            x, y, if (current) 100f else 90f, if (current) 100f else 90f,
+        )
+        if (!current) return
+        val label = TextView(ctx).apply {
+            setTextAppearance(R.style.Text_Aea_Section)
+            setTextColor(ctx.getColor(R.color.teal))
+            setText(R.string.path_node_start)
+            isAllCaps = true
+            gravity = Gravity.CENTER
+            setBackgroundResource(R.drawable.bg_hud)
+            setPadding(0, 0, 0, Rows.dp(ctx, 3))
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            setOnClickListener(open)
+        }
+        put(label, x, y - 72, 108f, 42f)
+    }
+
+    /** Qadam oynasi (tasdiqlangan dizayn): nomi, vaqti va «Boşlaş». Yopiq kunda sababi aytiladi. */
+    private fun openPanel(day: DailyPlanDay, step: ChainStep, title: String, state: StepNodeView.State, x: Float, y: Float) {
+        closePanel()
+        val ctx = requireContext()
+        val box = LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundResource(R.drawable.bg_panel)
+            setPadding(Rows.dp(ctx, 16), Rows.dp(ctx, 12), Rows.dp(ctx, 16), Rows.dp(ctx, 18))
+            elevation = Rows.dp(ctx, 8).toFloat()
+            isClickable = true
+        }
+        // «Öqiş: “Salom!”» — könikma nomi sarlavhada, qolgani ostida
+        val head = if (step.isTest) title else Rows.skillName(ctx, step.skill)
+        val rest = title.substringAfter(": ", if (title == head) "" else title)
+        box.addView(Rows.title(ctx, head))
+        if (rest.isNotBlank()) {
+            box.addView(
                 TextView(ctx).apply {
-                    setTextAppearance(R.style.Text_Aea_Small)
-                    text = title + minutes.replace(" · ", "\n")
-                    gravity = Gravity.CENTER
-                    maxLines = 4
-                    importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-                    setOnClickListener(open)
+                    setTextAppearance(R.style.Text_Aea_TitleMedium)
+                    text = rest
                 },
             )
         }
+        val facts = getString(R.string.path_panel_step, step.index + 1) +
+            if (step.minutes > 0) " · " + getString(R.string.path_panel_minutes, step.minutes) else ""
+        box.addView(Rows.small(ctx, if (state == StepNodeView.State.LOCKED) getString(R.string.path_node_locked) else facts))
+        if (state != StepNodeView.State.LOCKED) {
+            box.addView(
+                Rows.goldButton(ctx, getString(if (state == StepNodeView.State.DONE) R.string.path_panel_again else R.string.path_node_start)).apply {
+                    setOnClickListener { openStep(day, step, title) }
+                },
+            )
+        }
+        val tip = View(ctx).apply {
+            setBackgroundColor(ctx.getColor(R.color.panel_top))
+            rotation = 45f
+            elevation = Rows.dp(ctx, 8).toFloat()
+            outlineProvider = null
+        }
+        b.pathScene.addView(
+            box,
+            FrameLayout.LayoutParams(px(332f), ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+                leftMargin = px(14f)
+                topMargin = px(y + 60)
+            },
+        )
+        put(tip, x, y + 61, 16f, 16f)
+        panel = listOf(box, tip)
+        box.post {
+            if (_b == null) return@post
+            val over = b.pathScene.top + box.bottom + Rows.dp(ctx, 12) - b.pathScroll.scrollY - b.pathScroll.height
+            if (over > 0) b.pathScroll.smoothScrollBy(0, over)
+        }
+        Motion.stepIn(box)
+    }
+
+    private fun closePanel() {
+        panel.forEach { b.pathScene.removeView(it) }
+        panel = emptyList()
     }
 
     /**
@@ -232,12 +316,13 @@ class LearningPathFragment : Fragment() {
 
     override fun onDestroyView() {
         super.onDestroyView()
+        panel = emptyList()
         _b = null
     }
 
     companion object {
-        /** Yo'l burilishlari: markazdan siljish (dp). */
-        private val TURNS = intArrayOf(0, -58, -84, -58, 0, 58, 84, 58)
+        /** Yarim töliq (rasm birligida): har buriliş orasi. */
+        private const val BEND = 260f
 
         /** Bo'limdagi mashq id'lari (veb `planning.ts`): lug'atda so'z savoli, qolganida topşiriq mashqlari. */
         fun exerciseIdsFor(cr: ContentRepository, bundle: LevelBundle, sec: DaySection): List<String> = sec.itemIds.flatMap { id ->
