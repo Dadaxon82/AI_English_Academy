@@ -258,6 +258,7 @@ class SyncEngine(
         val synced = local.loadSynced(userId)
         var done = 0
         var rejected = 0
+        val rejectedWhy = LinkedHashSet<String>()
         var stopped = false
         var retry = false
         var conflict = false
@@ -282,6 +283,7 @@ class SyncEngine(
             if (stopsRun(code)) stopped = true
             if (isPermanent(code)) {
                 rejected++
+                rejectedWhy.add("${item.table} $code")
                 return
             }
             retry = true
@@ -421,7 +423,7 @@ class SyncEngine(
         val failed = failures.size
         val reasons = ArrayList<String>()
         if (failed > 0) reasons.add("$failed ta yozuv yuborilmadi — keyingi sinxronda qayta uriladi.")
-        if (rejected > 0) reasons.add("$rejected ta yozuvni server qabul qilmadi (ma’lumot yoki ruxsat xatosi).")
+        if (rejected > 0) reasons.add("$rejected ta yozuvni server qabul qilmadi (ma’lumot yoki ruxsat xatosi: ${rejectedWhy.joinToString()}).")
         // Sabab ochiq aytiladi: "qabul qilinmadi" yetarli emas — foydalanuvchi
         // nimani qilishi kerakligini bilishi kerak (SQL Editor'da migratsiya).
         if (!notes.isEmpty()) reasons.add("Baza eski sxemada — ${notes.text()}. Supabase SQL Editor’ida şu skriptni bir marta bajaring.")
