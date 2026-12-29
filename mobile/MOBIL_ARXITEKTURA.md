@@ -288,7 +288,7 @@ NUSXALMAGAN (ataylab):
 | `data/MotionManifest.kt` + `res/raw/motion_manifest.json` | `src/lib/motionManifest.ts` + `src/index.css` `--aea-*` o'zgaruvchilari |
 | `ui/Motion.kt` (ObjectAnimator, haptik) | Tailwind animate + `Layout.useMotion()` (CSS o'zgaruvchilari, `no-motion` klassi) |
 | `domain/LessonChain.kt` | `src/lib/lessonChain.ts` |
-| `ui/LearningPathFragment.kt` — zanjir kartasi | `src/pages/LearningPath.tsx::ChainOverview` |
+| — (1.7.0 dan yo'l ekranida ko'rsatilmaydi) | `src/pages/LearningPath.tsx::ChainOverview` |
 | `Motion.enabled()` = sozlama + `animator_duration_scale` | `motionAllowed()` = sozlama + `prefers-reduced-motion` |
 
 Sozlama `motion_enabled` ustuni orqali telefon ⇄ brauzer o'rtasida

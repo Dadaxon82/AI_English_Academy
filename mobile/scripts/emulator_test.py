@@ -45,9 +45,17 @@ def nodes():
         adb('shell', 'uiautomator', 'dump', '/sdcard/ui.xml', check=False)
         raw = adb('exec-out', 'cat', '/sdcard/ui.xml', check=False)
         try:
-            return [n.attrib for n in ET.fromstring(raw).iter('node')]
+            ns = [n.attrib for n in ET.fromstring(raw).iter('node')]
         except ET.ParseError:
             time.sleep(1)
+            continue
+        # Sekin emulyatorda tizimning özi qotsa «Wait» bosiladi; bizning ilova qotsa sinov yiqilsin
+        if any(n['text'] in ("Pixel Launcher isn't responding", "System UI isn't responding") for n in ns):
+            x1, y1, x2, y2 = map(int, re.findall(r'\d+', next(n['bounds'] for n in ns if n['text'] == 'Wait')))
+            adb('shell', 'input', 'tap', str((x1 + x2) // 2), str((y1 + y2) // 2))
+            time.sleep(3)
+            continue
+        return ns
     sys.exit('XATO: ekran tuzilişi öqilmadi')
 
 

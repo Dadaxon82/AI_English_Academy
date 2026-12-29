@@ -186,11 +186,9 @@ pairs, text/answers/wordBank, bank, source/accepted`).
   `unavoidable` yagona turli bo'limning ajratib bo'lmaydigan takrorlari).
   PRACTICE oqimi `Nav.openExercises`
   da `lessonSequence` bilan qayta tartiblanadi; bo'lim testi va mock imtihon
-  kontent tartibida qoladi (test savollari takrorlanmaydi). O'quv yo'lidagi
-  zanjir kartasi: `LearningPathFragment.addChainCard()`, audit satri
-  `path_chain_audit`.
-- Zanjir auditi: `chainAudit(chains, knownKind)` — sonlar ekranda ochiq
-  ko'rsatiladi (`path_chain_audit`). Veb `chainAudit` bilan bir xil; A1
+  kontent tartibida qoladi (test savollari takrorlanmaydi).
+- Zanjir auditi: `chainAudit(chains, knownKind)` — mobil ekranda 1.7.0 dan
+  ko'rsatilmaydi, testda ishlaydi. Veb `chainAudit` bilan bir xil; A1
   kontentida o'lchangan sonlar `src/test/chain-audit-real.test.ts`da, mobil
   tomoni `LessonChainTest.chainAuditSeparatesUnavoidableRepeats`da.
   Bo'limlar ALOHIDA sanaladi, `minGap` faqat
