@@ -8,3 +8,6 @@
 - Dars oxirida XP, aniqlik va ketma-ket kunlar.
 - Pastda beşta band: Yöl, Maşq, Luğat, Liga, Profil. Taymer va statistika Profildagi «Bugun» ekranida.
 - Yangi şrift, yirikroq matn va tugmalar, tungi ranglar.
+
+**Tuzatildi**
+- Gapiriş (mikrofon) va Mock Exam natijalarini server rad etardi. Telefonda qolgan natija yangilangandan keyin özi qayta yuboriladi.
