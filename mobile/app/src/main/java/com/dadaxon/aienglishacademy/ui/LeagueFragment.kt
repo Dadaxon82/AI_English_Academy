@@ -37,7 +37,6 @@ class LeagueFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, saved: Bundle?) {
-        b.shellMascot.setPlain()
         b.shellMascot.setMood(MascotView.Mood.CHEER)
         render()
     }

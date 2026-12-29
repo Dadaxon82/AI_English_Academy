@@ -169,10 +169,7 @@ class ExerciseFragment : Fragment() {
 
         (activity as? AppCompatActivity)?.supportActionBar?.title =
             Nav.titleArg(this, R.string.ex_title)
-
-        b.exMascot.setPlain()
         b.exMascot.setMood(MascotView.Mood.NEUTRAL)
-        b.summaryMascot.setPlain()
         b.summaryMascot.setMood(MascotView.Mood.CHEER)
 
         b.exCheck.setOnClickListener { onCheck() }
@@ -672,7 +669,7 @@ class ExerciseFragment : Fragment() {
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT,
                 ).apply { topMargin = Rows.dp(ctx, 6) }
             }
-            val f = TextInputEditText(ctx)
+            val f = TextInputEditText(lay.context) // TextInputLayout mavzusi: ramkali maydon
             f.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
             lay.addView(
                 f,
@@ -1128,6 +1125,7 @@ class ExerciseFragment : Fragment() {
         hideAllInputs()
         clips?.stop()
         finished = true
+        b.exBar.setProgressCompat(b.exBar.max, false)
         b.exBody.visibility = View.GONE
         b.exHearts.visibility = View.GONE
         b.exCheck.visibility = View.GONE

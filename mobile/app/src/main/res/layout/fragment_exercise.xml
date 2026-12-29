@@ -277,14 +277,20 @@
                         android:orientation="vertical"
                         android:visibility="gone">
 
-                        <com.google.android.material.chip.ChipGroup
-                            android:id="@+id/orderAnswer"
+                        <!-- ChipGroup minHeight'ni hisobga olmaydi: boş joy ham körinsin -->
+                        <FrameLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:background="@drawable/bg_stat"
-                            android:contentDescription="@string/ex_word_your"
-                            android:minHeight="64dp"
-                            android:padding="@dimen/gap_s" />
+                            android:minHeight="72dp"
+                            android:padding="@dimen/gap_s">
+
+                            <com.google.android.material.chip.ChipGroup
+                                android:id="@+id/orderAnswer"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:contentDescription="@string/ex_word_your" />
+                        </FrameLayout>
 
                         <com.google.android.material.chip.ChipGroup
                             android:id="@+id/orderBank"

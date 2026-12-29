@@ -30,7 +30,6 @@ class PracticeFragment : Fragment() {
     override fun onViewCreated(view: View, saved: Bundle?) {
         b.shellTitle.setText(R.string.nav_practice)
         b.shellSubtitle.setText(R.string.practice_subtitle)
-        b.shellMascot.setPlain()
         b.shellMascot.setMood(MascotView.Mood.HAPPY)
         val d = container().store.state.value.data
         addQuick(countDue(LearningEvents.wordSrs(d.srs)))

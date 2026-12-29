@@ -45,7 +45,6 @@ class LearningPathFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, saved: Bundle?) {
-        b.pathMascot.setPlain()
         b.pathMascot.setMood(MascotView.Mood.HAPPY)
         render()
     }
@@ -204,9 +203,9 @@ class LearningPathFragment : Fragment() {
             addView(
                 TextView(ctx).apply {
                     setTextAppearance(R.style.Text_Aea_Small)
-                    text = title + minutes
+                    text = title + minutes.replace(" · ", "\n")
                     gravity = Gravity.CENTER
-                    maxLines = 3
+                    maxLines = 4
                     importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
                     setOnClickListener(open)
                 },

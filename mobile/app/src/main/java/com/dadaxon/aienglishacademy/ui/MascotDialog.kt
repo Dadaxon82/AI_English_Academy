@@ -28,7 +28,6 @@ object MascotDialog {
             setPadding(pad, pad, pad, 0)
         }
         val m = MascotView(ctx).apply {
-            setAvatarMode(true)
             setMood(mood)
             val side = ctx.resources.getDimensionPixelSize(R.dimen.mascot_sm)
             layoutParams = LinearLayout.LayoutParams(side, side)

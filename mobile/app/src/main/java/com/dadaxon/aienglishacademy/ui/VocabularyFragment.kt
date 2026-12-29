@@ -112,7 +112,6 @@ class VocabularyFragment : Fragment() {
     override fun onViewCreated(view: View, saved: Bundle?) {
         pageKey = "" // ekran qayta qurildi: kartalar röyxati böş
         b.vocabMascot.setMood(MascotView.Mood.NEUTRAL)
-        b.vocabMascot.setAvatarMode(true)
 
         // Qidiruv — har belgida qayta hisob (filtr tanlovi kabi).
         b.vocabSearchField.addTextChangedListener(watcher)
@@ -166,7 +165,7 @@ class VocabularyFragment : Fragment() {
         b.vocabTitle.setText(R.string.vocab_title)
         b.vocabSubtitle.text = level + " · " + getString(R.string.vocab_found, pool.size)
 
-        // Filtrlar — faol belgisi "•" (matn manbadan qayta olinadi, aralashmaydi).
+        // Filtrlar — faoli belgilangan (`isChecked`).
         label(b.vocabFilterAll, R.string.vocab_filter_all, filter == VocabFilter.ALL)
         label(b.vocabFilterNew, R.string.vocab_filter_new, filter == VocabFilter.NEW)
         label(b.vocabFilterDue, R.string.vocab_filter_due, filter == VocabFilter.DUE)
@@ -280,7 +279,8 @@ class VocabularyFragment : Fragment() {
     }
 
     private fun label(btn: MaterialButton, res: Int, active: Boolean) {
-        btn.text = (if (active) "• " else "") + getString(res)
+        btn.setText(res)
+        btn.isChecked = active
     }
 
     /**
@@ -289,8 +289,14 @@ class VocabularyFragment : Fragment() {
      */
     private fun renderLevelChips(ctx: Context, pool: List<VocabularyItem>) {
         val present = Levels.ALL.filter { lvl -> pool.any { it.level == lvl } }
-        for (lvl in present.ifEmpty { pool.map { it.level }.distinct() }) {
-            val btn = Rows.button(ctx, (if (levelFilter == lvl) "• " else "") + lvl)
+        val levels = present.ifEmpty { pool.map { it.level }.distinct() }
+        // Bitta daraja bölsa tanlaydigan narsa yöq
+        b.vocabLevelLabel.visibility = if (levels.size > 1) View.VISIBLE else View.GONE
+        if (levels.size < 2) return
+        for (lvl in levels) {
+            val btn = Rows.button(ctx, lvl, R.attr.segmentButtonStyle)
+            btn.isCheckable = true
+            btn.isChecked = levelFilter == lvl
             btn.layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
                 marginEnd = Rows.dp(ctx, 8)
             }

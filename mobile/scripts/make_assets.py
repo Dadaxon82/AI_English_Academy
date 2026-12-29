@@ -7,7 +7,6 @@ bo'lmasligi uchun PIL bilan qaytarilgan.
 
 Chiquv:
   app/src/main/res/drawable-nodpi/mascot.png        — to'liq qad (shaffof)
-  app/src/main/res/drawable-nodpi/mascot_avatar.png — bosh/ramka (doira)
   app/src/main/res/mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/ic_launcher.png
   app/src/main/res/mipmap-*/ic_launcher_round.png
 """
@@ -107,7 +106,6 @@ def main() -> None:
 
     os.makedirs(os.path.join(RES, "drawable-nodpi"), exist_ok=True)
     square_pad(full, 1024).save(os.path.join(RES, "drawable-nodpi", "mascot.png"), optimize=True)
-    circle(head, 512).save(os.path.join(RES, "drawable-nodpi", "mascot_avatar.png"), optimize=True)
 
     for dens, size in (("mdpi", 48), ("hdpi", 72), ("xhdpi", 96), ("xxhdpi", 144), ("xxxhdpi", 192)):
         d = os.path.join(RES, f"mipmap-{dens}")
