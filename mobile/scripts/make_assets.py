@@ -1,13 +1,11 @@
 """
-Mobil resurslar: Ai-English.jpg → mascot (shaffof) + launcher ikonalar.
+Mobil resurslar: Ai-English.jpg → launcher ikonalar.
 
 Veb tomondagi `scripts/make-icons.mjs` / `process_mascot.py` xuddi shu
 flood-fill algoritmi asosida ishlaydi — mobil nusxa HTML canvas ga bog'liq
 bo'lmasligi uchun PIL bilan qaytarilgan.
 
 Chiquv:
-  app/src/main/res/drawable-nodpi/mascot.png        — to'liq qad (shaffof)
-  app/src/main/res/drawable-nodpi/mascot_avatar.png — bosh/ramka (doira)
   app/src/main/res/mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/ic_launcher.png
   app/src/main/res/mipmap-*/ic_launcher_round.png
 """
@@ -105,10 +103,6 @@ def main() -> None:
         (int(1024 * 0.16), int(1024 * 0.06), int(1024 * 0.84), int(1024 * 0.78))
     )
 
-    os.makedirs(os.path.join(RES, "drawable-nodpi"), exist_ok=True)
-    square_pad(full, 1024).save(os.path.join(RES, "drawable-nodpi", "mascot.png"), optimize=True)
-    circle(head, 512).save(os.path.join(RES, "drawable-nodpi", "mascot_avatar.png"), optimize=True)
-
     for dens, size in (("mdpi", 48), ("hdpi", 72), ("xhdpi", 96), ("xxhdpi", 144), ("xxxhdpi", 192)):
         d = os.path.join(RES, f"mipmap-{dens}")
         os.makedirs(d,exist_ok=True)
@@ -119,7 +113,7 @@ def main() -> None:
         r = Image.new("RGBA", (size, size), (0, 0, 0, 0))
         r.paste(ic, (0, 0), cm)
         r.save(os.path.join(d, "ic_launcher_round.png"), optimize=True)
-    print("OK — mascot va ikonalar tayyor")
+    print("OK — ikonalar tayyor")
 
 
 if __name__ == "__main__":

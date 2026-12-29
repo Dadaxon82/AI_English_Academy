@@ -54,7 +54,7 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: true
-          script: python3 mobile/scripts/emulator_test.py "$RUNNER_TEMP/t"
+          script: pip install -q pillow && python3 mobile/scripts/emulator_test.py "$RUNNER_TEMP/t"
       - if: always()
         uses: actions/upload-artifact@v4
         with:

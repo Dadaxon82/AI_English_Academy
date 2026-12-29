@@ -1,83 +1,171 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Ilova skeleti: yuqori panel (sarlavha + qahramon + sinxron belgisi),
-    NavHostFragment va pastki navigatsiya. Sinxron belgisi holatni jonli
-    ko'rsatadi — veb'dagi header indikatori bilan bir ma'noda.
+    Ilova skeleti: tepada asosiy ekranlarda holat qatori (daraja, zanjir, gem,
+    yurak, sinxron), batafsil ekranlarda orqaga qaytiş paneli; pastda 5 band.
+    Maşq pleyerida ikkalasi ham yaşiriladi (`MainActivity`).
 -->
-<androidx.constraintlayout.widget.ConstraintLayout
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?android:attr/colorBackground">
+    android:background="?android:attr/colorBackground"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/hud"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/gap_m"
+        android:paddingEnd="@dimen/gap_s"
+        android:visibility="gone">
+
+        <FrameLayout
+            android:id="@+id/hudLevel"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless">
+
+            <TextView
+                android:id="@+id/hudLevelText"
+                style="@style/Text.Aea.TitleMedium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_hud"
+                android:importantForAccessibility="no"
+                android:minWidth="44dp"
+                android:gravity="center"
+                android:paddingStart="12dp"
+                android:paddingTop="5dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="7dp"
+                android:textColor="@color/label_text"
+                tools:text="A1" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/hudStreak"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless">
+
+            <TextView
+                android:id="@+id/hudStreakText"
+                style="@style/Text.Aea.TitleMedium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_hud"
+                android:drawablePadding="4dp"
+                android:gravity="center_vertical"
+                android:importantForAccessibility="no"
+                android:paddingStart="8dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="11dp"
+                android:paddingBottom="6dp"
+                android:textColor="?attr/colorOnSurface"
+                app:drawableStartCompat="@drawable/c_fire" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/hudGems"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless">
+
+            <TextView
+                android:id="@+id/hudGemsText"
+                style="@style/Text.Aea.TitleMedium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_hud"
+                android:drawablePadding="4dp"
+                android:gravity="center_vertical"
+                android:importantForAccessibility="no"
+                android:paddingStart="8dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="11dp"
+                android:paddingBottom="6dp"
+                android:textColor="?attr/colorOnSurface"
+                app:drawableStartCompat="@drawable/c_gem" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/hudHearts"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless">
+
+            <TextView
+                android:id="@+id/hudHeartsText"
+                style="@style/Text.Aea.TitleMedium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_hud"
+                android:drawablePadding="4dp"
+                android:gravity="center_vertical"
+                android:importantForAccessibility="no"
+                android:paddingStart="8dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="11dp"
+                android:paddingBottom="6dp"
+                android:textColor="?attr/colorOnSurface"
+                app:drawableStartCompat="@drawable/c_heart" />
+        </FrameLayout>
+
+        <ImageButton
+            android:id="@+id/hudSync"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/sync_idle"
+            android:src="@drawable/ic_cloud" />
+    </LinearLayout>
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="?attr/colorPrimary"
+        android:background="?android:attr/colorBackground"
+        android:visibility="gone"
         app:contentInsetStartWithNavigation="0dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:navigationIconTint="?attr/colorOnPrimary"
+        app:navigationIconTint="@color/muted"
         app:title="@string/app_name"
-        app:titleTextColor="?attr/colorOnPrimary">
-
-        <LinearLayout
-            android:id="@+id/syncPill"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="end|center_vertical"
-            android:layout_marginEnd="@dimen/gap_s"
-            android:background="@drawable/bg_pill"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingStart="@dimen/gap_s"
-            android:paddingTop="4dp"
-            android:paddingEnd="@dimen/gap_s"
-            android:paddingBottom="4dp">
-
-            <com.dadaxon.aienglishacademy.ui.MascotView
-                android:id="@+id/toolbarMascot"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:contentDescription="@string/mascot_alt" />
-
-            <TextView
-                android:id="@+id/syncText"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="6dp"
-                android:maxWidth="160dp"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:text="@string/sync_idle"
-                android:textColor="?attr/colorOnPrimary"
-                android:textSize="11sp" />
-        </LinearLayout>
-    </com.google.android.material.appbar.MaterialToolbar>
+        app:titleTextAppearance="@style/Text.Aea.Section"
+        app:titleTextColor="?attr/colorOnSurface" />
 
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/navHost"
         android:name="androidx.navigation.fragment.NavHostFragment"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="0dp"
+        android:layout_weight="1"
         app:defaultNavHost="true"
-        app:layout_constraintBottom_toTopOf="@id/bottomNav"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/toolbar"
         app:navGraph="@navigation/nav_graph" />
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNav"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
+        android:background="@drawable/bg_nav_top"
+        android:visibility="gone"
+        app:elevation="0dp"
+        app:itemActiveIndicatorStyle="@null"
+        app:itemBackground="@drawable/bg_nav_item"
+        app:itemIconSize="28dp"
+        app:itemTextColor="@color/nav_item"
+        app:labelVisibilityMode="labeled"
         app:menu="@menu/bottom_nav" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>

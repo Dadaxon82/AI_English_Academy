@@ -413,7 +413,7 @@ qoidalariga asoslanadi; sonlarning aksari manbali, «biznik» deb belgilanganlar
 |---|---|---|---|
 | Yuraklar (5 ta, xatoda −1, 30 da: +1, tugasa darvoza) | `game.ts::heartsView/afterAttempt`, `ExerciseRunner.tsx` darvozasi | `GameLogic.kt`, `ExerciseFragment.heartsGateBlocked()` | `gameConfig.ts` ↔ `GameConfig.kt` ↔ `res/raw/game_manifest.json` |
 | Kunlik XP maqsadi (5 pog'ona 50/100/200/300/500) | `Settings.tsx` tugmalari, `goalView` | `SettingsFragment` (`MaterialButtonToggleGroup`) | DB `CHECK` bilan bir xil |
-| Questlar (kuniga 3 tasi, kun kaliti bilan), gem | `Dashboard.tsx` «Bugungi questlar» | `DashboardFragment` (2c bo'limi) | `QUEST_POOL` + FNV-1a/LCG kun kaliti |
+| Questlar (kuniga 3 tasi, kun kaliti bilan), gem | `Dashboard.tsx` «Bugungi questlar» | `LeagueFragment` | `QUEST_POOL` + FNV-1a/LCG kun kaliti |
 | Qalqon (streak freeze), 2× XP byusti, do'kon | `Settings.tsx` «Do'kon» | `SettingsFragment` «Do'kon» | `SHOP_ITEMS` |
 | «Double or Nothing» garovi (50 gem → 7 kun → 100 gem) | `Settings.tsx` | `SettingsFragment` | `BET_*` |
 | Yutuqlar/badges (6 ta, darajalar, halol beriladi) | `game.ts::settleAchievements` | `GameLogic.settleAchievements` | `ACHIEVEMENTS` |
@@ -513,7 +513,7 @@ hamdardisiz qoldi (`git diff --stat ee3d0f9 a3a3051 -- mobile` BO'SH edi).
 | Sakrash testi mantig'i | `domain/SectionJumpLogic.kt` | `jumpPlan` (to'plam ochilishda qotiriladi), `jumpScore` (hissa = to'g'ri ? 1 : `partial`, bo'luvchi — savollar soni, mashq id'i bo'yicha), `jumpPassed` — 7 ta test; `chegaralarVebBilanBirXil` `src/lib/sections.ts`ni O'QIB `JUMP_PASS_SCORE`/`JUMP_ITEMS_PER_DAY` tengligini tekshiradi |
 | Holat yozuvi | `store/AppStore.kt` → `StoreAction.SectionJump` | veb `store.tsx::section-jump` (`completedDays`, `passedTests['jump:<id>']`, daraja o'zgarmaydi) |
 | Bo'limlar ekrani | `ui/SectionsFragment.kt` + `nav_graph` (`sectionsFragment`) | kartalar, progress chizig'i, to'rt holat, akkordeon, kontentdan namunaviy ibora, uch haqiqiy tugma; kontenti yo'q bo'limda tugma YO'Q |
-| Joriy bo'lim banneri | `Rows.sectionBanner`, `ui/SectionBannerUi.kt`, `fragment_shell.xml` (`bannerBox`) | veb `SectionBanner.tsx` BILAN BIR XIL joyda — Dashboard va O'quv yo'li; rang mavzudagi `ok` = veb `bg-emerald-600` (#059669), yangi rang qo'shilmadi |
+| Joriy bo'lim banneri | `Rows.sectionBanner`, `ui/SectionBannerUi.kt`, `fragment_path.xml` (`bannerBox`) | O'quv yo'li tepasida; veb `SectionBanner.tsx` bilan bir xil ma'lumot |
 | Sakrash oqimi pleyerda | `ui/runner/ExerciseFragment.kt` (`ARG_SECTION_ID`, `jumpOutcomes`, `finishJump`, `restartJump`) + `jumpResultCard` | yuraklar sarflanmaydi (`HEART_FREE_SOURCES` — ikkala tomonda), dars bonusi beriladi (veb `completeLesson`), natija kartasi faqat sakrashda ko'rinadi |
 
 Mobil testlar: 349 → 361 (`SectionsTest`) → 368 (`SectionJumpLogicTest`) →

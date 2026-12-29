@@ -119,7 +119,7 @@ jadvalga** yozadi. Ikkalasi ham shu qoidalarga bo'ysunsa, ziddiyat tug'ilmaydi:
 
 `scripts/make_assets.py` veb tomondagi `process_mascot.py` algoritmini takrorlaydi:
 chekka flood-fill bilan oq fon + oyoq soyasi olib tashlanadi → **shaffof** `mascot.png`
-(1024) va `mascot_avatar.png` (doira, 512). Launcher ikonalar 5 zichlikda (mdpi…xxxhdpi),
+(1024). Launcher ikonalar 5 zichlikda (mdpi…xxxhdpi),
 fon — brend ko'ki gradient. Ekranlarda: Splash/Login/Dashboard (katta), ExerciseRunner
 (yonida, javobdan keyin xursand/xafa), SuccessResult, Progress, Empty/Error hollarida —
 hamma joyda `MascotView` (proporsional, `centerInside`, RAM tejalishi uchun bitmap
@@ -288,7 +288,7 @@ NUSXALMAGAN (ataylab):
 | `data/MotionManifest.kt` + `res/raw/motion_manifest.json` | `src/lib/motionManifest.ts` + `src/index.css` `--aea-*` o'zgaruvchilari |
 | `ui/Motion.kt` (ObjectAnimator, haptik) | Tailwind animate + `Layout.useMotion()` (CSS o'zgaruvchilari, `no-motion` klassi) |
 | `domain/LessonChain.kt` | `src/lib/lessonChain.ts` |
-| `ui/LearningPathFragment.kt` — zanjir kartasi | `src/pages/LearningPath.tsx::ChainOverview` |
+| — (1.7.0 dan yo'l ekranida ko'rsatilmaydi) | `src/pages/LearningPath.tsx::ChainOverview` |
 | `Motion.enabled()` = sozlama + `animator_duration_scale` | `motionAllowed()` = sozlama + `prefers-reduced-motion` |
 
 Sozlama `motion_enabled` ustuni orqali telefon ⇄ brauzer o'rtasida

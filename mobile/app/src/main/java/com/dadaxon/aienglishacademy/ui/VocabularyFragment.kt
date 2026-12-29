@@ -5,9 +5,11 @@ import android.os.Bundle
 import android.speech.tts.TextToSpeech
 import android.text.Editable
 import android.text.TextWatcher
+import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.fragment.app.Fragment
@@ -112,7 +114,6 @@ class VocabularyFragment : Fragment() {
     override fun onViewCreated(view: View, saved: Bundle?) {
         pageKey = "" // ekran qayta qurildi: kartalar röyxati böş
         b.vocabMascot.setMood(MascotView.Mood.NEUTRAL)
-        b.vocabMascot.setAvatarMode(true)
 
         // Qidiruv — har belgida qayta hisob (filtr tanlovi kabi).
         b.vocabSearchField.addTextChangedListener(watcher)
@@ -166,13 +167,14 @@ class VocabularyFragment : Fragment() {
         b.vocabTitle.setText(R.string.vocab_title)
         b.vocabSubtitle.text = level + " · " + getString(R.string.vocab_found, pool.size)
 
-        // Filtrlar — faol belgisi "•" (matn manbadan qayta olinadi, aralashmaydi).
-        label(b.vocabFilterAll, R.string.vocab_filter_all, filter == VocabFilter.ALL)
-        label(b.vocabFilterNew, R.string.vocab_filter_new, filter == VocabFilter.NEW)
-        label(b.vocabFilterDue, R.string.vocab_filter_due, filter == VocabFilter.DUE)
-        label(b.vocabFilterLearned, R.string.vocab_filter_learned, filter == VocabFilter.LEARNED)
+        // Filtrlar — faoli belgilangan, soni şu havuz böyiça HISOBLANGAN. SRS holati
+        // yöq söz «takror navbatida» emas, «yangi» deb sanaladi: son röyxat bilan mos.
+        val now = System.currentTimeMillis()
+        label(b.vocabFilterAll, R.string.vocab_filter_all, pool.size, filter == VocabFilter.ALL)
+        label(b.vocabFilterNew, R.string.vocab_filter_new, pool.count { srs[it.id] == null }, filter == VocabFilter.NEW)
+        label(b.vocabFilterDue, R.string.vocab_filter_due, pool.count { v -> srs[v.id]?.let { isDue(it, now) } == true }, filter == VocabFilter.DUE)
+        label(b.vocabFilterLearned, R.string.vocab_filter_learned, pool.count { srs[it.id]?.learnedAt != null }, filter == VocabFilter.LEARNED)
 
-        Rows.clear(b.vocabRows)
         Rows.clear(b.vocabLevelRow)
         b.vocabEmpty.visibility = View.GONE
         if (filtered.isEmpty()) {
@@ -189,33 +191,6 @@ class VocabularyFragment : Fragment() {
             b.vocabEmpty.visibility = View.VISIBLE
             return
         }
-
-        // Statistika — faqat shu havuz bo'yicha HISOBLANGAN sonlar
-        // (`domain/Srs.kt`). ESKI BUG izohi (veb `Vocabulary.tsx`): SRS holati
-        // BO'LMAGAN so'zlar "takror navbatida" deb sanalmasligi kerak — aks
-        // holda raqam ro'yxat bilan kelishmaydi.
-        val now = System.currentTimeMillis()
-        b.vocabRows.addView(
-            Rows.statRow(
-                ctx,
-                Rows.statTile(
-                    ctx,
-                    pool.count { v -> srs[v.id]?.let { isDue(it, now) } == true }.toString(),
-                    getString(R.string.vocab_filter_due),
-                    getString(R.string.vocab_found, pool.size),
-                ),
-                Rows.statTile(
-                    ctx,
-                    pool.count { v -> srs[v.id]?.learnedAt != null }.toString(),
-                    getString(R.string.vocab_filter_learned),
-                ),
-                Rows.statTile(
-                    ctx,
-                    pool.count { v -> srs[v.id] == null }.toString(),
-                    getString(R.string.vocab_filter_new),
-                ),
-            ),
-        )
 
         renderLevelChips(ctx, pool)
 
@@ -279,8 +254,9 @@ class VocabularyFragment : Fragment() {
         }
     }
 
-    private fun label(btn: MaterialButton, res: Int, active: Boolean) {
-        btn.text = (if (active) "• " else "") + getString(res)
+    private fun label(btn: MaterialButton, res: Int, count: Int, active: Boolean) {
+        btn.text = getString(res) + " " + count
+        btn.isChecked = active
     }
 
     /**
@@ -289,8 +265,14 @@ class VocabularyFragment : Fragment() {
      */
     private fun renderLevelChips(ctx: Context, pool: List<VocabularyItem>) {
         val present = Levels.ALL.filter { lvl -> pool.any { it.level == lvl } }
-        for (lvl in present.ifEmpty { pool.map { it.level }.distinct() }) {
-            val btn = Rows.button(ctx, (if (levelFilter == lvl) "• " else "") + lvl)
+        val levels = present.ifEmpty { pool.map { it.level }.distinct() }
+        // Bitta daraja bölsa tanlaydigan narsa yöq
+        b.vocabLevelLabel.visibility = if (levels.size > 1) View.VISIBLE else View.GONE
+        if (levels.size < 2) return
+        for (lvl in levels) {
+            val btn = Rows.button(ctx, lvl, R.attr.segmentButtonStyle)
+            btn.isCheckable = true
+            btn.isChecked = levelFilter == lvl
             btn.layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
                 marginEnd = Rows.dp(ctx, 8)
             }
@@ -367,8 +349,25 @@ class VocabularyFragment : Fragment() {
                 ViewGroup.LayoutParams.WRAP_CONTENT,
             )
         }
-        box.addView(labelled(ctx, v.word, R.style.Text_Aea_Body, true))
-        v.ipa?.takeIf { it.isNotBlank() }?.let { box.addView(labelled(ctx, getString(R.string.vocab_ipa, it), R.style.Text_Aea_Small, false)) }
+        val head = LinearLayout(ctx).apply { gravity = Gravity.CENTER_VERTICAL }
+        head.addView(labelled(ctx, v.word, R.style.Text_Aea_Section, true))
+        head.addView(
+            Rows.small(ctx, v.ipa.orEmpty()),
+            LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginStart = Rows.dp(ctx, 8) },
+        )
+        head.addView(
+            ImageButton(ctx).apply {
+                setImageResource(R.drawable.ic_listen)
+                imageTintList = android.content.res.ColorStateList.valueOf(ctx.getColor(R.color.label_text))
+                setBackgroundResource(android.R.color.transparent)
+                isEnabled = !ttsUnavailable
+                alpha = if (ttsUnavailable) 0.4f else 1f
+                contentDescription = getString(if (ttsUnavailable) R.string.vocab_tts_missing else R.string.vocab_speak)
+                setOnClickListener { speak(v) }
+            },
+            LinearLayout.LayoutParams(Rows.dp(ctx, 48), Rows.dp(ctx, 44)),
+        )
+        box.addView(head)
         // Immersion: tarjima yashirin, bosilsa ochiladi (veb `UzTranslation`).
         if (DevicePrefs.immersion(ctx)) {
             box.addView(
@@ -379,53 +378,33 @@ class VocabularyFragment : Fragment() {
                 },
             )
         } else {
-            box.addView(labelled(ctx, v.translationUz, R.style.Text_Aea_Body, false))
+            box.addView(labelled(ctx, v.translationUz, R.style.Text_Aea_Body, true).apply { setTextColor(ctx.getColor(R.color.title_text)) })
         }
         if (v.explanationEn.isNotBlank()) box.addView(Rows.small(ctx, v.explanationEn))
 
         // Misola jumlalar — kontentda yozilgan bo'lsa chiziladi; bo'lmasa
         // satr yo'q (matn ixtir qilinmaydi).
-        if (v.exampleEn.isNotBlank()) box.addView(Rows.small(ctx, getString(R.string.vocab_example, v.exampleEn)))
-        if (v.exampleUz.isNotBlank()) box.addView(Rows.small(ctx, getString(R.string.vocab_example_uz, v.exampleUz)))
+        if (v.exampleEn.isNotBlank()) box.addView(Rows.body(ctx, v.exampleEn))
+        if (v.exampleUz.isNotBlank()) box.addView(Rows.small(ctx, v.exampleUz))
 
-        // Meta — kontentda yozilgan (level / so'z turi / mavzu).
-        box.addView(Rows.small(ctx, listOf(v.level, v.pos, v.topic).filter { it.isNotBlank() }.joinToString(" · ")))
+        // Meta — kontentda yozilgan (level / so'z turi / mavzu) va SRS holati.
+        box.addView(Rows.small(ctx, listOf(v.level, v.pos, v.topic, srsLine(st)).filter { it.isNotBlank() }.joinToString(" · ")))
 
-        // SRS holati — mavjud stringlar (`vocab_filter_*`) + hisoblangan sana.
-        box.addView(Rows.small(ctx, srsLine(st)))
-
-        // Talaffuz va "Lug'atimga saqlash" (saqlash — `SrsAdd`, xato baho EMAS).
-        val actions = LinearLayout(ctx).apply {
-            orientation = LinearLayout.HORIZONTAL
-            layoutParams = LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-            ).apply { topMargin = Rows.dp(ctx, 8) }
-        }
-        val speakBtn = miniButton(ctx, if (ttsUnavailable) getString(R.string.vocab_tts_missing) else getString(R.string.vocab_speak), !ttsUnavailable)
-        speakBtn.setOnClickListener { speak(v) }
-        actions.addView(speakBtn)
+        // "Lug'atimga saqlash" — `SrsAdd`, xato baho EMAS.
         if (st == null) {
-            val saveBtn = miniButton(ctx, getString(R.string.vocab_save), true)
-            saveBtn.setOnClickListener {
-                container().store.dispatch(StoreAction.SrsAdd(v.id))
-                Toast.makeText(ctx, R.string.vocab_saved, Toast.LENGTH_SHORT).show()
-            }
-            actions.addView(saveBtn)
+            box.addView(
+                Rows.button(ctx, getString(R.string.vocab_save)).apply {
+                    (layoutParams as LinearLayout.LayoutParams).topMargin = Rows.dp(ctx, 8)
+                    setOnClickListener {
+                        container().store.dispatch(StoreAction.SrsAdd(v.id))
+                        Toast.makeText(ctx, R.string.vocab_saved, Toast.LENGTH_SHORT).show()
+                    }
+                },
+            )
         }
-        box.addView(actions)
 
         card.addView(box)
         return card
-    }
-
-    private fun miniButton(ctx: Context, text: CharSequence, enabled: Boolean): MaterialButton {
-        val made = Rows.button(ctx, text)
-        made.layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
-            marginEnd = Rows.dp(ctx, 8)
-        }
-        made.isEnabled = enabled
-        return made
     }
 
     /** SRS qatori: holat nomi + keyingi takror sanasi (yo'q bo'lsa — "yangi"). */

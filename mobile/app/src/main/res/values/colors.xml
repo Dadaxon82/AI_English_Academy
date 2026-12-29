@@ -7,10 +7,10 @@
     <color name="accent">#0EA5E9</color>
     <color name="accent_dark">#0369A1</color>
 
-    <color name="bg_light">#F8FAFC</color>
-    <color name="bg_dark">#0F172A</color>
+    <color name="bg_light">#F1F6FE</color>
+    <color name="bg_dark">#0F1B2D</color>
     <color name="card_light">#FFFFFF</color>
-    <color name="card_dark">#1E293B</color>
+    <color name="card_dark">#16243A</color>
 
     <color name="text_primary_light">#0F172A</color>
     <color name="text_secondary_light">#475569</color>
@@ -41,7 +41,63 @@
     <color name="star_dark">#ffc53d</color>
     <color name="league_dark">#a78bfa</color>
 
+    <!-- Tugma va plitkalar: yuzi, pastki qirrasi, çiziği. Mavzuga bog'liqlari `values-night/colors.xml`da ham bor. -->
+    <color name="teal">#0B7F73</color>
+    <color name="teal_edge">#0A5A56</color>
+    <color name="teal_soft">#DFF7F2</color>
+    <color name="node">#0E8C98</color>
+    <color name="node_edge">#095861</color>
+    <color name="gold_icon">#8A4B04</color>
+    <color name="gold">#F2B01E</color>
+    <color name="gold_edge">#C98708</color>
+    <color name="ok_edge">#036C4B</color>
+    <color name="err_edge">#991B1B</color>
+    <color name="ok_soft">#D4FAEC</color>
+    <color name="err_soft">#FFE4E9</color>
+    <color name="ok_text">#07513F</color>
+    <color name="err_text">#8F1734</color>
+    <color name="bg_soft">#F1F5F9</color>
+    <color name="face">#FFFFFF</color>
+    <color name="line">#D3DEEE</color>
+    <color name="locked">#DCE5F1</color>
+    <color name="locked_edge">#C3CEDB</color>
+    <color name="locked_icon">#94A3B8</color>
+    <color name="hud_streak">#C2410C</color>
+    <color name="hud_gem">#2563EB</color>
+    <color name="hud_heart">#C81E50</color>
+    <color name="muted">#56657D</color>
+
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
     <color name="transparent">#00000000</color>
+    <color name="lesson_bg">#FFFAF0</color>
+    <color name="tile_edge">#C5D3E6</color>
+    <color name="card_top">#FFFFFF</color>
+    <color name="card_mid">#FBFDFF</color>
+    <color name="card_bottom">#F4F8FF</color>
+    <color name="panel_top">#FFFFFF</color>
+    <color name="panel_line">#C5D4EA</color>
+    <color name="alt_top">#FFFFFF</color>
+    <color name="alt_mid">#FBF9FF</color>
+    <color name="alt_bottom">#F6F2FF</color>
+    <color name="alt_line">#CDBFF5</color>
+    <color name="alt_edge">#B5A2EA</color>
+    <color name="alt_label">#6A3FD0</color>
+    <color name="me_top">#D3F7EE</color>
+    <color name="me_mid">#C8F4E9</color>
+    <color name="me_bottom">#BDF0E3</color>
+    <color name="blue_edge">#0F3682</color>
+    <color name="gold_btn_edge">#C98A2A</color>
+    <color name="mint_edge">#0F7A5F</color>
+    <color name="red_edge">#74112A</color>
+    <color name="title_text">#7A4308</color>
+    <color name="label_text">#1F6FD6</color>
+    <color name="value_text">#B06A00</color>
+    <color name="flame_text">#C94F08</color>
+    <color name="nav_on">#DFF3FB</color>
+    <color name="nav_on_line">#9FD3EC</color>
+    <color name="avatar">#D7EEF0</color>
+    <color name="ok_soft2">#BDF3E0</color>
+    <color name="err_soft2">#FFD3DB</color>
+    <color name="silver_icon">#4A5C80</color>
 </resources>

@@ -209,7 +209,7 @@ class OnboardingFragment : Fragment() {
             Step.DIAGNOSTIC -> if (!diagRunning) step = Step.READY
             Step.READY -> {
                 commit()
-                findNavController().navigate(R.id.dashboardFragment)
+                findNavController().navigate(R.id.learningPathFragment)
                 return
             }
         }

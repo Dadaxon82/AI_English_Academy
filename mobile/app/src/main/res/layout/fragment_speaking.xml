@@ -48,6 +48,7 @@
             <com.dadaxon.aienglishacademy.ui.MascotView
                 android:id="@+id/speakingMascot"
                 android:layout_width="@dimen/mascot_md"
+                android:layout_marginStart="@dimen/gap_s"
                 android:layout_height="@dimen/mascot_md"
                 android:contentDescription="@string/mascot_alt" />
         </LinearLayout>

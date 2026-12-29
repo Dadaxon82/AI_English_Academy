@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- O'quv yo'li: manzarali egri yöl suriladi, bo'lim banneri uning ustida turadi. -->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/pathScroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:overScrollMode="never">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Harf darslari: faqat A0 da. -->
+            <LinearLayout
+                android:id="@+id/pathTop"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/screen_pad"
+                android:paddingTop="84dp"
+                android:paddingEnd="@dimen/screen_pad"
+                android:visibility="gone" />
+
+            <FrameLayout
+                android:id="@+id/pathScene"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:clipChildren="false">
+
+                <!-- Joriy qadam yoniga kodda qöyiladi (`placeHeroes`). -->
+                <com.dadaxon.aienglishacademy.ui.MascotView
+                    android:id="@+id/pathMascot"
+                    android:layout_width="84dp"
+                    android:layout_height="140dp"
+                    android:visibility="invisible" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:id="@+id/pathBottom"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/screen_pad" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <LinearLayout
+        android:id="@+id/bannerBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp" />
+
+    <TextView
+        android:id="@+id/emptyText"
+        style="@style/Text.Aea.Body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/screen_pad"
+        android:visibility="gone" />
+</FrameLayout>

@@ -6,6 +6,7 @@ import android.graphics.Paint
 import android.graphics.RectF
 import android.util.AttributeSet
 import android.view.View
+import androidx.core.content.res.ResourcesCompat
 import com.dadaxon.aienglishacademy.R
 
 /**
@@ -32,10 +33,11 @@ class ProgressRingView @JvmOverloads constructor(
     }
     private val bigText = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         textAlign = Paint.Align.CENTER
-        isFakeBoldText = true
+        typeface = ResourcesCompat.getFont(context, R.font.nunito_extrabold)
     }
     private val smallText = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         textAlign = Paint.Align.CENTER
+        typeface = ResourcesCompat.getFont(context, R.font.nunito_semibold)
     }
 
     fun setProgress(doneSeconds: Int, plannedSeconds: Int) {

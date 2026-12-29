@@ -6,22 +6,16 @@ import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
-import android.graphics.Rect
 import android.graphics.RectF
 import android.util.AttributeSet
 import android.view.View
 import com.dadaxon.aienglishacademy.R
 
 /**
- * Qahramon (`mascot.png` / `mascot_avatar.png`) — veb `components/Mascot.tsx`
- * ning mobil moslamasi. Har ekranda bor: bo'sh, xato va muvaffaqiyat hollarida.
+ * Qahramon: asosiy bolakay va yordamçi qahramonlar (`Hero`). Bolakayning rasmi
+ * kayfiyatga qarab almaşadi, holat matni ekran öquvçisiga ham aytiladi.
  *
- * XOTIRA: bitmap BIR marta, ko'ringan o'lchamga mos `inSampleSize` bilan
- * dekodlanadi — 1024px PNG butunlay xotiraga yuklanmaydi (RAM cheklangan
- * mashina). O'lcham o'zgarsa keyin dekodlanadi.
- *
- * Mood (`NEUTRAL / HAPPY / SAD / CHEER`) — vebdagi halqa ranglari bilan bir
- * xil: rangli ring + yengil soya. Rasm o'zi bitta (vebda ham shunday).
+ * XOTIRA: bitmap körinadigan ölçamga mos `inSampleSize` bilan bir marta dekodlanadi.
  */
 class MascotView @JvmOverloads constructor(
     context: Context,
@@ -29,13 +23,36 @@ class MascotView @JvmOverloads constructor(
     defStyleAttr: Int = 0,
 ) : View(context, attrs, defStyleAttr) {
 
+    /** Qahramonlar: Lola, Karim bobo, Qoplon, öqituvçi va sayohatçi. */
+    enum class Hero(val image: Int) {
+        BOY(R.drawable.hero_boy),
+        LOLA(R.drawable.hero_lola),
+        TEACHER(R.drawable.hero_teacher),
+        TRAVELER(R.drawable.hero_traveler),
+        BOBO(R.drawable.hero_bobo),
+        QOPLON(R.drawable.hero_qoplon),
+    }
+
+    private var hero = Hero.BOY
+
+    /** Yordamçi qahramon — bezak: ekran öquvçisi uni ötkazib yuboradi. */
+    fun setHero(h: Hero) {
+        hero = h
+        importantForAccessibility = if (h == Hero.BOY) IMPORTANT_FOR_ACCESSIBILITY_AUTO else IMPORTANT_FOR_ACCESSIBILITY_NO
+        invalidate()
+    }
+
+    private fun image(): Int = if (hero != Hero.BOY) hero.image else when (mood) {
+        Mood.NEUTRAL -> R.drawable.hero_boy
+        Mood.HAPPY -> R.drawable.hero_boy_wave
+        Mood.SAD -> R.drawable.hero_boy_sad
+        Mood.CHEER -> R.drawable.hero_boy_cheer
+    }
+
     enum class Mood { NEUTRAL, HAPPY, SAD, CHEER }
 
     private var mood = Mood.NEUTRAL
-    private var avatar = true
 
-    private val ringPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
-    private val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val imgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         isFilterBitmap = true
         isDither = true
@@ -44,6 +61,7 @@ class MascotView @JvmOverloads constructor(
     /** Dekodlangan bitmap va u qaysi px chegarasi bilan olingani. */
     private var bmp: Bitmap? = null
     private var bmpForMaxPx: Int = -1
+    private var bmpRes = 0
 
     init {
         // `setMood` birinchi chaqiruvda NEUTRAL bo'lsa darrov qaytadi —
@@ -62,8 +80,7 @@ class MascotView @JvmOverloads constructor(
     fun getMood(): Mood = mood
 
     /**
-     * Qahramon — bezak EMAS, holatni bildiradi (halqa rangi + kayfiyat),
-     * shuning uchun ekran o'quvchisi (TalkBack) uchun matn beriladi.
+     * Qahramon — bezak EMAS, holatni bildiradi, shuning uchun ekran o'quvchisi (TalkBack) uchun matn beriladi.
      *
      * Sabab (o'lchangan): dialoglardagi `MascotView` `MascotDialog.header`da
      * kod orqali yaratiladi va `contentDescription` berilmagani uchun
@@ -83,15 +100,6 @@ class MascotView @JvmOverloads constructor(
             )
     }
 
-    /** true — doira avatar (ro'yxat/sarlavha), false — to'liq bo'yli rasm. */
-    fun setAvatarMode(useAvatar: Boolean) {
-        if (avatar == useAvatar) return
-        avatar = useAvatar
-        bmp = null
-        bmpForMaxPx = -1
-        invalidate()
-    }
-
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         val wanted = resources.getDimensionPixelSize(R.dimen.mascot_md)
         val w = resolveSize(wanted, widthMeasureSpec)
@@ -101,8 +109,8 @@ class MascotView @JvmOverloads constructor(
 
     /** Bitmapni kerakli chegaragacha kichraytirib dekodlash (RAM cheklovi). */
     private fun loadBitmap(maxPx: Int): Bitmap? {
-        if (bmp != null && bmpForMaxPx >= maxPx) return bmp
-        val res = if (avatar) R.drawable.mascot_avatar else R.drawable.mascot
+        val res = image()
+        if (bmp != null && bmpRes == res && bmpForMaxPx >= maxPx) return bmp
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeResource(resources, res, bounds)
         if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
@@ -120,6 +128,7 @@ class MascotView @JvmOverloads constructor(
         bmp?.takeIf { it !== made && !it.isRecycled }?.recycle()
         bmp = made
         bmpForMaxPx = maxPx
+        bmpRes = res
         return made
     }
 
@@ -127,49 +136,15 @@ class MascotView @JvmOverloads constructor(
         val w = width.toFloat()
         val h = height.toFloat()
         if (w <= 0f || h <= 0f) return
-        val side = Math.min(w, h)
-        val cx = w / 2f
-        val cy = h / 2f
-        val radius = side / 2f
-
-        // Fon — vebdagi `bg-gradient-to-b from-indigo-50 to-indigo-100`.
-        bgPaint.color = if (isNightMode()) 0xFF1E293B.toInt() else 0xFFEEF2FF.toInt()
-        val bg = RectF(cx - radius, cy - radius, cx + radius, cy + radius)
-        canvas.drawRoundRect(bg, side * 0.22f, side * 0.22f, bgPaint)
-
-        // Mood halqasi — rang orqali (veb: ring-emerald / ring-amber / ring-sky).
-        ringPaint.color = moodColor()
-        ringPaint.strokeWidth = (side * 0.045f).coerceAtLeast(2f)
-        val inset = ringPaint.strokeWidth
-        canvas.drawRoundRect(
-            RectF(bg.left + inset / 2, bg.top + inset / 2, bg.right - inset / 2, bg.bottom - inset / 2),
-            side * 0.22f, side * 0.22f, ringPaint,
-        )
-
-        val b = loadBitmap(side.toInt().coerceAtLeast(24)) ?: run {
+        val b = loadBitmap(Math.max(w, h).toInt().coerceAtLeast(24)) ?: run {
             // Rasm yo'q bo'lsa ham qahramon "bor" ko'rinadi: ko'z/og'iz belgisi.
-            drawFallbackFace(canvas, cx, cy, side)
+            drawFallbackFace(canvas, w / 2, h / 2, Math.min(w, h))
             return
         }
-        // centerInside — proporsional, hech narsa kesilmaydi.
-        val src = Rect(0, 0, b.width, b.height)
-        val scale = Math.min((side - inset * 2) / b.width, (side - inset * 2) / b.height)
+        val scale = Math.min(w / b.width, h / b.height)
         val dw = b.width * scale
         val dh = b.height * scale
-        val dst = RectF(cx - dw / 2, cy - dh / 2, cx + dw / 2, cy + dh / 2)
-        canvas.drawBitmap(b, src, dst, imgPaint)
-
-        if (mood == Mood.CHEER) drawSparkles(canvas, cx, cy, side)
-    }
-
-    private fun isNightMode(): Boolean =
-        (resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
-            android.content.res.Configuration.UI_MODE_NIGHT_YES
-
-    private fun moodColor(): Int = when (mood) {
-        Mood.HAPPY, Mood.CHEER -> 0xFF34D399.toInt() // emerald
-        Mood.SAD -> 0xFFF59E0B.toInt() // amber — "qöllab-quvvatlaş"
-        Mood.NEUTRAL -> 0xFF60A5FA.toInt() // indigo/sky
+        canvas.drawBitmap(b, null, RectF((w - dw) / 2, h - dh, (w + dw) / 2, h), imgPaint)
     }
 
     /** Bitmap o'rniga oddiy yuz — hech qachon "bo'sh kvadrat" bo'lmasligi uchun. */
@@ -187,13 +162,6 @@ class MascotView @JvmOverloads constructor(
         // Kulgi — pastki yoy (20°..160°), g'amgin — yuqori yoy (200°..340°).
         val start = if (mood == Mood.SAD) 200f else 20f
         canvas.drawArc(arc, start, 140f, false, smile)
-    }
-
-    private fun drawSparkles(canvas: Canvas, cx: Float, cy: Float, side: Float) {
-        val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFFBBF24.toInt() }
-        val r = side * 0.04f
-        canvas.drawCircle(cx + side * 0.40f, cy - side * 0.38f, r, p)
-        canvas.drawCircle(cx - side * 0.42f, cy + side * 0.40f, r * 0.8f, p)
     }
 
     override fun onDetachedFromWindow() {

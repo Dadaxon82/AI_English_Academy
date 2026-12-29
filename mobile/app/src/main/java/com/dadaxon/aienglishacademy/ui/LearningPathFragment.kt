@@ -1,60 +1,73 @@
 package com.dadaxon.aienglishacademy.ui
 
-import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
+import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.FrameLayout
 import android.widget.LinearLayout
-import androidx.appcompat.app.AppCompatActivity
+import android.widget.TextView
+import androidx.core.widget.NestedScrollView
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.dadaxon.aienglishacademy.R
 import com.dadaxon.aienglishacademy.container
+import com.dadaxon.aienglishacademy.data.ContentRepository
 import com.dadaxon.aienglishacademy.data.DailyPlanDay
+import com.dadaxon.aienglishacademy.data.DaySection
+import com.dadaxon.aienglishacademy.data.LevelBundle
+import com.dadaxon.aienglishacademy.data.Levels
 import com.dadaxon.aienglishacademy.data.Skills
 import com.dadaxon.aienglishacademy.data.Source
-import com.dadaxon.aienglishacademy.data.VocabularyItem
-import com.dadaxon.aienglishacademy.databinding.FragmentShellBinding
-import com.dadaxon.aienglishacademy.domain.ChainState
+import com.dadaxon.aienglishacademy.databinding.FragmentPathBinding
+import com.dadaxon.aienglishacademy.domain.ChainStep
 import com.dadaxon.aienglishacademy.domain.DayChain
+import com.dadaxon.aienglishacademy.domain.TEST_STEP
 import com.dadaxon.aienglishacademy.domain.buildChain
-import com.dadaxon.aienglishacademy.domain.buildDayTasks
-import com.dadaxon.aienglishacademy.domain.computeAllocation
-import com.dadaxon.aienglishacademy.domain.lessonSequence
 import com.dadaxon.aienglishacademy.domain.nextDayId
 import com.dadaxon.aienglishacademy.domain.pathLevel
-import com.dadaxon.aienglishacademy.domain.skillEvidence
+import com.dadaxon.aienglishacademy.domain.stepDoneChecker
 
 /**
- * O'quv yo'li — veb `src/pages/LearningPath.tsx` ning mobil moslamasi.
+ * O'quv yo'li — ilovaning bosh ekrani (veb `LearningPath.tsx`).
  *
- * MANBA: veb `LearningPath.tsx` + `planning.ts`. Daraja bo'yicha kunlar
- * ro'yxati (bajarilgan ✓ / joriy ▼), kun bo'limlari (daqiqa hisobi bilan),
- * bo'lim testi va Mock imtihon tugmasi.
- *
- * Kunni ochish: bo'lim mashq id'lari yig'iladi va pleyer ochiladi
- * (`Nav.openExercises`, manba `practice`); bo'lim testi — manba
- * `section_test`, natija `passedTests`ga yoziladi. Yozish/Gapirish bo'limlari
- * o'z ekranlarida ochiladi (veyda ham alohida sahifalar).
+ * Darajadagi kunlar egri yöl bo'ylab ketma-ket turadi (`RoadView`), har kunning
+ * bo'limlari — qadam. Joriy kunning hamma qadami ochiq (veb qoidasi), birinchi
+ * bajarilmagani belgilanadi (`stepDoneChecker`). Qadam bosilsa ostida oyna oçiladi.
  */
 class LearningPathFragment : Fragment() {
 
-    private var _b: FragmentShellBinding? = null
+    private var _b: FragmentPathBinding? = null
     private val b get() = requireNotNull(_b)
 
+    /** Rasm birligi → px: manzara eni 360 birlik, keng ekranda 480 dp dan oşmaydi. */
+    private var unit = 1f
+
+    /** Oçiq qadam oynasi va uning uçi. */
+    private var panel: List<View> = emptyList()
+
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, saved: Bundle?): View {
-        _b = FragmentShellBinding.inflate(inflater, container, false)
+        _b = FragmentPathBinding.inflate(inflater, container, false)
         return b.root
     }
 
     override fun onViewCreated(view: View, saved: Bundle?) {
-        (activity as? AppCompatActivity)?.supportActionBar?.title = getString(R.string.path_title)
-        b.shellTitle.setText(R.string.path_title)
-        b.shellMascot.setMood(MascotView.Mood.HAPPY)
-        b.emptyText.visibility = View.GONE
+        b.pathMascot.setMood(MascotView.Mood.HAPPY)
+        unit = resources.configuration.screenWidthDp.coerceAtMost(480) * resources.displayMetrics.density / RoadView.WIDTH
         render()
     }
+
+    private fun px(v: Float) = (v * unit).toInt()
+
+    /** Manzaraga markazi (x, y) da turadigan element qöşadi; ölçam birliklarda. */
+    private fun put(v: View, x: Float, y: Float, w: Float, h: Float) = b.pathScene.addView(
+        v,
+        FrameLayout.LayoutParams(px(w), px(h)).apply {
+            leftMargin = px(x - w / 2)
+            topMargin = px(y - h / 2)
+        },
+    )
 
     private fun render() {
         val ctx = requireContext()
@@ -64,362 +77,271 @@ class LearningPathFragment : Fragment() {
         // sakralsa — A2 kunlari. Baholangan daraja (`currentLevel`) o'zgarmaydi.
         val level = pathLevel(d.path, d.settings.currentLevel) { lvl -> runCatching { c.content.bundle(lvl).days }.getOrDefault(emptyList()) }
         val bundle = runCatching { c.content.bundle(level) }.getOrNull()
-        val days = bundle?.days ?: emptyList()
-
-        b.shellSubtitle.text = getString(R.string.path_subtitle, level, days.size)
-        if (days.isEmpty()) {
+        val days = bundle?.days.orEmpty()
+        if (bundle == null || days.isEmpty()) {
             b.emptyText.setText(R.string.dash_plan_empty)
             b.emptyText.visibility = View.VISIBLE
             return
         }
-
-        // `days` bo'sh bo'lmasa `bundle` ham yo'q emas (yuqoridagi `?:`
-        // bir joydan keladi) — shuning uchun bu yerda null tekshiruvi takroriy
-        // va `!!` shart emas.
-        val bundleSafe = bundle ?: return
-        val currentDayId = nextDayId(level, days.map { it.id }, d.path.completedDays)
-
-        // Joriy bo'lim banneri — veb `LearningPath.tsx` tepasidagi
-        // `SectionBanner` bilan bir xil joy (`currentSectionInfo` ma'lumoti).
-        SectionBannerUi.show(this, b.bannerBox)
-
-        /* Shu darajada nechta kun yakunlangan (boshqa darajalar kunlari sanalmaydi). */
-        val doneHere = days.count { it.id in d.path.completedDays }
-        b.rows.addView(
-            Rows.statRow(
-                ctx,
-                Rows.statTile(
-                    ctx,
-                    "$doneHere/${days.size}",
-                    getString(R.string.path_completed),
-                    getString(R.string.path_summary, doneHere, days.size),
-                ),
-                Rows.statTile(ctx, level, getString(R.string.settings_level_current)),
-                Rows.statTile(ctx, d.settings.targetLevel, getString(R.string.settings_level_target)),
-            ),
-        )
-
-        // "Barcha bo'limlar (A1.1 … C1.2)" — veb'dagi havola bilan bir xil
-        // joy (statistika plitkalari ostida).
-        b.rows.addView(
-            Rows.button(ctx, getString(R.string.sec_link_all)).apply {
-                setOnClickListener { findNavController().navigate(R.id.sectionsFragment) }
-            },
-        )
-
-        if (level == com.dadaxon.aienglishacademy.data.Levels.A0) LetterLessonFragment.addCards(this, b.rows)
-
-        /* ---- darslar KETMA-KETLIGI (zanjir kartasi) ----
-           Namunaviy ilova dars tartibini `assets/hardcoded_sessions/` ichidagi
-           JSON'lardagi tartiblangan `challenges` massivi bilan beradi
-           (o'lchangan: 18 fayl; `math_lesson.json` — 15 mashq / 10 tur —
-           `domain/LessonChain.kt` izohida va `tools/dulo_scan/DULO_FAKTLAR.json`).
-           Bu karta shu tartibni ko'rsatadi: har kun bo'limlari qadam qatorida. */
-        addChainCard(bundleSafe, days, currentDayId, d.path.completedDays)
-
-        // Mock imtihon — daraja oxirida (veb: `mockExam` bo'limi).
-        bundle?.mockExam?.let { spec ->
-            b.rows.addView(
-                Rows.row(
-                    ctx,
-                    getString(R.string.path_mock) + " — " + spec.titleUz,
-                    spec.descriptionUz,
-                    null,
-                    onClick = { Nav.open(this, R.id.mockExamFragment, spec.id, spec.titleUz) },
-                ),
-            )
+        if (level == Levels.A0) {
+            LetterLessonFragment.addCards(this, b.pathTop)
+            b.pathTop.visibility = View.VISIBLE
         }
 
-        for (day in days) addDay(bundleSafe, day, currentDayId)
-    }
+        val currentDayId = nextDayId(level, days.map { it.id }, d.path.completedDays)
+        val isDone = stepDoneChecker(d)
+        val road = RoadView(ctx)
+        b.pathScene.addView(road, 0)
+        road.setOnClickListener { closePanel() }
+        road.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
 
-    /**
-     * Zanjir kartasi: har kun bo'limlari qadam qatorida (to'ldirilgan katak
-     * = bajarilgan bo'lim). Harakat `Motion.fillChainCell` orqali bosqichma-
-     * bosqich to'ladi — DULO'ning "o'quv yo'li kataklari birma-bir yonadi"
-     * xulqining bizdagi ko'rinishi (tizim animatsiyalari o'chirilgan bo'lsa
-     * kataklar darhol to'la chiziladi).
-     *
-     * BYUDJET: kunlar soni daraja hajmi bilan chegaralanadi (o'lchangan:
-     * A1 — 7 kun; har kun 6 bo'lim + test = 7 qadam; jami 49 katak) —
-     * `UI_KONTRAKTI.md`dagi bo'laklab chizish qoidasi buzilmaydi.
-     */
-    private fun addChainCard(
-        bundle: com.dadaxon.aienglishacademy.data.LevelBundle,
-        days: List<DailyPlanDay>,
-        currentDayId: String,
-        completedDays: List<String>,
-    ) {
-        val ctx = requireContext()
-        b.rows.addView(Rows.sectionTitle(ctx, getString(R.string.path_chain_title)))
-        b.rows.addView(Rows.small(ctx, getString(R.string.path_chain_hint)))
+        val dayStarts = ArrayList<Int>()
+        var slot = 0
+        var currentSlot = 0
         days.forEachIndexed { i, day ->
             val chain = buildChain(
                 day = day,
-                exerciseIdsBySkill = day.sections.associate { sec ->
-                    sec.skill to exerciseIdsFor(bundle, sec.skill, sec.itemIds)
-                },
+                exerciseIdsBySkill = day.sections.associate { it.skill to exerciseIdsFor(c.content, bundle, it) },
                 dayIndex = i,
                 isCurrent = day.id == currentDayId,
-                isDone = completedDays.contains(day.id),
+                isDone = day.id in d.path.completedDays,
             )
-            b.rows.addView(chainCard(ctx, chain))
+            dayStarts += slot
+            if (i > 0) dayTitle(chain, slot++) // birinçi kun nomi bannerda turibdi
+            val done = chain.steps.map { isDone(it, day) }
+            val next = if (chain.isCurrent) done.indexOf(false) else -1
+            if (chain.isCurrent) currentSlot = slot + next.coerceAtLeast(0)
+            chain.steps.forEachIndexed { n, step ->
+                val state = when {
+                    done[n] -> StepNodeView.State.DONE
+                    chain.isCurrent -> StepNodeView.State.OPEN
+                    else -> StepNodeView.State.LOCKED
+                }
+                stepNode(day, step, state, n == next, slot++)
+            }
+        }
+        val height = RoadView.roadY(slot) + 40f
+        road.layoutParams = FrameLayout.LayoutParams(px(RoadView.WIDTH), px(height))
+        b.pathScene.layoutParams = b.pathScene.layoutParams.apply { width = px(RoadView.WIDTH) }
+        placeHeroes(currentSlot, slot)
+
+        // Mock imtihon — daraja oxirida (veb: `mockExam` bo'limi).
+        bundle.mockExam?.let { spec ->
+            b.pathBottom.addView(
+                Rows.row(ctx, getString(R.string.path_mock) + " — " + spec.titleUz, spec.descriptionUz, icon = R.drawable.ic_trophy_line to R.color.league) {
+                    Nav.open(this, R.id.mockExamFragment, spec.id, spec.titleUz)
+                },
+            )
+        }
+
+        val info = SectionBannerUi.infoByDay(this)
+        var shown = -1
+        fun banner(scrollY: Int) {
+            val y = scrollY + b.pathScroll.height / 3 - b.pathScene.top
+            val i = dayStarts.indexOfLast { px(RoadView.roadY(it)) <= y }.coerceAtLeast(0)
+            if (i == shown) return
+            shown = i
+            Rows.clear(b.bannerBox)
+            val day = info[days[i].id] ?: return
+            b.bannerBox.addView(Rows.sectionBanner(ctx, day, alt = i % 2 == 1) { findNavController().navigate(R.id.sectionsFragment) })
+        }
+        b.pathScroll.setOnScrollChangeListener(NestedScrollView.OnScrollChangeListener { _, _, y, _, _ -> if (_b != null) banner(y) })
+        b.pathScroll.post {
+            if (_b == null) return@post
+            b.pathScroll.scrollTo(0, (b.pathScene.top + px(RoadView.roadY(currentSlot)) - b.pathScroll.height / 2).coerceAtLeast(0))
+            banner(b.pathScroll.scrollY)
         }
     }
 
-    /** Bitta kun zanjiri: sarlavha + qadam kataklari + qadamlar ro'yxati. */
-    private fun chainCard(ctx: android.content.Context, chain: DayChain): com.google.android.material.card.MaterialCardView {
-        val card = Rows.card(ctx)
-        val col = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
+    /** Har burilişning böş tomonida bitta qahramon; joriy qadam yonida — bolakay. */
+    private fun placeHeroes(currentSlot: Int, slots: Int) {
+        val boyBend = currentSlot / 5 * 2 + if (currentSlot % 5 > 2) 1 else 0
+        val others = MascotView.Hero.entries - MascotView.Hero.BOY
+        val bends = (slots * RoadView.STEP / BEND).toInt()
+        val at = 1 // manzara ustida, nişonlar ostida
+        var n = 0
+        for (bend in 0..maxOf(bends, boyBend)) {
+            val y = RoadView.TOP + 156 + bend * BEND
+            val x = if (bend % 2 == 0) 78f else 282f
+            if (bend == boyBend) {
+                b.pathScene.removeView(b.pathMascot)
+                b.pathMascot.visibility = View.VISIBLE
+                b.pathScene.addView(b.pathMascot, at, heroParams(x, y, 136f, 196f))
+            } else {
+                b.pathScene.addView(MascotView(requireContext()).apply { setHero(others[n++ % others.size]) }, at, heroParams(x, y, 120f, 168f))
+            }
+        }
+    }
 
-        col.addView(
-            android.widget.TextView(ctx).apply {
-                setTextAppearance(R.style.Text_Aea_Body)
-                text = getString(R.string.path_day_title, chain.day.dayNumber, chain.day.titleUz) +
-                    " · " + getString(R.string.path_chain_steps, chain.steps.size)
+    private fun heroParams(x: Float, y: Float, w: Float, h: Float) = FrameLayout.LayoutParams(px(w), px(h)).apply {
+        leftMargin = px(x - w / 2)
+        topMargin = px(y - h / 2)
+    }
+
+    /** Kunlar orasidagi yorliq: «2-kun · Oila va egalik». */
+    private fun dayTitle(chain: DayChain, slot: Int) {
+        val ctx = requireContext()
+        put(
+            TextView(ctx).apply {
+                setTextAppearance(R.style.Text_Aea_TitleSmall)
+                text = getString(R.string.path_day_short, chain.day.dayNumber, chain.day.titleUz)
+                gravity = Gravity.CENTER
+                maxLines = 2
+                ellipsize = android.text.TextUtils.TruncateAt.END
+                setBackgroundResource(R.drawable.bg_hud)
+                setPadding(Rows.dp(ctx, 12), Rows.dp(ctx, 4), Rows.dp(ctx, 12), Rows.dp(ctx, 7))
+            },
+            RoadView.roadX(slot).coerceIn(114f, 246f), RoadView.roadY(slot), 200f, 56f,
+        )
+    }
+
+    /** Bitta qadam nişoni; joriysining ustida «Boşlaş» yorliği turadi. */
+    private fun stepNode(day: DailyPlanDay, step: ChainStep, state: StepNodeView.State, current: Boolean, slot: Int) {
+        val ctx = requireContext()
+        val title = if (step.isTest) getString(R.string.path_chain_test) else step.titleUz.ifBlank { Rows.skillName(ctx, step.skill) }
+        val minutes = if (step.minutes > 0) " · " + getString(R.string.path_chain_minutes, step.minutes) else ""
+        val icon = when {
+            state == StepNodeView.State.DONE -> if (step.isTest) R.drawable.mark_ok else R.drawable.ic_check
+            step.skill == Skills.READING && current -> R.drawable.c_book
+            else -> skillIcon(step.skill)
+        }
+        val x = RoadView.roadX(slot)
+        val y = RoadView.roadY(slot)
+        val open = View.OnClickListener { openPanel(day, step, title, state, x, y) }
+        put(
+            StepNodeView(ctx, state, icon, current, step.isTest).apply {
+                contentDescription = title + minutes + " · " + getString(
+                    when (state) {
+                        StepNodeView.State.DONE -> R.string.path_chain_state_done
+                        StepNodeView.State.OPEN -> if (current) R.string.path_chain_state_current else R.string.path_chain_state_open
+                        StepNodeView.State.LOCKED -> R.string.path_chain_state_locked
+                    },
+                )
+                setOnClickListener(open)
+            },
+            x, y, if (current) 100f else 90f, if (current) 100f else 90f,
+        )
+        if (!current) return
+        val label = TextView(ctx).apply {
+            setTextAppearance(R.style.Text_Aea_Section)
+            setTextColor(ctx.getColor(R.color.teal))
+            setText(R.string.path_node_start)
+            isAllCaps = true
+            gravity = Gravity.CENTER
+            setBackgroundResource(R.drawable.bg_hud)
+            setPadding(0, 0, 0, Rows.dp(ctx, 3))
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            setOnClickListener(open)
+        }
+        put(label, x, y - 72, 108f, 42f)
+    }
+
+    /** Qadam oynasi (tasdiqlangan dizayn): nomi, vaqti va «Boşlaş». Yopiq kunda sababi aytiladi. */
+    private fun openPanel(day: DailyPlanDay, step: ChainStep, title: String, state: StepNodeView.State, x: Float, y: Float) {
+        closePanel()
+        val ctx = requireContext()
+        val box = LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundResource(R.drawable.bg_panel)
+            setPadding(Rows.dp(ctx, 16), Rows.dp(ctx, 12), Rows.dp(ctx, 16), Rows.dp(ctx, 18))
+            elevation = Rows.dp(ctx, 8).toFloat()
+            isClickable = true
+        }
+        // «Öqiş: “Salom!”» — könikma nomi sarlavhada, qolgani ostida
+        val head = if (step.isTest) title else Rows.skillName(ctx, step.skill)
+        val rest = title.substringAfter(": ", if (title == head) "" else title)
+        box.addView(Rows.title(ctx, head))
+        if (rest.isNotBlank()) {
+            box.addView(
+                TextView(ctx).apply {
+                    setTextAppearance(R.style.Text_Aea_TitleMedium)
+                    text = rest
+                },
+            )
+        }
+        val facts = getString(R.string.path_panel_step, step.index + 1) +
+            if (step.minutes > 0) " · " + getString(R.string.path_panel_minutes, step.minutes) else ""
+        box.addView(Rows.small(ctx, if (state == StepNodeView.State.LOCKED) getString(R.string.path_node_locked) else facts))
+        if (state != StepNodeView.State.LOCKED) {
+            box.addView(
+                Rows.goldButton(ctx, getString(if (state == StepNodeView.State.DONE) R.string.path_panel_again else R.string.path_node_start)).apply {
+                    setOnClickListener { openStep(day, step, title) }
+                },
+            )
+        }
+        val tip = View(ctx).apply {
+            setBackgroundColor(ctx.getColor(R.color.panel_top))
+            rotation = 45f
+            elevation = Rows.dp(ctx, 8).toFloat()
+            outlineProvider = null
+        }
+        b.pathScene.addView(
+            box,
+            FrameLayout.LayoutParams(px(332f), ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+                leftMargin = px(14f)
+                topMargin = px(y + 60)
             },
         )
-
-        // Qadam kataklari — har biri bo'limni bildiredi.
-        // Rang mavzuga mos tanlanadi (`values-night` HTML ranglari `colors.xml`da
-        // alohida nomlangan — `ring_track_dark`), shuning uchun tungi mavzuda
-        // katak fonga erib ketmaydi.
-        val dark = (ctx.resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
-            android.content.res.Configuration.UI_MODE_NIGHT_YES
-        val row = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL }
-        chain.steps.forEachIndexed { i, step ->
-            val st = chain.stepState(i)
-            val filled = st != ChainState.LOCKED
-            val cell = View(ctx).apply {
-                background = GradientDrawable().apply {
-                    shape = GradientDrawable.RECTANGLE
-                    cornerRadius = dp(ctx, 6).toFloat()
-                    setColor(
-                        when (st) {
-                            ChainState.DONE -> ctx.getColor(R.color.ok)
-                            ChainState.CURRENT -> ctx.getColor(R.color.accent)
-                            else -> ctx.getColor(if (dark) R.color.ring_track_dark else R.color.ring_track_light)
-                        },
-                    )
-                    setStroke(dp(ctx, 1), ctx.getColor(if (dark) R.color.text_secondary_dark else R.color.text_secondary_light))
-                }
-                contentDescription = stepTitle(ctx, step)
-            }
-            val lp = LinearLayout.LayoutParams(dp(ctx, 18), dp(ctx, 18))
-            lp.marginEnd = dp(ctx, 4)
-            row.addView(cell, lp)
-            Motion.fillChainCell(cell, filled, i)
+        put(tip, x, y + 61, 16f, 16f)
+        panel = listOf(box, tip)
+        box.post {
+            if (_b == null) return@post
+            val over = b.pathScene.top + box.bottom + Rows.dp(ctx, 12) - b.pathScroll.scrollY - b.pathScroll.height
+            if (over > 0) b.pathScroll.smoothScrollBy(0, over)
         }
-        col.addView(row)
-
-        // Qadamlar ro'yxati: nom + daqiqa + holat (matn versiyasi — katakka
-        // qarab rangni o'qib bo'lmaydi, screen reader uchun ham kerak).
-        chain.steps.forEachIndexed { i, step ->
-            val st = chain.stepState(i)
-            val label = StringBuilder(stepTitle(ctx, step))
-            if (step.minutes > 0) label.append(" · ").append(getString(R.string.path_chain_minutes, step.minutes))
-            label.append(" · ").append(
-                when (st) {
-                    ChainState.DONE -> getString(R.string.path_chain_state_done)
-                    ChainState.CURRENT -> getString(R.string.path_chain_state_current)
-                    else -> getString(R.string.path_chain_state_locked)
-                },
-            )
-            col.addView(Rows.small(ctx, label))
-        }
-
-        card.addView(col)
-        Motion.stepIn(card, enter = true)
-        return card
+        Motion.stepIn(box)
     }
 
-    /** Bo'lim yorliqi: testda alohida so'z, aks holda bo'lim sarlavhasi. */
-    private fun stepTitle(ctx: android.content.Context, step: com.dadaxon.aienglishacademy.domain.ChainStep): String =
-        if (step.isTest) getString(R.string.path_chain_test)
-        else step.titleUz.ifBlank { Rows.skillName(ctx, step.skill) }
-
-    private fun dp(ctx: android.content.Context, v: Int): Int =
-        (v * ctx.resources.displayMetrics.density).toInt()
-
-    private fun addDay(bundle: com.dadaxon.aienglishacademy.data.LevelBundle, day: DailyPlanDay, currentDayId: String) {
-        val ctx = requireContext()
-        val d = container().store.state.value.data
-        val done = d.path.completedDays.contains(day.id)
-        val isCurrent = day.id == currentDayId
-
-        val test = day.sectionTest
-        val testScore = test?.let { d.path.passedTests[it.id] }
-        val trailing = when {
-            test != null && testScore != null -> (if (testScore >= test.passScore) "✓ " else "") + testScore
-            done -> getString(R.string.path_completed)
-            isCurrent -> getString(R.string.path_current)
-            else -> null
-        }
-
-        val card = Rows.row(
-            ctx,
-            getString(R.string.path_day_title, day.dayNumber, day.titleUz),
-            day.goalUz.ifBlank { null },
-            trailing,
-            enabled = done || isCurrent,
-            // Ochiladigan kun: joriy yoki allaqachon ochilgan (qayta mashq uchun).
-            onClick = { openDay(bundle, day) },
-        )
-
-        // Bo'limlar (qator ostida) — faqat joriy/kun ochilganda ko'rsatiladi:
-        // boshqa kunlar ro'yxatda ixcham qoladi (veb: akkordeon).
-        if (isCurrent || done) {
-            val box = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
-            val alloc = computeAllocation(container().store.settings(), skillEvidence(d))
-            val doneMap = if (done) Skills.PLAN_ORDER.associateWith { day.id } else emptyMap()
-            for (t in buildDayTasks(day, alloc, doneMap)) {
-                box.addView(
-                    Rows.small(
-                        ctx,
-                        getString(R.string.path_section_minutes, Rows.skillName(ctx, t.skill), t.minutes) +
-                            if (t.done) " · " + getString(R.string.dash_task_done) else "",
-                    ),
-                )
-            }
-            // Sarlavhali kartaga bo'limlar qo'shiladi (ichki qator).
-            (card.getChildAt(0) as? LinearLayout)?.let { outer ->
-                val textCol = (0 until outer.childCount)
-                    .map { outer.getChildAt(it) }
-                    .filterIsInstance<LinearLayout>()
-                    .firstOrNull()
-                textCol?.addView(box)
-            }
-        }
-        b.rows.addView(card)
-    }
-
-    /** Kunni ochish: bo'lim bo'yicha mashq pleyeri, test va yazı/gapirish. */
-    private fun openDay(bundle: com.dadaxon.aienglishacademy.data.LevelBundle, day: DailyPlanDay) {
-        val ctx = requireContext()
-        val items = ArrayList<Pair<String, List<String>>>()
-        for (sec in day.sections) {
-            val ids = exerciseIdsFor(bundle, sec.skill, sec.itemIds)
-            if (sec.skill == Skills.WRITING || sec.skill == Skills.SPEAKING) {
-                items.add(sec.skill to emptyList())
-            } else if (ids.isNotEmpty()) {
-                items.add(sec.skill to ids)
-            }
-        }
-        if (items.isEmpty()) {
-            android.widget.Toast.makeText(ctx, R.string.content_empty, android.widget.Toast.LENGTH_SHORT).show()
-            return
-        }
-
-        // Yorliqlar: mashqli bo'limlarda — mashq soni; yozish/gapirishda esa
-        // bo'lim SARLAVHASI (bu bo'limlarda mashq soni yo'q — ular matn/ovoz
-        // bilan bajariladi va tanlash ekraniga olib boradi).
-        val labels = items.map { (skill, ids) ->
-            val head = Rows.skillName(ctx, skill)
-            when {
-                ids.isNotEmpty() -> "$head · ${ids.size}"
-                else -> {
-                    val title = day.sections.firstOrNull { it.skill == skill }?.titleUz
-                    // Bo'lim sarlavhasi ko'pincha «Yozish: …» ko'rinishida —
-                    // oldiga yana «Yozish · » qo'shsak so'z takrorlanadi.
-                    val clean = title?.removePrefix("${head}: ")?.trim()
-                    if (!clean.isNullOrBlank()) "$head · $clean" else head
-                }
-            }
-        }
-        MaterialAlertDialogItems(labels) { i ->
-            val (skill, ids) = items[i]
-            val title = day.sections.firstOrNull { it.skill == skill }?.titleUz
-                ?.ifBlank { null } ?: Rows.skillName(ctx, skill)
-            // Birinchi kontent elementi — veb `LearningPath.tsx` bo'lim
-            // sahifasiga o'tadi (`SKILL_ROUTE`), shuning uchun grammatika,
-            // o'qish va tinglash O'Z ekranlarida ochiladi: nazariy tushuntirish,
-            // o'qish matni va AUDIO (transkript siyosati) o'sha yerda.
-            // Mashqlariga o'sha ekrandan o'tiladi.
-            val firstId = day.sections.firstOrNull { it.skill == skill }?.itemIds?.firstOrNull() ?: ""
-            when (skill) {
-                Skills.WRITING -> Nav.open(this, R.id.writingFragment, firstId, title)
-                Skills.SPEAKING -> Nav.open(this, R.id.speakingFragment, firstId, title)
-                Skills.GRAMMAR -> Nav.open(this, R.id.grammarTopicFragment, firstId, title)
-                Skills.READING -> Nav.open(this, R.id.readingFragment, firstId, title)
-                Skills.LISTENING -> Nav.open(this, R.id.listeningFragment, firstId, title)
-                // Lug'at — mobil pleyer savollarni `vocabQuizExercise` bilan
-                // qayta quradi (veb `planning.ts` bilan bir xil), shuning uchun
-                // bo'lim Mashq pleyerida ochiladi.
-                else -> Nav.openExercises(this, ids, day.id, day.id, Source.PRACTICE, title)
-            }
-        }
+    private fun closePanel() {
+        panel.forEach { b.pathScene.removeView(it) }
+        panel = emptyList()
     }
 
     /**
-     * Ro'yxatdan element tanlash dialogi (veb: kun bo'limlari menyusi).
-     *
-     * `setView` + `setItems` birgalikda ishlamaydi (maxsus ko'rinish kontent
-     * panelini egallaydi), shuning uchun ro'yxat `Rows.row` bilan qo'lda
-     * quriladi — qahramon ham shu ko'rinishning tepasida (3-vazifa).
+     * Bo'limni o'z ekranida ochadi (veb `SKILL_ROUTE`): nazariya, matn va audio o'sha yerda,
+     * mashqqa o'sha ekrandan o'tiladi. Lug'at va kun testi to'g'ridan-to'g'ri pleyerda.
      */
-    private fun MaterialAlertDialogItems(items: List<String>, onPick: (Int) -> Unit) {
-        val ctx = requireContext()
-        val box = android.widget.LinearLayout(ctx).apply {
-            orientation = android.widget.LinearLayout.VERTICAL
-            val pad = ctx.resources.getDimensionPixelSize(R.dimen.screen_pad)
-            setPadding(pad, 0, pad, 0)
+    private fun openStep(day: DailyPlanDay, step: ChainStep, title: String) {
+        val firstId = day.sections.firstOrNull { it.skill == step.skill }?.itemIds?.firstOrNull() ?: ""
+        when (step.skill) {
+            TEST_STEP -> Nav.openExercises(this, step.exerciseIds, day.sectionTest?.id, day.id, Source.SECTION_TEST, title)
+            Skills.WRITING -> Nav.open(this, R.id.writingFragment, firstId, title)
+            Skills.SPEAKING -> Nav.open(this, R.id.speakingFragment, firstId, title)
+            Skills.GRAMMAR -> Nav.open(this, R.id.grammarTopicFragment, firstId, title)
+            Skills.READING -> Nav.open(this, R.id.readingFragment, firstId, title)
+            Skills.LISTENING -> Nav.open(this, R.id.listeningFragment, firstId, title)
+            else -> Nav.openExercises(this, step.exerciseIds, day.id, day.id, Source.PRACTICE, title)
         }
-        box.addView(MascotDialog.header(ctx, MascotView.Mood.NEUTRAL))
-        // Dialog oldindan o'zgaruvchiga olinadi: `Rows.row` listeneri ichida
-        // `dismiss()` chaqirish shart — aks holda ekran (pleyer, grammatica)
-        // ochiladi, lekin ro'yxat ustida qoladi (o'lchangan xato).
-        var dialog: android.app.Dialog? = null
-        items.forEachIndexed { i, label ->
-            box.addView(
-                Rows.row(ctx, label) {
-                    dialog?.dismiss()
-                    onPick(i)
-                },
-            )
-        }
-        dialog = com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
-            .setTitle(R.string.path_start_day)
-            .setView(box)
-            .setNegativeButton(R.string.cancel, null)
-            .show()
-    }
-
-    /**
-     * Bo'lim `itemIds`idan mashq id'lari (veb: `planning.ts` + `check.ts`
-     * qoidasi bilan bir xil): lug'at — `vocabQuizExercise`, grammatika/
-     * o'qish/tinglash — topshiriqning `exercises` ro'yxati.
-     */
-    private fun exerciseIdsFor(bundle: com.dadaxon.aienglishacademy.data.LevelBundle, skill: String, itemIds: List<String>): List<String> {
-        val cr = container().content
-        val out = ArrayList<String>()
-        for (id in itemIds) {
-            when (skill) {
-                Skills.VOCABULARY -> {
-                    val v = cr.findVocab(id) ?: continue
-                    out.add(cr.vocabQuizExercise(v, quizOptions(v, bundle.vocab)).id)
-                }
-                Skills.GRAMMAR -> bundle.grammar.firstOrNull { it.id == id }?.exercises?.forEach { out.add(it.id) }
-                Skills.READING -> bundle.reading.firstOrNull { it.id == id }?.exercises?.forEach { out.add(it.id) }
-                Skills.LISTENING -> bundle.listening.firstOrNull { it.id == id }?.exercises?.forEach { out.add(it.id) }
-                else -> cr.findExercise(id)?.let { out.add(it.id) }
-            }
-        }
-        return out
-    }
-
-    /** Lug'at testiga 4 variant: to'g'ri ma'no + 3 ta boshqa so'z tarjimasi. */
-    private fun quizOptions(v: VocabularyItem, pool: List<VocabularyItem>): List<String> {
-        val rnd = java.util.Random(v.id.hashCode().toLong())
-        val others = pool
-            .filter { it.id != v.id && it.translationUz != v.translationUz }
-            .shuffled(rnd)
-            .take(3)
-            .map { it.translationUz }
-        return (listOf(v.translationUz) + others).shuffled(rnd)
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
+        panel = emptyList()
         _b = null
+    }
+
+    companion object {
+        /** Yarim töliq (rasm birligida): har buriliş orasi. */
+        private const val BEND = 260f
+
+        /** Bo'limdagi mashq id'lari (veb `planning.ts`): lug'atda so'z savoli, qolganida topşiriq mashqlari. */
+        fun exerciseIdsFor(cr: ContentRepository, bundle: LevelBundle, sec: DaySection): List<String> = sec.itemIds.flatMap { id ->
+            when (sec.skill) {
+                Skills.VOCABULARY -> listOfNotNull(cr.findVocab(id)?.let { cr.vocabQuizExercise(it).id })
+                Skills.GRAMMAR -> bundle.grammar.firstOrNull { it.id == id }?.exercises.orEmpty().map { it.id }
+                Skills.READING -> bundle.reading.firstOrNull { it.id == id }?.exercises.orEmpty().map { it.id }
+                Skills.LISTENING -> bundle.listening.firstOrNull { it.id == id }?.exercises.orEmpty().map { it.id }
+                else -> listOfNotNull(cr.findExercise(id)?.id)
+            }
+        }
+
+        fun skillIcon(skill: String): Int = when (skill) {
+            Skills.VOCABULARY -> R.drawable.ic_words
+            Skills.READING -> R.drawable.ic_book
+            Skills.LISTENING -> R.drawable.ic_headphones
+            Skills.WRITING -> R.drawable.ic_pen
+            Skills.SPEAKING -> R.drawable.ic_mic
+            else -> R.drawable.ic_grammar
+        }
     }
 }

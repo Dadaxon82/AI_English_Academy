@@ -8,7 +8,9 @@ import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
+import android.widget.FrameLayout
 import android.widget.HorizontalScrollView
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.widget.NestedScrollView
@@ -94,9 +96,10 @@ object Rows {
     fun card(ctx: Context): MaterialCardView = MaterialCardView(ctx).apply {
         radius = ctx.resources.getDimension(R.dimen.card_radius)
         cardElevation = 0f
-        strokeWidth = dp(ctx, 1)
+        strokeWidth = 0
+        setBackgroundResource(R.drawable.bg_card)
         // `setPadding` CardView'da ishlamaydi: matn karta chetiga yopishib qolardi.
-        setContentPadding(dp(ctx, 12), dp(ctx, 12), dp(ctx, 12), dp(ctx, 12))
+        setContentPadding(dp(ctx, 16), dp(ctx, 12), dp(ctx, 16), dp(ctx, 17))
         layoutParams = LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -110,9 +113,16 @@ object Rows {
         sub: CharSequence? = null,
         trailing: CharSequence? = null,
         enabled: Boolean = true,
+        /** Chapdagi belgi: (drawable, fon rangi); rang 0 — belgi özi rangli, fonsiz çiziladi. */
+        icon: Pair<Int, Int>? = null,
         onClick: (() -> Unit)? = null,
     ): MaterialCardView {
         val c = card(ctx)
+        if (onClick != null && enabled) {
+            // Bosiladigan qator tugma kabi «baland»: pastki qirrasi bor.
+            c.setBackgroundResource(R.drawable.bg_tile)
+            c.setContentPadding(dp(ctx, 16), dp(ctx, 14), dp(ctx, 16), dp(ctx, 18))
+        }
         c.isEnabled = enabled
         c.isClickable = onClick != null && enabled
         c.alpha = if (enabled) 1f else 0.55f
@@ -125,6 +135,7 @@ object Rows {
                 ViewGroup.LayoutParams.WRAP_CONTENT,
             )
         }
+        if (icon != null) box.addView(iconTile(ctx, icon.first, icon.second))
         val texts = LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
@@ -153,16 +164,27 @@ object Rows {
         return c
     }
 
-    /** Statistika plitkasi: katta son + nom + (ixtiyoriy) izoh. */
-    fun statTile(ctx: Context, value: CharSequence, label: CharSequence, hint: CharSequence? = null): MaterialCardView {
-        val c = MaterialCardView(ctx).apply {
-            radius = ctx.resources.getDimension(R.dimen.card_radius)
-            cardElevation = 0f
-            setContentPadding(dp(ctx, 10), dp(ctx, 12), dp(ctx, 10), dp(ctx, 12))
+    /** Rangli kvadrat ichida oq belgi. */
+    private fun iconTile(ctx: Context, icon: Int, color: Int): View = android.widget.ImageView(ctx).apply {
+        setImageResource(icon)
+        layoutParams = LinearLayout.LayoutParams(dp(ctx, 44), dp(ctx, 44)).apply { marginEnd = dp(ctx, 14) }
+        if (color == 0) return@apply
+        imageTintList = android.content.res.ColorStateList.valueOf(ctx.getColor(R.color.white))
+        background = GradientDrawable().apply {
+            cornerRadius = dp(ctx, 12).toFloat()
+            setColor(ctx.getColor(color))
         }
+        val pad = dp(ctx, 10)
+        setPadding(pad, pad, pad, pad)
+    }
+
+    /** Statistika plitkasi: katta son + nom + (ixtiyoriy) izoh. */
+    fun statTile(ctx: Context, value: CharSequence, label: CharSequence, hint: CharSequence? = null, icon: Int? = null): MaterialCardView {
+        val c = card(ctx).apply { setContentPadding(dp(ctx, 12), dp(ctx, 8), dp(ctx, 10), dp(ctx, 13)) }
         val box = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
         box.addView(TextView(ctx).apply {
             setTextAppearance(R.style.Text_Aea_Number)
+            if (icon != null) textSize = 19f // belgi yonida «Marvarid» ham siğsin
             text = value
         })
         box.addView(TextView(ctx).apply {
@@ -171,8 +193,79 @@ object Rows {
             setTypeface(typeface, Typeface.BOLD)
         })
         if (hint != null) box.addView(small(ctx, hint))
-        c.addView(box)
+        if (icon == null) {
+            c.addView(box)
+            return c
+        }
+        c.addView(
+            LinearLayout(ctx).apply {
+                gravity = Gravity.CENTER_VERTICAL
+                addView(image(ctx, icon), LinearLayout.LayoutParams(dp(ctx, 30), dp(ctx, 30)).apply { marginEnd = dp(ctx, 10) })
+                addView(box)
+            },
+        )
         return c
+    }
+
+    /** Bezak rasm: ekran öquvçisi ötkazib yuboradi. */
+    fun image(ctx: Context, id: Int): ImageView = ImageView(ctx).apply {
+        setImageResource(id)
+        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+    }
+
+    /** Qahramonning boşi va yelkasi dumaloq ichida (liga jadvali). */
+    fun avatar(ctx: Context, hero: MascotView.Hero, side: Int): View = FrameLayout(ctx).apply {
+        setBackgroundResource(R.drawable.bg_avatar)
+        clipToOutline = true
+        addView(MascotView(ctx).apply { setHero(hero); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO }, FrameLayout.LayoutParams(dp(ctx, side), dp(ctx, side * 2)).apply { topMargin = -dp(ctx, side / 8) })
+        layoutParams = LinearLayout.LayoutParams(dp(ctx, side), dp(ctx, side)).apply { marginEnd = dp(ctx, 12) }
+    }
+
+    /** Yutuq yoki topşiriq: medal, nomi, haqiqiy soni va çiziği. */
+    fun achievement(ctx: Context, medal: Int?, title: String, value: Int, target: Int, mark: String?, earned: Boolean = true): View {
+        val card = card(ctx)
+        val box = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
+        box.addView(TextView(ctx).apply {
+            setTextAppearance(R.style.Text_Aea_TitleMedium)
+            text = title
+        })
+        box.addView(small(ctx, "$value / $target" + if (mark != null) " · $mark" else ""))
+        box.addView(
+            LinearProgressIndicator(ctx).apply {
+                trackThickness = dp(ctx, 12)
+                setProgressCompat(if (target <= 0) 100 else (100L * value / target).toInt().coerceIn(0, 100), false)
+                layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+                    topMargin = dp(ctx, 8)
+                }
+            },
+        )
+        val line = LinearLayout(ctx).apply { gravity = Gravity.CENTER_VERTICAL }
+        if (medal != null) line.addView(image(ctx, medal).apply { alpha = if (earned) 1f else 0.4f }, LinearLayout.LayoutParams(dp(ctx, 54), dp(ctx, 60)).apply { marginEnd = dp(ctx, 12) })
+        line.addView(box, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        card.addView(line)
+        return card
+    }
+
+    /** Yutuq kartasi: hali olinmagan bölsa medal xira. */
+    fun achievement(ctx: Context, a: com.dadaxon.aienglishacademy.domain.GameLogic.AchievementView): View = achievement(
+        ctx,
+        if (a.spec.metric == "words_learned") R.drawable.medal_silver else R.drawable.medal_gold,
+        a.spec.titleUz + if (a.level > 0) " · " + ctx.getString(R.string.league_achievement_level, a.level) else "",
+        a.value, a.nextTarget ?: a.value, if (a.nextTarget == null) ctx.getString(R.string.league_achievement_max) else null,
+        a.level > 0,
+    )
+
+    /** Karta içidagi qahramon: beligaça körinadi, pasti karta çegarasida kesiladi (`seen` — körinadigan balandlik). */
+    fun peeking(ctx: Context, h: MascotView.Hero, width: Int, top: Int, seen: Int): View = MascotView(ctx).apply {
+        setHero(h)
+        if (h == MascotView.Hero.BOY) setMood(MascotView.Mood.HAPPY)
+        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        val height = width * 9 / 5
+        layoutParams = FrameLayout.LayoutParams(dp(ctx, width), dp(ctx, height), Gravity.TOP or Gravity.END).apply {
+            topMargin = dp(ctx, top)
+            marginEnd = dp(ctx, 6)
+            bottomMargin = dp(ctx, seen - height)
+        }
     }
 
     /**
@@ -235,7 +328,7 @@ object Rows {
         )
         box.addView(LinearProgressIndicator(ctx).apply {
             setProgressCompat(scorePercent.coerceIn(0, 100), true)
-            trackThickness = dp(ctx, 10)
+            trackThickness = dp(ctx, 12)
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -304,9 +397,9 @@ object Rows {
                     cornerRadius = dp(ctx, 3).toFloat()
                     setColor(
                         when {
-                            mins == 0 -> 0xFFCBD5E1.toInt()
-                            d.date == today -> 0xFF1D4ED8.toInt()
-                            else -> 0xFF0EA5E9.toInt()
+                            mins == 0 -> ctx.getColor(R.color.line)
+                            d.date == today -> ctx.getColor(R.color.teal)
+                            else -> ctx.getColor(R.color.gold)
                         },
                     )
                 }
@@ -347,6 +440,13 @@ object Rows {
     fun primaryButton(ctx: Context, text: CharSequence): MaterialButton =
         button(ctx, text, com.google.android.material.R.attr.materialButtonStyle)
 
+    /** Oltin tugma — asosiy çaqiriq («Boşlaş»). */
+    fun goldButton(ctx: Context, text: CharSequence): MaterialButton = primaryButton(ctx, text).apply {
+        setBackgroundResource(R.drawable.bg_btn_gold)
+        setTextColor(ctx.getColorStateList(R.color.gold_text))
+        isAllCaps = true
+    }
+
     fun dp(ctx: Context, v: Int): Int = (v * ctx.resources.displayMetrics.density).toInt()
 
     /** Rejalashtirilgan rangni (theme attr) rangga aylantirish. */
@@ -371,24 +471,19 @@ object Rows {
      * mobildagi ko'rinishi: "A1.1-BO'LIM · 2-KUN" + kun nomi + "Bo'limlar"
      * tugmasi. MA'LUMOT `domain/currentSectionInfo()`dan — son ixtir EMAS.
      *
-     * RANG: mavzudagi `ok` (#059669) — veb'dagi `bg-emerald-600` BILAN BIR
-     * XIL son (ikkalasi ham #059669); yangi rang qo'shilmadi. Vebdagi qalin
-     * pastki chegara (4dp) shu yerda ham saqlanadi.
+     * Juft kunlar binafşa fonda (`alt`): yöl surilganda kun almaşgani körinadi.
      */
     fun sectionBanner(
         ctx: Context,
         info: com.dadaxon.aienglishacademy.domain.CurrentSectionInfo,
+        alt: Boolean = false,
         onOpen: () -> Unit,
     ): View {
         val box = LinearLayout(ctx).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(ctx, 16), dp(ctx, 12), dp(ctx, 12), dp(ctx, 12))
-            background = GradientDrawable().apply {
-                setColor(ctx.getColor(R.color.ok))
-                cornerRadius = dp(ctx, 14).toFloat()
-            }
-            contentDescription = ctx.getString(R.string.sec_banner_alt)
+            setPadding(dp(ctx, 16), dp(ctx, 10), dp(ctx, 8), dp(ctx, 15))
+            setBackgroundResource(if (alt) R.drawable.bg_banner_alt else R.drawable.bg_banner)
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -401,23 +496,23 @@ object Rows {
         texts.addView(TextView(ctx).apply {
             setTextAppearance(R.style.Text_Aea_Small)
             setTypeface(typeface, Typeface.BOLD)
-            setTextColor(ctx.getColor(R.color.white))
+            setTextColor(ctx.getColor(if (alt) R.color.alt_label else R.color.label_text))
+            isAllCaps = true
             text = ctx.getString(R.string.sec_banner_current, info.section.label, info.unitNumber)
         })
         texts.addView(TextView(ctx).apply {
-            setTextAppearance(R.style.Text_Aea_Body)
-            setTypeface(typeface, Typeface.BOLD)
-            setTextColor(ctx.getColor(R.color.white))
-            maxLines = 1
+            setTextAppearance(R.style.Text_Aea_Section)
+            maxLines = 2
+            ellipsize = android.text.TextUtils.TruncateAt.END
             text = info.day.titleUz
         })
         box.addView(texts)
         box.addView(
-            MaterialButton(ctx, null, com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
-                text = ctx.getString(R.string.nav_sections)
-                setTextColor(ctx.getColor(R.color.white))
-                strokeColor = android.content.res.ColorStateList.valueOf(ctx.getColor(R.color.white))
-                isAllCaps = true
+            android.widget.ImageButton(ctx).apply {
+                setImageResource(R.drawable.c_book)
+                background = ripple(ctx)
+                contentDescription = ctx.getString(R.string.nav_sections)
+                layoutParams = LinearLayout.LayoutParams(dp(ctx, 48), dp(ctx, 48))
                 setOnClickListener { onOpen() }
             },
         )

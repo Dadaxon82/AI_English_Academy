@@ -274,11 +274,11 @@ describe('A) Jonli progress çiziği — har javobdan keyin töladi', () => {
   it('MOBIL tomonda ham bar bor — `exBar` (`fragment_exercise.xml`), parallellik buzilmagan', () => {
     const xml = readFileSync(mobileLayout, 'utf8')
     expect(xml, 'mobilda `exBar` bölişi kerak').toContain('android:id="@+id/exBar"')
-    expect(xml).toContain('com.google.android.material.progressindicator.LinearProgressIndicator')
+    expect(xml).toContain('@drawable/bar_lesson')
     const kt = readFileSync(mobileFragment, 'utf8')
     // Mobil ham sonni `ex_index` orqali beradi (matn yo‘qolmagan, accessibility).
     expect(kt).toContain('R.string.ex_index')
-    expect(kt).toContain('setProgressCompat')
+    expect(kt).toContain('b.exBar.setProgress(pct')
     // Ikkala tomonda ham xulq BIR xil: harakat o‘chilsa siljish yo‘q, va qoida
     // bir xil (`checked` bo‘lsa index+1).
     expect(kt).toContain('animate && Motion.enabled(requireContext())')

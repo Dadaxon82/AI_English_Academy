@@ -5,16 +5,36 @@
         <item name="colorOnPrimary">@color/bg_dark</item>
         <item name="colorPrimaryContainer">@color/brand_blue</item>
         <item name="colorOnPrimaryContainer">@color/white</item>
-        <item name="colorSecondary">@color/accent</item>
+        <item name="colorSecondary">@color/teal</item>
         <item name="colorOnSecondary">@color/bg_dark</item>
-        <item name="colorSecondaryContainer">@color/accent_dark</item>
-        <item name="colorOnSecondaryContainer">@color/white</item>
+        <item name="colorSecondaryContainer">@color/teal_soft</item>
+        <item name="colorOnSecondaryContainer">@color/teal</item>
+        <item name="colorSurfaceVariant">@color/bg_soft</item>
         <item name="android:colorBackground">@color/bg_dark</item>
         <item name="colorSurface">@color/card_dark</item>
         <item name="colorOnSurface">@color/text_primary_dark</item>
         <item name="colorOnSurfaceVariant">@color/text_secondary_dark</item>
-        <item name="colorError">@color/brand_blue_light</item>
+        <item name="colorError">@color/err_text</item>
         <item name="android:statusBarColor" tools:targetApi="l">@color/bg_dark</item>
         <item name="android:navigationBarColor" tools:targetApi="l">@color/bg_dark</item>
+        <item name="android:fontFamily">@font/nunito</item>
+        <item name="fontFamily">@font/nunito</item>
+        <item name="textAppearanceHeadlineSmall">@style/Text.Aea.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/Text.Aea.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/Text.Aea.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/Text.Aea.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/Text.Aea.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/Text.Aea.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/Text.Aea.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/Text.Aea.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/Text.Aea.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/Text.Aea.LabelSmall</item>
+        <item name="materialButtonStyle">@style/Widget.Aea.Button</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.Aea.Button.Outlined</item>
+        <item name="segmentButtonStyle">@style/Widget.Aea.Button.Segment</item>
+        <item name="linearProgressIndicatorStyle">@style/Widget.Aea.Progress</item>
+        <item name="chipStyle">@style/Widget.Aea.Chip</item>
+        <item name="colorOutline">@color/line</item>
+        <item name="colorOutlineVariant">@color/line</item>
     </style>
 </resources>

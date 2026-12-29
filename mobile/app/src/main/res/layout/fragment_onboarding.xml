@@ -28,6 +28,7 @@
             <com.dadaxon.aienglishacademy.ui.MascotView
                 android:id="@+id/onbMascot"
                 android:layout_width="@dimen/mascot_md"
+                android:layout_marginStart="@dimen/gap_s"
                 android:layout_height="@dimen/mascot_md"
                 android:contentDescription="@string/mascot_alt" />
 
@@ -222,7 +223,7 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/themeLight"
-                        style="@style/Widget.Aea.Button.Outlined"
+                        style="@style/Widget.Aea.Button.Segment"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
@@ -233,7 +234,7 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/themeDark"
-                        style="@style/Widget.Aea.Button.Outlined"
+                        style="@style/Widget.Aea.Button.Segment"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
@@ -244,7 +245,7 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/themeSystem"
-                        style="@style/Widget.Aea.Button.Outlined"
+                        style="@style/Widget.Aea.Button.Segment"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"

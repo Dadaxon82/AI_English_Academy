@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true">
+        <layer-list>
+            <item android:top="2dp"><shape><corners android:radius="16dp" /><solid android:color="@color/teal_edge" /></shape></item>
+            <item android:bottom="4dp"><shape><corners android:radius="16dp" /><solid android:color="@color/teal" /></shape></item>
+            <item android:bottom="5.5dp" android:left="1.5dp" android:right="1.5dp" android:top="1.5dp"><shape><corners android:radius="14.5dp" /><gradient android:angle="270" android:startColor="@color/teal_soft" android:centerColor="@color/teal_soft" android:endColor="@color/teal_soft" /></shape></item>
+        </layer-list>
+    </item>
+    <item android:state_activated="true">
+        <layer-list>
+            <item android:top="2dp"><shape><corners android:radius="16dp" /><solid android:color="@color/teal_edge" /></shape></item>
+            <item android:bottom="4dp"><shape><corners android:radius="16dp" /><solid android:color="@color/teal" /></shape></item>
+            <item android:bottom="5.5dp" android:left="1.5dp" android:right="1.5dp" android:top="1.5dp"><shape><corners android:radius="14.5dp" /><gradient android:angle="270" android:startColor="@color/teal_soft" android:centerColor="@color/teal_soft" android:endColor="@color/teal_soft" /></shape></item>
+        </layer-list>
+    </item>
+    <item android:state_pressed="true">
+        <layer-list>
+            <item android:top="4dp"><shape><corners android:radius="16dp" /><solid android:color="@color/line" /></shape></item>
+            <item android:bottom="1.5dp" android:left="1.5dp" android:right="1.5dp" android:top="5.5dp"><shape><corners android:radius="14.5dp" /><gradient android:angle="270" android:startColor="@color/card_top" android:centerColor="@color/card_mid" android:endColor="@color/card_bottom" /></shape></item>
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <item android:top="2dp"><shape><corners android:radius="16dp" /><solid android:color="@color/tile_edge" /></shape></item>
+            <item android:bottom="4dp"><shape><corners android:radius="16dp" /><solid android:color="@color/line" /></shape></item>
+            <item android:bottom="5.5dp" android:left="1.5dp" android:right="1.5dp" android:top="1.5dp"><shape><corners android:radius="14.5dp" /><gradient android:angle="270" android:startColor="@color/card_top" android:centerColor="@color/card_mid" android:endColor="@color/card_bottom" /></shape></item>
+        </layer-list>
+    </item>
+</selector>

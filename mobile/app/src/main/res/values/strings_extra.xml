@@ -128,9 +128,9 @@
     <string name="quick_streak">Ketma-ket kun: %1$d</string>
     <string name="quick_more">Yana 5 daqiqa</string>
     <string name="quick_home">Boş sahifa</string>
-    <string name="quick_dash_title">Vaqtingiz kammi? 5 daqiqa yetadi</string>
-    <string name="quick_dash_body">%1$d ta takror + bitta mavzudan yangi sözlar. Kunlik zanjir saqlanadi.</string>
-    <string name="quick_dash_body_empty">Takror navbati böş + bitta mavzudan yangi sözlar. Kunlik zanjir saqlanadi.</string>
+    <string name="quick_dash_title">5 daqiqa yetadi</string>
+    <string name="quick_dash_body">%1$d ta takror va yangi sözlar</string>
+    <string name="quick_dash_body_empty">Bitta mavzudan yangi sözlar</string>
     <string name="quick_dash_start">5 daqiqa boşlaş</string>
     <!-- Real hayot suhbatlari va Takrorlash menejeri (2-bosqich) — veb
          `src/pages/Dialogues.tsx` va `ErrorLog.tsx` bilan bir xil matnlar. -->
@@ -225,7 +225,6 @@
     <string name="conv_words_saved">Luğatga saqlandi (%1$d ta)</string>
     <string name="conv_words_none">Bu sözlar luğatimizda yöq — takrorlaş jadvaliga qöşilmaydi.</string>
     <string name="conv_again">Qaytadan</string>
-    <string name="conv_dash_body">Kafe, vokzal, şifokor — hamsuhbat bilan gaplaşing.</string>
     <!-- Talaffuz mashqi, Immersion (5-bosqich) va foydalanish o'lchovi (6-bosqich) —
          veb `Pronunciation.tsx`, Sozlamalar, `UsageCard.tsx` bilan bir xil. -->
     <string name="pron_title">Talaffuz maşqi</string>
@@ -252,4 +251,51 @@
     <string name="usage_hint">Faqat şu qurilmada: sonlar heç qayerga yuborilmaydi va javoblaringiz saqlanmaydi — faqat neça marta boşlangan va oxirigaça yetkazilgani.</string>
     <string name="usage_row">Boşlangan %1$d · yakunlangan %2$d (yakunlangan = %3$s)</string>
     <string name="usage_clear">Tozalaş</string>
+
+    <!-- ================= yangi körinişdagi bandlar ================= -->
+    <string name="nav_practice">Maşq</string>
+    <string name="nav_league">Liga</string>
+    <string name="nav_profile">Profil</string>
+    <string name="hud_level">%1$s darajasi. Bölimlarni oçiş</string>
+    <string name="hud_streak">Ketma-ket %1$d kun.</string>
+    <string name="hud_gems">%1$d gem. Dökonni oçiş</string>
+    <string name="hud_hearts">%1$d / %2$d yurak</string>
+    <string name="path_day_short">%1$d-kun · %2$s</string>
+    <string name="path_node_start">Boşlaş</string>
+    <string name="path_node_locked">Bu kun hali yopiq. Avval joriy kunni tugating.</string>
+    <string name="path_panel_step">%1$d-qadam</string>
+    <string name="path_panel_minutes">%1$d daqiqa</string>
+    <string name="path_panel_again">Takrorlaş</string>
+    <string name="ex_done_time">Vaqt</string>
+    <string name="ex_streak_days">kun ketma-ket!</string>
+    <string name="profile_words">örganilgan söz</string>
+    <string name="profile_league">liga</string>
+    <string name="path_chain_state_open">Oçiq</string>
+    <string name="today_title">Bugun</string>
+    <string name="today_hint">Taymer, kunlik vaqt va sönggi 7 kun</string>
+    <string name="profile_levels">Hozir %1$s, maqsad %2$s</string>
+    <string name="profile_settings_hint">Daraja, kunlik vaqt, mavzu, hisob</string>
+    <string name="practice_subtitle">Yöldan taşqari maşqlar: xohlaganingizni tanlang.</string>
+    <string name="practice_mistakes">%1$d ta xato tuzatilişini kutyapti</string>
+    <string name="practice_mistakes_none">Tuzatilmagan xato yöq</string>
+    <string name="practice_skills">Könikmalar</string>
+    <string name="practice_check">Bilimni tekşiriş</string>
+    <string name="practice_mock">Hamma könikma böyiça sinov imtihoni</string>
+    <string name="league_name">%1$s ligasi</string>
+    <string name="league_week_xp">Şu haftada %1$d XP yiğdingiz</string>
+    <string name="league_place">%2$d ligadan %1$d-si</string>
+    <string name="league_no_board">Haftalik jadval hisobga kirib, internetda sinxronlangandan keyin çiqadi. XP hozir ham sanalyapti.</string>
+    <string name="league_you">Siz</string>
+    <string name="league_xp">%1$d XP</string>
+    <string name="league_promote">Hafta oxirida birinçi %1$d ta örin keyingi ligaga ötadi.</string>
+    <string name="league_achievements">Yutuqlar</string>
+    <string name="league_achievement_level">%1$d-daraja</string>
+    <string name="league_achievement_max">eng yuqori daraja</string>
+    <string name="ex_close">Darsdan çiqiş</string>
+    <string name="ex_close_title">Darsni yakunlaysizmi?</string>
+    <string name="ex_close_lesson">Bergan javoblaringiz saqlangan. Natijani hozir körasiz.</string>
+    <string name="ex_close_test">Javob berilmagan savollar notöğri hisoblanadi.</string>
+    <string name="ex_close_stay">Darsda qolaman</string>
+    <string name="ex_done_title">Dars tugadi!</string>
+    <string name="ex_done_accuracy">Aniqlik</string>
 </resources>
