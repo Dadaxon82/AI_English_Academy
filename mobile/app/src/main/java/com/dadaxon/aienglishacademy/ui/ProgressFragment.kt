@@ -98,7 +98,9 @@ class ProgressFragment : Fragment() {
         val total = attempts.size
         val correct = attempts.count { it.correct }
         val percent = if (total == 0) 0 else correct * 100 / total
-        val secs = attempts.sumOf { it.secondsSpent.coerceAtLeast(0) }
+        // Vaqt grafik bilan bitta manbadan: mashq javoblari yig'indisi taymer vaqtini ko'rmasdi («00:00», grafikda esa 3 daqiqa).
+        val days = lastNDays(d, rangeDaysOrAll())
+        val secs = days.sumOf { it.seconds }
         b.rows.addView(
             Rows.sectionTitle(
                 ctx,
@@ -106,7 +108,7 @@ class ProgressFragment : Fragment() {
             ),
         )
         if (total > 0) {
-            b.rows.addView(Rows.activityChart(ctx, lastNDays(d, rangeDaysOrAll())))
+            b.rows.addView(Rows.activityChart(ctx, days))
         } else {
             b.rows.addView(Rows.small(ctx, getString(R.string.dash_errors_empty_no_attempts)))
         }

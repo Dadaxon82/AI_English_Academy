@@ -5,6 +5,7 @@ import com.dadaxon.aienglishacademy.data.AttemptRecord
 import com.dadaxon.aienglishacademy.data.DayActivity
 import com.dadaxon.aienglishacademy.data.LocalStore
 import com.dadaxon.aienglishacademy.data.MemoryStore
+import com.dadaxon.aienglishacademy.data.MockExamAttempt
 import com.dadaxon.aienglishacademy.data.SpeakingSession
 import com.dadaxon.aienglishacademy.data.SrsState
 import com.dadaxon.aienglishacademy.data.WritingSubmission
@@ -123,6 +124,26 @@ class SyncProtocolTest {
         ).asJsonObject
         assertFalse(o.get("audio_stored").asBoolean)
         assertEquals(42, o.get("duration_sec").asInt)
+    }
+
+    /** Baza ustunlari: `transcription_engine` CHECK ('browser-speech','ai','none'), `total_score` integer. */
+    @Test
+    fun gapirishVaMockQatoriBazaCheklovigaMos() {
+        val (ls, _) = store()
+        val data = AppData.empty("u-1").copy(
+            speaking = listOf("device-speech", "none").mapIndexed { i, engine ->
+                SpeakingSession("s$i", "t1", durationSec = 5, transcriptionEngine = engine, createdAt = 5000L + i)
+            },
+            mockAttempts = listOf(
+                MockExamAttempt("m1", "a0-mock-1", totalScore = 85.0, completedAt = 6000L),
+                MockExamAttempt("m2", "a0-mock-1", totalScore = null, completedAt = 7000L),
+            ),
+        )
+        val rows = SyncProtocol(ls).toQueueItems(data).groupBy({ it.table }, { JsonParser.parseString(it.payloadJson).asJsonObject })
+        assertEquals(listOf("browser-speech", "none"), rows.getValue("speaking_sessions").map { it.get("transcription_engine").asString })
+        val mocks = rows.getValue("mock_exam_attempts")
+        assertEquals("85", mocks[0].get("total_score").toString())
+        assertTrue(mocks[1].get("total_score")?.isJsonNull ?: true)
     }
 
     @Test
