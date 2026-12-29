@@ -130,8 +130,8 @@ def onboard():
 
 def is_home():
     """1.6.0 gaça panelda «Progress», keyin «Liga» bor."""
-    texts = {n['text'] for n in nodes()}
-    return S['nav_league'] in texts or S['nav_progress'] in texts and S['nav_vocab'] in {n['content-desc'] or n['text'] for n in nodes()}
+    names = {n['text'] for n in (ns := nodes())} | {n['content-desc'] for n in ns}  # tanlanmagan band nomi faqat tavsifda
+    return S['nav_league'] in names or {S['nav_progress'], S['nav_vocab']} <= names
 
 
 def home(timeout=20):
