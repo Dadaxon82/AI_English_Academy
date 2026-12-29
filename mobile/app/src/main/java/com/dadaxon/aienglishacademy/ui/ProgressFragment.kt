@@ -66,7 +66,7 @@ class ProgressFragment : Fragment() {
             ViewGroup.LayoutParams.MATCH_PARENT, Rows.dp(ctx, 190),
         )
         b.shellTop.addView(
-            Rows.peeking(ctx, MascotView.Hero.BOY, 180, 22, 168).apply {
+            Rows.peeking(ctx, MascotView.Hero.BOY, 132, 16, 174).apply {
                 (this as MascotView).setMood(MascotView.Mood.CHEER)
                 (layoutParams as android.widget.FrameLayout.LayoutParams).gravity = android.view.Gravity.TOP or android.view.Gravity.CENTER_HORIZONTAL
             },

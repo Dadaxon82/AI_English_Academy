@@ -67,7 +67,7 @@ class PracticeFragment : Fragment() {
         val box = LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
             layoutParams = FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
-                setMargins(Rows.dp(ctx, 16), Rows.dp(ctx, 12), Rows.dp(ctx, 132), Rows.dp(ctx, 10))
+                setMargins(Rows.dp(ctx, 16), Rows.dp(ctx, 12), Rows.dp(ctx, 112), Rows.dp(ctx, 10))
             }
         }
         box.addView(onColor(R.style.Text_Aea_TitleLarge, getString(R.string.quick_dash_title)))
@@ -82,7 +82,7 @@ class PracticeFragment : Fragment() {
             FrameLayout(ctx).apply {
                 setBackgroundResource(R.drawable.bg_hero)
                 setPadding(0, 0, 0, Rows.dp(ctx, 7))
-                addView(Rows.peeking(ctx, MascotView.Hero.BOY, 124, 12, 124))
+                addView(Rows.peeking(ctx, MascotView.Hero.BOY, 98, 8, 128))
                 addView(box)
                 layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
             },

@@ -68,6 +68,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:clipToPadding="false"
             android:orientation="vertical"
             android:padding="@dimen/screen_pad">
 
@@ -367,14 +368,22 @@
                 android:id="@+id/summaryCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="-16dp"
+                android:layout_marginTop="-16dp"
+                android:layout_marginEnd="-16dp"
+                android:clipToPadding="false"
                 android:gravity="center_horizontal"
                 android:orientation="vertical"
+                android:paddingStart="@dimen/screen_pad"
+                android:paddingEnd="@dimen/screen_pad"
                 android:visibility="gone">
 
                 <!-- Bayram sahnasi: bolakay örtada, dostlari yonida. -->
                 <FrameLayout
                     android:layout_width="match_parent"
-                    android:layout_height="340dp">
+                    android:layout_height="350dp"
+                    android:layout_marginStart="-16dp"
+                    android:layout_marginEnd="-16dp">
 
                     <ImageView
                         android:layout_width="match_parent"
@@ -458,16 +467,29 @@
                         android:importantForAccessibility="no"
                         android:src="@drawable/scene_flame" />
 
+                    <!-- Raqam qirrasi: xuddi şu matn, faqat çiziq bilan (`showStreak`). -->
+                    <TextView
+                        android:id="@+id/streakOutline"
+                        style="@style/Text.Aea.Number"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="bottom|center_horizontal"
+                        android:layout_marginBottom="80dp"
+                        android:importantForAccessibility="no"
+                        android:includeFontPadding="false"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:textColor="#A8320A"
+                        android:textSize="64sp" />
+
                     <TextView
                         android:id="@+id/streakNumber"
                         style="@style/Text.Aea.Number"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="bottom|center_horizontal"
-                        android:layout_marginBottom="48dp"
+                        android:layout_marginBottom="80dp"
                         android:includeFontPadding="false"
-                        android:shadowColor="#A8320A"
-                        android:shadowRadius="14"
                         android:textColor="@color/white"
                         android:textSize="64sp" />
                 </FrameLayout>
@@ -557,8 +579,8 @@
         <!-- Natija paneli ustidan bolakay qaraydi; joy bölmasa körinmaydi (`peek`). -->
         <com.dadaxon.aienglishacademy.ui.MascotView
             android:id="@+id/resultMascot"
-            android:layout_width="64dp"
-            android:layout_height="96dp"
+            android:layout_width="48dp"
+            android:layout_height="80dp"
             android:layout_gravity="bottom|end"
             android:layout_marginEnd="@dimen/gap_l"
             android:visibility="invisible" />

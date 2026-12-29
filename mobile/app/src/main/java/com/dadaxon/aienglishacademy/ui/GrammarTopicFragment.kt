@@ -107,13 +107,14 @@ class GrammarTopicFragment : Fragment() {
         b.shellMascot.visibility = View.GONE // öqituvçi quyida, izoh yonida
         b.emptyText.visibility = View.GONE
 
+        var rest = emptyList<String>()
         if (topic.explanationUz.isEmpty()) {
             b.rows.addView(Rows.body(ctx, getString(R.string.content_empty)))
         } else {
-            // Birinçi gapni öqituvçi aytadi, qolgani pastda matn bölib davom etadi.
+            // Birinçi gapni öqituvçi aytadi, qolgani formula va namunalardan keyin.
             val first = topic.explanationUz.first().split(SENTENCE_END, limit = 2)
             addTeacher(first[0])
-            for (p in first.drop(1) + topic.explanationUz.drop(1)) b.rows.addView(Rows.body(ctx, p))
+            rest = first.drop(1) + topic.explanationUz.drop(1)
         }
 
         if (topic.formula.isNotEmpty()) {
@@ -129,6 +130,9 @@ class GrammarTopicFragment : Fragment() {
             for (e in topic.examples) addExample(e)
         }
 
+        if (rest.isNotEmpty()) b.rows.addView(Rows.sectionTitle(ctx, getString(R.string.grammar_explanation)))
+        for (p in rest) b.rows.addView(Rows.body(ctx, p))
+
         topic.forms?.let { addForms(it) }
 
         val mistakes = topic.commonMistakes ?: emptyList()
@@ -142,6 +146,7 @@ class GrammarTopicFragment : Fragment() {
             b.shellFooter.visibility = View.VISIBLE
             b.shellFooter.addView(
                 Rows.primaryButton(ctx, getString(R.string.grammar_practice)).apply {
+                    isAllCaps = true
                     setOnClickListener {
                         // Veb dars rejimi bilan bir xil tartib (`domain/Lessons.kt::grammarLesson`):
                         // avval osonlari, o'rtada misollardan gap yig'ish (`lesson-gtr-…`).

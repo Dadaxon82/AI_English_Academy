@@ -15,6 +15,7 @@ Tekşiriladi:
 Ovoz sifati, mikrofon va hisob bilan sinxronlaş bu yerda sinalmaydi.
 """
 import base64
+import datetime
 import io
 import json
 import re
@@ -240,6 +241,9 @@ def test_kinds():
         alive('kun testi')
         if not any(n['text'].lower() == S['ex_skip'].lower() for n in nodes()):
             break
+        if any(n['text'] == 'Gulnoza' for n in nodes()):  # gap tuziş: tanlangan söz yuqoriga çiqadi, örni böş qoladi
+            tap('Gulnoza')
+            logshot('test-gap')
         tap(S['ex_skip'])
     adb('shell', 'input', 'keyevent', 'BACK')
     home()
@@ -370,5 +374,27 @@ home()  # röyxatdan ötiş qayta söralmaydi
 shot('7-yangilangandan-keyin')
 alive('yangilanişdan keyin')
 print(f"   {old_version} -> {version()}: ma'lumot saqlandi")
+
+print('6) Liga jadvali namunaviy yozuv bilan (haqiqiysi hisob bilan kirganda serverdan keladi)')
+adb('shell', 'am', 'force-stop', PKG)
+xml = saved()
+uid = re.search(r'name="aea:data:([^"]+)"', xml)[1]
+today = datetime.date.fromisoformat(adb('shell', 'date', '+%F').strip())
+rows_ = [{'userId': uid if i == 2 else f'n{i}', 'name': f'Namuna {i}', 'xp': 400 - 60 * i} for i in range(6)]
+league = {'weekStart': str(today - datetime.timedelta(days=today.weekday())), 'leagueId': 'silver', 'rank': 3, 'boardSize': 6,
+          'at': int(time.time() * 1000), 'entries': rows_}
+at = xml.index('&quot;game&quot;:{', xml.index('name="aea:data:')) + len('&quot;game&quot;:{')
+(OUT / 'aea.xml').write_text(xml[:at] + '&quot;league&quot;:' + json.dumps(league).replace('"', '&quot;') + ',' + xml[at:])
+adb('push', str(OUT / 'aea.xml'), '/data/local/tmp/aea.xml')
+adb('shell', f'cat /data/local/tmp/aea.xml > /data/data/{PKG}/shared_prefs/aea.xml')
+launch()
+tap(S['auth_btn_guest'], scroll=True)
+home()
+tap(S['nav_league'], last=True)
+find('Namuna 0')
+logshot('liga-jadval')
+adb('shell', 'cmd', 'uimode', 'night', 'yes')
+time.sleep(3)
+logshot('liga-jadval-tungi')
 monkey()
 print('HAMMASI ÖTDI')

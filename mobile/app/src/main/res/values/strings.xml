@@ -194,6 +194,7 @@
     <!-- ============ Grammatika ============ -->
     <string name="grammar_title">Grammatika</string>
     <string name="grammar_pick_hint">Mavzuni tanlang — izoh, formulalar va maşqlar oçiladi.</string>
+    <string name="grammar_explanation">Tuşuntiriş</string>
     <string name="grammar_formula">Formula</string>
     <string name="grammar_examples">Namunalar</string>
     <string name="grammar_forms_aff">Tasdiq holat</string>
@@ -494,7 +495,7 @@
     <string name="wd_chor">Çor</string>
     <string name="wd_pay">Pay</string>
     <string name="wd_jum">Jum</string>
-    <string name="wd_shan">Shan</string>
+    <string name="wd_shan">Şan</string>
 <!-- Harf darslari (A0.1 Alifbo): veb `src/pages/LetterLesson.tsx` va `src/components/letters` bilan bir xil matn. -->
     <string name="letters_title">Harf darsi</string>
     <string name="letters_badge">Alifbo</string>

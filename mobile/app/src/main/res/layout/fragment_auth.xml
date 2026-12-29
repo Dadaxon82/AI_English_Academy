@@ -155,7 +155,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/gap_l"
-            android:text="@string/auth_btn_login" />
+            android:text="@string/auth_btn_login"
+            android:textAllCaps="true" />
 
         <TextView
             android:id="@+id/authError"
@@ -172,7 +173,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/gap_m"
-            android:text="@string/auth_btn_guest" />
+            android:text="@string/auth_btn_guest"
+            android:textAllCaps="true" />
 
         <TextView
             android:id="@+id/authHint"

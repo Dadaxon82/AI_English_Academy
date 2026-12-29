@@ -1158,6 +1158,10 @@ class ExerciseFragment : Fragment() {
     private fun showStreak() {
         val ctx = requireContext()
         b.streakNumber.text = container().store.streakValue().toString()
+        b.streakOutline.text = b.streakNumber.text
+        b.streakOutline.paint.style = android.graphics.Paint.Style.STROKE
+        b.streakOutline.paint.strokeWidth = Rows.dp(ctx, 9).toFloat()
+        b.streakOutline.paint.strokeJoin = android.graphics.Paint.Join.ROUND
         b.streakWeek.removeAllViews()
         val active = GameLogic.activeDayKeys(container().store.state.value.data).toSet()
         val today = java.time.LocalDate.now()
@@ -1170,6 +1174,7 @@ class ExerciseFragment : Fragment() {
                 gravity = android.view.Gravity.CENTER_HORIZONTAL
                 addView(TextView(ctx).apply {
                     setTextAppearance(R.style.Text_Aea_LabelMedium)
+                    gravity = android.view.Gravity.CENTER
                     setText(name)
                 })
                 addView(
