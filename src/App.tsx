@@ -29,6 +29,7 @@ const MockExam = lazy(() => import('./pages/MockExam'))
 const ErrorLog = lazy(() => import('./pages/ErrorLog'))
 const Progress = lazy(() => import('./pages/Progress'))
 const Settings = lazy(() => import('./pages/Settings'))
+const MobileApp = lazy(() => import('./pages/MobileApp'))
 const LanguageHome = lazy(() => import('./pages/LanguageHome'))
 const StepLesson = lazy(() => import('./pages/StepLesson'))
 const LetterLesson = lazy(() => import('./pages/LetterLesson'))
@@ -131,6 +132,7 @@ function Shell({
               <Route path="/errors" element={<ErrorLog />} />
               <Route path="/progress" element={<Progress />} />
               <Route path="/settings" element={<Settings />} />
+              <Route path="/mobile-app" element={<MobileApp />} />
               <Route path="/lang/:code" element={<LanguageHome />} />
               <Route path="/support" element={<Support />} />
               <Route

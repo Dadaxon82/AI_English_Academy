@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import { answerSomething, disableHearts, expectClean, expectNoHorizontalScroll, skipThroughLesson, waitPersist, watchErrors } from './helpers'
 
 /**
@@ -341,4 +341,54 @@ test('mock imtihon: yozilgan va aytilgan javob natijada ball bilan çiqadi', asy
   await expect(page.getByText('Gapiriş: javobingiz tahlili')).toBeVisible()
   await expect(page.getByText(/^\d+ ball$/)).toHaveCount(2)
   await expectClean(page, errors)
+})
+
+test.describe('Mobil ilova (APK)', () => {
+  const openFromMenu = async (page: Page) => {
+    await page.goto('dashboard')
+    if ((page.viewportSize()?.width ?? 0) < 1024) await page.getByRole('button', { name: 'Menyu' }).click()
+    const nav = page.getByRole('navigation', { name: /^(Asosiy|Mobil) navigatsiya$/ })
+    // Menyu tartibi: guruhlar, Progress, Sozlamalar, keyin Mobil ilova
+    await expect(nav.getByRole('link', { name: 'Mobil ilova' })).toBeVisible()
+    const names = await nav.locator('a:visible, button:visible').allInnerTexts()
+    expect(names.map((n) => n.trim()).slice(-3)).toEqual(['Progress', 'Sozlamalar', 'Mobil ilova'])
+    await nav.getByRole('link', { name: 'Mobil ilova' }).click()
+  }
+
+  test('menyu bosilganda APK yuklanadi, sahifa oçiq qoladi', async ({ page }) => {
+    const errors = watchErrors(page)
+    // GitHub’ning haqiqiy javobi kabi: fayl `attachment` bölib keladi
+    await page.context().route('https://github.com/**', (r) =>
+      r.fulfill({
+        body: 'apk',
+        headers: { 'content-type': 'application/vnd.android.package-archive', 'content-disposition': 'attachment; filename=app-release.apk' },
+      }),
+    )
+    const first = page.waitForEvent('download')
+    await openFromMenu(page)
+    const file = await first
+    expect(file.url()).toBe('https://github.com/Dadaxon82/AI_English_Academy/releases/latest/download/app-release.apk')
+    expect(file.suggestedFilename()).toBe('app-release.apk')
+    await expect(page).toHaveURL(/\/mobile-app$/)
+    await expect(page.getByRole('heading', { name: 'Mobil ilova', level: 1 })).toBeVisible()
+    const again = page.waitForEvent('download')
+    await page.getByRole('button', { name: 'APK yuklab oliş' }).click()
+    await again
+    await expectClean(page, errors)
+  })
+
+  test.describe('iPhone', () => {
+    test.use({ userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1' })
+    test('APK yuklanmaydi, sababi va muqobil yöl aytiladi', async ({ page }) => {
+      const errors = watchErrors(page)
+      const github: string[] = []
+      page.on('request', (r) => r.url().includes('github.com') && github.push(r.url()))
+      await openFromMenu(page)
+      await expect(page.getByText(/APK fayl faqat Android uçun/)).toBeVisible()
+      await expect(page.getByText(/Boş ekranga qöşiş/)).toBeVisible()
+      await expect(page.getByRole('button', { name: 'APK yuklab oliş' })).toHaveCount(0)
+      expect(github).toEqual([])
+      await expectClean(page, errors)
+    })
+  })
 })

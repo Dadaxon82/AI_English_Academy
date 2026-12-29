@@ -9,6 +9,7 @@ import { useIsAdmin } from '../lib/admin'
 import SignOutButton from './SignOutButton'
 import LanguageFlags from './LanguageFlags'
 import { isGuestAllowedPath } from '../lib/guest'
+import { startApkDownload } from '../lib/apk'
 
 /** Pastki panel — yo'l bo'yicha (indeks emas: menyuga band qo'shilsa siljimaydi). */
 const BOTTOM_PATHS = ['/dashboard', '/vocabulary', '/mock-exam', '/progress', '/settings']
@@ -17,6 +18,8 @@ interface NavItem {
   to: string
   label: string
   icon: string
+  /** Sahifaga ötişdan taşqari bajariladigan iş. */
+  onClick?: () => void
 }
 interface NavGroup {
   id: string
@@ -68,6 +71,7 @@ const NAV_GROUPS: NavGroup[] = [
 const NAV_FLAT: NavItem[] = [
   { to: '/progress', label: 'Progress', icon: 'M4 19h16M7 16V8m5 8V5m5 11v-6' },
   { to: '/settings', label: 'Sozlamalar', icon: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm8 3a8 8 0 0 0-.2-1.7l2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.9-1.7L14 2h-4l-.5 2.6a8 8 0 0 0-2.9 1.7l-2.4-1-2 3.5 2 1.5A8 8 0 0 0 4 12' },
+  { to: '/mobile-app', label: 'Mobil ilova', icon: 'M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm4 4v7m-3-3 3 3 3-3M10 18h4', onClick: startApkDownload },
 ]
 /** Faqat adminga ko'rinadi (server `is_admin()` tasdiqlagandan keyin). */
 const ADMIN_NAV: NavItem = { to: '/admin', label: 'Admin panel', icon: 'M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Zm-3 9 2 2 4-4' }
@@ -110,7 +114,7 @@ function Lock() {
 
 function SideLink({ item, locked }: { item: NavItem; locked: boolean }) {
   return (
-    <NavLink to={item.to} className={({ isActive }) => sideCls(isActive)}>
+    <NavLink to={item.to} onClick={item.onClick} className={({ isActive }) => sideCls(isActive)}>
       <NavIcon d={item.icon} />
       {item.label}
       {locked && <Lock />}
@@ -118,9 +122,10 @@ function SideLink({ item, locked }: { item: NavItem; locked: boolean }) {
   )
 }
 
-function MobileLink({ item, locked }: { item: NavItem; locked: boolean }) {
+function MobileLink({ item, locked, icon = false }: { item: NavItem; locked: boolean; icon?: boolean }) {
   return (
-    <NavLink to={item.to} className={({ isActive }) => `flex items-center ${mobileCls(isActive)}`}>
+    <NavLink to={item.to} onClick={item.onClick} className={({ isActive }) => `flex items-center gap-2.5 ${mobileCls(isActive)}`}>
+      {icon && <NavIcon d={item.icon} />}
       {item.label}
       {locked && <Lock />}
     </NavLink>
@@ -342,7 +347,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               ))}
               <div className="grid grid-cols-2 gap-2">
                 {flatItems.map((n) => (
-                  <MobileLink key={n.to} item={n} locked={lockedFor(n.to)} />
+                  <MobileLink key={n.to} item={n} locked={lockedFor(n.to)} icon />
                 ))}
               </div>
             </nav>

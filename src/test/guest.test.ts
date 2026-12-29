@@ -7,7 +7,7 @@ describe('mehmon rejimi (faqat A1.1)', () => {
   })
 
   it('asosiy sahifalar ochiq', () => {
-    for (const p of ['/', '/dashboard', '/path', '/sections', '/settings', '/onboarding', '/login', '/dashboard/', '/lang/de', '/lang/ko']) {
+    for (const p of ['/', '/dashboard', '/path', '/sections', '/settings', '/mobile-app', '/onboarding', '/login', '/dashboard/', '/lang/de', '/lang/ko']) {
       expect(isGuestAllowedPath(p)).toBe(true)
     }
   })

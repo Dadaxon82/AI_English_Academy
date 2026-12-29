@@ -304,6 +304,12 @@ yangilanadi, `main`ga qo'shilgach Actions → **Android release** → Run workfl
 `mobile/keystores/README.md`. 1.6.0 yangi kalit bilan imzolanadi: 1.3.0 va undan oldingi ilovani
 bir marta o'chirib o'rnatish kerak. Tayyor APK'lar: [Releases](https://github.com/Dadaxon82/AI_English_Academy/releases).
 
+**Saytdan yuklab olish**: yon menyudagi «Mobil ilova» (`/mobile-app`) doimiy manzilni ochadi —
+<https://github.com/Dadaxon82/AI_English_Academy/releases/latest/download/app-release.apk>. U har doim eng oxirgi
+relizga yo'naladi, shuning uchun yangi versiyada sayt kodi o'zgarmaydi. Shu repoda mobil bo'lmagan reliz
+chiqarilsa, uni «latest» qilmang: aks holda havola 404 beradi. `android-release.yml` har relizdan keyin havolani
+tekshiradi; `android-emulator.yml` APK'ni Android emulyatorida o'rnatib, ochib va yangilab sinaydi.
+
 Oldingi APK (eski kalit bilan) — GitHub Release [`v1.3.0-mobile`](https://github.com/Dadaxon82/AI_English_Academy/releases/tag/v1.3.0-mobile)
 (**2026-11-09**, 1.3.0 / versionCode 4 — **BO'LIMLAR mobilda**, §5f): `app-release.apk`,
 20 376 210 B (o'lchangan), SHA256
