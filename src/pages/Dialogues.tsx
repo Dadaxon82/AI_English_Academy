@@ -13,9 +13,11 @@
 import { trackUsage } from '../lib/usage'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import CafeLesson, { type CafePlayerProps } from '../components/scene3d/CafeLesson'
 import LessonPlayer from '../components/LessonPlayer'
 import { MascotFigure } from '../components/Mascot'
 import { Button, Card, Chip, LoadingBlock, SpeakButton } from '../components/ui'
+import { CAFE_DIALOGUE_ID } from '../content/cafeScene'
 import { dialoguesFor, filledLine } from '../content/dialogues'
 import type { CefrLevel, Dialogue } from '../content/types'
 import { dialogueLesson, dialogueProgress } from '../lib/lessons'
@@ -87,39 +89,55 @@ function NoteView({ d }: { d: Dialogue }) {
   )
 }
 
+function DialoguePlayer({ d, onClose, ruleExtra, ...scene }: CafePlayerProps) {
+  const steps = useMemo(() => dialogueLesson(d), [d])
+  return (
+    <Card className="p-4 sm:p-6">
+      <LessonPlayer
+        {...scene}
+        steps={steps}
+        onClose={onClose}
+        onFinish={() => trackUsage('dialogue', 'finished')}
+        renderInfo={(step) =>
+          step.info === 'rule' ? (
+            <>
+              {ruleExtra}
+              <NoteView d={d} />
+            </>
+          ) : (
+            <>
+              <p className="text-sm leading-relaxed">{d.situationUz}</p>
+              <p className="text-xs muted">
+                Siz — <b>{d.roles.b}</b>. Suhbatni öqing: keyingi qadamlarda böş joylarni töldirasiz.
+              </p>
+              <DialogueView d={d} filled={false} />
+            </>
+          )
+        }
+        renderContext={() => <DialogueView d={d} filled={false} />}
+      />
+    </Card>
+  )
+}
+
 export default function Dialogues() {
   const { data, ready } = useStore()
   const [level, setLevel] = useState<CefrLevel>(() => (LEVELS.includes(data.settings.currentLevel) ? data.settings.currentLevel : 'A1'))
   const [active, setActive] = useState<Dialogue | null>(null)
+  const [in3d, setIn3d] = useState(false)
   const list = useMemo(() => dialoguesFor(level), [level])
-  const steps = useMemo(() => (active ? dialogueLesson(active) : []), [active])
 
   if (!ready) return <LoadingBlock label="Suhbatlar yuklanmoqda…" />
 
+  const open = (d: Dialogue, scene: boolean) => {
+    trackUsage('dialogue', 'started')
+    setIn3d(scene)
+    setActive(d)
+  }
+
   if (active) {
-    return (
-      <Card className="p-4 sm:p-6">
-        <LessonPlayer
-          steps={steps}
-          onClose={() => setActive(null)}
-          onFinish={() => trackUsage('dialogue', 'finished')}
-          renderInfo={(step) =>
-            step.info === 'rule' ? (
-              <NoteView d={active} />
-            ) : (
-              <>
-                <p className="text-sm leading-relaxed">{active.situationUz}</p>
-                <p className="text-xs muted">
-                  Siz — <b>{active.roles.b}</b>. Suhbatni öqing: keyingi qadamlarda böş joylarni töldirasiz.
-                </p>
-                <DialogueView d={active} filled={false} />
-              </>
-            )
-          }
-          renderContext={() => <DialogueView d={active} filled={false} />}
-        />
-      </Card>
-    )
+    const props = { d: active, onClose: () => setActive(null) }
+    return in3d ? <CafeLesson {...props} Player={DialoguePlayer} /> : <DialoguePlayer {...props} />
   }
 
   return (
@@ -166,14 +184,13 @@ export default function Dialogues() {
                 <h2 className="font-bold">{d.titleUz}</h2>
                 <p className="text-sm muted">{d.situationUz}</p>
               </div>
-              <div className="flex justify-end">
-                <Button
-                  size="sm"
-                  onClick={() => {
-                    trackUsage('dialogue', 'started')
-                    setActive(d)
-                  }}
-                >
+              <div className="flex flex-wrap justify-end gap-2">
+                {d.id === CAFE_DIALOGUE_ID && (
+                  <Button size="sm" variant="secondary" onClick={() => open(d, true)}>
+                    3D sahnada
+                  </Button>
+                )}
+                <Button size="sm" onClick={() => open(d, false)}>
                   {p.tried === 0 ? 'Boşlaş' : 'Qayta ötiş'}
                 </Button>
               </div>

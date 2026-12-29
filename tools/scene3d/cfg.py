@@ -1,0 +1,12 @@
+CFG={
+'boy':dict(age=.1885,eth={'asian':.35,'caucasian':.65},skin='skin_young_asian_male_bare.jpg',skinmul=(1,.86,.76),eye='eyes_darkbrown.png',brow='eyebrow009',hair='short02',hairmul=(.05,.04,.04),mac=dict(weight=.55),
+ mods={'head/head-round':.5,'eyes/l-eye-scale-incr':.7,'eyes/r-eye-scale-incr':.7,'eyes/l-eye-height2-incr':.5,'eyes/r-eye-height2-incr':.5,'mouth/mouth-angles-up':.6,'mouth/mouth-scale-horiz-incr':.3,'cheek/l-cheek-volume-incr':.4,'cheek/r-cheek-volume-incr':.4,'nose/nose-scale-horiz-decr':.3},
+ neckz=.2,handx=.33,shirtz=-.16,
+ pose=dict(L=dict(elbow=(.195,-.10,.07),wrist=(.115,-.225,.062),hand=(-.45,-.9,-.12),curl=(12,18,12)),R=dict(elbow=(-.195,-.10,.07),wrist=(-.105,-.235,.062),hand=(.4,-.9,-.12),curl=(12,18,12),roll=0),rot=[('head','X',-3)]),
+ garment=dict(regions=[2,3,4,5],zmin=-.17,offx=[0,.1,.14,.2,.33,.36],off=[.016,.016,.018,.022,.03,.032],smooth=5,open=(-.05,.02,.31,.052),trim=.014,yfront=-.01,cuff=.325,pinz=.255,waist=-.055,armx=.135,sh=(.142,-.013,.224),el=(.264,-.014,.086),wr=(.358,-.147,-.004)),
+ doppi=dict(down=.069,grow=.012,h=.09,tilt=(6,-9))),
+'waiter':dict(age=.54,eth={'asian':.3,'caucasian':.7},skin='skin_young_caucasian_male.jpg',skinmul=(1,.9,.82),eye='eyes_brown.png',brow='eyebrow010',hair='short01',hairmul=(.07,.055,.05),mac=dict(weight=.55,muscle=.6,height=.55,prop=.8),hs=1.15,mods={'mouth/mouth-angles-up':.5,'eyes/l-eye-scale-incr':.3,'eyes/r-eye-scale-incr':.3},
+ neckz=.58,handx=.5,shirtz=-.3,shin=.008,
+ pose=dict(L=dict(elbow=(.285,-.05,.365),wrist=(.12,-.24,.43),hand=(-.7,-.6,.15),curl=(25,35,25)),R=dict(elbow=(-.285,-.05,.365),wrist=(-.2,-.29,.40),hand=(.15,-1,.0),curl=(10,15,10)),rot=[]),
+ garment=dict(bsm=5,shx=.25,side=((.165,.66),(.225,.42)),regions=[2,3,7],zmin=-.16,offx=[0,.2],off=[.03,.026],smooth=6,open=(.33,.004,.66,.075),trim=.012,yfront=-.02,pinz=.05,sim=False,armx=9),
+ doppi=dict(down=.085,grow=.011,h=.08,tilt=(0,-8)))}

@@ -88,10 +88,20 @@ export default defineConfig({
         // server bilan ishlaydi va o'quvchilarga kerak emas.
         // 3D teksturalar (~2.4 MB) ham: ular yuklanmasa sahna protsedura
         // teksturalarida chiziladi (`world3d/textures.ts`).
-        globIgnores: ['**/og-image.png', '**/screenshots/**', '**/textures/**', '**/assets/admin-vendor-*.js', '**/assets/AdminDashboard-*.js'],
+        globIgnores: ['**/og-image.png', '**/screenshots/**', '**/textures/**', '**/scene3d/**', '**/assets/admin-vendor-*.js', '**/assets/AdminDashboard-*.js'],
         navigateFallback: `${APP_BASE}index.html`,
         navigateFallbackDenylist: [/^\/api\//],
         runtimeCaching: [
+          {
+            // 3D sahna fayllari (~4.6 MB): faqat sahnani oçgan öquvçi yuklaydi, keyin keşdan.
+            // Rasm qoidasidan OLDIN turadi — aks holda teksturalar `aea-images`ni töldirib yuboradi.
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.includes('/scene3d/'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'aea-scene3d',
+              expiration: { maxEntries: 80, maxAgeSeconds: 60 * 60 * 24 * 30 },
+            },
+          },
           {
             // Statik resurslar: kesh, cheklangan offline rejim (faqat o'z sayti)
             urlPattern: ({ request, sameOrigin }) => sameOrigin && request.destination === 'image',

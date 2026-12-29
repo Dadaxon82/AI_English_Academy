@@ -44,6 +44,8 @@ export interface LessonPlayerProps {
   onClose: () => void
   /** Dars yakunida bir marta: aniqlik (0–100, birinchi urinishlar bo'yicha). */
   onFinish?: (pct: number) => void
+  /** Har qadam oçilganda (3D sahna suhbatni şu bilan yuritadi). */
+  onStep?: (step: LessonStep) => void
   /** Info qadam tanasi (qoida, matn, audio, chaqiriq). */
   renderInfo?: (step: Extract<LessonStep, { type: 'info' }>) => ReactNode
   /** Savol paytida qayta ochiladigan kontekst (matn / audio). */
@@ -60,7 +62,7 @@ function exerciseOf(step: LessonStep): Exercise | null {
   return null
 }
 
-export default function LessonPlayer({ steps, onClose, renderInfo, renderContext, onAnswer, timeLimitSec, onFinish }: LessonPlayerProps) {
+export default function LessonPlayer({ steps, onClose, renderInfo, renderContext, onAnswer, timeLimitSec, onFinish, onStep }: LessonPlayerProps) {
   const { data, actions } = useStore()
   const [queue, setQueue] = useState<QueueItem[]>(() => steps.map((step) => ({ step, retry: false })))
   const [pos, setPos] = useState(0)
@@ -88,6 +90,11 @@ export default function LessonPlayer({ steps, onClose, renderInfo, renderContext
   }, [timedOut, actions, results, onFinish])
 
   const item = queue[pos]
+  const opened = ended ? undefined : item?.step
+  useEffect(() => {
+    if (opened) onStep?.(opened)
+    // `pos` — bitta maşq qayta berilganda ham xabar ketadi.
+  }, [opened, pos, onStep])
   const wrap = (node: ReactNode) =>
     deadline === null ? (
       node

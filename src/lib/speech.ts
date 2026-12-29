@@ -107,6 +107,8 @@ export interface SpokenLine {
   /** "Woman", "Man", "Lola" … — bo'lmasa bitta ovoz. */
   speaker: string | null
   text: string
+  /** Berilsa — rol nomidan taxmin qilinmaydi (3D sahnadagi bola ovozi). */
+  pitch?: number
 }
 
 /** "Woman: Hello!" → { speaker: 'Woman', text: 'Hello!' }. */
@@ -124,7 +126,7 @@ const MALE = /\b(man|boy|father|dad|grandfather|grandpa|husband|brother|son|uncl
  * ikkita bo'lsa — har xil ovoz; bo'lmasa — balandlik farqi). So'zlovchi nomi
  * aytilmaydi. Qaytadi: to'xtatish funksiyasi.
  */
-export function speakDialogue(lines: readonly SpokenLine[], opts: { rate?: number; onLine?: (i: number) => void; onEnd?: () => void } = {}): () => void {
+export function speakDialogue(lines: readonly SpokenLine[], opts: { rate?: number; onLine?: (i: number) => void; onWord?: (i: number, char: number) => void; onEnd?: () => void } = {}): () => void {
   if (!ttsSupported()) {
     opts.onEnd?.()
     return () => {}
@@ -154,10 +156,13 @@ export function speakDialogue(lines: readonly SpokenLine[], opts: { rate?: numbe
     u.lang = 'en-US'
     const voice = idx > 0 && others.length > 0 ? others[(idx - 1) % others.length]! : base
     if (voice) u.voice = voice
-    u.pitch = pitchOf(l.speaker, idx)
+    u.pitch = l.pitch ?? pitchOf(l.speaker, idx)
     u.rate = opts.rate ?? 0.9
     u.onstart = () => {
       if (!stopped) opts.onLine?.(i)
+    }
+    u.onboundary = (e) => {
+      if (!stopped && e.name === 'word') opts.onWord?.(i, e.charIndex)
     }
     if (k === spoken.length - 1) {
       u.onend = () => {
