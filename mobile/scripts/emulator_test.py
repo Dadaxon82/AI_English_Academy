@@ -286,7 +286,11 @@ def system_install(apk):
     adb('push', str(apk), '/sdcard/Download/app-release.apk')
     adb('shell', 'content', 'call', '--uri', 'content://media', '--method', 'scan_volume', '--arg', 'external_primary', check=False)
     adb('shell', 'am', 'start', '-W', '-a', 'android.intent.action.VIEW_DOWNLOADS')
-    tap('app-release.apk', timeout=60)
+    for _ in range(4):  # röyxat yangilanayotganda bosiş yöqoladi
+        tap('app-release.apk', timeout=60)
+        time.sleep(5)
+        if not any(n['text'] == 'Files in Downloads' for n in nodes()):
+            break
     # Files ilovasiga «noma'lum ilovalarni örnatiş» ruxsati hali berilmagan — Android özi söraydi
     tap('Settings', timeout=40)
     tap('Allow from this source', timeout=40)
