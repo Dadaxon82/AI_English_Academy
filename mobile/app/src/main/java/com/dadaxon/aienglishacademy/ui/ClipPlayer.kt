@@ -23,7 +23,7 @@ class ClipPlayer(
     private var current: String? = null
     private var status = Status.IDLE
 
-    var slow = false
+    var slow = DevicePrefs.slow(ctx)
         set(on) {
             field = on
             // Pauzada tezlik berilsa MediaPlayer o'zi o'ynay boshlaydi — keyingi bosishda beriladi.

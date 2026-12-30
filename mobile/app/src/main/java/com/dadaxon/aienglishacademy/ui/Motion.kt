@@ -354,15 +354,8 @@ object Motion {
             .start()
     }
 
-    /**
-     * Ovoz so'rovi — HARAKAT SO'ROVI BILAN BIR TUGMA (`settings.motionEnabled`),
-     * lekin tizim `animator_duration_scale`iga QARAMAYDI: u vizual animatsiya
-     * ko'rsatkichi, eshitish emas. Vebda ham shu qoida
-     * (`feedbackSound.ts` — `motionEnabled`, `prefers-reduced-motion` ovozni
-     * o'chirmaydi).
-     */
-    fun soundEnabled(ctx: Context): Boolean =
-        containerOf(ctx)?.store?.settings()?.motionEnabled ?: false
+    /** Javob tovushi — qurilma sozlamasi, animatsiyadan alohida (veb `feedbackSound.ts`: `prefOn('sound')`). */
+    fun soundEnabled(ctx: Context): Boolean = DevicePrefs.sound(ctx)
 
     /**
      * Javob ovozi — fayl IO'Q, Tovush `AudioTrack`ga generatsiya qilingan

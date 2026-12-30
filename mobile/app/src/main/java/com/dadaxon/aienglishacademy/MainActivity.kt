@@ -1,5 +1,7 @@
 package com.dadaxon.aienglishacademy
 
+import android.content.Context
+import android.content.res.Configuration
 import android.os.Bundle
 import android.view.View
 import androidx.activity.OnBackPressedCallback
@@ -16,6 +18,7 @@ import com.dadaxon.aienglishacademy.data.THEME_SYSTEM
 import com.dadaxon.aienglishacademy.domain.GameLogic
 import com.dadaxon.aienglishacademy.store.StoreState
 import com.dadaxon.aienglishacademy.store.SyncStatus
+import com.dadaxon.aienglishacademy.ui.DevicePrefs
 import kotlinx.coroutines.launch
 
 /**
@@ -33,6 +36,15 @@ class MainActivity : AppCompatActivity() {
 
     /** "Ikki marta bosib chiqish" callback'i — faqat asosiy ekranlarda yoqiladi. */
     private var exitCallback: OnBackPressedCallback? = null
+
+    /** Matn o'lchami (Sozlamalar): tizimdagi o'lcham ustiga ko'paytiriladi. */
+    override fun attachBaseContext(base: Context) {
+        val scale = DevicePrefs.textScale(base)
+        super.attachBaseContext(
+            if (scale == 1f) base
+            else base.createConfigurationContext(Configuration().apply { fontScale = base.resources.configuration.fontScale * scale }),
+        )
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // Mavzu kontent yuklanishidan OLDIN qo'yiladi — aks holda bir kadrdan

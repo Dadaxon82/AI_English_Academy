@@ -136,7 +136,7 @@ function Player({ lesson }: { lesson: Lesson }) {
       again || mode === 'review' ? {} : mode === 'recovery' ? { recovery: last ? null : run.recovery! + 1 } : nextPosition(lesson, run, states)
     actions.answerLetter(record, item.skill)
     actions.saveLetterRun(lesson.id, { ...run, ...next, seq: run.seq + 1 })
-    playFeedback(record.correct ? 'correct' : 'wrong', data.settings.motionEnabled)
+    playFeedback(record.correct ? 'correct' : 'wrong')
     if (again) setAskedAt(nowMs())
     else setShown({ ask: live, outcome: { optionId, correct: record.correct, xp: out.xp, noteUz: hearts.enabled ? bonusNote(out) : null, reveal: mode !== 'test' } })
   }
@@ -156,16 +156,8 @@ function Player({ lesson }: { lesson: Lesson }) {
 
   return (
     <div className="grid gap-3">
-      <div className="flex flex-wrap items-center gap-2 text-sm">
-        <Link to="/path" className="font-semibold underline">
-          ← Öquv yöli
-        </Link>
-        <span className="muted">
-          {lesson.moduleUz} · {lesson.headingUz}
-        </span>
-      </div>
-      <Card className="p-3 sm:p-5">
-        <LessonFrame pos={pos} total={total} streak={0} onExit={() => nav('/path')}>
+      <Card className="shell">
+        <LessonFrame pos={pos} total={total} streak={0} onExit={() => nav('/dashboard')}>
           <ol className="flex flex-wrap gap-x-4 gap-y-1 text-xs font-bold" aria-label="Dars qismlari">
             {PARTS.map((p, i) => (
               <li key={p.id} aria-current={p.id === run.part ? 'step' : undefined} className={p.id === run.part ? 'text-navy-700 dark:text-navy-200 underline underline-offset-4' : 'muted'}>
@@ -237,7 +229,7 @@ function Player({ lesson }: { lesson: Lesson }) {
               onAsk={(skill: LetterSkill) => save({ part: 'test', step: states.findIndex((s) => s.skill === skill) })}
               onPractice={(skill: LetterSkill) => save({ part: 'practice', step: practiceStepFor(lesson, skill) })}
               onRestart={() => save(newRun(lesson, newAttemptId()))}
-              onExit={() => nav('/path')}
+              onExit={() => nav('/dashboard')}
             />
           )}
         </LessonFrame>
@@ -249,7 +241,7 @@ function Player({ lesson }: { lesson: Lesson }) {
 
 function StepButtons({ onBack, onNext }: { onBack?: () => void; onNext: () => void }) {
   return (
-    <div className="flex flex-wrap justify-end gap-2 rounded-2xl border-2 bg-[var(--panel-2)] px-3.5 sm:px-5 py-3.5">
+    <div className="aea-sheet flex flex-wrap justify-end gap-2">
       {onBack && (
         <button type="button" className={chunkyPlain} onClick={onBack}>
           Orqaga
@@ -271,7 +263,7 @@ function ListenStep({ step, clips }: { step: Exclude<PracticeStep, { kind: 'item
   }
   return (
     <section className="grid gap-4">
-      <h2 className="text-xl sm:text-2xl font-extrabold leading-tight">{step.titleUz}</h2>
+      <h2 className="title text-xl sm:text-2xl leading-tight">{step.titleUz}</h2>
       <p>{step.textUz}</p>
       <div className="flex flex-wrap gap-2">
         {step.audioIds.map((id) => (

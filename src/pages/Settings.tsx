@@ -5,20 +5,20 @@
  * tashqariga chiqarmaydi, o'chirish ma'lumotlarni haqiqatan o'chiradi.
  */
 
-import { setImmersion, useImmersion } from '../lib/prefs'
-import { useEffect, useState } from 'react'
+import { setPref, useImmersion, usePref } from '../lib/prefs'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
-import { Button, Card, Chip, Field, InfoBanner, Modal, StatTile, SuccessBanner, inputCls } from '../components/ui'
+import { Button, Card, Chip, Field, InfoBanner, Modal, SuccessBanner, inputCls } from '../components/ui'
 import { aiRuntimeEnabled } from '../lib/ai'
 import { useStore } from '../lib/storeContext'
 import { isWordSrs } from '../lib/learningEvents'
 import { skillLabelUz, daysUntil } from '../lib/planning'
-import { loadCacheMeta, loadQueue, purgeUserData, storageBackend } from '../lib/storage'
-import { motionAllowed } from '../lib/motionManifest'
+import { loadCacheMeta, loadQueue, purgeUserData } from '../lib/storage'
 import { GameIcon } from '../components/icons'
+import { Ic } from '../components/Art'
 import SignOutButton from '../components/SignOutButton'
 import ChangePasswordModal from '../components/ChangePasswordModal'
-import { BET_COST_GEMS, BET_DAYS, BET_STREAK_DAYS, BET_WIN_GEMS, GOAL_GEM_REWARD, HEARTS_COST_WRONG, HEARTS_MAX, HEART_COMBO_STREAK, HEART_PRACTICE_REVIEWS, HEART_REFILL_MINUTES, MAX_FREEZES, XP_GOAL_TIERS } from '../lib/gameConfig'
+import { BET_COST_GEMS, BET_DAYS, BET_STREAK_DAYS, BET_WIN_GEMS, GOAL_GEM_REWARD, HEARTS_COST_WRONG, HEART_COMBO_STREAK, HEART_PRACTICE_REVIEWS, HEART_REFILL_MINUTES, MAX_FREEZES, XP_GOAL_TIERS } from '../lib/gameConfig'
 import { supabaseConfigured, safeErrorMessage } from '../lib/supabase'
 import { deleteRemoteData } from '../lib/sync'
 import { LOADED_LEVELS } from '../content'
@@ -39,10 +39,43 @@ function examHint(examLeft: number | null): string {
   return `${examLeft} kun qoldi — Öqiş va Yoziş kuçaytirildi.`
 }
 
+function Toggle({ label, note, checked, disabled, onChange }: { label: string; note: string; checked: boolean; disabled?: boolean; onChange: (v: boolean) => void }) {
+  return (
+    <label className="flex items-center gap-3 min-h-12 border-t pt-3 first-of-type:border-0 first-of-type:pt-0 cursor-pointer">
+      <span className="flex-1 min-w-0">
+        <b className="block text-sm">{label}</b>
+        <span className="block text-xs font-semibold muted">{note}</span>
+      </span>
+      <input type="checkbox" className="switch" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} />
+    </label>
+  )
+}
+
+function Segment<T extends string | number>({ label, hint, options, value, onPick }: { label: string; hint?: string; options: readonly { id: T; label: string; disabled?: boolean }[]; value: T; onPick: (v: T) => void }) {
+  return (
+    <div role="group" aria-label={label} className="grid gap-1.5">
+      <b className="text-sm">{label}</b>
+      <div className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}>
+        {options.map((o) => (
+          <button key={o.id} type="button" disabled={o.disabled} aria-pressed={o.id === value} onClick={() => onPick(o.id)} className={`seg ${o.id === value ? 'seg-on' : ''}`}>
+            {o.label}
+          </button>
+        ))}
+      </div>
+      {hint && <p className="text-xs font-semibold muted">{hint}</p>}
+    </div>
+  )
+}
+
 export default function Settings() {
   const { data, actions, allocation, evidence, netOnline, promotion, hearts, goal, shop } = useStore()
   const s = data.settings
   const immersion = useImmersion()
+  const sound = usePref('sound')
+  const slow = usePref('slow')
+  const captions = usePref('captions')
+  const text = usePref('text')
+  const contrast = usePref('contrast')
 
   const [queueLen, setQueueLen] = useState<number | null>(null)
   const [cache, setCache] = useState<OfflineCache | null>(null)
@@ -114,20 +147,101 @@ export default function Settings() {
 
   const examLeft = daysUntil(s.examDate)
 
+  const levels = CEFR_LEVELS.map((l) => ({ id: l, label: l, disabled: !LOADED_LEVELS.includes(l) }))
+
   return (
     <div className="grid gap-4">
-      <Card className="grid gap-3">
-        <h1 className="text-xl font-bold">Sozlamalar</h1>
-        <p className="muted text-sm">
-          Reja va köriniş şu yerda boşqariladi. Özgarişlar darhol saqlanadi va offline holatda ham işlaydi.
-        </p>
-      </Card>
+      <h1 className="title text-2xl">Sozlamalar</h1>
+      <div className="grid md:grid-cols-2 gap-4 items-start">
+        <div className="grid gap-4">
+          <Card className="grid gap-4">
+            <h2 className="text-lg">Öqiş</h2>
+            <Segment label="Hozirgi daraja" options={levels} value={s.currentLevel} onPick={(l) => actions.setLevel(l)} />
+            <Segment
+              label="Maqsad daraja"
+              options={(['A1', 'A2', 'B1', 'B2', 'C1'] as const).map((l) => ({ id: l, label: l, disabled: CEFR_LEVELS.indexOf(l) < CEFR_LEVELS.indexOf(s.currentLevel) }))}
+              value={s.targetLevel}
+              onPick={(l) => actions.setSettings({ targetLevel: l })}
+            />
+            <Segment
+              label="Kunlik maqsad, XP"
+              hint={`Bugun ${goal.value}/${goal.target} XP. Maqsadga yetsangiz ${GOAL_GEM_REWARD} gem beriladi.`}
+              options={XP_GOAL_TIERS.map((t) => ({ id: t.xp, label: String(t.xp) }))}
+              value={s.xpGoalXp}
+              onPick={(xp) => actions.setSettings({ xpGoalXp: xp })}
+            />
+            <Segment
+              label="Matn ölçami"
+              options={[{ id: '100', label: 'Oddiy' }, { id: '112.5', label: 'Katta' }, { id: '125', label: 'Juda katta' }]}
+              value={text}
+              onPick={(v) => setPref('text', v)}
+            />
+          </Card>
 
-      {/* --- O'quv rejasi --- */}
+          <Card className="grid gap-3">
+            <h2 className="text-lg">Köriniş</h2>
+            <Segment
+              label="Rang"
+              options={[{ id: 'light', label: 'Kunduzgi' }, { id: 'dark', label: 'Tungi' }, { id: 'system', label: 'Tizim' }] as const}
+              value={s.theme}
+              onPick={(theme) => actions.setSettings({ theme })}
+            />
+            <Toggle label="Animatsiyani kamaytiriş" note="Qahramonlar va ötişlar qimirlamaydi" checked={!s.motionEnabled} onChange={(v) => actions.setSettings({ motionEnabled: !v })} />
+            <Toggle label="Yuqori kontrast" note="Matn va çegaralar töqroq" checked={contrast === '1'} onChange={(v) => setPref('contrast', v)} />
+          </Card>
+        </div>
+
+        <div className="grid gap-4">
+          <Card className="grid gap-3">
+            <h2 className="text-lg">Öyin</h2>
+            <Toggle
+              label="Yuraklar"
+              note={
+                s.heartsEnabled
+                  ? `Hozir ${hearts.count}/${hearts.max}${hearts.count < hearts.max && hearts.minutesLeft > 0 ? `, keyingisi ${hearts.minutesLeft} daqiqadan keyin` : ''}. Öçirilsa, xato darsni töxtatmaydi.`
+                  : 'Öçiq: xato darsni töxtatmaydi.'
+              }
+              checked={s.heartsEnabled}
+              onChange={(v) => actions.setSettings({ heartsEnabled: v })}
+            />
+            <Toggle
+              label="Ligada qatnaşiş"
+              note={isGuest ? 'Liga uçun hisob kerak' : 'Ismingiz va haftalik XP boşqa öquvçilarga körinadi'}
+              checked={s.leagueOptIn && !isGuest}
+              disabled={isGuest}
+              onChange={(v) => actions.setSettings({ leagueOptIn: v })}
+            />
+            <details className="text-sm">
+              <summary className="cursor-pointer min-h-11 flex items-center font-extrabold text-[var(--info-text)]">Yurak qanday qaytadi?</summary>
+              <p className="muted">
+                Xato javob uçun {HEARTS_COST_WRONG} yurak ketadi va {HEART_REFILL_MINUTES} daqiqada bittasi qaytadi. {HEART_PRACTICE_REVIEWS} ta
+                sözni takrorlasangiz yoki ketma-ket {HEART_COMBO_STREAK} ta töğri javob bersangiz ham bittasi qaytadi. Mock
+                imtihon, diagnostika va testlarda yurak ketmaydi.
+              </p>
+            </details>
+          </Card>
+
+          <Card className="grid gap-3">
+            <h2 className="text-lg">Ovoz va matn</h2>
+            <Toggle label="Tovuş" note="Töğri va xato javob belgisi" checked={sound === '1'} onChange={(v) => setPref('sound', v)} />
+            <Toggle label="Ovozni sekin öqiş" note="Har yozuv sekin boşlanadi" checked={slow === '1'} onChange={(v) => setPref('slow', v)} />
+            <Toggle label="Suhbat matnini doim körsatiş" note="Eşitişi qiyin öquvçilar uçun" checked={captions === '1'} onChange={(v) => setPref('captions', v)} />
+            <Toggle label="Özbekça tarjimalarni yaşiriş" note="Söz ma’nosi inglizça izoh va misoldan. B1 dan tavsiya etiladi" checked={immersion} onChange={(v) => setPref('immersion', v)} />
+            <Toggle
+              label="Sun’iy intellekt tahlili"
+              note={aiRuntimeEnabled(s.aiEnabled, netOnline) ? 'Yozuvingizni sun’iy intellekt ham tekşiradi' : 'Hozir ulanmagan: yozuvni qoidalar böyiça dastur tekşiradi'}
+              checked={s.aiEnabled}
+              onChange={(v) => actions.setSettings({ aiEnabled: v })}
+            />
+            <p className="text-xs muted">Ovoz, matn ölçami, kontrast va tarjima sozlamasi faqat şu qurilmada saqlanadi.</p>
+          </Card>
+        </div>
+      </div>
+
       <Card className="grid gap-4">
-        <h2 className="font-bold">Öquv rejasi</h2>
+        <h2 className="text-lg">Öquv rejasi</h2>
         <div className="grid sm:grid-cols-2 gap-4">
-          <Field label={`Kunlik davomiylik: ${s.dailyMinutes} daqiqa`} hint="90 daqiqa — tavsiya etilgan boşlanğiç reja.">
+          <Field label={`Kunlik vaqt: ${s.dailyMinutes} daqiqa`}>
             <input
               type="range"
               min={30}
@@ -135,52 +249,23 @@ export default function Settings() {
               step={5}
               value={s.dailyMinutes}
               onChange={(e) => actions.setSettings({ dailyMinutes: Number(e.target.value) })}
-              className="w-full accent-[var(--accent)]"
+              className="scrub w-full h-11"
+              style={{ '--at': `${((s.dailyMinutes - 30) / 210) * 100}%` } as CSSProperties}
             />
           </Field>
           <Field label="Imtihon sanasi" hint={examHint(examLeft)}>
-            <input
-              type="date"
-              value={s.examDate ?? ''}
-              onChange={(e) => actions.setSettings({ examDate: e.target.value || null })}
-              className={inputCls}
-            />
-          </Field>
-          <Field
-            label="Hozirgi daraja"
-            hint={`Daraja faqat isbotlar asosida tavsiya qilinadi; bu yerda qölda ham belgilaş mumkin. Kontent hozirça: ${LOADED_LEVELS.join(', ')}.`}
-          >
-            {/* ESKI KAMCHILIK: kontenti yo'q darajani tanlab bo'lardi — barcha
-                o'quv sahifalari bo'sh qolardi. Endi bunday daraja tanlanmaydi
-                (onboarding'dagi qoida bilan bir xil). */}
-            <select value={s.currentLevel} onChange={(e) => actions.setLevel(e.target.value as typeof s.currentLevel)} className={inputCls}>
-              {CEFR_LEVELS.map((l) => (
-                <option key={l} value={l} disabled={!LOADED_LEVELS.includes(l)}>
-                  {LOADED_LEVELS.includes(l) ? l : `${l} — kontent tayyor emas`}
-                </option>
-              ))}
-            </select>
-          </Field>
-          <Field label="Maqsad daraja">
-            <select value={s.targetLevel} onChange={(e) => actions.setSettings({ targetLevel: e.target.value as typeof s.targetLevel })} className={inputCls}>
-              {(['A1', 'A2', 'B1', 'B2', 'C1'] as const).map((l) => (
-                <option key={l} value={l} disabled={CEFR_LEVELS.indexOf(l) < CEFR_LEVELS.indexOf(s.currentLevel)}>
-                  {l}
-                </option>
-              ))}
-            </select>
+            <input type="date" value={s.examDate ?? ''} onChange={(e) => actions.setSettings({ examDate: e.target.value || null })} className={inputCls} />
           </Field>
         </div>
-
         <div className="grid gap-2">
-          <h3 className="text-sm font-semibold">Bugungi taqsimot ({allocation.total}′)</h3>
+          <h3 className="text-sm">Bugungi taqsimot ({allocation.total} daqiqa)</h3>
           {SKILLS.map((k) => (
             <div key={k} className="flex items-center gap-2 text-sm">
               <span className="w-24 shrink-0">{skillLabelUz(k)}</span>
-              <div className="flex-1 h-2 rounded-full bg-[var(--panel-2)] overflow-hidden">
-                <div className="h-full bg-navy-600 dark:bg-navy-400" style={{ width: `${(allocation.minutes[k] / allocation.total) * 100}%` }} />
+              <div className="bar flex-1">
+                <span style={{ width: `${(allocation.minutes[k] / allocation.total) * 100}%` }} />
               </div>
-              <span className="tabular-nums w-10 text-right">{allocation.minutes[k]}′</span>
+              <span className="tabular-nums w-14 text-right">{allocation.minutes[k]} daq</span>
             </div>
           ))}
           <details className="text-sm">
@@ -202,10 +287,6 @@ export default function Settings() {
             <p className="mt-2 text-[11px] muted">{promotion.reasonUz}</p>
           </details>
         </div>
-
-        {/* Özgarişlar yuqorida darhol (mahalliy) saqlanadi; şu tugma — hisobi
-            bor foydalanuvchi uçun serverga darhol yuboriş (keyingi qurilmada
-            ham köriniş uçun), mehmon uçun esa mahalliy saqlanganini tasdiqlaydi. */}
         <div className="flex flex-wrap items-center gap-2">
           <Button
             busy={syncing}
@@ -229,135 +310,14 @@ export default function Settings() {
         </div>
       </Card>
 
-      {/* --- Ko'rinish --- */}
-      <Card className="grid gap-3">
-        <h2 className="font-bold">Köriniş</h2>
-        <div className="flex flex-wrap gap-2">
-          {(['light', 'dark', 'system'] as const).map((t) => (
-            <button
-              key={t}
-              onClick={() => actions.setSettings({ theme: t })}
-              className={`chip cursor-pointer ${s.theme === t ? '!border-[var(--accent)] !text-[var(--accent)] font-bold' : ''}`}
-            >
-              {t === 'light' ? 'Yoruğ' : t === 'dark' ? 'Tungi' : 'Tizim bilan'}
-            </button>
-          ))}
-        </div>
-        <p className="text-xs muted">Tanlangan tema saqlanadi, sahifa yangilansa ham özgarmaydi.</p>
-      </Card>
-
-      {/* --- AI holati (halollik) --- */}
-      <Card className="grid gap-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <h2 className="font-bold">Sun’iy intellekt</h2>
-          <Chip tone={aiRuntimeEnabled(s.aiEnabled, netOnline) ? 'ok' : 'warn'}>
-            {aiRuntimeEnabled(s.aiEnabled, netOnline) ? 'AI xizmati ulangan' : 'AI serveri sozlanmagan — qoidaviy tahlil'}
-          </Chip>
-        </div>
-        <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={s.aiEnabled} onChange={(e) => actions.setSettings({ aiEnabled: e.target.checked })} />
-          AI tahlilidan foydalaniş (mavjud bölsa)
-        </label>
-        <InfoBanner tone="muted">
-          AI serveri ulanmaganda yoziş va gapiriş tahlili <b>qoidaviy dvigatel</b> bilan bajariladi va natijada «Qoidaviy
-          tahlil» deb belgilanadi. Heç qaçon mavjud bölmagan AI natijasi körsatilmaydi. AI kalitlari faqat serverda
-          saqlanadi; deploy paytida <code>VITE_AI_ENABLED=true</code> bayroği qöyilib, serverless funksiya qöşilsagina bu
-          belgi «ulangan» ga özgaradi.
-        </InfoBanner>
-      </Card>
-
-      {/* --- Harakat (animatsiya) holati — DULO zanjiri va harakat mantiqi --- */}
-      <Card className="grid gap-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <h2 className="font-bold">Harakatlar</h2>
-          <Chip tone={motionAllowed(s.motionEnabled) ? 'ok' : 'warn'}>
-            {motionAllowed(s.motionEnabled) ? 'Harakat yoqilgan' : 'Harakat öçirilgan'}
-          </Chip>
-        </div>
-        <label className="flex items-center gap-2 text-sm">
-          <input
-            type="checkbox"
-            checked={s.motionEnabled}
-            onChange={(e) => actions.setSettings({ motionEnabled: e.target.checked })}
-          />
-          Harakatlarni yoqiş (ötiş, qahramon sakraşi, XP kötarilişi, zanjir kataklari)
-        </label>
-        <p className="text-xs muted">Qurilmada «harakatni kamaytiriş» yoqilgan bölsa, animatsiyalar özi öçadi. Bu sozlama telefon ilovasi bilan umumiy.</p>
-      </Card>
-
-      {/* --- Immersion (tarjimasiz o'rganish) — QURILMA sozlamasi --- */}
-      <Card className="grid gap-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <h2 className="font-bold">Immersion rejimi</h2>
-          <Chip tone={immersion ? 'brand' : 'default'}>{immersion ? 'Yoqilgan' : 'Öçiq'}</Chip>
-          {(s.currentLevel === 'A1' || s.currentLevel === 'A2') && <Chip>B1 dan tavsiya etiladi</Chip>}
-        </div>
-        <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={immersion} onChange={(e) => setImmersion(e.target.checked)} />
-          Özbekça tarjimalarni yaşiriş (söz ma’nosi inglizça izoh va misol orqali)
-        </label>
-        <p className="text-xs muted">
-          Luğat kartalari, «5 daqiqa», Öquv yöli sözlari va Suhbatdoş maslahatlarida tarjima yaşiriladi — istalgan paytda
-          «Tarjimani körsatiş» tugmasi bilan oçiladi. Topşiriq va izohlar özbekça qoladi. Bu sozlama faqat şu qurilmada
-          saqlanadi (hisobga va telefon ilovasiga sinxronlanmaydi).
-        </p>
-      </Card>
-
-      {/* --- O‘yin qatlami: yuraklar va kunlik XP maqsadi --- */}
-      <Card className="grid gap-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <h2 className="font-bold">Öyin qatlami</h2>
-          <Chip tone={s.heartsEnabled ? 'brand' : 'warn'}>{s.heartsEnabled ? 'Yuraklar yoqilgan' : 'Yuraklar öçiq'}</Chip>
-          <Chip tone={goal.reached ? 'ok' : 'warn'}>
-            Bugun {goal.value}/{goal.target} XP
-          </Chip>
-        </div>
-
-        <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={s.heartsEnabled} onChange={(e) => actions.setSettings({ heartsEnabled: e.target.checked })} />
-          Yuraklar tizimi (har xato javobda bitta yurak ketadi)
-        </label>
-        <InfoBanner tone="muted">
-          Yuraklar soni <b>{HEARTS_MAX}</b> ta, har xato javob uçun <b>{HEARTS_COST_WRONG}</b> tasi ketadi va{' '}
-          {HEART_REFILL_MINUTES} daqiqada bittasi qaytadi. Yuraklar tugasa <b>takrorlaş darsi</b> oçiladi —{' '}
-          {HEART_PRACTICE_REVIEWS} ta söz takrorlansa bitta yurak qaytadi. Ketma-ket {HEART_COMBO_STREAK} ta töğri
-          javob uçun ham bitta yurak qaytariladi. Mock imtihon, diagnostika va bölim testlarida yurak{' '}
-          <b>jarima qilinmaydi</b>. Öçirilsa — heç qanday jarima darvozasi qolmaydi. Sozlama telefon ilovasi bilan
-          ham sinxronlanadi.
-        </InfoBanner>
-        <div className="flex items-center gap-2 text-sm">
-          <GameIcon name="heart" size={18} className="text-[var(--heart)]" title="Yuraklar" />
-          <span className="font-semibold">{hearts.count}</span>
-          <span className="muted">
-            /{hearts.max}
-            {hearts.count < hearts.max && hearts.minutesLeft > 0 ? ` · keyingi yurak: ${hearts.minutesLeft} daqiqa` : ''}
-          </span>
-        </div>
-
+      <Card className="grid gap-4">
+        <h2 className="text-lg flex items-center gap-2">
+          Dökon <Ic name="gem" size={22} /> <span className="tabular-nums">{data.game.gems}</span>
+        </h2>
         <div className="grid gap-1.5">
-          <span className="text-sm font-semibold">Kunlik XP maqsadi</span>
-          <div className="flex flex-wrap gap-2">
-            {XP_GOAL_TIERS.map((t) => (
-              <button
-                key={t.id}
-                onClick={() => actions.setSettings({ xpGoalXp: t.xp })}
-                className={`chip cursor-pointer ${s.xpGoalXp === t.xp ? '!border-[var(--accent)] !text-[var(--accent)] font-bold' : ''}`}
-              >
-                {t.titleUz} — {t.xp} XP
-              </button>
-            ))}
-          </div>
-          <p className="text-xs muted">
-            Maqsadga yetsangiz {GOAL_GEM_REWARD} gem beriladi. Kunlik öqiş vaqti ({s.dailyMinutes} daqiqa) alohida
-            hisoblanadi.
-          </p>
-        </div>
-
-        <div className="grid gap-1.5">
-          <span className="text-sm font-semibold">Dökon (gemlar: {data.game.gems})</span>
           <div className="grid sm:grid-cols-2 gap-2">
             {shop.map((it) => (
-              <div key={it.id} className="rounded-xl border border-[var(--line)] p-3 grid gap-1.5">
+              <div key={it.id} className="rounded-xl border border-[var(--border)] p-3 grid gap-1.5">
                 <div className="flex items-center gap-2">
                   <GameIcon name={it.id === 'freeze' ? 'shield' : it.id === 'xpBoost' ? 'bolt' : 'heart'} size={16} className="text-[var(--accent)]" />
                   <span className="text-sm font-semibold">{it.titleUz}</span>
@@ -385,9 +345,6 @@ export default function Settings() {
           {shopMsg && (shopMsg.ok ? <SuccessBanner>{shopMsg.text}</SuccessBanner> : <InfoBanner tone="warn">{shopMsg.text}</InfoBanner>)}
         </div>
 
-        {/* --- "Double or Nothing" garovi (Duolingo mexanikasi: 50 gem → 100 gem) ---
-            Telefon ilovasi (`SettingsFragment`) bilan bir xil; shartlar soni
-            `gameConfig`dan olinadi — matnda ixtira son yo‘q. */}
         <div className="grid gap-1.5">
           <span className="text-sm font-semibold">Garov — «Double or Nothing»</span>
           <div className="flex flex-wrap items-center gap-2">
@@ -419,22 +376,27 @@ export default function Settings() {
         </div>
       </Card>
 
-      {/* --- Sinxronizatsiya --- */}
       <Card className="grid gap-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <h2 className="font-bold">Sinxronizatsiya va offline</h2>
-          <Chip tone={netOnline ? 'ok' : 'warn'}>{netOnline ? 'Onlayn' : 'Offline'}</Chip>
-          <Chip>{supabaseConfigured ? 'Supabase ulangan' : 'Supabase sozlanmagan — faqat mahalliy'}</Chip>
-          <Chip tone="brand">Saqlaş: {storageBackend()}</Chip>
-        </div>
-        <div className="grid grid-cols-2 gap-3">
-          <StatTile label="Navbatdagi yozuvlar" value={queueLen === null ? '…' : queueLen} hint={hasServerCopy ? 'Internet bölsa özi yuboriladi' : 'Hisobga kirsangiz serverga yuboriladi'} tone={queueLen && queueLen > 0 ? 'warn' : 'ok'} />
-          <StatTile
-            label="Offline keş"
-            value={cache ? `${cache.vocabIds.length} söz · ${cache.dayIds.length} kun` : '—'}
-            hint={cache ? `Saqlangan: ${new Date(cache.savedAt).toLocaleString('uz')} · ${cache.level}` : 'Offline uçun heç narsa keşlanmagan'}
-          />
-        </div>
+        <h2 className="text-lg">Hisob va ma’lumotlar</h2>
+        <p className="text-sm muted">
+          {isGuest
+            ? 'Siz mehmonsiz: natijalar faqat şu qurilmada. Hisob oçsangiz, ular boşqa qurilmada ham körinadi.'
+            : 'Natijalaringiz hisobingizda saqlanadi, ularni faqat siz körasiz.'}
+        </p>
+        <ul className="grid gap-1 text-sm">
+          <li>
+            {hasServerCopy
+              ? queueLen
+                ? `${queueLen} ta yozuv yuboriliş navbatida. Internet bölsa özi yuboriladi.`
+                : queueLen === 0 && 'Barça natija yuborilgan.'
+              : null}
+          </li>
+          <li>
+            {cache
+              ? `Internetsiz tayyor: ${cache.level} darajasi, ${cache.dayIds.length} kun va ${cache.vocabIds.length} söz.`
+              : 'Internetsiz öqiş uçun hali heç narsa saqlanmagan.'}
+          </li>
+        </ul>
         <div className="flex flex-wrap items-center gap-2">
           <Button
             variant="secondary"
@@ -457,65 +419,25 @@ export default function Settings() {
           >
             Hoziroq sinxronizatsiya qiliş
           </Button>
-          <Link to="/progress">
-            <Button variant="ghost" size="sm">
-              Progressni köriş
-            </Button>
-          </Link>
+          <SignOutButton />
         </div>
         {syncMsg && (syncMsg.ok ? <SuccessBanner>{syncMsg.text}</SuccessBanner> : <InfoBanner tone="warn">{syncMsg.text}</InfoBanner>)}
-        {!supabaseConfigured && (
-          <InfoBanner tone="warn">
-            <code>.env</code> içida <code>VITE_SUPABASE_URL</code> va <code>VITE_SUPABASE_ANON_KEY</code> bölmaganligi
-            sababli ilova faqat şu qurilmada işlaydi. Serverga yuboriş uçun ularni kiriting.
-          </InfoBanner>
-        )}
-      </Card>
-
-      {/* --- akkaunt --- */}
-      <Card className="grid gap-3">
-        <h2 className="font-bold">Akkaunt</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          <div className="grid gap-1.5">
-            <span className="text-sm font-semibold">Hisob turi</span>
-            <div className="flex flex-wrap gap-2">
-              <Chip tone={data.userId.startsWith('local-') ? 'warn' : 'ok'}>
-                {data.userId.startsWith('local-') ? 'Mehmon (faqat şu qurilma)' : 'Supabase hisobi'}
-              </Chip>
-              <Chip>Sinxron navbati: {queueLen === null ? '…' : queueLen}</Chip>
-            </div>
-            <p className="text-xs muted">
-              {data.userId.startsWith('local-')
-                ? 'Ma’lumotlar faqat şu qurilmada. Hisob yaratilsa — barça qurilmalardan kiriş mumkin böladi.'
-                : 'Ma’lumotlaringiz serverda RLS bilan himoyalangan.'}
-            </p>
-          </div>
-          <div className="grid gap-2 content-end">
-            <SignOutButton />
-            <Link to="/dashboard">
-              <Button variant="ghost" size="sm">
-                Dashboardga qaytiş
-              </Button>
-            </Link>
-          </div>
-        </div>
       </Card>
 
       {/* --- Xavf zonasi --- */}
       <Card className="grid gap-3 border-l-4 !border-l-[var(--bad)]">
-        <h2 className="font-bold text-[var(--bad)]">Xavf zonasi</h2>
+        <h2 className="font-bold text-[var(--bad)]">Ma’lumotlarni öçiriş</h2>
         <p className="text-sm muted">
-          Ma’lumotni öçiriş qaytarib bölmaydi: ular şu qurilmadagi keşdan, sinxron navbatidan va offline
-          fayllardan{hasServerCopy ? ', şuningdek serverdan' : ''} öçiriladi.
+          Barça natija şu qurilmadan{hasServerCopy ? ' va hisobingizdan' : ''} öçiriladi. Uni qaytarib bölmaydi.
         </p>
         <div className="flex flex-wrap gap-2">
           {hasServerCopy && (
             <>
               <Button variant="secondary" onClick={() => setPwOpen(true)}>
-                🔑 Parolni özgartiriş
+                Parolni özgartiriş
               </Button>
               <Link to="/support">
-                <Button variant="secondary">💬 Adminga murojaat</Button>
+                <Button variant="secondary">Adminga murojaat</Button>
               </Link>
             </>
           )}
@@ -543,8 +465,8 @@ export default function Settings() {
           </p>
           <InfoBanner tone="warn">
             {hasServerCopy
-              ? 'Serverdagi barça şaxsiy yozuvlaringiz ham öçiriladi (hisobning özi qoladi), söng şu qurilmadagi keş tozalanadi.'
-              : 'Ma’lumotlar faqat şu qurilmada saqlangan — mahalliy keş töliq tozalanadi.'}
+              ? 'Serverdagi barça şaxsiy yozuvlaringiz ham öçiriladi (hisobning özi qoladi), söng şu qurilmadagi natijalar öçiriladi.'
+              : 'Ma’lumotlar faqat şu qurilmada saqlangan — ular butunlay öçiriladi.'}
           </InfoBanner>
           {deleteError && <InfoBanner tone="warn">{deleteError}</InfoBanner>}
           <div className="flex gap-2 justify-end">

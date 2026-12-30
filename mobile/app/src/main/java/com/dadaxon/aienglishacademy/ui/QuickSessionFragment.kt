@@ -525,6 +525,7 @@ class QuickSessionFragment : Fragment() {
             return
         }
         val text = v.pronunciation?.ttsText?.takeIf { it.isNotBlank() } ?: v.word
+        engine.setSpeechRate(DevicePrefs.speechRate(requireContext()))
         val ok = runCatching { engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "quick-" + v.id) }.getOrDefault(-1)
         if (ok != TextToSpeech.SUCCESS) Toast.makeText(requireContext(), R.string.vocab_tts_missing, Toast.LENGTH_SHORT).show()
     }

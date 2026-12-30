@@ -11,6 +11,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Button, Card, Chip, EmptyState, InfoBanner, LoadingBlock, Modal, ProgressRing, Spinner } from '../components/ui'
+import AudioPlayer from '../components/AudioPlayer'
 import ExerciseRunner from '../components/ExerciseRunner'
 import { kindLabel } from '../components/exercise/helpers'
 import { useStore } from '../lib/storeContext'
@@ -596,34 +597,27 @@ function AudioPanel({ audio, manifestOk }: { audio: NonNullable<MockExamSectionS
   // moslashtirilgan holda keladi.
   const item = audioItem(audio.id)
   const src = item?.available ? item.src : null
-  const [loadError, setLoadError] = useState(false)
+  const text = (
+    <div className="grid gap-1" lang="en">
+      {audio.transcript.map((l) => (
+        <span key={l.start}>{l.text}</span>
+      ))}
+    </div>
+  )
   return (
     <Card className="grid gap-2">
-      <div className="flex flex-wrap gap-2">
-        <Chip tone="brand">{audio.source}</Chip>
-        <Chip>{audio.license}</Chip>
-        <Chip>{audio.attribution}</Chip>
-      </div>
       {manifestOk === null ? (
         <div className="flex items-center gap-2 text-sm muted">
-          <Spinner size={16} /> Audio fayl tekşirilmoqda…
+          <Spinner size={16} /> Yozuv yuklanmoqda…
         </div>
-      ) : src && !loadError ? (
-        <audio
-          key={src}
-          src={src}
-          controls
-          className="w-full"
-          onError={() => setLoadError(true)}
-        />
+      ) : src ? (
+        <AudioPlayer key={src} src={src} title={audio.title} durationSec={audio.durationSec} text={text} />
       ) : (
         <InfoBanner tone="warn">
-          Audio yuklanmadi. Suhbat matnini öqib, savollarga javob bering.
-          <span className="grid gap-1 mt-2" lang="en">
-            {audio.transcript.map((l) => (
-              <span key={l.start}>{l.text}</span>
-            ))}
-          </span>
+          <div className="grid gap-2">
+            Yozuv oçilmadi. Suhbat matnini öqib, savollarga javob bering.
+            {text}
+          </div>
         </InfoBanner>
       )}
     </Card>

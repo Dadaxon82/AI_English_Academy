@@ -14,7 +14,9 @@ import { speakEnglish } from '../../lib/speech'
 import { assetUrl } from '../../lib/audio'
 import { useState } from 'react'
 import type { Exercise, PronunciationSource } from '../../content/types'
-import { cardCls, cardOn } from './styles'
+import { choicesOf } from './helpers'
+import { OptMark } from './inputs'
+import { cardCls, optTone } from './styles'
 import { TileBuilder } from './tileInputs'
 
 /** TTS yoki audio-fayl bilan matnni o'qiydigan karnay tugmasi (katta, markazlashtirilgan). */
@@ -28,16 +30,25 @@ export function PlayAudioButton({
   label?: string
 }) {
   const [playing, setPlaying] = useState(false)
+  const [state, setState] = useState<'idle' | 'loading' | 'failed'>('idle')
   const ttsSupported = typeof window !== 'undefined' && 'speechSynthesis' in window
   const canPlay = pronunciation?.kind === 'audio-file' ? Boolean(pronunciation.src) : ttsSupported
 
   const speak = () => {
     if (pronunciation?.kind === 'audio-file' && pronunciation.src) {
       const audio = new Audio(assetUrl(pronunciation.src))
-      setPlaying(true)
+      const failed = () => {
+        setPlaying(false)
+        setState('failed')
+      }
+      setState('loading')
+      audio.onplaying = () => {
+        setState('idle')
+        setPlaying(true)
+      }
       audio.onended = () => setPlaying(false)
-      audio.onerror = () => setPlaying(false)
-      void audio.play().catch(() => setPlaying(false))
+      audio.onerror = failed
+      void audio.play().catch(failed)
       return
     }
     if (ttsSupported) {
@@ -50,20 +61,25 @@ export function PlayAudioButton({
   }
 
   return (
+    <div className="grid gap-2 justify-items-center">
     <button
       type="button"
       onClick={speak}
-      aria-label={label}
+      aria-label={state === 'failed' ? `${label}: qayta yuklaş` : label}
       title={label}
-      className={`justify-self-center inline-flex items-center justify-center w-16 h-16 rounded-full bg-navy-600 dark:bg-navy-500 text-white ${
-        playing ? 'animate-pulse' : 'hover:bg-navy-700 dark:hover:bg-navy-400'
-      }`}
+      className={`btn3d inline-flex items-center justify-center w-16 h-16 !rounded-full ${state === 'failed' ? 'btn-amber' : 'btn-blue'} ${playing || state === 'loading' ? 'animate-pulse' : ''}`}
     >
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
         <path d="M11 5 6 9H3v6h3l5 4V5Z" />
         <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" />
       </svg>
     </button>
+      {state !== 'idle' && (
+        <p role="status" className="text-sm font-bold muted">
+          {state === 'loading' ? 'Yozuv yuklanmoqda…' : 'Yozuv oçilmadi. Internetni tekşirib, tugmani yana bosing.'}
+        </p>
+      )}
+    </div>
   )
 }
 
@@ -163,8 +179,8 @@ export function ListeningChoiceInput({
         {exercise.text}
       </p>
       <div className="grid gap-2.5" role="radiogroup" aria-label="Audio variantlar">
-        {exercise.options.map((opt, i) => {
-          const on = chosen === i
+        {choicesOf(exercise).map((o, i) => {
+          const on = chosen === o.index
           return (
             <button
               key={i}
@@ -172,11 +188,12 @@ export function ListeningChoiceInput({
               role="radio"
               aria-checked={on}
               disabled={locked}
-              onClick={() => onChange(i)}
-              className={`${cardCls} ${on ? cardOn : 'hover:bg-[var(--panel-2)]'}`}
+              onClick={() => onChange(o.index)}
+              className={`${cardCls} ${optTone(on, o.right, locked)}`}
             >
               <span className="inline-grid place-items-center w-7 h-7 rounded-full border-2 text-xs font-extrabold shrink-0">{i + 1}</span>
-              <ListeningOptionPlayer text={opt} />
+              <ListeningOptionPlayer text={o.label} />
+              <OptMark on={on} right={o.right} locked={locked} />
             </button>
           )
         })}
@@ -203,7 +220,7 @@ function ListeningOptionPlayer({ text }: { text: string }) {
           </svg>
           <span aria-hidden className="flex items-center gap-0.5">
             {[3, 6, 4, 7, 5, 3].map((h, i) => (
-              <span key={i} className="w-0.5 rounded-full bg-[var(--line)]" style={{ height: h * 2 }} />
+              <span key={i} className="w-0.5 rounded-full bg-current" style={{ height: h * 2 }} />
             ))}
           </span>
         </span>

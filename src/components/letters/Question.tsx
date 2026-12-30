@@ -7,7 +7,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { findLetterAudio, ipaOf, type LetterExample, type LetterItem, type LetterOption } from '../../content/a0/letters'
 import type { Clips } from '../../lib/clipPlayer'
 import { optionLabel } from '../../lib/letterLesson'
-import { CHUNKY_GO, CHUNKY_NO, CHUNKY_OFF, chunkyPlain } from '../chunky'
+import { CHUNKY_GO, CHUNKY_NO, CHUNKY_OFF, CHUNKY_OK, chunkyPlain } from '../chunky'
 import { NumBadge } from '../exercise/inputs'
 import { cardCls, cardOn, chunkyBtn } from '../exercise/styles'
 import { MascotExerciseFeedback, MascotSpeechBubble } from '../Mascot'
@@ -93,16 +93,16 @@ export default function Question({ item, options, clips, badgeUz, noteUz, outcom
 
   const audio = item.audioId ? findLetterAudio(item.audioId) : undefined
   const tone = (o: LetterOption) => {
-    if (outcome?.reveal && o.id === item.answerId) return 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/30 font-bold'
-    if (outcome && o.id === outcome.optionId) return outcome.correct ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/30 font-bold' : 'border-rose-400 bg-rose-50 dark:bg-rose-950/30 font-bold'
-    return o.id === picked ? cardOn : outcome ? '' : 'hover:bg-[var(--panel-2)]'
+    if (outcome?.reveal && o.id === item.answerId) return 'opt-good'
+    if (outcome && o.id === outcome.optionId) return outcome.correct ? 'opt-good' : 'opt-fix'
+    return o.id === picked ? cardOn : ''
   }
 
   return (
-    <div className="grid gap-5">
+    <div className="flex flex-1 flex-col gap-5">
       <div className="grid gap-1">
-        <p className="text-[11px] font-extrabold uppercase tracking-wider text-violet-600 dark:text-violet-400">{badgeUz}</p>
-        <h2 ref={heading} tabIndex={-1} className="text-xl sm:text-2xl font-extrabold leading-tight outline-none">
+        <p className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--info-text)]">{badgeUz}</p>
+        <h2 ref={heading} tabIndex={-1} className="title text-xl sm:text-2xl leading-tight outline-none">
           {item.promptUz}
         </h2>
         {noteUz && <p className="text-sm muted">{noteUz}</p>}
@@ -166,10 +166,10 @@ export default function Question({ item, options, clips, badgeUz, noteUz, outcom
                 disabled={o.id === retry?.wrongId}
                 onChange={() => setChoice(o.id)}
               />
-              <NumBadge n={i + 1} on={o.id === picked} />
+              <NumBadge n={i + 1} />
               <span className="flex-1 text-center text-lg" lang={o.text ? 'en' : undefined}>
                 {o.text ?? `${i + 1}-tovuş`}
-                {outcome?.reveal && !o.text && <span className="muted"> {optionLabel(o)}</span>}
+                {outcome?.reveal && !o.text && <span> {optionLabel(o)}</span>}
               </span>
               <span className="w-7 shrink-0" aria-hidden />
             </label>
@@ -179,15 +179,7 @@ export default function Question({ item, options, clips, badgeUz, noteUz, outcom
 
       {needed.length > 0 && <ClipControls clips={clips} ids={needed} />}
 
-      <div
-        className={`rounded-2xl border-2 px-3.5 sm:px-5 py-3.5 sm:py-4 grid gap-3 ${
-          !outcome
-            ? 'bg-[var(--panel-2)]'
-            : outcome.correct
-              ? 'bg-emerald-50 border-emerald-300 dark:bg-emerald-950/30 dark:border-emerald-700'
-              : 'bg-rose-50 border-rose-300 dark:bg-rose-950/30 dark:border-rose-700'
-        }`}
-      >
+      <div className={`aea-sheet grid gap-3 ${!outcome ? '' : outcome.correct ? 'sheet-good' : 'sheet-fix'}`}>
         {outcome && (
           <MascotExerciseFeedback
             bare
@@ -205,11 +197,11 @@ export default function Question({ item, options, clips, badgeUz, noteUz, outcom
           )}
           <button
             type="button"
-            className={`${chunkyBtn} ${!main ? CHUNKY_OFF : outcome && !outcome.correct ? CHUNKY_NO : CHUNKY_GO}`}
+            className={`${chunkyBtn} ${!main ? CHUNKY_OFF : outcome ? (outcome.correct ? CHUNKY_OK : CHUNKY_NO) : CHUNKY_GO}`}
             disabled={!main}
             onClick={() => main?.()}
           >
-            {outcome ? 'Davom etiş' : 'Tekşiriş'}
+            {!outcome ? 'Tekşiriş' : outcome.correct ? 'Davom etiş' : 'Tuşundim'}
           </button>
         </div>
         <p className="text-[11px] muted hidden sm:block">

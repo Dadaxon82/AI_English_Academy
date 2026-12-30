@@ -8,8 +8,8 @@
  * qahramon bizniki): tepada yopish + progress + yuraklar, katta topshiriq
  * sarlavhasi, qahramon va gap pufagi (savol / manba matn + talaffuz),
  * raqamli variant kartalari (1–9 tugmalari), so'z plitkalari (chiziqlar
- * ustiga yig'iladi), pastda "TEKSHIRISH" paneli — javobdan keyin yashil /
- * qizil bo'lib, natija va "KEYINGI" tugmasini ko'rsatadi.
+ * ustiga yig'iladi), pastda "TEKSHIRISH" paneli — javobdan keyin yashil yoki
+ * sariq («Mana nega») bo'lib, izoh va davom etish tugmasini ko'rsatadi.
  */
 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
@@ -24,11 +24,15 @@ import { playFeedback } from '../lib/feedbackSound'
 import { useStore } from '../lib/storeContext'
 import { Chip, InfoBanner } from './ui'
 import { GameIcon } from './icons'
-import { MascotExerciseFeedback, MascotFigure } from './Mascot'
+import { MascotExerciseFeedback } from './Mascot'
 import QuestionSource from './QuestionSource'
-import { choiceCount, choiceValue, initialAnswer, isAnswerEmpty, kindLabel, promptOf, toggleIndex } from './exercise/helpers'
-import { AnswerInput, SpeakIcon } from './exercise/inputs'
-import { CHUNKY_GO, CHUNKY_NO, CHUNKY_OFF } from './chunky'
+import { choiceCount, choicesOf, exampleOf, initialAnswer, isAnswerEmpty, kindLabel, promptOf, toggleIndex } from './exercise/helpers'
+import { AnswerInput } from './exercise/inputs'
+import { SpeakIcon } from './exercise/SpeakIcon'
+import { Hero } from './Art'
+import { heroFor } from '../lib/art'
+import { useAuthActions } from '../lib/authContext'
+import { CHUNKY_GO, CHUNKY_NO, CHUNKY_OFF, CHUNKY_OK } from './chunky'
 import { chunkyBtn } from './exercise/styles'
 import ShortPlayer from './ShortPlayer'
 import { findShort } from '../content/shorts'
@@ -76,6 +80,8 @@ export interface ExerciseRunProps {
   optionIcons?: string[]
   /** `true` — "O‘tkazib yuborish" tugmasi (xato javob sifatida hisoblanadi, to‘g‘ri javob ko‘rsatiladi). */
   skippable?: boolean
+  /** `true` — xato qilinsa şu savol dars oxirida yana beriladi (oçiq aytiladi). */
+  repeats?: boolean
 }
 
 export default function ExerciseRunner({
@@ -95,8 +101,10 @@ export default function ExerciseRunner({
   sourceOnPage = false,
   optionIcons,
   skippable = false,
+  repeats = false,
 }: ExerciseRunProps) {
   const { hearts, data } = useStore()
+  const guest = Boolean(useAuthActions()?.guest)
   const game = data.game
   const [answer, setAnswer] = useState<unknown>(initialAnswer(exercise))
   const [state, setState] = useState<'idle' | 'answered'>('idle')
@@ -144,7 +152,7 @@ export default function ExerciseRunner({
     // ("fayl bo'lmasa pleyer ko'rsatilmaydi") buzilmaydi. Ovoz sozlamadagi
     // bitta tugma bilan boshqariladi (`settings.motionEnabled`). Brauzer
     // `AudioContext`ni bermasa JIM o'tamiz.
-    playFeedback(r.correct ? 'correct' : 'wrong', data.settings.motionEnabled)
+    playFeedback(r.correct ? 'correct' : 'wrong')
   }
 
 
@@ -183,8 +191,9 @@ export default function ExerciseRunner({
       const n = Number(e.key)
       if (Number.isInteger(n) && n >= 1 && n <= optionCount) {
         e.preventDefault()
-        if (exercise.kind === 'multi-select') setAnswer((prev: unknown) => toggleIndex(prev, n - 1))
-        else setAnswer(choiceValue(exercise, n - 1))
+        const c = choicesOf(exercise)[n - 1]!
+        if (exercise.kind === 'multi-select') setAnswer((prev: unknown) => toggleIndex(prev, c.index))
+        else setAnswer(c.value)
       }
     }
     window.addEventListener('keydown', onKey)
@@ -195,10 +204,10 @@ export default function ExerciseRunner({
   const outcomeCls = result ? (result.correct ? 'aea-outcome-correct' : 'aea-outcome-wrong') : ''
 
   return (
-    <div className="aea-lesson grid gap-5">
+    <div className="aea-lesson flex flex-col gap-5">
       {/* ---- Ketma-ket to'g'ri javoblar (dars ichida) ---- */}
       {streak >= 3 && (
-        <p className="-mb-3 text-center text-[11px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-400 animate-[var(--animate-pop)]">
+        <p className="-mb-3 text-center text-xs font-extrabold uppercase tracking-wider text-[var(--hint-text)] animate-[var(--animate-pop)]">
           {streak} ta ketma-ket töğri javob
         </p>
       )}
@@ -209,7 +218,7 @@ export default function ExerciseRunner({
             type="button"
             onClick={onExit}
             aria-label="Darsdan çiqiş"
-            className="shrink-0 inline-grid place-items-center w-9 h-9 rounded-xl muted hover:bg-[var(--panel-2)]"
+            className="shrink-0 inline-grid place-items-center size-11 -ml-1.5 rounded-xl muted hover:bg-[var(--panel-2)]"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden>
               <path d="M6 6l12 12M18 6 6 18" />
@@ -235,7 +244,7 @@ export default function ExerciseRunner({
             title={`Yuraklar: ${hearts.count}/${hearts.max}`}
             aria-label={`Yuraklar: ${hearts.count} / ${hearts.max}`}
           >
-            <GameIcon name="heart" size={22} filled={hearts.count > 0} className={hearts.count > 0 ? '' : 'text-[var(--line)]'} />
+            <GameIcon name="heart" size={22} filled={hearts.count > 0} />
             {hearts.count}
           </span>
         )}
@@ -263,23 +272,26 @@ export default function ExerciseRunner({
       {blocked && (
         /* Yuraklar tugadi — dars darvozasi. Havolalar HAQIQIY. */
         <InfoBanner tone="warn">
-          <div className="grid gap-2">
-            <div className="flex items-center gap-2">
-              <GameIcon name="heart" size={18} filled={false} className="text-[var(--heart)]" title="Yuraklar tugadi" />
-              <b>Yuraklar tugadi</b>
-              {hearts.minutesLeft > 0 && <span>· {hearts.minutesLeft} daqiqada bittasi qaytadi</span>}
-            </div>
-            <p>
-              Maşqni davom ettiriş uçun yurak kerak. <b>{hearts.practiceNeeded}</b> ta sözni takrorlab bittasini
-              qaytarib oling (ketma-ket {HEART_COMBO_STREAK} ta töğri javob ham bitta yurak qaytaradi).
-            </p>
-            <div className="flex flex-wrap gap-2">
-              <Link to="/vocabulary" className="chip">
-                Takrorlaş darsini oçiş
-              </Link>
-              <Link to="/settings" className="chip">
-                Yuraklarni sozlamada öçiriş
-              </Link>
+          <div className="flex gap-3">
+            <Hero name="qoplon" className="h-24 self-end" />
+            <div className="grid gap-2 content-start">
+              <b className="text-base">Yurak tugadi, biroz takrorlab olamiz</b>
+              <p>
+                {guest
+                  ? 'Yurak vaqt ötişi bilan özi qaytadi. Kutmasdan davom etmoqçi bölsangiz, sozlamada yuraklarni öçiring.'
+                  : `${hearts.practiceNeeded} ta sözni takrorlasangiz bitta yurak qaytadi. Takrorda xato uçun yurak ketmaydi.`}
+                {hearts.minutesLeft > 0 && ` Keyingi yurak ${hearts.minutesLeft} daqiqadan keyin.`}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {!guest && (
+                  <Link to="/vocabulary" className="btn3d btn-amber inline-flex items-center min-h-11 px-4 font-extrabold">
+                    Sözlarni takrorlaş
+                  </Link>
+                )}
+                <Link to="/settings" className="inline-flex items-center min-h-11 px-2 font-extrabold underline">
+                  Yuraklarni öçirib qöyiş
+                </Link>
+              </div>
             </div>
           </div>
         </InfoBanner>
@@ -295,7 +307,7 @@ export default function ExerciseRunner({
       <div className="grid gap-1 animate-[var(--animate-fade-in)]">
         <p
           className={`inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider ${
-            badge && badgeTone === 'fix' ? 'text-orange-700 dark:text-orange-400' : 'text-violet-600 dark:text-violet-400'
+            badge && badgeTone === 'fix' ? 'text-[var(--hint-text)]' : 'text-[var(--info-text)]'
           }`}
         >
           {badge ? (
@@ -303,7 +315,7 @@ export default function ExerciseRunner({
               <span
                 aria-hidden
                 className={`inline-grid place-items-center w-5 h-5 rounded-full text-white text-[10px] ${
-                  badgeTone === 'fix' ? 'bg-orange-500' : 'bg-violet-500'
+                  badgeTone === 'fix' ? 'bg-[#a85a12]' : 'bg-[#226ce4]'
                 }`}
               >
                 {badgeTone === 'fix' ? '↻' : '★'}
@@ -311,12 +323,10 @@ export default function ExerciseRunner({
               {badge}
             </>
           ) : (
-            <>
-              {kindLabel(exercise)} · qiyinlik {exercise.difficulty}
-            </>
+            kindLabel(exercise)
           )}
         </p>
-        <h2 className="text-xl sm:text-2xl font-extrabold leading-tight">{exercise.instructionUz}</h2>
+        <h2 className="title text-xl sm:text-2xl leading-tight">{exercise.instructionUz}</h2>
       </div>
 
       {context ?? (sourceOnPage ? null : <QuestionSource exercise={exercise} />)}
@@ -331,7 +341,7 @@ export default function ExerciseRunner({
       {/* ---- Qahramon + gap pufagi (savol / manba matn) ---- */}
       {prompt && (
         <div className="flex items-end gap-2 sm:gap-3">
-          <MascotFigure className="shrink-0" maxHeight="max-h-24 sm:max-h-32" alt="" />
+          <Hero name={heroFor(exercise)} mood={!result ? 'neutral' : result.correct ? 'happy' : 'fix'} className="shrink-0 h-28 sm:h-36" />
           <div className="relative mb-6 sm:mb-8 rounded-2xl border-2 bg-[var(--panel)] px-3.5 py-2.5 min-w-0 flex items-center gap-2">
             <span
               aria-hidden
@@ -358,25 +368,17 @@ export default function ExerciseRunner({
       />
 
       {/* ---- Pastki panel: TEKSHIRISH / natija + KEYINGI ---- */}
-      <div
-        className={`mt-1 rounded-2xl border-2 px-3.5 sm:px-5 py-3.5 sm:py-4 grid gap-3 transition-colors ${
-          result
-            ? result.correct
-              ? 'bg-emerald-50 border-emerald-300 dark:bg-emerald-950/30 dark:border-emerald-700'
-              : 'bg-rose-50 border-rose-300 dark:bg-rose-950/30 dark:border-rose-700'
-            : 'bg-[var(--panel-2)]'
-        }`}
-      >
+      <div className={`aea-sheet grid gap-3 ${result ? (result.correct ? 'sheet-good' : 'sheet-fix') : ''}`}>
         {state === 'answered' && result && (
           <div className={outcomeCls}>
-            <MascotExerciseFeedback bare correct={result.correct} expected={result.expected} whyUz={result.whyUz} xp={xpShown} />
+            <MascotExerciseFeedback bare correct={result.correct} expected={result.expected} whyUz={result.whyUz} xp={xpShown} example={result.correct ? null : exampleOf(exercise)} />
           </div>
         )}
         <div className="flex flex-wrap items-center gap-2 justify-between">
           {state === 'idle' && skippable && (
             <button
               type="button"
-              className="rounded-2xl border-2 border-b-4 px-3 sm:px-4 py-2.5 text-[11px] sm:text-xs font-extrabold uppercase tracking-wide muted bg-[var(--panel)] hover:bg-[var(--panel-2)] disabled:opacity-40"
+              className="min-h-12 px-2 text-sm font-extrabold text-[var(--info-text)] hover:underline disabled:opacity-40"
               onClick={() => doCheck(true)}
               disabled={blocked}
             >
@@ -386,7 +388,7 @@ export default function ExerciseRunner({
           {state === 'idle' && !skippable && (
             <button
               type="button"
-              className="text-xs font-extrabold uppercase tracking-wide muted hover:underline disabled:opacity-40"
+              className="min-h-12 px-2 text-sm font-extrabold text-[var(--info-text)] hover:underline disabled:opacity-40"
               onClick={() => setAnswer(initialAnswer(exercise))}
               disabled={!canCheck}
             >
@@ -411,13 +413,14 @@ export default function ExerciseRunner({
             <button
               type="button"
               onClick={onNext}
-              className={`${chunkyBtn} ${result?.correct ? CHUNKY_GO : CHUNKY_NO}`}
+              className={`${chunkyBtn} w-full sm:w-auto ${result?.correct ? CHUNKY_OK : CHUNKY_NO}`}
             >
-              {index + 1 < total ? 'Keyingi maşq' : 'Yakunlaş'}
+              {result?.correct ? 'Davom etiş' : 'Tuşundim'}
             </button>
           )}
         </div>
-        <p className="text-[11px] muted hidden sm:block">
+        {result && !result.correct && repeats && <p className="text-xs font-bold text-center">Şu savol dars oxirida yana bir marta keladi.</p>}
+        <p className="text-xs muted hidden sm:block">
           Klaviatura: <b>Enter</b> — {state === 'idle' ? 'tekşiriş' : 'davom etiş'}
           {state === 'idle' && optionCount > 0 && (
             <>

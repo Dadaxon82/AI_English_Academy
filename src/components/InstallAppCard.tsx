@@ -23,7 +23,7 @@ export default function InstallAppCard() {
       <img src={assetUrl('/icons/icon-192.png')} alt="" width={52} height={52} className="rounded-2xl shrink-0" />
       <div className="flex-1 min-w-52 grid gap-1">
         <div className="flex flex-wrap items-center gap-2">
-          <h2 className="font-bold">Mobil ilova</h2>
+          <h2 className="font-bold">Saytni ilova qilib örnatiş</h2>
           {kind === 'installed' && <Chip tone="ok">Örnatildi</Chip>}
         </div>
         <p className="text-sm muted">{describe(kind)}</p>
@@ -47,12 +47,12 @@ export default function InstallAppCard() {
 function describe(kind: Exclude<ReturnType<typeof getInstallKind>, 'standalone'>): string {
   switch (kind) {
     case 'prompt':
-      return 'AI English Academy’ni telefon yoki kompyuteringizga ilova sifatida örnating: boş ekrandan alohida oynada oçiladi va çeklangan offline rejimda ham işlaydi. APK fayl şart emas.'
+      return 'Boş ekrandan alohida oynada oçiladi. Bir marta oçilgan darslar internetsiz ham işlaydi.'
     case 'installed':
       return 'Ilova örnatildi — uni boş ekran yoki ilovalar röyxatidan oçing.'
     case 'ios':
       return 'iPhone/iPad: Safari’da «Ulaşiş» tugmasini (kvadrat va yuqoriga strelka) bosing, söng «Boş ekranga qöşiş» (Add to Home Screen)ni tanlang.'
     case 'manual':
-      return 'Brauzer menyusidan (⋮) «Ilovani örnatiş» yoki «Boş ekranga qöşiş»ni tanlang. Android’da Chrome, kompyuterda Chrome yoki Edge tavsiya etiladi. APK fayl şart emas.'
+      return 'Brauzer menyusidan (⋮) «Ilovani örnatiş» yoki «Boş ekranga qöşiş»ni tanlang. Android’da Chrome, kompyuterda Chrome yoki Edge tavsiya etiladi.'
   }
 }

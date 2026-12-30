@@ -17,14 +17,11 @@
  *    noto'g'ri — bitta nota `outcomeMs`). Yangi ms soni ixtir qilinmagan;
  *  - brauzerda `AudioContext` bo'lmasa/yechilmasa JIM qaytamiz — "ovoz bor"
  *    deb yolg'on signal berilmaydi (`feedbackSoundAvailable()`);
- *  - sozlama: alohida "tovush" tugmasi QO'SHILMADI — mavjud
- *    `settings.motionEnabled` (= mobilda ham bor, DB'da ustuni bor) javob
- *    ovazini ham boshqaradi. Sabab: yangi sozlama = yangi DB ustuni +
- *    migratsiya + veb/mobil parity; bitta "jonli feedback" tugmasi halolroq
- *    va foydalanuvchi uchun sodda.
+ *  - sozlama: «Tovuş» (`prefs.ts`, qurilmada saqlanadi).
  */
 
 import { defaultMotionSpec } from './motionManifest'
+import { prefOn } from './prefs'
 
 export type FeedbackTone = 'correct' | 'wrong'
 
@@ -86,8 +83,8 @@ function playNote(c: AudioContext, freqHz: number, startAt: number, durationMs: 
  * va rangdan bilinishi mumkin (shuning uchun tovush uzilgani xabar
  * qilinmaydi, lekin yashirilmaydi — `probeError()` oxirgi sababni saqlaydi).
  */
-export function playFeedback(kind: FeedbackTone, enabled: boolean): void {
-  if (!enabled) return
+export function playFeedback(kind: FeedbackTone, enabled = true): void {
+  if (!enabled || !prefOn('sound')) return
   const Ctor = contextCtor()
   if (!Ctor) return
   try {

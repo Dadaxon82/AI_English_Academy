@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { Button, Card, Field, InfoBanner, inputCls } from '../components/ui'
-import { MascotFigure } from '../components/Mascot'
-import { CHUNKY, CHUNKY_GO } from '../components/chunky'
+import { Hero } from '../components/Art'
+import { uiArt } from '../lib/art'
 import { getSupabase, localGuestId, safeErrorMessage, supabaseConfigured, type AuthState } from '../lib/supabase'
 import { NEW_PASSWORD_MIN, authRedirectUrl, requestPasswordReset, validateNewPassword } from '../lib/auth'
 
@@ -18,7 +18,6 @@ export default function Login({ onAuth, authState, linkError = null }: { onAuth:
   const [err, setErr] = useState<string | null>(linkError)
   const [notice, setNotice] = useState<string | null>(null)
   const [resetSent, setResetSent] = useState(false)
-  const emailRef = useRef<HTMLInputElement>(null)
 
   // allaqachon kirilgan bo'lsa — dashboardga
   useEffect(() => {
@@ -50,7 +49,7 @@ export default function Login({ onAuth, authState, linkError = null }: { onAuth:
       return
     }
     if (!sb) {
-      setErr('Supabase sozlanmagan. “Mehmon sifatida davom etiş” tugmasidan foydalaning.')
+      setErr('Hisob xizmati hozir ulanmagan. “Mehmon sifatida davom etiş” tugmasidan foydalaning.')
       return
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
@@ -91,46 +90,22 @@ export default function Login({ onAuth, authState, linkError = null }: { onAuth:
     nav('/onboarding')
   }
 
-  // «Bepul boşlaş»: Supabase bor bölsa — röyxatdan ötiş formasi, yöq bölsa — mehmon rejimi.
-  const startFree = () => {
-    if (!supabaseConfigured) return guest()
-    setMode('sign-up')
-    setErr(null)
-    emailRef.current?.focus()
-  }
-
   return (
-    <div className="@container min-h-dvh grid place-items-center px-4 py-8 sm:py-12">
-      <div className="w-full max-w-6xl mx-auto grid gap-8 @5xl:gap-10 @5xl:grid-cols-[minmax(0,1fr)_minmax(0,400px)] items-center">
-        <header className="grid gap-6 @xl:grid-cols-[auto_minmax(0,1fr)] items-center text-center @xl:text-left w-fit max-w-full mx-auto @5xl:w-auto @5xl:mx-0">
-          <MascotFigure
-            maxHeight="max-h-52 @xl:max-h-72 @6xl:max-h-[22rem]"
-            alt="AI English Academy qahramoni"
-            className="mx-auto"
-          />
-          <div className="grid gap-4 justify-items-center @xl:justify-items-start">
-            <h1 className="text-4xl @xl:text-5xl @6xl:text-6xl font-black leading-[1.05] tracking-tight whitespace-nowrap">
-              AI English
-              <br />
-              Academy
+    <div className="min-h-dvh lg:grid lg:grid-cols-2 bg-[var(--bg)]">
+      <header className="relative overflow-hidden h-56 sm:h-72 lg:h-auto" style={{ background: `url(${uiArt('scene-wide-day.svg')}) bottom / cover` }}>
+        <Hero name="boy-wave" className="absolute inset-x-0 mx-auto bottom-2 lg:bottom-[18%] h-52 sm:h-64 lg:h-[26rem]" alt="AI English Academy qahramoni" />
+      </header>
+      <div className="grid content-center px-4 py-5">
+        <div className="grid gap-4 w-full max-w-md mx-auto">
+          <div className="text-center grid gap-1">
+            <h1 className="text-3xl font-black">
+              <span className="text-[var(--info-text)]">AI English</span> <span className="text-[var(--title)]">Academy</span>
             </h1>
-            <p className="text-lg sm:text-xl leading-snug muted max-w-md">
-              Ingliz tili — özbek tilida, öyin şaklida.
-              <br />
-              CEFR yöli: A0 dan C1 gaça.
-            </p>
-            <button type="button" onClick={startFree} className={`${CHUNKY} ${CHUNKY_GO} px-7 py-3.5 text-base @xl:text-lg mt-1 whitespace-nowrap`}>
-              Bepul boşlaş
-            </button>
+            <p className="font-bold muted">Ingliz tilini özbek tilida, noldan C1 gaça örganing.</p>
           </div>
-        </header>
-
-        <div className="grid gap-4 w-full max-w-[520px] mx-auto @5xl:max-w-none">
           {!supabaseConfigured && (
             <InfoBanner tone="warn">
-              <b>Supabase ulanmagan.</b> Ilova töliq işlaydi, ma’lumotlar şu qurilmada saqlanadi. Hisob yaratiş
-              istalsangiz <code>.env</code> faylga <code>VITE_SUPABASE_URL</code> va <code>VITE_SUPABASE_ANON_KEY</code>{' '}
-              kiriting.
+              Hisob xizmati hozir ulanmagan. Mehmon sifatida davom eting: natijalar şu qurilmada saqlanadi.
             </InfoBanner>
           )}
 
@@ -182,7 +157,8 @@ export default function Login({ onAuth, authState, linkError = null }: { onAuth:
                       key={m}
                       type="button"
                       onClick={() => setMode(m)}
-                      className={`flex-1 py-2 rounded-lg text-sm font-semibold ${mode === m ? 'bg-[var(--panel)] shadow-sm' : 'muted'}`}
+                      aria-pressed={mode === m}
+                      className={`flex-1 min-h-11 rounded-lg text-sm font-extrabold ${mode === m ? 'bg-[var(--panel)] shadow-sm' : 'muted'}`}
                     >
                       {m === 'sign-in' ? 'Kiriş' : "Röyxatdan ötiş"}
                     </button>
@@ -195,7 +171,7 @@ export default function Login({ onAuth, authState, linkError = null }: { onAuth:
                   </Field>
                 )}
                 <Field label="Email" htmlFor="login-email">
-                  <input id="login-email" ref={emailRef} className={inputCls} type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required placeholder="siz@example.com" />
+                  <input id="login-email" className={inputCls} type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required placeholder="siz@example.com" />
                 </Field>
                 <Field label="Parol" htmlFor="login-pass" hint={mode === 'sign-up' ? `Kamida ${NEW_PASSWORD_MIN} belgi, harf va raqam bilan` : undefined}>
                   <input id="login-pass" className={inputCls} type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete={mode === 'sign-in' ? 'current-password' : 'new-password'} required minLength={mode === 'sign-up' ? NEW_PASSWORD_MIN : 6} />
@@ -203,7 +179,7 @@ export default function Login({ onAuth, authState, linkError = null }: { onAuth:
                 {mode === 'sign-in' && supabaseConfigured && (
                   <button
                     type="button"
-                    className="justify-self-end -mt-2 text-xs underline muted"
+                    className="justify-self-end -my-2 text-sm font-bold min-h-11 text-[var(--info-text)]"
                     onClick={() => {
                       setErr(null)
                       setNotice(null)
@@ -221,29 +197,25 @@ export default function Login({ onAuth, authState, linkError = null }: { onAuth:
                 <Button type="submit" busy={busy} size="lg" disabled={!supabaseConfigured}>
                   {mode === 'sign-in' ? 'Kiriş' : 'Hisob yaratiş'}
                 </Button>
-                <Button type="button" onClick={guest} variant="secondary" size="lg">
+                <Button type="button" onClick={guest} size="lg" className="btn-amber">
                   Mehmon sifatida davom etiş
                 </Button>
                 {supabaseConfigured && (
-                  <p className="text-xs muted text-center -mt-1">Mehmon sifatida faqat A1.1-bölim oçiq böladi.</p>
+                  <p className="text-xs muted text-center -mt-1">Mehmonga A0.1 va A1.1 bölimlari oçiq. Hisob şart emas: natija şu qurilmada saqlanadi.</p>
                 )}
               </form>
             )}
           </Card>
 
           <div className="grid gap-2 text-center">
-            <span className="chip mx-auto">Bepul / arzon xizmatlar ustuvor</span>
             {authState.kind === 'local-only' && (
               // Mavjud hisob — o'qishni davom ettirish (onboarding'ni qayta boshlamaydi;
               // tugallanmagan bo'lsa Dashboard o'zi taklif qiladi).
               <Button variant="secondary" onClick={() => nav('/dashboard')}>
-                Davom etiş (mavjud mahalliy hisob)
+                Darslarga qaytiş
               </Button>
             )}
-            <p className="text-[11px] muted">
-              Ma’lumotlaringiz RLS bilan himoyalanadi va faqat sizga oçiladi. Hisobingizni sozlamalardan öçirişingiz
-              mumkin.
-            </p>
+            <p className="text-xs muted">Natijalaringizni faqat siz körasiz. Hisobni sozlamalardan öçirsa böladi.</p>
           </div>
         </div>
       </div>

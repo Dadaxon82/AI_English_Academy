@@ -53,12 +53,12 @@ describe('ilova oçilişi (Supabase ulangan)', () => {
     localStorage.setItem(KEY, JSON.stringify({ user: { id: 'u-1', email: 'a@example.com' } }))
     await openApp()
     await waitFor(() => expect(screen.queryAllByRole('navigation').length).toBeGreaterThan(0))
-    expect(screen.queryByText('Bepul boşlaş')).toBeNull()
+    expect(screen.queryByText('Mehmon sifatida davom etiş')).toBeNull()
   })
 
   it('sessiya yöq bölsa — kiriş sahifasi', async () => {
     await openApp()
-    expect(await screen.findByText('Bepul boşlaş')).toBeTruthy()
+    expect(await screen.findByText('Mehmon sifatida davom etiş')).toBeTruthy()
   })
 
   it('`getSession` payti kelgan PASSWORD_RECOVERY yöqolmaydi', async () => {
@@ -71,7 +71,7 @@ describe('ilova oçilişi (Supabase ulangan)', () => {
   it('kutubxona yuklanmasa ham kiriş sahifasi körinadi', async () => {
     auth.failLoad = true
     await openApp()
-    expect(await screen.findByText('Bepul boşlaş')).toBeTruthy()
+    expect(await screen.findByText('Mehmon sifatida davom etiş')).toBeTruthy()
   })
 
   it('eskirgan havola sababi aytiladi', async () => {

@@ -19,6 +19,7 @@ const EMOJI = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]|\u{FE0F}|\u{200D}/gu
 /** TTS harfma-harf o'qishi kerak bo'lgan qisqartmalar — kichik harfga o'tkazilmaydi. */
 const ACRONYMS = new Set(['TV', 'IT', 'IELTS', 'MBA', 'SMS', 'CEFR', 'UK', 'USA', 'UN', 'ID', 'PM', 'AM', 'OK', 'DJ', 'CV', 'AI', 'GPS', 'ATM', 'UNESCO'])
 
+import { prefOn } from './prefs'
 export function speechText(text: string): string {
   return (
     text
@@ -90,7 +91,7 @@ export function speakEnglish(text: string, opts: SpeakOptions = {}): boolean {
   u.lang = lang
   const voice = englishVoice(lang)
   if (voice) u.voice = voice
-  u.rate = opts.rate ?? 0.92
+  u.rate = prefOn('slow') ? Math.min(0.7, opts.rate ?? 0.7) : (opts.rate ?? 0.92)
   if (opts.onStart) u.onstart = opts.onStart
   if (opts.onEnd) {
     u.onend = opts.onEnd

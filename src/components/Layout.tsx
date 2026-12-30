@@ -1,192 +1,40 @@
-import { useEffect, useId, useMemo, useState } from 'react'
-import { NavLink, useLocation, useNavigate } from 'react-router-dom'
+/**
+ * Sayt qobiği: beş asosiy bölim (telefonda pastda, kompyuterda çapda), kompyuterda öng ustun.
+ * Dars ekranida menyu yöq. Qolgan sahifalar «Maşq» va «Profil» ichidan oçiladi.
+ */
+import { useEffect, useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
+import { usePref } from '../lib/prefs'
 import { useStore } from '../lib/storeContext'
 import { MOTION, motionVars } from '../lib/motionManifest'
-import { Button, Chip } from './ui'
-import { MascotAvatar } from './Mascot'
-import { useAuthActions } from '../lib/authContext'
-import { useIsAdmin } from '../lib/admin'
-import SignOutButton from './SignOutButton'
-import LanguageFlags from './LanguageFlags'
-import { isGuestAllowedPath } from '../lib/guest'
 import { startApkDownload } from '../lib/apk'
+import { Ic } from './Art'
+import { type IcName } from '../lib/art'
+import Hud from './Hud'
+import { MascotAvatar } from './Mascot'
+import Rail from './Rail'
 
-/** Pastki panel — yo'l bo'yicha (indeks emas: menyuga band qo'shilsa siljimaydi). */
-const BOTTOM_PATHS = ['/dashboard', '/vocabulary', '/mock-exam', '/progress', '/settings']
-
-interface NavItem {
-  to: string
-  label: string
-  icon: string
-  /** Sahifaga ötişdan taşqari bajariladigan iş. */
-  onClick?: () => void
-}
-interface NavGroup {
-  id: string
-  label: string
-  icon: string
-  /** Guruh sarlavhasi bosilganda ochiladigan sahifa (bo'lmasa — faqat ochib-yopadi). */
-  to?: string
-  items: NavItem[]
-}
-
-/** Yon menyu: uchta ochiladigan guruh, keyin alohida bandlar. */
-const NAV_GROUPS: NavGroup[] = [
+const TABS: { to: string; label: string; ic: IcName; owns: string[] }[] = [
+  { to: '/dashboard', label: 'Yöl', ic: 'pin', owns: ['/path', '/sections', '/day', '/lang'] },
   {
-    id: 'practice',
-    label: 'Asosiy maşqlar',
-    icon: 'M3 12 12 4l9 8M5 11v9h14v-9',
-    to: '/dashboard',
-    items: [
-      { to: '/path', label: "Öquv yöli", icon: 'M4 18h4V6H4v12Zm6 0h4V6h-4v12Zm6 0h4V6h-4v12Z' },
-      { to: '/sections', label: "Bölimlar", icon: 'M4 5h16v4H4zM4 11h16v4H4zM4 17h10v3H4z' },
-      { to: '/vocabulary', label: "Luğat", icon: 'M4 5h12a2 2 0 0 1 2 2v12H6a2 2 0 0 1-2-2V5Zm14 3h2v11H6' },
-    ],
+    to: '/practice',
+    label: 'Maşq',
+    ic: 'dumb',
+    owns: ['/grammar', '/reading', '/listening', '/writing', '/speaking', '/pronunciation', '/dialogues', '/conversation', '/shorts', '/quick', '/community', '/mock-exam', '/errors'],
   },
-  {
-    id: 'lessons',
-    label: 'Asosiy darslar',
-    icon: 'M4 6h16v12H4zM8 10h8M8 14h5',
-    items: [
-      { to: '/grammar', label: 'Grammatika', icon: 'M5 5h14M12 5v14M7 19h10' },
-      { to: '/reading', label: "Öqiş", icon: 'M4 6h16v12H4zM8 10h8M8 14h5' },
-      { to: '/listening', label: 'Tinglaş', icon: 'M4 12a8 8 0 0 1 16 0M6 12v4a2 2 0 0 0 4 0v-4m4 0v4a2 2 0 0 0 4 0v-4' },
-      { to: '/writing', label: 'Yoziş', icon: 'M4 20l4-1 11-11-3-3L5 16l-1 4Z' },
-      { to: '/speaking', label: "Gapiriş", icon: 'M12 3a4 4 0 0 1 4 4v4a4 4 0 0 1-8 0V7a4 4 0 0 1 4-4Zm-7 8a7 7 0 0 0 14 0M12 18v3' },
-    ],
-  },
-  {
-    id: 'extra',
-    label: 'Qöşimça darslar',
-    icon: 'M12 5v14M5 12h14',
-    items: [
-      { to: '/dialogues', label: 'Suhbatlar', icon: 'M4 5h16v10H9l-5 4V5Zm4 4h8m-8 3h5' },
-      { to: '/shorts', label: 'Video shortlar', icon: 'M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm3 6v6l5-3-5-3Z' },
-      { to: '/community', label: 'Hamjamiyat', icon: 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2 20a6 6 0 0 1 12 0m-2-6a6 6 0 0 1 10 6' },
-      { to: '/mock-exam', label: 'Mock Exam', icon: 'M6 3h12v18H6zM9 8h6M9 12h6M9 16h4' },
-      { to: '/errors', label: 'Xatolar daftari', icon: 'M12 8v5m0 3.5.01 0M5 4h14v16H5z' },
-    ],
-  },
+  { to: '/vocabulary', label: 'Luğat', ic: 'abc', owns: [] },
+  { to: '/league', label: 'Liga', ic: 'cup', owns: [] },
+  { to: '/profile', label: 'Profil', ic: 'user', owns: ['/today', '/progress', '/support', '/admin', '/onboarding', '/login', '/settings', '/mobile-app'] },
 ]
-const NAV_FLAT: NavItem[] = [
-  { to: '/progress', label: 'Progress', icon: 'M4 19h16M7 16V8m5 8V5m5 11v-6' },
-  { to: '/settings', label: 'Sozlamalar', icon: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm8 3a8 8 0 0 0-.2-1.7l2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.9-1.7L14 2h-4l-.5 2.6a8 8 0 0 0-2.9 1.7l-2.4-1-2 3.5 2 1.5A8 8 0 0 0 4 12' },
-  { to: '/mobile-app', label: 'Mobil ilova', icon: 'M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm4 4v7m-3-3 3 3 3-3M10 18h4', onClick: startApkDownload },
+/** Kompyuterda çap ustun pastidagi bandlar (telefonda Profil içida). */
+const EXTRA = [
+  { to: '/mobile-app', label: 'Mobil ilova', icon: 'M12 4v11m-5-5 5 5 5-5M5 20h14', onClick: startApkDownload },
+  { to: '/settings', label: 'Sozlamalar', icon: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm0-6v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.2 2.2m8.4 8.4 2.2 2.2m0-12.8-2.2 2.2m-8.4 8.4-2.2 2.2', onClick: undefined },
 ]
-/** Faqat adminga ko'rinadi (server `is_admin()` tasdiqlagandan keyin). */
-const ADMIN_NAV: NavItem = { to: '/admin', label: 'Admin panel', icon: 'M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Zm-3 9 2 2 4-4' }
 
-const ALL_ITEMS: NavItem[] = [
-  { to: '/dashboard', label: 'Asosiy', icon: NAV_GROUPS[0]!.icon },
-  ...NAV_GROUPS.flatMap((g) => g.items),
-  ...NAV_FLAT,
-]
-const BOTTOM_NAV = BOTTOM_PATHS.map((p) => ALL_ITEMS.find((n) => n.to === p)!)
-
-function groupHasPath(g: NavGroup, pathname: string): boolean {
-  return g.to === pathname || g.items.some((i) => pathname === i.to || pathname.startsWith(`${i.to}/`))
-}
-
-const sideCls = (active: boolean) =>
-  `flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium transition-colors ${
-    active ? 'bg-navy-700 text-white dark:bg-navy-300 dark:text-navy-950' : 'hover:bg-[var(--panel-2)] muted'
-  }`
-const mobileCls = (active: boolean) =>
-  `px-3.5 py-3 rounded-xl text-sm font-semibold border ${
-    active ? 'bg-navy-700 text-white dark:bg-navy-300 dark:text-navy-950 border-transparent' : 'panel !rounded-xl'
-  }`
-
-function NavIcon({ d }: { d: string }) {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden className="shrink-0">
-      <path d={d} />
-    </svg>
-  )
-}
-
-function Lock() {
-  return (
-    <span className="ml-auto text-xs" aria-label="röyxatdan ötganlar uçun">
-      🔒
-    </span>
-  )
-}
-
-function SideLink({ item, locked }: { item: NavItem; locked: boolean }) {
-  return (
-    <NavLink to={item.to} onClick={item.onClick} className={({ isActive }) => sideCls(isActive)}>
-      <NavIcon d={item.icon} />
-      {item.label}
-      {locked && <Lock />}
-    </NavLink>
-  )
-}
-
-function MobileLink({ item, locked, icon = false }: { item: NavItem; locked: boolean; icon?: boolean }) {
-  return (
-    <NavLink to={item.to} onClick={item.onClick} className={({ isActive }) => `flex items-center gap-2.5 ${mobileCls(isActive)}`}>
-      {icon && <NavIcon d={item.icon} />}
-      {item.label}
-      {locked && <Lock />}
-    </NavLink>
-  )
-}
-
-/**
- * Ochiladigan menyu guruhi. Sarlavha — tugma (`aria-expanded`); guruhning o'z
- * sahifasi bo'lsa (`to`), bosilganda o'sha sahifa ham ochiladi.
- */
-function NavGroupBlock({
-  group,
-  open,
-  onOpen,
-  pathname,
-  lockedFor,
-  mobile = false,
-}: {
-  group: NavGroup
-  open: boolean
-  onOpen: (open: boolean) => void
-  pathname: string
-  lockedFor: (to: string) => boolean
-  mobile?: boolean
-}) {
-  const navigate = useNavigate()
-  const panelId = useId()
-  const here = group.to === pathname
-  const click = () => {
-    // Kompyuterda boshqa sahifadan bosilsa — guruh sahifasiga o'tadi va ochiladi; aks holda ochib-yopadi.
-    // Telefonda faqat ochib-yopadi (sahifa almashsa menyu yopilib qolardi; bosh sahifa pastki panelda bor).
-    if (group.to && !here && !mobile) {
-      navigate(group.to)
-      onOpen(true)
-    } else onOpen(!open)
-  }
-  const chevron = (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden className={`ml-auto shrink-0 transition-transform ${open ? 'rotate-90' : ''}`}>
-      <path d="m9 6 6 6-6 6" />
-    </svg>
-  )
-  return (
-    <div className="grid gap-1">
-      <button
-        type="button"
-        onClick={click}
-        aria-expanded={open}
-        aria-controls={panelId}
-        aria-current={here ? 'page' : undefined}
-        className={mobile ? `flex w-full items-center gap-2.5 text-left ${mobileCls(here)}` : `w-full text-left font-semibold ${sideCls(here)}`}
-      >
-        <NavIcon d={group.icon} />
-        {group.label}
-        {chevron}
-      </button>
-      <div id={panelId} hidden={!open} className={mobile ? 'grid grid-cols-2 gap-2 pl-3' : 'grid gap-1 pl-3 ml-3 border-l'}>
-        {group.items.map((n) => (mobile ? <MobileLink key={n.to} item={n} locked={lockedFor(n.to)} /> : <SideLink key={n.to} item={n} locked={lockedFor(n.to)} />))}
-      </div>
-    </div>
-  )
-}
+const under = (path: string, base: string) => path === base || path.startsWith(`${base}/`)
+/** Töliq ekranli sahifalar: dars, harf darsi, kiriş va daraja tanlaş. */
+const isFocus = (path: string) => /^\/((lesson|alphabet)\/|login$|onboarding$)/.test(path)
 
 function useTheme(theme: 'light' | 'dark' | 'system') {
   const [resolved, setResolved] = useState<'light' | 'dark'>('light')
@@ -232,150 +80,106 @@ function useMotion(settingEnabled: boolean) {
 }
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  const { data, netOnline, streak, allocation, dayProgress, actions } = useStore()
-  const theme = useTheme(data.settings.theme)
+  const { data, netOnline } = useStore()
+  useTheme(data.settings.theme)
   useMotion(data.settings.motionEnabled)
-  const loc = useLocation()
-  const authActions = useAuthActions()
-  const isAdmin = useIsAdmin(authActions?.userId ?? null) === 'admin'
-  // Mehmon rejimida yopiq sahifalar yonida qulf belgisi (bosilsa — ro'yxatdan o'tish taklifi).
-  const lockedFor = (to: string) => Boolean(authActions?.guest) && !isGuestAllowedPath(to)
-  const flatItems = useMemo(() => (isAdmin ? [...NAV_FLAT, ADMIN_NAV] : NAV_FLAT), [isAdmin])
-  // Guruh: foydalanuvchi o'zi ochgan/yopgan bo'lsa — shu tanlov, aks holda joriy sahifa guruhi ochiq.
-  const [groupOpen, setGroupOpen] = useState<Record<string, boolean>>({})
-  const isOpen = (g: NavGroup) => groupOpen[g.id] ?? groupHasPath(g, loc.pathname)
-  const setOpen = (g: NavGroup, v: boolean) => setGroupOpen((o) => ({ ...o, [g.id]: v }))
-  // Menyu QAYSI sahifada ochilgan — sahifa almashsa o'zi yopiladi
-  // (effect orqali setState kerak emas).
-  const [menuOpenAt, setMenuOpenAt] = useState<string | null>(null)
-  const menuOpen = menuOpenAt === loc.pathname
+  const textSize = usePref('text')
+  const contrast = usePref('contrast') === '1'
+  useEffect(() => {
+    document.documentElement.style.fontSize = textSize === '100' ? '' : `${textSize}%`
+    document.documentElement.classList.toggle('contrast', contrast)
+  }, [textSize, contrast])
+  const path = useLocation().pathname
+  const tab = TABS.find((t) => under(path, t.to) || t.owns.some((o) => under(path, o)))
+  const main = tab?.to === path
 
-  const plannedMinutes = useMemo(() => allocation.total, [allocation])
-  const doneMin = dayProgress.doneMin
+  // Yangi sahifa tepadan boşlansin (yöl xaritasi joriy darsga özi suriladi).
+  useEffect(() => {
+    if (path !== '/dashboard') window.scrollTo(0, 0)
+  }, [path])
+
+  if (isFocus(path)) {
+    return (
+      <main id="main" className="aea-focus min-h-dvh bg-[var(--bg-lesson)]">
+        <div className={path === '/login' ? '' : 'mx-auto w-full max-w-3xl p-3'}>{children}</div>
+      </main>
+    )
+  }
+
+  const offline = !netOnline && (
+    <p role="status" className="rounded-xl border px-4 py-2.5 text-sm font-bold bg-[var(--hint)] border-[var(--hint-line)] text-[var(--hint-text)]">
+      Internet yöq. Natija şu qurilmada saqlanadi{data.userId.startsWith('local-') ? '.' : ', keyin özi yuboriladi.'}
+    </p>
+  )
 
   return (
-    <div className="min-h-dvh flex flex-col">
-      {/* ---------- HEADER ---------- */}
-      <header className="sticky top-0 z-30 backdrop-blur bg-[var(--bg)]/90 border-b">
-        <div className="mx-auto max-w-6xl px-2 sm:px-5 h-14 flex items-center gap-1 sm:gap-2 lg:gap-3">
-          <NavLink to="/dashboard" className="flex items-center gap-2.5 shrink-0 group">
-            <MascotAvatar size="sm" alt="AI English Academy qahramoni" className="transition-transform group-hover:scale-105 shadow-sm" />
-            <span className="hidden sm:block font-bold tracking-tight">
-              AI English <span className="text-navy-700 dark:text-navy-300">Academy</span>
-            </span>
-          </NavLink>
-
-          {/* Til bayroqlari — bosilsa o'sha tilni o'rganish sahifasi */}
-          <LanguageFlags />
-
-          <div className="flex-1" />
-
-          {/* Reja progressi (jonli) */}
-          <div className="hidden md:flex items-center gap-2 text-xs muted" title={`Bugungi reja: ${plannedMinutes} daqiqa`}>
-            <span className="tabular-nums">
-              {doneMin}/{plannedMinutes} daq
-            </span>
-            <span className="hidden lg:block w-24 h-1.5 rounded-full bg-[var(--border)] overflow-hidden">
-              <span
-                className="block h-full bg-navy-600 dark:bg-navy-400 transition-[width] duration-500"
-                style={{ width: `${Math.min(100, dayProgress.ratio * 100)}%` }}
-              />
-            </span>
-          </div>
-
-          <span className="shrink-0 whitespace-nowrap">
-            <Chip tone={streak > 0 ? 'warn' : 'default'}>{`${streak} kun`}</Chip>
+    <div className="min-h-dvh lg:flex mx-auto max-w-[88rem]">
+      <nav aria-label="Asosiy navigatsiya" className="hidden lg:flex flex-col gap-2 w-60 shrink-0 sticky top-0 h-dvh overflow-y-auto border-r px-4 py-5">
+        <Link to="/dashboard" className="flex items-center gap-3 mb-4">
+          <MascotAvatar size="lg" alt="" />
+          <span className="text-lg font-black leading-tight">
+            <span className="text-[var(--info-text)]">AI English</span>
+            <br />
+            <span className="text-[var(--title)]">Academy</span>
           </span>
-
-          {!netOnline && <Chip tone="bad">Offline</Chip>}
-
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => actions.setSettings({ theme: theme === 'dark' ? 'light' : 'dark' })}
-            aria-label={theme === 'dark' ? 'Light rejim' : 'Dark rejim'}
-            title={theme === 'dark' ? 'Light rejim' : 'Dark rejim'}
+        </Link>
+        {TABS.map((t) => (
+          <Link
+            key={t.to}
+            to={t.to}
+            aria-current={tab === t ? 'page' : undefined}
+            className={`flex items-center gap-4 min-h-13 px-4 rounded-2xl border-2 font-extrabold text-lg ${tab === t && !EXTRA.some((e) => e.to === path) ? 'bg-[var(--teal-soft)] border-[var(--teal-line)] text-[var(--teal)]' : 'border-transparent muted hover:bg-[var(--panel-2)]'}`}
           >
-            {theme === 'dark' ? (
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-              </svg>
-            ) : (
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-                <path d="M20 13.5A8 8 0 0 1 10.5 4 8 8 0 1 0 20 13.5Z" />
-              </svg>
-            )}
-          </Button>
-
-          <SignOutButton compact />
-
-          <Button
-            variant="ghost"
-            size="sm"
-            className="lg:hidden"
-            onClick={() => setMenuOpenAt(menuOpen ? null : loc.pathname)}
-            aria-expanded={menuOpen}
-            aria-label="Menyu"
+            <Ic name={t.ic} size={30} />
+            {t.label}
+          </Link>
+        ))}
+        <span className="flex-1" />
+        {EXTRA.map((e) => (
+          <NavLink
+            key={e.to}
+            to={e.to}
+            onClick={e.onClick}
+            className={({ isActive }) => `flex items-center gap-3 min-h-11 px-4 rounded-xl font-bold ${isActive ? 'bg-[var(--teal-soft)] text-[var(--teal)]' : 'muted hover:bg-[var(--panel-2)]'}`}
           >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-              {menuOpen ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d={e.icon} />
             </svg>
-          </Button>
-        </div>
-      </header>
+            {e.label}
+          </NavLink>
+        ))}
+      </nav>
 
-      <div className="mx-auto w-full max-w-6xl px-3 sm:px-5 flex-1 flex gap-5 py-4">
-        {/* ---------- SIDEBAR (desktop) ---------- */}
-        <nav aria-label="Asosiy navigatsiya" className="hidden lg:block w-56 shrink-0">
-          <div className="sticky top-[4.6rem] grid gap-1 max-h-[calc(100dvh-5.6rem)] overflow-y-auto">
-            {NAV_GROUPS.map((g) => (
-              <NavGroupBlock key={g.id} group={g} open={isOpen(g)} onOpen={(v) => setOpen(g, v)} pathname={loc.pathname} lockedFor={lockedFor} />
+      <div className={`flex-1 min-w-0 flex gap-6 px-3 sm:px-5 ${path === '/dashboard' ? 'lg:py-5' : 'py-3 lg:py-5'}`}>
+        <main id="main" className="flex-1 min-w-0 grid gap-4 content-start pb-28 lg:pb-6">
+          {path !== '/dashboard' &&
+            (main ? (
+              <Hud className="xl:hidden" />
+            ) : (
+              tab && (
+                <Link to={tab.to} className="justify-self-start inline-flex items-center gap-2 min-h-11 font-extrabold text-[var(--info-text)]">
+                  <span aria-hidden>‹</span> {tab.label}
+                </Link>
+              )
             ))}
-            {flatItems.map((n) => (
-              <SideLink key={n.to} item={n} locked={lockedFor(n.to)} />
-            ))}
-          </div>
-        </nav>
-
-        {/* ---------- MENU (mobil) ---------- */}
-        {menuOpen && (
-          <div className="fixed inset-x-0 top-14 bottom-0 z-20 bg-[var(--bg)] overflow-auto p-3 lg:hidden animate-[var(--animate-fade-in)]">
-            <nav aria-label="Mobil navigatsiya" className="grid gap-2 max-w-md mx-auto">
-              {NAV_GROUPS.map((g) => (
-                <NavGroupBlock key={g.id} group={g} open={isOpen(g)} onOpen={(v) => setOpen(g, v)} pathname={loc.pathname} lockedFor={lockedFor} mobile />
-              ))}
-              <div className="grid grid-cols-2 gap-2">
-                {flatItems.map((n) => (
-                  <MobileLink key={n.to} item={n} locked={lockedFor(n.to)} icon />
-                ))}
-              </div>
-            </nav>
-          </div>
-        )}
-
-        {/* ---------- KONTENT ---------- */}
-        <main className="flex-1 min-w-0 grid gap-4 sm:gap-5 pb-24 lg:pb-6" id="main">
+          {offline}
           {children}
         </main>
+        {main && <Rail />}
       </div>
 
-      {/* ---------- BOTTOM NAV (mobil) ---------- */}
-      <nav aria-label="Tez navigatsiya" className="lg:hidden fixed bottom-0 inset-x-0 z-30 border-t bg-[var(--panel)] pb-[env(safe-area-inset-bottom)]">
-        <div className="grid grid-cols-5">
-          {BOTTOM_NAV.map((n) => (
-            <NavLink
-              key={n.to}
-              to={n.to}
-              className={({ isActive }) =>
-                `flex flex-col items-center gap-0.5 py-2 text-[10px] font-semibold ${isActive ? 'text-navy-700 dark:text-navy-300' : 'muted'}`
-              }
+      <nav aria-label="Tez navigatsiya" className="lg:hidden fixed bottom-0 inset-x-0 z-30 border-t bg-[var(--panel)] px-1.5 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))]">
+        <div className="grid grid-cols-5 gap-1 max-w-lg mx-auto">
+          {TABS.map((t) => (
+            <Link
+              key={t.to}
+              to={t.to}
+              aria-current={tab === t ? 'page' : undefined}
+              className={`grid justify-items-center gap-0.5 py-1.5 rounded-xl border-2 text-xs font-extrabold ${tab === t ? 'bg-[var(--teal-soft)] border-[var(--teal-line)] text-[var(--teal)]' : 'border-transparent muted'}`}
             >
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
-                <path d={n.icon} />
-              </svg>
-              {n.label.split(' ')[0]}
-            </NavLink>
+              <Ic name={t.ic} size={26} />
+              {t.label}
+            </Link>
           ))}
         </div>
       </nav>

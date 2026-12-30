@@ -22,6 +22,8 @@ data class UserSettings(
      * `heartsBlocked` bu kalitni hurmat qiladi).
      */
     val heartsEnabled: Boolean = true,
+    /** Ligada qatnaşiş (veb: `leagueOptIn`). Yoqilmaguniça ism boşqalarga yuborilmaydi. */
+    val leagueOptIn: Boolean = false,
     val currentLevel: String = Levels.A1,
     val targetLevel: String = Levels.C1,
     /** YYYY-MM-DD yoki null */

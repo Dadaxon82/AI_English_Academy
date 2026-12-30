@@ -93,13 +93,38 @@ class LeagueFragment : Fragment() {
             },
         )
 
+        if (!d.settings.leagueOptIn) {
+            addInvite()
+            return
+        }
         val snap = d.game.league?.takeIf { it.weekStart == week.weekStart && it.entries.isNotEmpty() }
         if (snap == null) {
             b.rows.addView(Rows.body(ctx, getString(R.string.league_no_board)))
             return
         }
-        for ((i, r) in snap.entries.sortedByDescending { it.xp }.take(GameConfig.LEAGUE_BOARD_SIZE).withIndex()) addPlace(i + 1, r.name, r.xp, r.userId, r.userId == d.userId)
+        for ((i, r) in snap.entries.filter { it.userId == d.userId || it.name.isNotBlank() }.sortedByDescending { it.xp }.take(GameConfig.LEAGUE_BOARD_SIZE).withIndex()) addPlace(i + 1, r.name, r.xp, r.userId, r.userId == d.userId)
         if (league.promoteTop > 0) b.rows.addView(Rows.small(ctx, getString(R.string.league_promote, league.promoteTop)))
+    }
+
+    /** Liga öçiq: nima körinişi aytiladi va öquvçi özi yoqadi. */
+    private fun addInvite() {
+        val ctx = requireContext()
+        val guest = container().auth.session() == null
+        b.rows.addView(Rows.sectionTitle(ctx, getString(R.string.league_off_title)))
+        b.rows.addView(Rows.body(ctx, getString(R.string.league_off_text)))
+        if (guest) {
+            b.rows.addView(Rows.body(ctx, getString(R.string.league_off_guest)))
+            return
+        }
+        b.rows.addView(
+            Rows.button(ctx, getString(R.string.league_join)).apply {
+                setOnClickListener {
+                    val store = container().store
+                    store.dispatch(StoreAction.Settings(store.settings().copy(leagueOptIn = true)))
+                    render()
+                }
+            },
+        )
     }
 
     /** Jadval qatori: örni, qahramon rasmi, ismi va XP. Odam rasmi yöq — qahramon id'dan tanlanadi. */

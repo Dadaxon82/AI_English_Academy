@@ -20,7 +20,7 @@ test('3D kafe: buyum bosiladi, suhbat ötiladi, natija qayta oçilganda ham tura
   for (const answer of ['Can', 'a', 'much']) {
     await page.getByRole('radio', { name: answer }).filter({ hasText: new RegExp(`^\\d*${answer}$`) }).click()
     await page.getByRole('button', { name: 'Tekşiriş' }).click()
-    await page.getByRole('button', { name: /Keyingi maşq|Yakunlaş/ }).click()
+    await page.getByRole('button', { name: /^(Davom etiş|Tuşundim)$/ }).click()
   }
   await expectClean(page, errors)
   await page.waitForTimeout(900)

@@ -50,6 +50,7 @@ supabase/.temp
 
 # smoke-test skrinshotlari (generatsiya qilinadi)
 screenshots
+!public/screenshots
 # hujjat skrinshotlari (qo'lda olingan) — repoga kiradi
 !docs/screenshots
 

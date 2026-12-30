@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react'
+import { SpeakIcon } from './exercise/SpeakIcon'
 
 export type MascotMood = 'greeting' | 'cheer' | 'encourage' | 'thinking' | 'proud'
 
@@ -116,69 +117,57 @@ export function MascotSpeechBubble({
 }
 
 /**
- * Mashq natijasi uchun qahramonning tezkor munosabati
- *
- * `xp` berilsa — XP sonining ko'tarilishi (`--animate-xp`) ko'rsatiladi.
- * Bu mobil ilovadagi `Motion.flyXp()` ning vebdagi ko'rinishi (DULO'da
- * har to'g'ri javobdan keyin ochko/XP animatsiyasi bor — `res/raw`dagi
- * Lottie fayllari orasida `score`/`xp` nomlari uchraydi). Son ixtir
- * EMAS: chaqiruvchi `xpForAttempt()` bilan hisoblab beradi.
+ * Javob natijasi: töğri bölsa qisqa izoh, xato bölsa «Mana nega» (uyaltirmasdan), misol gap audiosi bilan.
+ * `xp` — çaqiruvçi hisoblagan haqiqiy son.
  */
 export function MascotExerciseFeedback({
   correct,
   expected,
   whyUz,
   xp,
+  example,
   bare = false,
 }: {
   correct: boolean
   expected?: string
   whyUz?: string
   xp?: number
+  /** Töğri inglizça gap — eşitib köriş uçun. */
+  example?: string | null
   /** `true` — ramka/fonsiz (rangli pastki panel ichida ishlatiladi). */
   bare?: boolean
 }) {
+  const why = whyUz?.replace(/^Tanlovingiz notöğri\. /, '')
   return (
     <div
-      className={`relative flex items-start gap-3 text-sm animate-[var(--animate-pop)] ${
-        bare
-          ? ''
-          : `rounded-2xl border px-4 py-3.5 ${
-              correct
-                ? 'border-emerald-400/60 bg-emerald-50/90 dark:bg-emerald-950/30'
-                : 'border-rose-400/60 bg-rose-50/90 dark:bg-rose-950/30'
-            }`
-      }`}
+      className={`relative grid gap-1.5 text-sm animate-[var(--animate-pop)] ${bare ? '' : `aea-sheet ${correct ? 'sheet-good' : 'sheet-fix'}`}`}
       role="status"
       aria-live="polite"
     >
-      {xp !== undefined && xp > 0 && (
-        <span
-          className={`absolute right-3 top-1 text-sm font-bold tabular-nums animate-[var(--animate-xp)] pointer-events-none ${
-            correct ? 'text-[var(--ok)]' : 'text-[var(--bad)]'
-          }`}
-          aria-label={`Bu javob uçun ${xp} XP`}
-        >
-          +{xp} XP
+      <div className="flex items-center gap-2.5">
+        <span aria-hidden className={`shrink-0 grid place-items-center size-8 rounded-full ${correct ? 'bg-[#0b6b56] text-white' : ''}`}>
+          <svg width={correct ? 20 : 28} height={correct ? 20 : 28} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={correct ? 3.2 : 2} strokeLinecap="round" strokeLinejoin="round">
+            <path d={correct ? 'm5 12.5 4.5 4.5L19 7.5' : 'M9 18h6M10 21h4M8.5 14.5A6 6 0 1 1 15.5 14.5c-.6.5-1 1.2-1 2V18h-5v-1.5c0-.8-.4-1.5-1-2Z'} />
+          </svg>
         </span>
-      )}
-      <MascotAvatar
-        mood={correct ? 'cheer' : 'encourage'}
-        size="md"
-        className="mt-0.5"
-      />
-      <div className="flex-1">
-        {/* O'ngdagi «+N XP» uchun joy: tor ekranda matn ustiga tushmasin. */}
-        <strong className={`block ${xp ? 'pr-14' : ''} ${correct ? 'text-[var(--ok)]' : 'text-[var(--bad)]'}`}>
-          {correct ? "Ofarin! Töğri topdingiz! 🌟" : "Xavotir olmang, harakatdan töxtamang! 💪"}
-        </strong>
-        {!correct && expected && (
-          <p className="mt-1">
-            Töğri javob: <b className="font-semibold">{expected}</b>
-          </p>
+        <strong className="flex-1 text-lg font-black">{correct ? 'Töğri!' : 'Mana nega'}</strong>
+        {xp !== undefined && xp > 0 && (
+          <span className="font-extrabold tabular-nums" aria-label={`Bu javob uçun ${xp} XP`}>
+            +{xp} XP
+          </span>
         )}
-        {whyUz && <p className="mt-1 muted text-xs leading-normal">{whyUz}</p>}
       </div>
+      {!correct && expected && expected !== example && (
+        <p>
+          Töğri javob: <b className="font-extrabold">{expected}</b>
+        </p>
+      )}
+      {why && <p className="font-semibold leading-normal">{why}</p>}
+      {example && (
+        <p className="flex items-center gap-1 font-bold">
+          <SpeakIcon text={example} /> <span lang="en">{example}</span>
+        </p>
+      )}
     </div>
   )
 }

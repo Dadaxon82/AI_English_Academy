@@ -39,6 +39,8 @@ export interface UserSettings {
    * "o'chirish" tugmasi.
    */
   motionEnabled: boolean
+  /** Ligada qatnaşiş (ism boşqalarga körinadi). Standart ÖÇIQ EMAS; `learning_plans.plan` içida yuradi. */
+  leagueOptIn: boolean
 }
 
 export const DEFAULT_ALLOCATION: Record<Skill, number> = {
@@ -61,6 +63,7 @@ export const DEFAULT_SETTINGS: UserSettings = {
   theme: 'system',
   aiEnabled: true,
   motionEnabled: true,
+  leagueOptIn: false,
 }
 
 /**

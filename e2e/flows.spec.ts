@@ -8,15 +8,16 @@ import { answerSomething, disableHearts, expectClean, expectNoHorizontalScroll, 
 
 test('onboarding → dashboard', async ({ page }) => {
   const errors = watchErrors(page)
-  await page.goto('onboarding')
+  await page.goto('dashboard')
+  await page.getByRole('button', { name: 'Darajani tanlaş' }).click()
   await page.getByRole('button', { name: 'Davom etiş' }).click()
   await page.getByRole('button', { name: 'Davom etiş' }).click()
   await page.getByRole('button', { name: 'Hozir ötkazmayman' }).click()
   await expect(page.getByRole('heading', { name: /Hammasi tayyor/ })).toBeVisible()
-  await page.getByRole('button', { name: 'Dashboardga ötiş' }).click()
+  await page.getByRole('button', { name: 'Darslarni boşlaş' }).click()
   await expect(page).toHaveURL(/\/dashboard$/)
-  // Onboarding yakunlangan — "to'ldirilmagan" eslatmasi chiqmaydi
-  await expect(page.getByText('Boşlanğiç sozlamalar töldirilmagan.')).toHaveCount(0)
+  // Onboarding yakunlangan — daraja taklifi qayta chiqmaydi
+  await expect(page.getByRole('button', { name: 'Darajani tanlaş' })).toHaveCount(0)
   await expectClean(page, errors)
 })
 
@@ -54,7 +55,7 @@ test('sakraş testi: savollarga javob va natija', async ({ page }) => {
     const runner = page.locator('.aea-lesson').first()
     await answerSomething(runner)
     await runner.getByRole('button', { name: 'Tekşiriş' }).click()
-    await runner.getByRole('button', { name: /Keyingi maşq|Yakunlaş/ }).click()
+    await runner.getByRole('button', { name: /^(Davom etiş|Tuşundim)$/ }).click()
   }
   await expect(result).toBeVisible()
   await expectClean(page, errors)
@@ -83,18 +84,18 @@ test('xatolar öyini: xato qilingan maşqlarni qayta işlaş', async ({ page }) 
 test('A2: onboardingda A2 tanlansa — yöl, grammatika va tinglaş A2 kontentini oçadi', async ({ page }) => {
   const errors = watchErrors(page)
   await page.goto('onboarding')
-  await page.getByRole('button', { name: 'A2', exact: true }).first().click()
+  await page.getByRole('button', { name: /^A2/ }).first().click()
   await page.getByRole('button', { name: 'Davom etiş' }).click()
   await page.getByRole('button', { name: 'Davom etiş' }).click()
   await page.getByRole('button', { name: 'Hozir ötkazmayman' }).click()
-  await page.getByRole('button', { name: 'Dashboardga ötiş' }).click()
+  await page.getByRole('button', { name: 'Darslarni boşlaş' }).click()
   await waitPersist(page)
   await page.goto('path')
   await expect(page.getByText('Ötgan hafta oxiri').first()).toBeVisible()
   await page.goto('grammar')
   await expect(page.getByText(/Past Simple/).first()).toBeVisible()
   await page.goto('listening')
-  await expect(page.getByText(/fayl hali yaratilmagan/).first()).toBeVisible()
+  await expect(page.getByText('Ovoz: qurilmangizning nutq sintezi').first()).toBeVisible()
   // Fayl yo'q — soxta pleyer ko'rsatilmaydi
   await expect(page.locator('audio')).toHaveCount(0)
   await expectClean(page, errors)
@@ -103,11 +104,11 @@ test('A2: onboardingda A2 tanlansa — yöl, grammatika va tinglaş A2 kontentin
 test('C1: onboardingda C1 tanlansa — yöl va grammatika C1 kontentini oçadi', async ({ page }) => {
   const errors = watchErrors(page)
   await page.goto('onboarding')
-  await page.getByRole('button', { name: 'C1', exact: true }).first().click()
+  await page.getByRole('button', { name: /^C1/ }).first().click()
   await page.getByRole('button', { name: 'Davom etiş' }).click()
   await page.getByRole('button', { name: 'Davom etiş' }).click()
   await page.getByRole('button', { name: 'Hozir ötkazmayman' }).click()
-  await page.getByRole('button', { name: 'Dashboardga ötiş' }).click()
+  await page.getByRole('button', { name: 'Darslarni boşlaş' }).click()
   await waitPersist(page)
   await page.goto('path')
   await expect(page.getByText('Tanqidiy fikrlaş va ritorika').first()).toBeVisible()
@@ -150,6 +151,17 @@ test('öquv yöli: A0 … C1 darajalari, har birida 1–7-kun kartalari; yuqori 
   await expectClean(page, errors)
 })
 
+test('320 px kenglikda sahifalar yonga surilmaydi', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'telefon kengligi')
+  await page.setViewportSize({ width: 320, height: 640 })
+  for (const route of ['dashboard', 'today', 'day/a1-day-01', 'practice', 'league', 'profile', 'settings', 'vocabulary', 'listening', 'onboarding', 'login', 'lesson/a1-day-01/grammar']) {
+    await page.goto(route)
+    await page.locator('main').first().waitFor()
+    await page.waitForLoadState('networkidle')
+    await expectNoHorizontalScroll(page)
+  }
+})
+
 test('SEO/OG meta va PWA manifest skrinşotlari haqiqatan mavjud', async ({ page, request }) => {
   await page.goto('dashboard')
   const og = await page.locator('meta[property="og:image"]').getAttribute('content')
@@ -159,7 +171,23 @@ test('SEO/OG meta va PWA manifest skrinşotlari haqiqatan mavjud', async ({ page
   expect((await request.get('og-image.png')).status()).toBe(200)
   const manifest = await (await request.get('manifest.webmanifest')).json()
   expect(manifest.screenshots.length).toBeGreaterThanOrEqual(2)
-  for (const s of manifest.screenshots) expect((await request.get(s.src)).status(), s.src).toBe(200)
+  // Status yetarli emas: `vite preview` yöq faylga ham index.html qaytaradi.
+  for (const s of manifest.screenshots) expect((await request.get(s.src)).headers()['content-type'], s.src).toBe('image/png')
+})
+
+test('boş sahifa: joriy dars bitta bosişda oçiladi, tugagaç keyingi tugun oçiladi', async ({ page }) => {
+  const errors = watchErrors(page)
+  await disableHearts(page)
+  await page.goto('dashboard')
+  await page.getByRole('button', { name: /^Luğat:/ }).first().click()
+  await expect(page).toHaveURL(/\/lesson\/a1-day-01\/vocabulary$/)
+  // Dars tölaqonli ekranda: menyu körinmaydi
+  await expect(page.getByRole('navigation')).toHaveCount(0)
+  await skipThroughLesson(page, 200)
+  await page.locator('.aea-lesson').getByRole('button', { name: 'Davom etiş' }).click()
+  await expect(page).toHaveURL(/\/dashboard$/)
+  await expect(page.getByRole('button', { name: /^Luğat: .* — natija \d+%/ }).first()).toBeVisible()
+  await expectClean(page, errors)
 })
 
 test('xarita: tugun bosilsa bölim darsi oçiladi, yakunlangaç ball tugun ustida', async ({ page }) => {
@@ -169,7 +197,7 @@ test('xarita: tugun bosilsa bölim darsi oçiladi, yakunlangaç ball tugun ustid
   await page.getByRole('button', { name: /^Grammatika:/ }).first().click()
   await expect(page).toHaveURL(/\/lesson\/a1-day-01\/grammar$/)
   await skipThroughLesson(page)
-  await expect(page.getByText(/Natija: \d+%/)).toBeVisible()
+  await expect(page.locator('dl div', { hasText: 'Aniqlik' })).toContainText(/\d+%/)
   await page.getByRole('button', { name: 'Davom etiş' }).last().click()
   await expect(page).toHaveURL(/\/path$/)
   await expect(page.getByRole('button', { name: /^Grammatika: .* — natija \d+%/ }).first()).toBeVisible()
@@ -199,9 +227,9 @@ test('xarita oflayn: sahna va medal rasmlari internetsiz ham oçiladi', async ({
   await expectClean(page, errors)
 })
 
-test('«5 daqiqa»: dashboard → sessiya, suriş va tugmalar bilan baholaş', async ({ page }) => {
+test('«5 daqiqa»: Bugun → sessiya, suriş va tugmalar bilan baholaş', async ({ page }) => {
   const errors = watchErrors(page)
-  await page.goto('dashboard')
+  await page.goto('today')
   await page.getByRole('link', { name: '5 daqiqa boşlaş' }).click()
   await expect(page).toHaveURL(/\/quick$/)
   await page.getByRole('button', { name: /Boşlaş/ }).click()
@@ -283,7 +311,7 @@ test('video shortlar: playlist oxirigaça, short pleyer va javobdan keyin subtit
   await page.getByRole('radio').first().click()
   await page.getByRole('button', { name: 'Tekşiriş' }).click()
   await expect(player.getByLabel('Subtitr javobdan keyin oçiladi')).toHaveCount(0)
-  await page.getByRole('button', { name: /Keyingi maşq|Yakunlaş/ }).click()
+  await page.getByRole('button', { name: /^(Davom etiş|Tuşundim)$/ }).click()
   await skipThroughLesson(page)
   await expect(page.getByText('Dars tugadi!')).toBeVisible()
   await expectClean(page, errors)
@@ -316,7 +344,7 @@ test('3D olam: rejim tugmasi, NPC suhbati, stansiya darsi va qaytgach mukofot', 
   await waitPersist(page)
 
   // Qaytish: 3D rejim saqlangan, mukofot oynasi, keyingi stansiya ochilgan
-  await page.getByRole('link', { name: /Öquv yöli/ }).first().click()
+  await page.locator('.aea-lesson').getByRole('button', { name: 'Davom etiş' }).click()
   const reward = page.getByRole('dialog', { name: 'Stansiya mukofoti' })
   await expect(reward).toContainText('Stansiya yakunlandi')
   await expect(reward).toContainText('🪙 +10')
@@ -346,13 +374,15 @@ test('mock imtihon: yozilgan va aytilgan javob natijada ball bilan çiqadi', asy
 test.describe('Mobil ilova (APK)', () => {
   const openFromMenu = async (page: Page) => {
     await page.goto('dashboard')
-    if ((page.viewportSize()?.width ?? 0) < 1024) await page.getByRole('button', { name: 'Menyu' }).click()
-    const nav = page.getByRole('navigation', { name: /^(Asosiy|Mobil) navigatsiya$/ })
-    // Menyu tartibi: guruhlar, Progress, Sozlamalar, keyin Mobil ilova
-    await expect(nav.getByRole('link', { name: 'Mobil ilova' })).toBeVisible()
-    const names = await nav.locator('a:visible, button:visible').allInnerTexts()
-    expect(names.map((n) => n.trim()).slice(-3)).toEqual(['Progress', 'Sozlamalar', 'Mobil ilova'])
-    await nav.getByRole('link', { name: 'Mobil ilova' }).click()
+    const wide = (page.viewportSize()?.width ?? 0) >= 1024
+    const nav = page.getByRole('navigation', { name: wide ? 'Asosiy navigatsiya' : 'Tez navigatsiya' })
+    // Menyu: beş asosiy tugma; kompyuterda pastda Mobil ilova va Sozlamalar ham bor.
+    await expect(nav.getByRole('link', { name: 'Profil' })).toBeVisible()
+    const names = (await nav.locator('a:visible').allInnerTexts()).map((n) => n.trim()).filter((n) => !n.startsWith('AI English'))
+    expect(names).toEqual(['Yöl', 'Maşq', 'Luğat', 'Liga', 'Profil', ...(wide ? ['Mobil ilova', 'Sozlamalar'] : [])])
+    // Telefonda Profil içida.
+    if (!wide) await nav.getByRole('link', { name: 'Profil' }).click()
+    await page.getByRole('link', { name: /^Mobil ilova/ }).first().click()
   }
 
   test('menyu bosilganda APK yuklanadi, sahifa oçiq qoladi', async ({ page }) => {

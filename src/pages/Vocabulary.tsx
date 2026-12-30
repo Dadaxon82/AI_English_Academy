@@ -23,6 +23,7 @@ import WordGame from '../components/WordGame'
 import UzTranslation from '../components/UzTranslation'
 import { useImmersion } from '../lib/prefs'
 import { Button, Card, Chip, EmptyState, InfoBanner, Kbd, LoadingBlock, SpeakButton, StatTile, SuccessBanner, inputCls } from '../components/ui'
+import { cardCls, optTone } from '../components/exercise/styles'
 import { nowMs, secondsSince, useNow } from '../lib/clock'
 import { foldUzLatin } from '../lib/uzAlphabet'
 
@@ -169,8 +170,8 @@ export default function Vocabulary() {
         <div>
           <h1 className="text-xl sm:text-2xl font-bold">{'Luğat'}</h1>
           <p className="muted text-sm">
-            {data.settings.currentLevel} darajasi · {pool.length} ta söz · takrorlaş jadvali SM-2 qoidasi (srs.ts)
-            böyiça hisoblanadi.
+            {data.settings.currentLevel} darajasi · {pool.length} ta söz. Takror kuni har javobingizga qarab
+            belgilanadi.
           </p>
         </div>
         <div className="flex gap-1.5 p-1 rounded-xl bg-[var(--panel-2)]">
@@ -782,19 +783,8 @@ function TestMode({
               aria-checked={isChosen}
               disabled={locked}
               onClick={() => pick(i)}
-              className={`text-left px-3.5 py-2.5 rounded-xl border text-sm transition-colors ${
-                locked && isRight
-                  ? 'border-emerald-400/70 bg-emerald-50 dark:bg-emerald-900/20 font-semibold'
-                  : locked && isChosen
-                    ? 'border-rose-400/70 bg-rose-50 dark:bg-rose-900/15'
-                    : isChosen
-                      ? 'border-[var(--accent)] bg-navy-50 dark:bg-navy-900/40 font-semibold'
-                      : 'hover:bg-[var(--panel-2)]'
-              }`}
+              className={`${cardCls} ${optTone(isChosen, isRight, locked)}`}
             >
-              <span className="inline-grid place-items-center w-5 h-5 rounded-full border text-[10px] mr-2">
-                {String.fromCharCode(65 + i)}
-              </span>
               {opt}
             </button>
           )
@@ -803,21 +793,19 @@ function TestMode({
 
       {result && (
         <div
-          className={`rounded-xl border px-4 py-3 text-sm animate-[var(--animate-pop)] ${
-            result.correct ? 'border-emerald-400/60 bg-emerald-50 dark:bg-emerald-900/20' : 'border-rose-400/60 bg-rose-50 dark:bg-rose-900/15'
-          }`}
+          className={`aea-sheet text-sm animate-[var(--animate-pop)] ${result.correct ? 'sheet-good' : 'sheet-fix'}`}
           role="status"
           aria-live="polite"
         >
-          <strong className={result.correct ? 'text-[var(--ok)]' : 'text-[var(--bad)]'}>
-            {result.correct ? 'Töğri!' : 'Notöğri'}
+          <strong className="text-lg">
+            {result.correct ? 'Töğri!' : 'Mana nega'}
           </strong>
           {!result.correct && (
             <p className="mt-1">
               Töğri javob: <b>{result.expected}</b>
             </p>
           )}
-          <p className="mt-1 muted">{result.whyUz}</p>
+          <p className="mt-1">{result.whyUz}</p>
         </div>
       )}
 

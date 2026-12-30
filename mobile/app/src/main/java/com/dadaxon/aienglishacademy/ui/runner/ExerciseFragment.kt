@@ -35,6 +35,7 @@ import com.dadaxon.aienglishacademy.data.SectionTest
 import com.dadaxon.aienglishacademy.data.Source
 import com.dadaxon.aienglishacademy.databinding.FragmentExerciseBinding
 import com.dadaxon.aienglishacademy.domain.CheckOutcome
+import com.dadaxon.aienglishacademy.domain.optionOrder
 import com.dadaxon.aienglishacademy.domain.JUMP_PASS_SCORE
 import com.dadaxon.aienglishacademy.domain.buildChain
 import com.dadaxon.aienglishacademy.domain.checkAnswer
@@ -57,6 +58,7 @@ import com.dadaxon.aienglishacademy.store.AppStore
 import com.dadaxon.aienglishacademy.store.StoreAction
 import com.dadaxon.aienglishacademy.ui.ClipPlayer
 import com.dadaxon.aienglishacademy.ui.LearningPathFragment
+import com.dadaxon.aienglishacademy.ui.DevicePrefs
 import com.dadaxon.aienglishacademy.ui.MascotDialog
 import com.dadaxon.aienglishacademy.ui.MascotView
 import com.dadaxon.aienglishacademy.ui.Motion
@@ -410,7 +412,8 @@ class ExerciseFragment : Fragment() {
         b.exTop.visibility = View.VISIBLE
         b.exBody.visibility = View.VISIBLE
         b.resultMascot.visibility = View.INVISIBLE
-        b.exMascot.setHero(SPEAKERS[Math.floorMod(e.id.hashCode(), SPEAKERS.size)])
+        b.exMascot.setHero(MascotView.heroFor(e.skill, e.level))
+        b.exMascot.setMood(MascotView.Mood.NEUTRAL)
         b.exBottom.setBackgroundResource(R.drawable.bg_nav_top)
         b.summaryCard.visibility = View.GONE
         b.exEmpty.visibility = View.GONE
@@ -496,9 +499,10 @@ class ExerciseFragment : Fragment() {
         if (opts.isEmpty()) return false
         b.exQuestion.text = e.question ?: e.instructionUz
         b.choiceGroup.removeAllViews()
-        for (opt in opts) {
+        for (i in optionOrder(e.id, opts.size)) {
             val rb = RadioButton(ctx).apply {
-                text = opt
+                text = opts[i]
+                tag = i
                 id = View.generateViewId()
                 asOption(this)
                 pressOnTouch(this)
@@ -506,14 +510,13 @@ class ExerciseFragment : Fragment() {
             b.choiceGroup.addView(rb)
         }
         b.choiceGroup.setOnCheckedChangeListener { group, checkedId ->
-            chosenOption = (0 until group.childCount)
-                .firstOrNull { group.getChildAt(it).id == checkedId } ?: -1
+            chosenOption = group.findViewById<View>(checkedId)?.tag as? Int ?: -1
         }
         b.choiceGroup.visibility = View.VISIBLE
         return true
     }
 
-    /** Variant — butun qatori bosiladigan plitka; oltin rangda, tanlangani yaşil. */
+    /** Variant — butun qatori bosiladigan plitka; oltin rangda, tanlangani kök. */
     private fun asOption(v: CompoundButton) {
         val ctx = v.context
         v.buttonDrawable = null
@@ -529,23 +532,23 @@ class ExerciseFragment : Fragment() {
         ).apply { bottomMargin = Rows.dp(ctx, 10) }
     }
 
-    /** Tekşiruvdan keyin: to'g'ri variant yashil, xato tanlangani qizil; endi bosilmaydi. */
+    /** Tekşiruvdan keyin: to'g'ri variant yashil, xato tanlangani sariq; endi bosilmaydi. */
     private fun markOptions(e: Exercise) {
-        val right: Set<Int> = when (e.kind) {
+        // `tag` — kontentdagi indeks yoki true/false kaliti: ekrandagi tartib boshqacha.
+        val right: Set<Any?> = when (e.kind) {
             Kinds.MULTIPLE_CHOICE -> setOf(e.answerIndex)
             Kinds.MULTI_SELECT -> e.answerIndexes.orEmpty().toSet()
-            Kinds.TRUE_FALSE_NOTGIVEN ->
-                (0 until b.choiceGroup.childCount).filter { b.choiceGroup.getChildAt(it).tag == e.answer }.toSet()
+            Kinds.TRUE_FALSE_NOTGIVEN -> setOf(e.answer)
             else -> return
         }
         for (i in 0 until b.choiceGroup.childCount) {
             val v = b.choiceGroup.getChildAt(i) as CompoundButton
             v.isClickable = false
-            val ok = i in right
+            val ok = v.tag in right
             if (!ok && !v.isChecked) continue
-            v.setBackgroundResource(if (ok) R.drawable.bg_tile_ok else R.drawable.bg_tile_err)
-            v.setTextColor(if (ok) MINT_TEXT else v.context.getColor(R.color.white))
-            v.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, if (ok) R.drawable.mark_ok else R.drawable.mark_err, 0)
+            v.setBackgroundResource(if (ok) R.drawable.bg_tile_ok else R.drawable.bg_tile_fix)
+            v.setTextColor(if (ok) MINT_TEXT else FIX_TEXT)
+            v.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, if (ok) R.drawable.mark_ok else R.drawable.mark_fix, 0)
         }
     }
 
@@ -750,6 +753,7 @@ class ExerciseFragment : Fragment() {
         val engine = tts
         val ok = engine != null && ttsReady &&
             runCatching { engine.setLanguage(Locale.ENGLISH) >= TextToSpeech.LANG_AVAILABLE }.getOrDefault(false) &&
+            engine.setSpeechRate(DevicePrefs.speechRate(requireContext())) == TextToSpeech.SUCCESS &&
             engine.speak(wordOrderAnswer(e).joinToString(" "), TextToSpeech.QUEUE_FLUSH, null, e.id) == TextToSpeech.SUCCESS
         if (!ok) Toast.makeText(requireContext(), R.string.vocab_tts_missing, Toast.LENGTH_SHORT).show()
     }
@@ -844,9 +848,10 @@ class ExerciseFragment : Fragment() {
         b.exQuestion.text = (e.question ?: e.instructionUz) + "\n" + getString(R.string.ex_multi_hint)
         b.choiceGroup.removeAllViews()
         b.choiceGroup.setOnCheckedChangeListener(null)
-        for ((i, opt) in opts.withIndex()) {
+        for (i in optionOrder(e.id, opts.size)) {
             val cb = CheckBox(ctx).apply {
-                text = opt
+                text = opts[i]
+                tag = i
                 id = View.generateViewId()
                 asOption(this)
                 pressOnTouch(this)
@@ -1074,8 +1079,8 @@ class ExerciseFragment : Fragment() {
     }
 
     /** Bolakay natija paneli ustidan qaraydi — javoblarni yopmasa. */
-    private fun peek(correct: Boolean) {
-        b.resultMascot.setMood(if (correct) MascotView.Mood.CHEER else MascotView.Mood.SAD)
+    private fun peek() {
+        b.resultMascot.setMood(MascotView.Mood.CHEER)
         b.resultCard.post {
             val box = _b ?: return@post
             if (!checked || finished || box.exBody.bottom + box.resultMascot.height > box.exScroll.height) return@post
@@ -1136,22 +1141,22 @@ class ExerciseFragment : Fragment() {
         b.resultTitle.text = when {
             out.correct -> getString(R.string.ex_correct)
             out.partial > 0.0 -> getString(R.string.ex_partial, (out.partial * 100).toInt(), 100)
-            else -> getString(R.string.ex_wrong)
+            else -> getString(R.string.ex_why)
         }
         b.resultExpected.text = if (out.expected.isBlank()) "" else getString(R.string.ex_expected, out.expected)
         b.resultWhy.text = out.whyUz
         b.resultXp.text = getString(R.string.ex_result_xp, xp)
         b.resultExpected.visibility = if (out.correct || out.expected.isBlank()) View.GONE else View.VISIBLE
-        val tone = requireContext().getColor(if (out.correct) R.color.ok_text else R.color.err_text)
+        val tone = requireContext().getColor(if (out.correct) R.color.ok_text else R.color.hint_text)
         b.resultTitle.setTextColor(tone)
         b.resultXp.setTextColor(tone)
-        b.resultTitle.setCompoundDrawablesRelativeWithIntrinsicBounds(if (out.correct) R.drawable.mark_ok else R.drawable.mark_err, 0, 0, 0)
+        b.resultTitle.setCompoundDrawablesRelativeWithIntrinsicBounds(if (out.correct) R.drawable.mark_ok else R.drawable.ic_bulb, 0, 0, 0)
         b.resultExpected.setTextColor(tone)
         b.resultWhy.setTextColor(tone)
         b.exTimer.setTextColor(tone)
-        b.exBottom.setBackgroundResource(if (out.correct) R.drawable.panel_ok else R.drawable.panel_err)
-        nextStyle(if (out.correct) R.drawable.bg_btn_ok else R.drawable.bg_btn_err, if (out.correct) MINT_TEXT else requireContext().getColor(R.color.white))
-        peek(out.correct)
+        b.exBottom.setBackgroundResource(if (out.correct) R.drawable.panel_ok else R.drawable.panel_hint)
+        nextStyle(R.drawable.bg_btn_ok, MINT_TEXT)
+        if (out.correct) peek()
 
         /* ---- harakat qatlami (klonlangan mexanika) ----
            1. natija kartasi kiradi (`stepIn`) — DULO natija qatlamining
@@ -1169,7 +1174,7 @@ class ExerciseFragment : Fragment() {
             Motion.flyXp(b.exMascot, getString(R.string.path_xp_fly, xp), R.color.ok)
             Motion.tap(ctx, durationMs = 30L, amplitude = 127)
         } else {
-            Motion.flyXp(b.exMascot, getString(R.string.path_xp_fly, xp), R.color.err)
+            Motion.flyXp(b.exMascot, getString(R.string.path_xp_fly, xp), R.color.warn)
             /* Noto'g'ri — karta silkitiladi (`Motion.shake`). Vebda bu
                `.aea-outcome-wrong` sinfi (`src/index.css` dagi `@keyframes shake`):
                bosqichlar (-7, +6, -4, +2 dp) ikkala tomonda BIR XIL, vaqt esa
@@ -1457,10 +1462,10 @@ class ExerciseFragment : Fragment() {
     }
 
     private companion object {
-        /** Savolni «aytadigan» qahramonlar: maşq id'siga qarab tanlanadi. */
-        val SPEAKERS = listOf(MascotView.Hero.LOLA, MascotView.Hero.TEACHER, MascotView.Hero.TRAVELER, MascotView.Hero.BOBO)
-
         /** Yaşil tugma ustidagi matn: ikkala mavzuda ham bir xil. */
         const val MINT_TEXT = 0xFF063F33.toInt()
+
+        /** Sariq variant ustidagi matn. */
+        const val FIX_TEXT = 0xFF4A2204.toInt()
     }
 }

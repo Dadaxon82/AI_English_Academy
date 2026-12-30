@@ -31,7 +31,7 @@ export async function waitPersist(page: Page): Promise<void> {
 /** Yuraklar tizimini o'chiradi — xato javoblar darvozaga urilmasin. */
 export async function disableHearts(page: Page): Promise<void> {
   await page.goto('settings')
-  const cb = page.getByRole('checkbox', { name: /Yuraklar tizimi/ })
+  const cb = page.getByRole('checkbox', { name: /^Yuraklar/ })
   await expect(cb).toBeVisible()
   if (await cb.isChecked()) await cb.uncheck()
   await expect(cb).not.toBeChecked()
@@ -61,7 +61,7 @@ export async function skipThroughLesson(page: Page, maxSteps = 80): Promise<void
     const skip = lesson.getByRole('button', { name: 'Ötkazib yuboriş' })
     if (await skip.count()) {
       await skip.click()
-      await lesson.getByRole('button', { name: /Keyingi maşq|Yakunlaş/ }).click()
+      await lesson.getByRole('button', { name: /^(Davom etiş|Tuşundim)$/ }).click()
       continue
     }
     await page.waitForTimeout(100)

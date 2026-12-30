@@ -4,7 +4,6 @@
     <color name="teal_edge">#14786C</color>
     <color name="teal_soft">#17404A</color>
     <color name="ok_soft">#12574B</color>
-    <color name="err_soft">#5C2036</color>
     <color name="ok_text">#C9FFEC</color>
     <color name="err_text">#FFD5DD</color>
     <color name="bg_soft">#1D2D45</color>
@@ -36,7 +35,6 @@
     <color name="blue_edge">#0C2D6B</color>
     <color name="gold_btn_edge">#7D4A06</color>
     <color name="mint_edge">#0A5A46</color>
-    <color name="red_edge">#5F0D21</color>
     <color name="title_text">#FFE3A1</color>
     <color name="label_text">#8CC8FF</color>
     <color name="value_text">#FFD76A</color>
@@ -45,5 +43,7 @@
     <color name="nav_on_line">#35598A</color>
     <color name="avatar">#17404A</color>
     <color name="ok_soft2">#0D3F3B</color>
-    <color name="err_soft2">#451629</color>
+    <color name="hint">#46360F</color>
+    <color name="hint2">#3A2C0B</color>
+    <color name="hint_text">#FFE3A1</color>
 </resources>

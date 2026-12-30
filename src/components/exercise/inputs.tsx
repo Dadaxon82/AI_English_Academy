@@ -1,42 +1,28 @@
 /** Asosiy javob kiritish (variantlar, matn, TFNG, ko'p tanlov). */
-import { speakEnglish } from '../../lib/speech'
 import type { Exercise } from '../../content/types'
 import { inputCls } from '../ui'
-import { choiceLabels, choiceValue, count, toggleIndex } from './helpers'
-import { cardCls, cardOn, tileCls } from './styles'
+import { choicesOf, count, toggleIndex } from './helpers'
+import { cardCls, optTone, tileCls } from './styles'
 import { CategorizeInput, DropdownInput, SequenceInput } from './structuredInputs'
 import { AudioMatchingInput, MatchingInput, TileBuilder, TranslationInput } from './tileInputs'
 import { ListeningChoiceInput, ListeningFillInput, ListeningSelectInput } from './audioInputs'
-/** Gap pufagidagi karnay — matnni brauzer TTS bilan o'qiydi (fayl yo'q). */
-export function SpeakIcon({ text }: { text: string }) {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null
+export function NumBadge({ n }: { n: number }) {
   return (
-    <button
-      type="button"
-      aria-label={`Tinglaş: ${text}`}
-      title="Tinglaş"
-      onClick={() => {
-        speakEnglish(text)
-      }}
-      className="shrink-0 inline-grid place-items-center w-8 h-8 rounded-lg text-sky-700 dark:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/40"
-    >
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-        <path d="M11 5 6 9H3v6h3l5 4V5Z" />
-        <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      </svg>
-    </button>
+    <span aria-hidden className="shrink-0 inline-grid place-items-center w-7 h-7 rounded-lg border-2 border-current/60 text-xs font-extrabold">
+      {n}
+    </span>
   )
 }
 
-export function NumBadge({ n, on }: { n: number; on: boolean }) {
+/** Tekşirilgandan keyin variant çetidagi belgi; ekran öquvçiga ham aytiladi (faqat rang emas). */
+export function OptMark({ on, right, locked }: { on: boolean; right: boolean; locked: boolean }) {
+  if (!locked || (!right && !on)) return <span className="w-7 shrink-0" aria-hidden />
   return (
-    <span
-      aria-hidden
-      className={`shrink-0 inline-grid place-items-center w-7 h-7 rounded-lg border-2 text-xs font-bold ${
-        on ? 'border-navy-400 text-navy-700 dark:text-navy-200' : 'muted'
-      }`}
-    >
-      {n}
+    <span className={`shrink-0 inline-grid place-items-center size-7 rounded-full text-white ${right ? 'bg-[#0b6b56]' : 'bg-[#b3261e]'}`}>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <path d={right ? 'm5 12.5 4.5 4.5L19 7.5' : 'M7 7l10 10M17 7 7 17'} />
+      </svg>
+      <span className="sr-only">{right ? 'töğri javob' : 'siz tanlagan'}</span>
     </span>
   )
 }
@@ -59,13 +45,13 @@ export function AnswerInput({
   switch (exercise.kind) {
     case 'multiple-choice':
     case 'true-false-notgiven': {
-      const opts = choiceLabels(exercise)
+      const opts = choicesOf(exercise)
       const chosen = answer
       if (icons && icons.length === opts.length) {
         return (
           <div className="grid grid-cols-3 gap-2.5 sm:gap-3" role="radiogroup" aria-label="Javob variantlari">
-            {opts.map((label, i) => {
-              const on = chosen === choiceValue(exercise, i)
+            {opts.map((o, i) => {
+              const on = chosen === o.value
               return (
                 <button
                   key={i}
@@ -73,17 +59,15 @@ export function AnswerInput({
                   role="radio"
                   aria-checked={on}
                   disabled={locked}
-                  onClick={() => onChange(choiceValue(exercise, i))}
-                  className={`aea-choice flex flex-col rounded-2xl border-2 border-b-4 p-2.5 sm:p-3 bg-[var(--panel)] ${
-                    on ? cardOn : 'hover:bg-[var(--panel-2)]'
-                  }`}
+                  onClick={() => onChange(o.value)}
+                  className={`aea-choice opt opt-pic flex flex-col rounded-2xl p-2.5 sm:p-3 ${optTone(on, o.right, locked)}`}
                 >
                   <span aria-hidden className="grid place-items-center h-20 sm:h-28 text-5xl sm:text-7xl select-none">
-                    {icons[i]}
+                    {icons[o.index]}
                   </span>
                   <span className="flex items-center justify-between gap-1 pt-2">
-                    <span className="text-sm sm:text-base font-semibold break-words text-left">{label}</span>
-                    <NumBadge n={i + 1} on={on} />
+                    <span className="text-sm sm:text-base font-semibold break-words text-left">{o.label}</span>
+                    <NumBadge n={i + 1} />
                   </span>
                 </button>
               )
@@ -93,8 +77,8 @@ export function AnswerInput({
       }
       return (
         <div className="grid gap-2.5" role="radiogroup" aria-label="Javob variantlari">
-          {opts.map((label, i) => {
-            const on = chosen === choiceValue(exercise, i)
+          {opts.map((o, i) => {
+            const on = chosen === o.value
             return (
               <button
                 key={i}
@@ -102,12 +86,12 @@ export function AnswerInput({
                 role="radio"
                 aria-checked={on}
                 disabled={locked}
-                onClick={() => onChange(choiceValue(exercise, i))}
-                className={`${cardCls} ${on ? cardOn : 'hover:bg-[var(--panel-2)]'}`}
+                onClick={() => onChange(o.value)}
+                className={`${cardCls} ${optTone(on, o.right, locked)}`}
               >
-                <NumBadge n={i + 1} on={on} />
-                <span className="flex-1 text-center">{label}</span>
-                <span className="w-7 shrink-0" aria-hidden />
+                <NumBadge n={i + 1} />
+                <span className="flex-1 text-center">{o.label}</span>
+                <OptMark on={on} right={o.right} locked={locked} />
               </button>
             )
           })}
@@ -157,7 +141,7 @@ export function AnswerInput({
                       next[slot] = w
                       onChange(next)
                     }}
-                    className={`${tileCls} ${used ? 'opacity-40' : 'hover:bg-[var(--panel-2)]'}`}
+                    className={`${tileCls} ${used ? 'opacity-40' : ''}`}
                   >
                     {w}
                   </button>
@@ -195,8 +179,8 @@ export function AnswerInput({
       return (
         <div className="grid gap-2.5" role="group" aria-label="Javob variantlari (bir neçtasi)">
           <p className="text-xs font-bold muted text-center">Barça töğri javoblarni belgilang — bittadan köp böladi.</p>
-          {exercise.options.map((label, i) => {
-            const on = chosen.includes(i)
+          {choicesOf(exercise).map((o, i) => {
+            const on = chosen.includes(o.index)
             return (
               <button
                 key={i}
@@ -204,19 +188,17 @@ export function AnswerInput({
                 role="checkbox"
                 aria-checked={on}
                 disabled={locked}
-                onClick={() => onChange(toggleIndex(chosen, i))}
-                className={`${cardCls} ${on ? cardOn : 'hover:bg-[var(--panel-2)]'}`}
+                onClick={() => onChange(toggleIndex(chosen, o.index))}
+                className={`${cardCls} ${optTone(on, o.right, locked)}`}
               >
                 <span
                   aria-hidden
-                  className={`shrink-0 inline-grid place-items-center w-7 h-7 rounded-lg border-2 text-sm font-extrabold ${
-                    on ? 'bg-navy-500 border-navy-500 text-white' : 'muted'
-                  }`}
+                  className={`shrink-0 inline-grid place-items-center w-7 h-7 rounded-lg border-2 border-current/60 text-sm font-extrabold`}
                 >
                   {on ? '✓' : i + 1}
                 </span>
-                <span className="flex-1 text-center">{label}</span>
-                <span className="w-7 shrink-0" aria-hidden />
+                <span className="flex-1 text-center">{o.label}</span>
+                <OptMark on={on} right={o.right} locked={locked} />
               </button>
             )
           })}

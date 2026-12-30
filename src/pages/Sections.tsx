@@ -19,7 +19,7 @@ import { useStore } from '../lib/storeContext'
 import { CHUNKY, CHUNKY_ALT, CHUNKY_GO, CHUNKY_PLAIN } from '../components/chunky'
 import { useOpenSignUp } from '../lib/useOpenSignUp'
 import { useAuthActions } from '../lib/authContext'
-import { GUEST_SECTION_ID } from '../lib/guest'
+import { GUEST_SECTION_IDS } from '../lib/guest'
 
 
 const STATUS_CHIP: Record<SectionCard['status'], { text: string; tone: 'ok' | 'brand' | 'warn' | 'default' }> = {
@@ -98,7 +98,7 @@ function SectionCardView({
   const nav = useNavigate()
   const openSignUp = useOpenSignUp()
   // Mehmon rejimida faqat A1.1 ochiq — qolganida ro'yxatdan o'tish taklifi.
-  const guestLocked = Boolean(useAuthActions()?.guest) && s.id !== GUEST_SECTION_ID && s.status !== 'empty'
+  const guestLocked = Boolean(useAuthActions()?.guest) && !GUEST_SECTION_IDS.includes(s.id) && s.status !== 'empty'
   const [open, setOpen] = useState(false)
   const chip = STATUS_CHIP[s.status]
   const total = s.days.length
@@ -206,7 +206,7 @@ function SectionCardView({
 
       {guestLocked && (
         <>
-          <p className="text-sm font-semibold">🔒 Bu bölim röyxatdan ötganlar uçun oçiq.</p>
+          <p className="text-sm font-semibold">Bu bölim röyxatdan ötganlar uçun oçiq.</p>
           <button type="button" className={chunkyGreen} onClick={openSignUp}>
             Röyxatdan ötiş
           </button>

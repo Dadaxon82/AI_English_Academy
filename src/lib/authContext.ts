@@ -12,7 +12,7 @@ export interface AuthActions {
   userId?: string | null
   /**
    * Cheklangan mehmon rejimi (Supabase ulangan, lekin ro'yxatdan o'tilmagan):
-   * faqat A1.1-bölim ochiq (`lib/guest.ts`).
+   * faqat A0.1 va A1.1 ochiq (`lib/guest.ts`).
    */
   guest?: boolean
 }

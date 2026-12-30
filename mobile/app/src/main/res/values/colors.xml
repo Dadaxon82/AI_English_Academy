@@ -53,7 +53,6 @@
     <color name="ok_edge">#036C4B</color>
     <color name="err_edge">#991B1B</color>
     <color name="ok_soft">#D4FAEC</color>
-    <color name="err_soft">#FFE4E9</color>
     <color name="ok_text">#07513F</color>
     <color name="err_text">#8F1734</color>
     <color name="bg_soft">#F1F5F9</color>
@@ -89,7 +88,6 @@
     <color name="blue_edge">#0F3682</color>
     <color name="gold_btn_edge">#C98A2A</color>
     <color name="mint_edge">#0F7A5F</color>
-    <color name="red_edge">#74112A</color>
     <color name="title_text">#7A4308</color>
     <color name="label_text">#1F6FD6</color>
     <color name="value_text">#B06A00</color>
@@ -98,6 +96,8 @@
     <color name="nav_on_line">#9FD3EC</color>
     <color name="avatar">#D7EEF0</color>
     <color name="ok_soft2">#BDF3E0</color>
-    <color name="err_soft2">#FFD3DB</color>
+    <color name="hint">#FFF0C8</color>
+    <color name="hint2">#FFE6A6</color>
+    <color name="hint_text">#6B4300</color>
     <color name="silver_icon">#4A5C80</color>
 </resources>

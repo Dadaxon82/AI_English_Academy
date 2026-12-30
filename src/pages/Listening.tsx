@@ -1,111 +1,22 @@
 /**
- * TINGLASH bo'limi.
- *
- * Siyosat: audio bo'lmasa SOXTA pleyer yoki ishlamaydigan tugma YO'Q.
- *  - /audio/manifest.json BIR marta yuklanadi (modul darajasida kesh)
- *  - Pleyer FAQAT manifestda item bor bo'lsa, available === true va
- *    audio.fileAvailable === true bo'lsa ko'rsatiladi
- *  - Audio bo'lmasa: InfoBanner ("npm run audio:build") + pleyer yo'q,
- *    mashqlar "Matn asosida mashq" deb belgilanadi
- *  - Transkript policy holat mashinasi: always / after-first-listen /
- *    never-until-checked
- *  - Audio manba, litsenziya va atributsiya Chip bilan ko'rsatiladi
+ * Tinglash bo'limi. Pleyer faqat yozuv manifestda bor bo'lsa chiziladi; bo'lmasa
+ * suhbatni qurilmaning nutq sintezi o'qiydi va manba ochiq aytiladi.
  */
 
 import TranscriptAudio from '../components/TranscriptAudio'
 import { ttsSupported } from '../lib/speech'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import ExerciseRunner from '../components/ExerciseRunner'
-import { Button, Card, Chip, EmptyState, ErrorState, InfoBanner, Kbd, LoadingBlock, StatTile } from '../components/ui'
+import { Button, Card, Chip, EmptyState, InfoBanner, LoadingBlock, StatTile } from '../components/ui'
 import { getBundle } from '../content'
 import type { AudioAsset, ListeningTask } from '../content/types'
-import { assetUrl } from '../lib/audio'
+import { prefOn } from '../lib/prefs'
+import { lessonAudioSrc } from '../lib/audio'
+import AudioPlayer from '../components/AudioPlayer'
 import type { CheckResult } from '../lib/check'
 import { useStore } from '../lib/storeContext'
 import { ListeningLesson, LessonStartCard } from '../components/SectionLessons'
 import { listeningLesson } from '../lib/lessons'
-
-/* ----------------------- manifest (bir marta, kesh) ----------------------- */
-
-interface ManifestItem {
-  id: string
-  src: string
-  title: string
-  durationSec: number
-  license: string
-  attribution: string
-  available: boolean
-}
-
-interface Manifest {
-  generatedAt: string
-  items: ManifestItem[]
-}
-
-interface ManifestState {
-  ok: boolean
-  data: Manifest | null
-  error: string | null
-}
-
-let manifestCache: ManifestState | null = null
-let manifestPromise: Promise<ManifestState> | null = null
-
-async function loadManifest(): Promise<ManifestState> {
-  if (manifestCache) return manifestCache
-  if (!manifestPromise) {
-    manifestPromise = (async () => {
-      try {
-        const res = await fetch(assetUrl('/audio/manifest.json'))
-        if (!res.ok) {
-          const st: ManifestState = { ok: false, data: null, error: `manifest.json javob bermedi (${res.status}).` }
-          return st
-        }
-        const json = (await res.json()) as Partial<Manifest>
-        const items = Array.isArray(json.items) ? json.items.map((it) => ({ ...it, src: assetUrl(it.src) })) : []
-        const st: ManifestState = { ok: true, data: { generatedAt: json.generatedAt ?? '', items }, error: null }
-        manifestCache = st
-        return st
-      } catch (e) {
-        const msg = e instanceof Error ? e.message : 'noma\'lum xato'
-        const st: ManifestState = { ok: false, data: null, error: `manifest.json öqilmadi: ${msg}` }
-        return st
-      }
-    })()
-  }
-  const p = manifestPromise
-  // MUVOFAQIYATSIZLIK doimiy kesh bo'lib qolmasin: bir marta (masalan tarmoq
-  // uzilgan payt) xato bo'lsa, keyingi ochilishda qayta uriniladi.
-  void p.then((st) => {
-    if (!st.ok && manifestPromise === p) manifestPromise = null
-  })
-  return p
-}
-
-/* ------------------------- audio mavjudligi tekshiruvi ------------------------- */
-
-function audioStatus(audio: AudioAsset, manifest: Manifest | null): { available: boolean; src: string | null; item: ManifestItem | null } {
-  const item = manifest?.items.find((m) => m.id === audio.id) ?? null
-  const available = item !== null && item.available === true && audio.fileAvailable === true
-  if (!available) return { available: false, src: null, item }
-  return { available: true, src: item?.src ?? audio.src, item }
-}
-
-/** Offline uchun audio keshlanganmi (workbox aea-audio cache). */
-async function audioIsCached(src: string): Promise<boolean> {
-  try {
-    if (typeof caches === 'undefined') return false
-    const names = await caches.keys()
-    for (const name of names) {
-      const cache = await caches.open(name)
-      const hit = await cache.match(src)
-      if (hit) return true
-    }
-    return false
-  } catch {
-    return false
-  }
-}
 
 /* --------------------------------- sahifa --------------------------------- */
 
@@ -131,10 +42,9 @@ export default function Listening() {
     return (
       <div className="grid gap-4">
         <header>
-          <h1 className="text-xl sm:text-2xl font-bold">Tinglaş</h1>
+          <h1 className="title text-2xl">Tinglaş</h1>
           <p className="muted text-sm">
-            {data.settings.currentLevel} darajasi · {tasks.length} ta topşiriq · audio fayllar
-            <code className="mx-1">/audio/manifest.json</code> orqali tekşiriladi.
+            {data.settings.currentLevel} darajasi · {tasks.length} ta topşiriq
           </p>
         </header>
 
@@ -151,29 +61,22 @@ export default function Listening() {
         {tasks.length === 0 ? (
           <EmptyState
             title={`${data.settings.currentLevel} darajasi tinglaş materiallari hali yuklanmagan`}
-            body="Hozirça faqat A1 kontenti yuklangan. A1 darajasida maşq qiling."
+            body="Sozlamalarda boşqa darajani tanlang."
           />
         ) : (
           <div className="grid sm:grid-cols-2 gap-3">
             {tasks.map((t) => {
               const ids = new Set(t.exercises.map((e) => e.id))
               const done = new Set(data.attempts.filter((a) => ids.has(a.exerciseId)).map((a) => a.exerciseId)).size
-              const st = audioStatus(t.audio, null)
               return (
                 <Card as="section" key={t.id} className="grid gap-3">
                   <div className="flex items-start justify-between gap-3">
                     <h2 className="font-bold leading-snug">{t.title}</h2>
                     <Chip>{t.level}</Chip>
                   </div>
-                  <p className="text-sm muted">
-                    {t.exercises.length} maşq · {t.audio.transcript.length} transkript qismi · transkript siyosati:{' '}
-                    <code>{t.transcriptPolicy}</code>
-                  </p>
                   <div className="flex flex-wrap gap-1.5">
-                    <Chip tone={st.available || t.audio.fileAvailable ? 'ok' : 'warn'}>
-                      {t.audio.fileAvailable ? 'fayl mavjud (kontentda)' : 'fayl hali yaratilmagan'}
-                    </Chip>
-                    <Chip>{t.audio.source === 'original' ? 'original audio' : t.audio.source}</Chip>
+                    <Chip>{t.exercises.length} ta maşq</Chip>
+                    <Chip>{t.audio.fileAvailable ? 'Yozilgan suhbat' : 'Ovoz: qurilmangizning nutq sintezi'}</Chip>
                     {done > 0 && <Chip tone="ok">maşqlar: {done}/{t.exercises.length}</Chip>}
                   </div>
                   <div className="flex flex-wrap gap-2">
@@ -199,44 +102,17 @@ export default function Listening() {
 type TranscriptUnlock = 'always' | 'needs-listen' | 'needs-check'
 
 function TaskDetail({ task, onBack }: { task: ListeningTask; onBack: () => void }) {
-  const { netOnline, actions } = useStore()
+  const { actions } = useStore()
 
-  const [manifest, setManifest] = useState<ManifestState | null>(manifestCache)
-  const [manifestLoading, setManifestLoading] = useState(manifestCache === null)
-  const [refreshKey, setRefreshKey] = useState(0)
-
-  // Kesh bo'lsa holat boshidanoq undan olingan (useState). Qayta urinishda
-  // yuklanish holati tugma ishlovchisida yoqiladi — effect faqat yuklaydi.
+  // `undefined` — manifest hali o'qilmoqda.
+  const [src, setSrc] = useState<string | null>()
   useEffect(() => {
-    if (manifestCache) return
     let alive = true
-    void loadManifest().then((st) => {
-      if (!alive) return
-      setManifest(st)
-      setManifestLoading(false)
-    })
+    void lessonAudioSrc(task.audio).then((v) => alive && setSrc(v))
     return () => {
       alive = false
     }
-  }, [refreshKey])
-
-  const status = audioStatus(task.audio, manifest?.data ?? null)
-  const audioAvailable = status.available && status.src !== null
-  const src = status.src ?? ''
-
-  // Audio yo'q bo'lsa "keshda" ham emas — hosila (effect'da tozalash shart emas).
-  const [cachedRaw, setCached] = useState(false)
-  const cached = audioAvailable && cachedRaw
-  useEffect(() => {
-    if (!audioAvailable) return
-    let alive = true
-    void audioIsCached(src).then((v) => {
-      if (alive) setCached(v)
-    })
-    return () => {
-      alive = false
-    }
-  }, [audioAvailable, src, refreshKey])
+  }, [task.audio])
 
   // --- mashqlar ---
   const total = task.exercises.length
@@ -247,7 +123,7 @@ function TaskDetail({ task, onBack }: { task: ListeningTask; onBack: () => void 
 
   // --- transkript holat mashinasi ---
   const [listenedOnce, setListenedOnce] = useState(false)
-  const [manualUnlock, setManualUnlock] = useState(false)
+  const [manualUnlock, setManualUnlock] = useState(() => prefOn('captions'))
 
   const unlockMode: TranscriptUnlock =
     task.transcriptPolicy === 'always' ? 'always' : task.transcriptPolicy === 'after-first-listen' ? 'needs-listen' : 'needs-check'
@@ -255,7 +131,7 @@ function TaskDetail({ task, onBack }: { task: ListeningTask; onBack: () => void 
   const transcriptOpen =
     unlockMode === 'always' ||
     manualUnlock ||
-    (!audioAvailable && !ttsSupported()) || // na fayl, na nutq sintezi — matn asosida ishlaymiz
+    (src === null && !ttsSupported()) || // na fayl, na nutq sintezi — matn asosida ishlaymiz
     (unlockMode === 'needs-listen' && listenedOnce) ||
     (unlockMode === 'needs-check' && allChecked)
 
@@ -314,16 +190,6 @@ function TaskDetail({ task, onBack }: { task: ListeningTask; onBack: () => void 
         </div>
       </header>
 
-      {/* Manba / litsenziya / atributsiya — audio talabi */}
-      <div className="flex flex-wrap gap-1.5">
-        <Chip tone="brand">Manba: {SOURCE_LABEL[task.audio.source]}</Chip>
-        <Chip>Litsenziya: {task.audio.license}</Chip>
-        <Chip>Atributsiya: {task.audio.attribution}</Chip>
-        <Chip tone={task.audio.offlineAllowed ? 'ok' : 'warn'}>
-          {task.audio.offlineAllowed ? 'Offline uçun ruxsat berilgan' : 'Offline uçun saqlanmaydi'}
-        </Chip>
-      </div>
-
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
         <StatTile label="Bajarilgan" value={`${answeredList.length}/${total}`} hint="şu sessiyada" />
         <StatTile label="Töğri" value={right.length} tone="ok" />
@@ -331,58 +197,26 @@ function TaskDetail({ task, onBack }: { task: ListeningTask; onBack: () => void 
         <StatTile label="Ball" value={`${score}%`} tone={score >= 70 ? 'ok' : 'warn'} />
       </div>
 
-      {/* --------------------- AUDIO Holati --------------------- */}
-      {manifestLoading ? (
-        <LoadingBlock label="Audio manifesti tekşirilmoqda…" />
-      ) : manifest && !manifest.ok ? (
-        <ErrorState
-          message={`${manifest.error ?? 'Manifest öqilmadi.'} Audio bölmasa pleyer körsatilmaydi — maşqlar matn asosida bajariladi.`}
-          retry={() => {
-            manifestCache = null
-            manifestPromise = null
-            setManifest(null)
-            setManifestLoading(true)
-            setRefreshKey((k) => k + 1)
-          }}
-        />
-      ) : null}
-
-      {audioAvailable ? (
+      {src === undefined ? (
+        <LoadingBlock label="Yozuv yuklanmoqda…" />
+      ) : src ? (
         <AudioPlayer
           src={src}
-          durationHintSec={status.item?.durationSec ?? task.audio.durationSec ?? 0}
+          title={task.title}
+          durationSec={task.audio.durationSec}
           onFirstListen={() => setListenedOnce(true)}
-          offline={!netOnline && !cached}
+          onText={() => setManualUnlock(true)}
         />
-      ) : manifestLoading ? null : (
-        <Card className="grid gap-2">
-          <h2 className="font-bold">Suhbat</h2>
-          <TranscriptAudio transcript={task.audio.transcript} title={task.title} withText={false} onFirstListen={() => setListenedOnce(true)} />
-        </Card>
+      ) : (
+        <TranscriptAudio transcript={task.audio.transcript} title={task.title} withText={false} onFirstListen={() => setListenedOnce(true)} />
       )}
-
-      {!netOnline && audioAvailable && !cached && (
-        <InfoBanner tone="warn">
-          Internet yöq va bu audio qurilmada keşlanmagan — pleyer işlamasligi mumkin. Onlayn bölganda bir marta
-          tinglasangiz audio keşlanadi va keyin offline ham işlaydi.
-        </InfoBanner>
-      )}
-
-      {!netOnline && !audioAvailable && (
-        <InfoBanner tone="muted">
-          Internet yöq. Audio va sinxronlaş vaqtinça mavjud emas, lekin matn, transkript va maşqlar töliq
-          işlaydi — barça natijalar mahalliy saqlanadi.
-        </InfoBanner>
-      )}
+      {src && <p className="text-xs muted">Yozuv: {SOURCE_LABEL[task.audio.source]} · {task.audio.attribution} · {task.audio.license}</p>}
 
       {/* ------------------------- TRANSKRIPT ------------------------- */}
       <Card as="section" className="grid gap-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-bold">
-            Transkript{' '}
-            <span className="text-xs font-normal muted">
-              siyosat: {POLICY_LABEL[task.transcriptPolicy]}
-            </span>
+            Suhbat matni
           </h2>
           {transcriptOpen ? (
             <Chip tone="ok">Oçiq</Chip>
@@ -393,10 +227,9 @@ function TaskDetail({ task, onBack }: { task: ListeningTask; onBack: () => void 
 
         {transcriptOpen ? (
           <>
-            {!audioAvailable && !ttsSupported() && (
+            {src === null && !ttsSupported() && (
               <InfoBanner tone="warn">
-                <b>Matn asosida maşq.</b> Audio bölmagani uçun tinglaş örniga transkriptni öqib maşq qilasiz —
-                bu eşitiş könikmasi emas, öqiş + luğat maşqi hisoblanadi.
+                Qurilmangizda ovoz öqiydigan dastur yöq. Suhbatni matndan öqing: bu safar tinglaş emas, öqiş maşqi böladi.
               </InfoBanner>
             )}
             <ol className="grid gap-1.5">
@@ -414,13 +247,13 @@ function TaskDetail({ task, onBack }: { task: ListeningTask; onBack: () => void 
           <div className="grid gap-2">
             <p className="text-sm muted">
               {unlockMode === 'needs-listen' &&
-                'Transkript audio bir marta tinglangaç oçiladi — avval quloq bilan tuşunişga harakat qiling.'}
+                'Birinçi tinglaşdan keyin oçiladi.'}
               {unlockMode === 'needs-check' &&
-                'Transkript barça maşqlar tekşirilgandan keyin oçiladi.'}
+                'Barça maşqlarni tekşirgandan keyin oçiladi.'}
             </p>
             <div className="flex flex-wrap gap-2">
               <Button variant="secondary" size="sm" onClick={() => setManualUnlock(true)}>
-                Baribir oçiş (maşq qiyinlaşadi)
+                Hozir oçiş
               </Button>
 
             </div>
@@ -433,13 +266,13 @@ function TaskDetail({ task, onBack }: { task: ListeningTask; onBack: () => void 
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-bold">Maşqlar</h2>
           <div className="flex flex-wrap gap-1.5">
-            {!audioAvailable && <Chip tone="warn">Matn asosida maşq</Chip>}
+            {src === null && !ttsSupported() && <Chip tone="warn">Matn asosida maşq</Chip>}
             {allChecked && <Chip tone="ok">barça maşqlar tekşirildi</Chip>}
           </div>
         </div>
 
         {total === 0 ? (
-          <EmptyState title="Bu topşiriqda maşq yöq" body="Transkriptni öqing va yangi topşiriqni tanlang." />
+          <EmptyState title="Bu topşiriqda maşq yöq" body="Boşqa topşiriqni tanlang." />
         ) : !showResults && current ? (
           <Card className="grid gap-4">
             <ExerciseRunner
@@ -454,10 +287,6 @@ function TaskDetail({ task, onBack }: { task: ListeningTask; onBack: () => void 
               comboTracked
               sourceOnPage
             />
-            <InfoBanner tone="muted">
-              Javoblarni audioyidan topiş kerak{audioAvailable || ttsSupported() ? '' : ' (audio bölmagani uçun transkriptdan)'}. Ba'zi
-              savollarda iqtibos körsatiladi — qolgan qismi audioda.
-            </InfoBanner>
           </Card>
         ) : (
           <Card className="grid gap-3">
@@ -500,187 +329,14 @@ function TaskDetail({ task, onBack }: { task: ListeningTask; onBack: () => void 
   )
 }
 
-/* ---------------------------- audio pleyer ---------------------------- */
-
-const SPEEDS = [0.75, 1, 1.25]
-
-function AudioPlayer({
-  src,
-  durationHintSec,
-  onFirstListen,
-  offline,
-}: {
-  src: string
-  durationHintSec: number
-  onFirstListen: () => void
-  offline: boolean
-}) {
-  const audioRef = useRef<HTMLAudioElement>(null)
-  const [playing, setPlaying] = useState(false)
-  const [time, setTime] = useState(0)
-  const [duration, setDuration] = useState(durationHintSec)
-  const [rate, setRate] = useState(1)
-  const [loadError, setLoadError] = useState<string | null>(null)
-  const playedRef = useRef(false)
-
-  const toggle = useCallback(() => {
-    const el = audioRef.current
-    if (!el) return
-    if (el.paused) {
-      void el.play().then(() => setPlaying(true)).catch(() => setLoadError("Audio boşlanmadi — fayl buzilgan yoki offline bölişi mumkin."))
-    } else {
-      el.pause()
-      setPlaying(false)
-    }
-  }, [])
-
-  const seekBy = useCallback((delta: number) => {
-    const el = audioRef.current
-    if (!el) return
-    el.currentTime = Math.max(0, Math.min(el.duration || duration, el.currentTime + delta))
-  }, [duration])
-
-  // Space — pleyer tugmasi (input/tugma focus bo'lmasa).
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.code !== 'Space' || e.metaKey || e.ctrlKey || e.altKey) return
-      const el = document.activeElement
-      if (el && /^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test(el.tagName)) return
-      e.preventDefault()
-      toggle()
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [toggle])
-
-  return (
-    <Card as="section" className="grid gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="font-bold">Audio</h2>
-        <div className="flex flex-wrap gap-1.5">
-          {offline && <Chip tone="bad">Offline — audio keşlanmagan</Chip>}
-          <Chip>tezkorlik: {rate}×</Chip>
-        </div>
-      </div>
-
-      <audio
-        ref={audioRef}
-        src={src}
-        preload="metadata"
-        onLoadedMetadata={(e) => {
-          const d = e.currentTarget.duration
-          if (Number.isFinite(d) && d > 0) setDuration(d)
-        }}
-        onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
-        onPlay={() => {
-          setPlaying(true)
-          setLoadError(null)
-          if (!playedRef.current) {
-            playedRef.current = true
-            onFirstListen()
-          }
-        }}
-        onPause={() => setPlaying(false)}
-        onEnded={() => {
-          setPlaying(false)
-          if (!playedRef.current) {
-            playedRef.current = true
-            onFirstListen()
-          }
-        }}
-        onError={() => setLoadError('Audio yuklanmadi — fayl mavjud emas yoki offline rejimdasiz.')}
-      />
-
-      <div className="grid gap-2">
-        <input
-          type="range"
-          min={0}
-          max={Math.max(1, Math.round(duration))}
-          step={1}
-          value={Math.min(Math.round(time), Math.max(1, Math.round(duration)))}
-          aria-label="Audio joylaşuvi"
-          onChange={(e) => {
-            const el = audioRef.current
-            if (!el) return
-            el.currentTime = Number(e.target.value)
-            setTime(Number(e.target.value))
-          }}
-          className="w-full accent-[var(--accent)]"
-        />
-        <div className="flex items-center justify-between text-[11px] muted tabular-nums">
-          <span>{fmtClock(time)}</span>
-          <span>{fmtClock(duration)}</span>
-        </div>
-      </div>
-
-      <div className="flex flex-wrap items-center gap-2">
-        <Button onClick={toggle} aria-label={playing ? "Pauza" : "Boşlaş"}>
-          {playing ? 'Pauza' : 'Eşitiş'}
-        </Button>
-        <Button variant="secondary" size="sm" onClick={() => seekBy(-5)} title="5 sekund orqaga">
-          −5s
-        </Button>
-        <Button variant="secondary" size="sm" onClick={() => seekBy(5)} title="5 sekund oldinga">
-          +5s
-        </Button>
-        <Button
-          variant="secondary"
-          size="sm"
-          onClick={() => {
-            const el = audioRef.current
-            if (!el) return
-            el.currentTime = 0
-            setTime(0)
-            void el.play().catch(() => setLoadError('Audio boşlanmadi.'))
-          }}
-          title="Boşidan eşitiş"
-        >
-          Boşidan
-        </Button>
-        <label className="flex items-center gap-1.5 text-xs">
-          <span className="muted font-semibold">Tezkorlik</span>
-          <select
-            className="rounded-lg border bg-[var(--panel)] px-2 py-1.5 text-sm"
-            value={rate}
-            onChange={(e) => {
-              const v = Number(e.target.value)
-              setRate(v)
-              const el = audioRef.current
-              if (el) el.playbackRate = v
-            }}
-            aria-label="Audio tezligi"
-          >
-            {SPEEDS.map((s) => (
-              <option key={s} value={s}>
-                {s}×
-              </option>
-            ))}
-          </select>
-        </label>
-        <span className="text-[11px] muted">
-          <Kbd>Space</Kbd> — boşlaş / pauza
-        </span>
-      </div>
-
-      {loadError && <InfoBanner tone="warn">{loadError}</InfoBanner>}
-    </Card>
-  )
-}
-
 /* ------------------------------ yordamchi ------------------------------ */
 
 const SOURCE_LABEL: Record<AudioAsset['source'], string> = {
-  original: 'loyihada original yaratilgan',
+  original: 'ilova uçun yozilgan',
   'public-domain': 'jamoat mulki',
-  cc: 'CC lisenziyali taşqi manba',
-  'generated-tts': 'sintez qilingan (rasmiy emas)',
+  cc: 'Creative Commons',
+  'generated-tts': 'sintez qilingan ovoz',
   missing: 'audio yöq',
-}
-
-const POLICY_LABEL: Record<ListeningTask['transcriptPolicy'], string> = {
-  always: 'har doim oçiq',
-  'after-first-listen': 'bir marta tinglangaç',
-  'never-until-checked': 'maşqlar tekşirilgaç',
 }
 
 function fmtClock(sec: number): string {

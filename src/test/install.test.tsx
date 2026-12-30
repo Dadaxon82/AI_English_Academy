@@ -6,10 +6,8 @@
  * ochilganda blok umuman yo'q.
  */
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { StoreProvider } from '../lib/store'
-import Dashboard from '../pages/Dashboard'
+import MobileApp from '../pages/MobileApp'
 
 /** O'rnatish holati modul darajasida — har test toza nusxa bilan. */
 async function freshCard() {
@@ -38,15 +36,16 @@ const installButton = () => screen.queryByRole('button', { name: 'Ilovani örnat
 afterEach(() => {
   cleanup()
   vi.restoreAllMocks()
+  vi.unstubAllGlobals()
   // navigator ustiga qo'yilgan qiymat o'chirilsa, jsdom'ning asl qiymati qaytadi
   Reflect.deleteProperty(navigator, 'userAgent')
 })
 
-describe('Mobil ilova (PWA örnatiş)', () => {
+describe('Saytni ilova qilib örnatiş (PWA örnatiş)', () => {
   it('brauzer örnatiş oynasini bermasa — tugma yöq, yöriqnoma bor', async () => {
     const InstallAppCard = await freshCard()
     render(<InstallAppCard />)
-    expect(screen.getByRole('heading', { name: 'Mobil ilova' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Saytni ilova qilib örnatiş' })).toBeInTheDocument()
     expect(installButton()).toBeNull()
     expect(screen.getByText(/Brauzer menyusidan/)).toBeInTheDocument()
   })
@@ -91,16 +90,10 @@ describe('Mobil ilova (PWA örnatiş)', () => {
     expect(installButton()).toBeNull()
   })
 
-  it('Dashboard’da blok sahifaning eng yuqorisida', async () => {
-    render(
-      <MemoryRouter>
-        <StoreProvider userId="u-install">
-          <Dashboard />
-        </StoreProvider>
-      </MemoryRouter>,
-    )
-    const card = await screen.findByRole('heading', { name: 'Mobil ilova' })
-    const title = screen.getByRole('heading', { level: 1 }) // sahifa sarlavhasi (kutib olish)
-    expect(card.compareDocumentPosition(title) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  it('Android’da «Mobil ilova» sahifasida APK bilan birga örnatiş bloki ham bor', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 403, json: async () => [] })))
+    render(<MobileApp />)
+    expect(await screen.findByRole('heading', { name: 'Saytni ilova qilib örnatiş' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'APK yuklab oliş' })).toBeInTheDocument()
   })
 })

@@ -496,7 +496,7 @@ PR #2/#3/#4 (commitlar `c5ad6d6`, `a612a41`, `22857df`, `387b5f7`; merelar
 | Bo'limlar sahifasi (`/sections`) | `src/pages/Sections.tsx`, `src/lib/sections.ts` | A1.1…C1.2 rejalari; mavjud `skippedDays/completedDays` va `passedTests['jump:<id>']` ga yozadi — YANGI DB ustuni yo'q, `settings.currentLevel` o'zgarmaydi |
 | Joriy bo'lim banneri va kartalar | `src/components/SectionBanner.tsx` | Duolingo mexanikasi, brendi emas |
 | Zigzag yo'l xaritasi | `src/lib/pathMap.ts`, `src/components/DuoPathMap.tsx` | `LearningPath` va `Dashboard` shu ma'lumotni o'qiydi |
-| Liga paneli | `src/components/LeaguePanel.tsx` | mavjud `game.league` snapshoti |
+| Liga sahifasi | `src/pages/League.tsx` | mavjud `game.league` snapshoti; qatnashish ixtiyoriy (`leagueOptIn`) |
 | Dars rejimi (barcha savollar bitta oqimda) | `src/components/ExerciseRunner.tsx` | jarayon chizig'i/combo/bosish qoidalari (§5e) saqlangan |
 | Lug'at o'yini | `src/lib/wordGame.ts`, `src/components/WordGame.tsx`, `src/content/vocabEmoji.ts` | har javob `recordAttempt('practice')` + SRS bahosi; rasm — tizim emoji (fayl/tarmoq yo'q) |
 | Tahlil hujjati | `docs/DUOLINGO_SECTIONS_TAHLIL.md` | har bir da'vo `[M]` (o'lchangan) yoki `[X]` (taxmin) deb belgilangan |
@@ -1093,7 +1093,7 @@ src/
                    # dars rejimi), LessonPlayer / SectionLessons (dars oqimi),
                    # MistakeGames (xatolarni 4 usulda qayta ishlash — §5h),
                    # Shell navigatsiya, Mascot (qahramon — bizniki),
-                   # DuoPathMap (zigzag yo'l), SectionBanner, LeaguePanel,
+                   # DuoPathMap (zigzag yo'l), SectionBanner,
                    # WordGame (lug'at o'yini — ExerciseRunner ustida),
                    # SelfAssessment (Likert baholash — darajaga ta'sir qilmaydi)
 supabase/

@@ -85,6 +85,12 @@ export function settingsFromRow(r: Row | null): Partial<UserSettings> | null {
   return out
 }
 
+/** Ligada qatnaşiş `plan` jsonb içida yuradi (yangi ustun va migratsiya kerak emas). */
+function withLeagueOptIn(s: Partial<UserSettings> | null, r: Row | null): Partial<UserSettings> | null {
+  const v = isObj(r?.plan) ? r.plan.leagueOptIn : undefined
+  return typeof v === 'boolean' ? { ...s, leagueOptIn: v } : s
+}
+
 export function planFromRow(r: Row | null): RemoteSnapshot['plan'] {
   if (!r || !isObj(r.plan)) return null
   const p = r.plan
@@ -272,7 +278,7 @@ export function rowsToSnapshot(rows: RemoteRows): RemoteSnapshot {
   for (const a of compact(rows.activity, activityFromRow)) activity[a.date] = a
   const byTime = <T,>(list: T[], at: (x: T) => number) => list.sort((a, b) => at(a) - at(b))
   return {
-    settings: settingsFromRow(rows.settings),
+    settings: withLeagueOptIn(settingsFromRow(rows.settings), rows.plan),
     plan: planFromRow(rows.plan),
     attempts: byTime(compact(rows.attempts, attemptFromRow), (a) => a.at),
     srs,

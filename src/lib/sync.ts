@@ -63,7 +63,7 @@ export async function syncNow(userId: string, opts: { only?: ReadonlySet<string>
   const { only, planVersion = null } = opts
   const empty = { attempted: 0, done: 0, failed: 0, rejected: 0, retry: true, conflict: false }
   if (!supabaseConfigured) {
-    return { ok: false, ...empty, retry: false, reasonUz: 'Supabase sozlanmagan — ma’lumotlar qurilmada saqlanmoqda.' }
+    return { ok: false, ...empty, retry: false, reasonUz: 'Hisob xizmati ulanmagan, natijalar şu qurilmada saqlanadi.' }
   }
   if (networkStatus() === 'offline') {
     return { ok: false, ...empty, reasonUz: 'Internet yöq. Navbat saqlandi, ulaniş qaytganda yuboriladi.' }
@@ -365,7 +365,7 @@ export interface PullResult {
 
 /** Foydalanuvchining serverdagi ma'lumotini o'qish (RLS: faqat o'z qatorlari). */
 export async function pullRemote(userId: string): Promise<PullResult> {
-  if (!supabaseConfigured) return { ok: false, snapshot: null, planVersion: null, reasonUz: 'Supabase sozlanmagan.' }
+  if (!supabaseConfigured) return { ok: false, snapshot: null, planVersion: null, reasonUz: 'Hisob xizmati ulanmagan.' }
   if (networkStatus() === 'offline') return { ok: false, snapshot: null, planVersion: null, reasonUz: 'Internet yöq.' }
   const sb = await clientOrNull()
   if (!sb) return { ok: false, snapshot: null, planVersion: null, reasonUz: 'Supabase mijoziga ulanib bölmadi.' }

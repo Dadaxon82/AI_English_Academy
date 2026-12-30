@@ -76,8 +76,8 @@ class ExerciseFeedbackTest {
             play.contains("sp.popMs / notes.size") && play.contains("sp.outcomeMs"),
         )
         assertTrue(
-            "ovoz sörovi bitta tugmadan: `settings.motionEnabled` (yangi sozlama/ustun qöşilmagan)",
-            motion.substringAfter("fun soundEnabled(ctx: Context)").substringBefore("/**").contains("motionEnabled"),
+            "ovoz öz sozlamasidan (animatsiya öçirilsa ham eşitiladi) — veb `prefOn('sound')`",
+            motion.substringAfter("fun soundEnabled(ctx: Context)").substringBefore("/**").contains("DevicePrefs.sound(ctx)"),
         )
 
         val fragment = fragmentSource()

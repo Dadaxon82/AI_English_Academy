@@ -67,7 +67,7 @@ function pickOther(text: string) {
   fireEvent.click(r!)
 }
 const check = () => fireEvent.click(screen.getByRole('button', { name: 'Tekşiriş' }))
-const next = () => fireEvent.click(screen.getByRole('button', { name: /Keyingi maşq|Yakunlaş/ }))
+const next = () => fireEvent.click(screen.getByRole('button', { name: /^(Davom etiş|Tuşundim)$/ }))
 
 beforeEach(() => {
   localStorage.clear()

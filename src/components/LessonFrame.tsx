@@ -19,9 +19,9 @@ export default function LessonFrame({
   const { hearts } = useStore()
   const pct = total > 0 ? Math.min(100, (pos / total) * 100) : 0
   return (
-    <div className="aea-lesson grid gap-5">
+    <div className="aea-lesson flex flex-col gap-5">
       {streak >= 3 && (
-        <p className="-mb-3 text-center text-[11px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+        <p className="-mb-3 text-center text-xs font-extrabold uppercase tracking-wider text-[var(--hint-text)]">
           {streak} ta ketma-ket töğri javob
         </p>
       )}
@@ -30,7 +30,7 @@ export default function LessonFrame({
           type="button"
           onClick={onExit}
           aria-label="Darsdan çiqiş"
-          className="shrink-0 inline-grid place-items-center w-9 h-9 rounded-xl muted hover:bg-[var(--panel-2)]"
+          className="shrink-0 inline-grid place-items-center size-11 -ml-1.5 rounded-xl muted hover:bg-[var(--panel-2)]"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden>
             <path d="M6 6l12 12M18 6 6 18" />
