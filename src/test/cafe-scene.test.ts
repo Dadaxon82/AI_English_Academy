@@ -1,4 +1,5 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { gunzipSync } from 'node:zlib'
 import { describe, expect, it } from 'vitest'
 import { guessQuality, lowerQuality } from '../components/scene3d/quality'
 import { timeOfChar, visemes } from '../components/scene3d/visemes'
@@ -39,5 +40,22 @@ describe('3D kafe sahnasi', () => {
     for (const n of ['boy', 'waiter', 'props', 'room']) expect(existsSync(`${dir}${n}.glb.gz`)).toBe(true)
     for (const m of code.matchAll(/tex\('(\w+)'/g)) expect(existsSync(`${dir}${m[1]}.webp`), m[1]).toBe(true)
     expect(readdirSync(dir).filter((f) => f.endsWith('.glb'))).toEqual([])
+  })
+
+  it('mimika jonli: har qahramonda 12 ta yuz harakati noldan farqli', () => {
+    for (const who of ['boy', 'waiter']) {
+      const glb = gunzipSync(readFileSync(`public/scene3d/cafe/${who}.glb.gz`))
+      const len = glb.readUInt32LE(12)
+      const j = JSON.parse(glb.toString('utf8', 20, 20 + len))
+      const head = j.meshes.find((m: { name: string }) => /^head/.test(m.name))
+      expect(head.extras.targetNames, who).toHaveLength(12)
+      for (const [i, t] of head.primitives[0].targets.entries()) {
+        const a = j.accessors[t.POSITION]
+        const v = j.bufferViews[a.sparse ? a.sparse.values.bufferView : a.bufferView]
+        const at = 28 + len + (v.byteOffset ?? 0) + ((a.sparse ? a.sparse.values.byteOffset : a.byteOffset) ?? 0)
+        const n = a.sparse ? a.sparse.count * 6 : a.count * (v.byteStride ?? 6)
+        expect(glb.subarray(at, at + n).some((b) => b !== 0), `${who}: ${head.extras.targetNames[i]}`).toBe(true)
+      }
+    }
   })
 })

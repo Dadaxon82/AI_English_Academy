@@ -1,6 +1,7 @@
 O=/home/claude/ai_english_academy/public/scene3d/cafe; mkdir -p $O; G=gt/node_modules/.bin/gltf-transform
+# `gltf-transform sparse` işlatilmaydi: kvantlangan mimika siljişlarini nolga aylantirib qöyadi (lab va qovoq qotib qoladi)
 # props: joylaşuv kvantlanmaydi — kvantlaş tugunga masştab qöşadi, sahna esa buyumlarni özi siljitadi
-for m in boy waiter props room; do pt='*'; [ $m = props ] && pt='{NORMAL,TANGENT,TEXCOORD_*}'; ($G weld out/$m.glb out/_$m.1.glb && $G quantize out/_$m.1.glb out/_$m.2.glb --quantize-position 14 --quantize-normal 10 --quantize-texcoord 14 --quantize-weight 8 --pattern "$pt" && $G sparse out/_$m.2.glb $O/$m.glb) >/dev/null 2>$m.gt.log & done; wait
+for m in boy waiter props room; do pt='*'; [ $m = props ] && pt='{NORMAL,TANGENT,TEXCOORD_*}'; ($G weld out/$m.glb out/_$m.1.glb && $G quantize out/_$m.1.glb out/_$m.2.glb --quantize-position 14 --quantize-normal 10 --quantize-texcoord 14 --quantize-weight 8 --pattern "$pt" && cp out/_$m.2.glb $O/$m.glb) >/dev/null 2>$m.gt.log & done; wait
 v/bin/python - "$O" <<'P'
 import sys,os,numpy as np; from PIL import Image; O=sys.argv[1]
 import mats,human as H; exec(open('cfg.py').read())
