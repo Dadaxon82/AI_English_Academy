@@ -339,6 +339,11 @@ def system_install(apk):
             break
     # Files ilovasiga «noma'lum ilovalarni örnatiş» ruxsati hali berilmagan — Android özi söraydi
     tap('Settings', timeout=40)
+    for _ in range(3):  # oyna endi çiqayotganda bosiş yöqoladi
+        time.sleep(3)
+        if not any(n['text'] == 'Settings' for n in nodes()):
+            break
+        tap('Settings')
     tap('Allow from this source', timeout=40)
     for _ in range(5):  # ruxsat sahifasidan örnatiş oynasiga qaytiş
         if not any(n['text'] == 'Allow from this source' for n in nodes()):
