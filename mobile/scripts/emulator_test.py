@@ -162,7 +162,8 @@ def rows(names, prefix, log=False):
         alive(S[row])
         back()
         for _ in range(3):
-            adb('shell', 'input', 'swipe', '500', '700', '500', '1700', '100')
+            # Sahifa sarlavhasidan boşlanadi: 700 da «5 daqiqa» tugmasi bor, sekin emulyatorda qisqa surişni bosiş deb oladi
+            adb('shell', 'input', 'swipe', '500', '430', '500', '1430', '300')
 
 
 def walk_old():
