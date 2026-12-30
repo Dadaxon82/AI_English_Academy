@@ -514,7 +514,7 @@ export async function createCafeStage(canvas: HTMLCanvasElement, base: string, q
         waiter.look.lerp(boy.headPos(v).setY(v.y + 0.05), 0.1)
       }
       if (time > moodUntil) boy.mood = waiter.mood = 'calm'
-      boy.heartTo = time < greetUntil ? 1 : 0
+      boy.heartTo = waiter.heartTo = time < greetUntil ? 1 : 0
       boy.update(dt, time, still)
       waiter.update(dt, time, still)
       for (const [id, s] of steams) {
