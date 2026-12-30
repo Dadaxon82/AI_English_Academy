@@ -364,6 +364,15 @@ test.describe('Mobil ilova (APK)', () => {
         headers: { 'content-type': 'application/vnd.android.package-archive', 'content-disposition': 'attachment; filename=app-release.apk' },
       }),
     )
+    await page.context().route('https://api.github.com/**', (r) =>
+      r.fulfill({
+        headers: { 'access-control-allow-origin': '*' },
+        json: [
+          { tag_name: 'v9.1.0-mobile', published_at: '2027-01-02T10:00:00Z', assets: [{ name: 'app-release.apk' }], body: '## 9.0.0 dan keyin nima özgardi\n\n- Yangi band\n' },
+          { tag_name: 'v9.0.0-mobile', published_at: '2027-01-01T10:00:00Z', assets: [{ name: 'app-release.apk' }], body: '## 8.0.0 dan keyin nima özgardi\n\n- Eski band\n' },
+        ],
+      }),
+    )
     const first = page.waitForEvent('download')
     await openFromMenu(page)
     const file = await first
@@ -371,10 +380,23 @@ test.describe('Mobil ilova (APK)', () => {
     expect(file.suggestedFilename()).toBe('app-release.apk')
     await expect(page).toHaveURL(/\/mobile-app$/)
     await expect(page.getByRole('heading', { name: 'Mobil ilova', level: 1 })).toBeVisible()
+    await expect(page.getByText('Versiya 9.1.0')).toBeVisible()
+    await expect(page.getByText('Yangi band')).toBeVisible()
+    await expect(page.getByText('Eski band')).toBeHidden()
+    await page.getByText('Oldingi versiyalarda nima özgargan').click()
+    await expect(page.getByText('Eski band')).toBeVisible()
     const again = page.waitForEvent('download')
     await page.getByRole('button', { name: 'APK yuklab oliş' }).click()
     await again
     await expectClean(page, errors)
+  })
+
+  test('GitHub javob bermasa, sahifa versiyani uydirmaydi, yuklab oliş işlaydi', async ({ page }) => {
+    await page.context().route('https://api.github.com/**', (r) => r.fulfill({ status: 403, body: '{}' }))
+    await page.goto('mobile-app')
+    await expect(page.getByText(/Versiya raqamini yuklab bölmadi/)).toBeVisible()
+    await expect(page.getByRole('button', { name: 'APK yuklab oliş' })).toBeVisible()
+    await expectNoHorizontalScroll(page)
   })
 
   test.describe('iPhone', () => {

@@ -1,3 +1,5 @@
+import { RELEASES_API } from './apk'
+
 /**
  * Content-Security-Policy (faqat production build). GitHub Pages HTTP sarlavha
  * qo'yishga ruxsat bermaydi, shuning uchun <meta>. Inline skript YO'Q — XSS bo'lsa
@@ -13,7 +15,8 @@ export function cspContent(supabaseUrl: string | undefined): string {
     "img-src 'self' data: blob: https:",
     "media-src 'self' blob: https:",
     "font-src 'self' data:",
-    `connect-src 'self' ${sb} ${ws}`,
+    // GitHub: faqat ilova relizlari röyxati (`lib/apk.ts`)
+    `connect-src 'self' ${sb} ${ws} ${RELEASES_API}`,
     "worker-src 'self'",
     "manifest-src 'self'",
     "object-src 'none'",
