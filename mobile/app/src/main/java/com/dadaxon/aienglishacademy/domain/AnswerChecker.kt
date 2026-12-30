@@ -76,7 +76,44 @@ fun looseEquals(a: String, b: String): Boolean {
     val expected = normalize(a.replace('-', ' '))
     val given = normalize(b.replace('-', ' '))
     if (expected == given || expected.replace("'", "") == given.replace("'", "")) return true
-    return fullForm(expected) in readings(fullForm(given))
+    if (fullForm(expected) in readings(fullForm(given))) return true
+    val moved = movedForms(expected).map(::fullForm)
+    return moved.isNotEmpty() && readings(fullForm(given)).any { it in moved }
+}
+
+private const val DAY = "(?:mon|tues|wednes|thurs|fri|satur|sun)days?"
+private const val PERIOD = "(?:day|night|morning|afternoon|evening|week|weekend|month|year|spring|summer|autumn|winter|$DAY)"
+
+/** Gap boşida ham, oxirida ham tura oladigan payt (veb `check.ts` bilan bir xil). */
+private val TIME =
+    (
+        "^(?:yesterday|today|tomorrow|tonight|now|(?:yesterday|tomorrow) (?:morning|afternoon|evening)|(?:every|last|next|this) $PERIOD|" +
+            "on $DAY(?: (?:morning|afternoon|evening))?|in (?:the )?(?:morning|afternoon|evening|spring|summer|autumn|winter)|(?:in|by) \\d{4})$"
+    ).toRegex()
+
+/** Ergaş gap. «when did …» ergaş gap emas, söroq. */
+private val CLAUSE =
+    "^(?:if|because|although|before|after|while|when) (?!(?:do|does|did|is|are|was|were|will|would|can|could|have|has|had)\\b)(?:\\S+ )+\\S+$".toRegex()
+private val STARTS_WITH_SUBJECT = "^(?:i|you|he|she|it|we|they|there|the|a|an|this|that|my|your|his|her|our|their)\\b".toRegex()
+private val QUESTION =
+    "^(?:do|does|did|is|are|was|were|will|would|can|could|should|have|has|had|what|where|when|who|whose|why|how|which)\\b".toRegex()
+
+/**
+ * Payt yoki ergaş gap joyi almaşgan şakllar: «Yesterday I was at home» = «I was at home yesterday»,
+ * «If it rains, we will stay» = «We will stay if it rains». Söroq gaplarga tegmaydi.
+ */
+private fun movedForms(text: String): List<String> {
+    val w = text.split(" ")
+    val out = mutableListOf<String>()
+    for (k in 1 until w.size) {
+        val a = w.take(k).joinToString(" ")
+        val b = w.drop(k).joinToString(" ")
+        for ((part, main) in listOf(a to b, b to a)) {
+            if (QUESTION.containsMatchIn(main) || ' ' !in main) continue
+            if (TIME.matches(part) || (CLAUSE.matches(part) && STARTS_WITH_SUBJECT.containsMatchIn(main))) out.add("$b $a")
+        }
+    }
+    return out
 }
 
 /** Yordamchi have/had/be dan keyin keladigan sifatdosh ("I've been", "you'd told"). */
@@ -318,7 +355,7 @@ fun checkWordOrder(exercise: Exercise, answer: Any?): CheckOutcome {
     val expectedList = wordOrderAnswer(exercise)
     val correctSeq = given.joinToString(" ")
     val expectedSeq = expectedList.joinToString(" ")
-    val correct = normalize(correctSeq) == normalize(expectedSeq)
+    val correct = normalize(correctSeq) == normalize(expectedSeq) || normalize(correctSeq) in movedForms(normalize(expectedSeq))
 
     var why = exercise.explanationUz
     if (!correct) {
@@ -346,10 +383,17 @@ fun checkWordOrder(exercise: Exercise, answer: Any?): CheckOutcome {
     )
 }
 
+/** Özbekça gapda söz tartibi erkin: sözlar bir xil va kesim oxirida bölsa, ma’no şu. */
+private fun sameUzWords(a: String, b: String): Boolean {
+    val x = normalize(a).split(" ")
+    val y = normalize(b).split(" ")
+    return x.last() == y.last() && x.sorted() == y.sorted()
+}
+
 fun checkTranslation(exercise: Exercise, answer: Any?): CheckOutcome {
     val given = toList(answer).getOrNull(0) ?: ""
     val accepted = exercise.accepted ?: emptyList()
-    val correct = accepted.any { looseEquals(it, given) }
+    val correct = accepted.any { looseEquals(it, given) || (exercise.sourceLang == "en" && sameUzWords(it, given)) }
     return CheckOutcome(
         correct = correct,
         given = given,

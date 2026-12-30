@@ -1030,6 +1030,11 @@
       "answers": [
        "arrives"
       ],
+      "acceptAlternatives": [
+       [
+        "has arrived"
+       ]
+      ],
       "caseSensitive": false
      },
      {
@@ -1528,6 +1533,7 @@
       "id": "b1-ex-t7-06",
       "kind": "word-order",
       "instructionUz": "Sözlardan gap tuzing.",
+      "noteUz": "Ma’nosi: köproq vaqti bölsa, rasm çizardi.",
       "explanationUz": "ega + would + fe’l + if + Past Simple.",
       "difficulty": 2,
       "bank": [
@@ -3142,12 +3148,12 @@
      ],
      "question": "Aziz ___ his career as a cook in 2020.",
      "options": [
-      "has started",
       "started",
-      "has start",
-      "starts"
+      "has started",
+      "starts",
+      "has start"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "B1",
@@ -3193,10 +3199,10 @@
      ],
      "question": "Which sentence is correct?",
      "options": [
-      "I have got a promotion last year.",
+      "I was got a promotion last year.",
       "I got a promotion last year.",
       "I have get a promotion last year.",
-      "I was got a promotion last year."
+      "I have got a promotion last year."
      ],
      "answerIndex": 1
     },
@@ -3205,7 +3211,7 @@
      "skill": "grammar",
      "id": "b1-ex-g1-04",
      "kind": "gap-fill",
-     "instructionUz": "Böş joyga mos sözni yozing: ever, never, yet yoki already.",
+     "instructionUz": "Böş joyga mos sözni yozing: ever, yet yoki already (har biri bir marta).",
      "explanationUz": "Söroqda tajriba — ever; inkor oxirida — yet; “allaqaçon” — already.",
      "difficulty": 2,
      "tags": [
@@ -3223,8 +3229,7 @@
      "wordBank": [
       "ever",
       "yet",
-      "already",
-      "never"
+      "already"
      ],
      "caseSensitive": false
     },
@@ -3298,12 +3303,12 @@
      ],
      "question": "— Have you ever worked abroad? — Yes, I ___ in Seoul last spring.",
      "options": [
+      "work",
       "have worked",
       "worked",
-      "have been working",
-      "work"
+      "have been working"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "B1",
@@ -3362,8 +3367,8 @@
        "worked"
       ],
       [
-       "have worked",
        "worked",
+       "have worked",
        "work"
       ],
       [
@@ -3482,12 +3487,12 @@
      ],
      "question": "The screen is black and I didn’t charge it. The battery ___ be empty.",
      "options": [
+      "mustn’t",
       "must",
       "can’t",
-      "mustn’t",
       "shouldn’t"
      ],
-     "answerIndex": 0
+     "answerIndex": 1
     },
     {
      "level": "B1",
@@ -3503,10 +3508,10 @@
      ],
      "question": "Rustam’s car is outside his house. He ___ be at work.",
      "options": [
-      "must",
-      "can’t",
       "might",
-      "has to"
+      "can’t",
+      "has to",
+      "must"
      ],
      "answerIndex": 1
     },
@@ -3563,12 +3568,12 @@
      ],
      "question": "Which sentence is correct?",
      "options": [
-      "She mights be busy.",
-      "She might to be busy.",
       "She might be busy.",
-      "She might busy."
+      "She might to be busy.",
+      "She might busy.",
+      "She mights be busy."
      ],
-     "answerIndex": 2
+     "answerIndex": 0
     },
     {
      "level": "B1",
@@ -3576,6 +3581,7 @@
      "id": "b1-ex-g2-05",
      "kind": "word-order",
      "instructionUz": "Sözlardan gap tuzing.",
+     "noteUz": "Ma’nosi: ilova oflayn işlamasligi mumkin.",
      "explanationUz": "ega + might + not + fe’l: The app might not work offline.",
      "difficulty": 2,
      "tags": [
@@ -3635,11 +3641,11 @@
      "question": "Dilnoza isn’t answering her phone. She ___.",
      "options": [
       "might drive",
+      "might to drive",
       "might be driving",
-      "might driving",
-      "might to drive"
+      "might driving"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "B1",
@@ -3805,11 +3811,11 @@
      "question": "This madrasah ___ in the 17th century.",
      "options": [
       "built",
-      "was built",
+      "were built",
       "is building",
-      "were built"
+      "was built"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "B1",
@@ -3844,10 +3850,10 @@
      ],
      "question": "Which sentence is correct?",
      "options": [
-      "The palace built in 1890.",
       "The palace was build in 1890.",
+      "The palace is built in 1890.",
       "The palace was built in 1890.",
-      "The palace is built in 1890."
+      "The palace built in 1890."
      ],
      "answerIndex": 2
     },
@@ -3931,12 +3937,12 @@
      ],
      "question": "Samarkand’s monuments ___ by millions of people every year.",
      "options": [
-      "visit",
-      "are visited",
       "were visit",
-      "is visited"
+      "is visited",
+      "visit",
+      "are visited"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "B1",
@@ -4083,12 +4089,12 @@
      ],
      "question": "I ___ walk to school, but now I go by bus.",
      "options": [
-      "use to",
-      "used to",
       "am used to",
-      "was use to"
+      "was use to",
+      "used to",
+      "use to"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "B1",
@@ -4104,10 +4110,10 @@
      ],
      "question": "Which question is correct?",
      "options": [
-      "Did you used to live here?",
+      "Do you used to live here?",
       "Did you use to live here?",
       "Used you to live here?",
-      "Do you used to live here?"
+      "Did you used to live here?"
      ],
      "answerIndex": 1
     },
@@ -4154,12 +4160,12 @@
      ],
      "question": "In which sentence can we NOT use “would” instead of “used to”?",
      "options": [
-      "Every summer we used to swim in the river.",
       "My grandmother used to bake bread on Fridays.",
       "We used to have a big black dog.",
+      "Every summer we used to swim in the river.",
       "After school we used to play in the yard."
      ],
-     "answerIndex": 2
+     "answerIndex": 1
     },
     {
      "level": "B1",
@@ -4231,12 +4237,12 @@
      ],
      "question": "In 2019 my family ___ to Andijan.",
      "options": [
-      "used to move",
-      "would move",
       "moved",
-      "use to move"
+      "use to move",
+      "used to move",
+      "would move"
      ],
-     "answerIndex": 2
+     "answerIndex": 0
     },
     {
      "level": "B1",
@@ -4383,11 +4389,11 @@
      "question": "If you ___ more water, the soup will be too thin.",
      "options": [
       "will add",
-      "add",
+      "adding",
       "added",
-      "adding"
+      "add"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "B1",
@@ -4430,12 +4436,12 @@
      ],
      "question": "Which sentence is correct?",
      "options": [
-      "I’ll text you as soon as I will arrive.",
       "I’ll text you as soon as I arrive.",
-      "I text you as soon as I will arrive.",
-      "I’ll text you as soon as I arrived."
+      "I’ll text you as soon as I arrived.",
+      "I’ll text you as soon as I will arrive.",
+      "I text you as soon as I will arrive."
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "B1",
@@ -4449,7 +4455,7 @@
       "unless",
       "time clauses"
      ],
-     "text": "___ you stir the sauce, it will stick to the pan. Turn off the oven ___ the bread is golden.",
+     "text": "___ you stir the sauce, it will stick to the pan. Turn off the oven ___ (… bilanoq) the bread is golden.",
      "answers": [
       "Unless",
       "as soon as"
@@ -4536,12 +4542,12 @@
      ],
      "question": "“Unless you hurry, the shop will close.” means:",
      "options": [
-      "If you hurry, the shop will close.",
-      "If you don’t hurry, the shop will close.",
       "The shop will close when you hurry.",
-      "The shop won’t close if you don’t hurry."
+      "If you hurry, the shop will close.",
+      "The shop won’t close if you don’t hurry.",
+      "If you don’t hurry, the shop will close."
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "B1",
@@ -4572,19 +4578,19 @@
      "text": "If you ___ the dough for ten minutes, it ___ soft. Don’t open the oven until the bread ___ ready.",
      "choices": [
       [
+       "kneaded",
        "knead",
-       "will knead",
-       "kneaded"
+       "will knead"
       ],
       [
-       "become",
        "will become",
-       "became"
+       "became",
+       "become"
       ],
       [
-       "will be",
        "is",
-       "was"
+       "was",
+       "will be"
       ]
      ],
      "answers": [
@@ -4696,9 +4702,9 @@
      ],
      "question": "Malika ___ from home since March.",
      "options": [
-      "works",
-      "has been working",
       "is working",
+      "has been working",
+      "works",
       "worked"
      ],
      "answerIndex": 1
@@ -4816,12 +4822,12 @@
      ],
      "question": "This week I ___ three articles for the website.",
      "options": [
-      "have been writing",
-      "have written",
       "am writing",
-      "write"
+      "write",
+      "have been writing",
+      "have written"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "B1",
@@ -5003,12 +5009,12 @@
      ],
      "question": "If I ___ a lot of money, I would build a music school.",
      "options": [
-      "have",
       "had",
       "will have",
-      "would have"
+      "would have",
+      "have"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "B1",
@@ -5052,10 +5058,10 @@
      ],
      "question": "___, I would take the job in the museum.",
      "options": [
-      "If I am you",
+      "If I will be you",
       "If I were you",
       "If I would be you",
-      "If I will be you"
+      "If I am you"
      ],
      "answerIndex": 1
     },
@@ -5075,11 +5081,11 @@
      "question": "Which sentence describes an unlikely situation?",
      "options": [
       "If it rains, we will stay at home.",
-      "If I won the lottery, I would travel round the world.",
+      "If she finishes early, she will come.",
       "If you call me, I will answer.",
-      "If she finishes early, she will come."
+      "If I won the lottery, I would travel round the world."
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "B1",
@@ -5282,12 +5288,12 @@
      "passageId": "b1-r1-text-01",
      "question": "What was Nodira’s first job?",
      "options": [
-      "A programmer",
       "A waitress",
-      "A teacher",
-      "A shop assistant"
+      "A shop assistant",
+      "A programmer",
+      "A teacher"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "B1",
@@ -5303,9 +5309,9 @@
      "passageId": "b1-r1-text-01",
      "question": "Why was the course difficult for Nodira?",
      "options": [
-      "It was very expensive",
-      "She studied after long shifts",
       "Bobur did not help her",
+      "She studied after long shifts",
+      "It was very expensive",
       "It was only in English"
      ],
      "answerIndex": 1
@@ -5479,12 +5485,12 @@
      "passageId": "b1-r2-text-01",
      "question": "Why do some shoppers like the new machines?",
      "options": [
-      "They are cheaper",
-      "They are fast",
       "They talk to customers",
-      "They give discounts"
+      "They are cheaper",
+      "They give discounts",
+      "They are fast"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "B1",
@@ -5501,11 +5507,11 @@
      "question": "What does Lola do now?",
      "options": [
       "She repairs the machines",
-      "She prepares shopping for home delivery",
       "She trains new managers",
+      "She prepares shopping for home delivery",
       "She works at a bank"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "B1",
@@ -5679,12 +5685,12 @@
      "passageId": "b1-r3-text-01",
      "question": "How many historic buildings are protected in Itchan Kala?",
      "options": [
-      "Twenty",
       "More than fifty",
+      "Thousands",
       "About a hundred",
-      "Thousands"
+      "Twenty"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "B1",
@@ -5700,12 +5706,12 @@
      "passageId": "b1-r3-text-01",
      "question": "How were some old walls damaged?",
      "options": [
+      "By an earthquake",
       "By heavy rain",
       "By people who climbed them",
-      "By cars",
-      "By an earthquake"
+      "By cars"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "B1",
@@ -5878,11 +5884,11 @@
      "question": "What would people do if they needed something?",
      "options": [
       "Call their neighbours",
+      "Write a letter",
       "Knock on the neighbour’s door",
-      "Go to the bakery",
-      "Write a letter"
+      "Go to the bakery"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "B1",
@@ -5899,12 +5905,12 @@
      "passageId": "b1-r4-text-01",
      "question": "What did the women use to do on Fridays?",
      "options": [
-      "Bake bread together",
-      "Sell vegetables",
+      "Clean the street",
       "Play games with children",
-      "Clean the street"
+      "Sell vegetables",
+      "Bake bread together"
      ],
-     "answerIndex": 0
+     "answerIndex": 3
     },
     {
      "level": "B1",
@@ -6094,11 +6100,11 @@
      "question": "What will happen if you stir the rice?",
      "options": [
       "It will cook faster",
+      "It will burn",
       "It will break and become sticky",
-      "It will get a brown colour",
-      "It will burn"
+      "It will get a brown colour"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "B1",
@@ -6274,11 +6280,11 @@
      "question": "How long has Javlon been working as a freelancer?",
      "options": [
       "For six months",
-      "For one year",
       "For two years",
+      "For one year",
       "Since he finished school"
      ],
-     "answerIndex": 2
+     "answerIndex": 1
     },
     {
      "level": "B1",
@@ -6294,10 +6300,10 @@
      "passageId": "b1-r6-text-01",
      "question": "Why has Javlon been feeling lonely?",
      "options": [
-      "His family lives far away",
+      "He works at night in an office",
       "He hardly talks to other designers",
       "His clients are angry",
-      "He works at night in an office"
+      "His family lives far away"
      ],
      "answerIndex": 1
     },
@@ -6472,9 +6478,9 @@
      "question": "For how many generations has Alisher’s family made ceramics?",
      "options": [
       "Two",
-      "Four",
+      "Eight",
       "Six",
-      "Eight"
+      "Four"
      ],
      "answerIndex": 2
     },
@@ -6492,12 +6498,12 @@
      "passageId": "b1-r7-text-01",
      "question": "Why don’t Alisher’s sons want to come back?",
      "options": [
-      "They don’t like ceramics",
       "They earn more money in Russia",
-      "They study in Europe",
-      "Their father won’t teach them"
+      "They don’t like ceramics",
+      "Their father won’t teach them",
+      "They study in Europe"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "B1",
@@ -6702,11 +6708,11 @@
      "question": "How long has Sardor worked in sales?",
      "options": [
       "For two years",
-      "For four years",
       "For five years",
+      "For four years",
       "Since last summer"
      ],
-     "answerIndex": 2
+     "answerIndex": 1
     },
     {
      "level": "B1",
@@ -6723,11 +6729,11 @@
      "question": "What has Sardor’s team achieved this year?",
      "options": [
       "They opened a new shop",
+      "They moved to Namangan",
       "They doubled the number of online customers",
-      "They hired four managers",
-      "They moved to Namangan"
+      "They hired four managers"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "B1",
@@ -6895,9 +6901,9 @@
      "question": "What is Gulnora’s problem?",
      "options": [
       "Her phone switches off by itself",
-      "Her camera is broken",
+      "Her game does not open",
       "She lost her phone",
-      "Her game does not open"
+      "Her camera is broken"
      ],
      "answerIndex": 0
     },
@@ -6916,12 +6922,12 @@
      "passageId": "b1-l2-audio-01",
      "question": "What does the shop assistant think the problem is?",
      "options": [
-      "The new game",
-      "The camera",
+      "The screen",
       "The battery",
-      "The screen"
+      "The new game",
+      "The camera"
      ],
-     "answerIndex": 2
+     "answerIndex": 1
     },
     {
      "level": "B1",
@@ -7093,12 +7099,12 @@
      "passageId": "b1-l3-audio-01",
      "question": "How tall is the Kalon Minaret?",
      "options": [
-      "Twenty-seven metres",
       "Forty-six metres",
+      "One hundred metres",
       "Sixty-four metres",
-      "One hundred metres"
+      "Twenty-seven metres"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "B1",
@@ -7115,10 +7121,10 @@
      "passageId": "b1-l3-audio-01",
      "question": "What is made in the workshop?",
      "options": [
-      "Ceramic plates",
+      "Wooden doors",
       "Silk carpets",
-      "Water bottles",
-      "Wooden doors"
+      "Ceramic plates",
+      "Water bottles"
      ],
      "answerIndex": 1
     },
@@ -7288,12 +7294,12 @@
      "passageId": "b1-l4-audio-01",
      "question": "How many boys did Kamola’s father live with?",
      "options": [
-      "One",
-      "Two",
       "Three",
-      "Five"
+      "Five",
+      "Two",
+      "One"
      ],
-     "answerIndex": 2
+     "answerIndex": 0
     },
     {
      "level": "B1",
@@ -7309,12 +7315,12 @@
      "passageId": "b1-l4-audio-01",
      "question": "Why didn’t he go home at weekends?",
      "options": [
-      "He had to work",
       "The bus was too expensive",
+      "There were no buses",
       "He didn’t miss his family",
-      "There were no buses"
+      "He had to work"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "B1",
@@ -7477,12 +7483,12 @@
      "passageId": "b1-l5-audio-01",
      "question": "What does Mr Tursunov usually have for breakfast?",
      "options": [
-      "Eggs and bread",
       "Black tea with sugar",
       "Porridge",
+      "Eggs and bread",
       "Nothing at all, only water"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "B1",
@@ -7499,9 +7505,9 @@
      "question": "How many glasses of water does the doctor recommend?",
      "options": [
       "Three",
-      "Four",
+      "Eight",
       "Six",
-      "Eight"
+      "Four"
      ],
      "answerIndex": 2
     },
@@ -7666,12 +7672,12 @@
      "passageId": "b1-l6-audio-01",
      "question": "What has Zarina been doing since Wednesday?",
      "options": [
-      "Writing texts for the website",
-      "Testing the new mobile app",
+      "Fixing her camera",
       "Talking to the client",
-      "Fixing her camera"
+      "Testing the new mobile app",
+      "Writing texts for the website"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "B1",
@@ -7865,11 +7871,11 @@
      "question": "What would Shahlo do if she were the mayor?",
      "options": [
       "Build new teahouses",
-      "Make all museums free on Sundays",
+      "Close the streets for cars",
       "Open a music studio",
-      "Close the streets for cars"
+      "Make all museums free on Sundays"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "B1",
@@ -7886,12 +7892,12 @@
      "passageId": "b1-l7-audio-01",
      "question": "According to the elderly man, what would young people do if they had a place to meet?",
      "options": [
-      "They would talk more",
-      "They would buy more phones",
       "They would visit museums",
+      "They would buy more phones",
+      "They would talk more",
       "They would play football"
      ],
-     "answerIndex": 0
+     "answerIndex": 2
     },
     {
      "level": "B1",
@@ -8565,12 +8571,12 @@
      "difficulty": 1,
      "question": "What does “colleague” mean?",
      "options": [
+      "raqib",
       "mijoz",
       "hamkasb",
-      "rahbar",
-      "raqib"
+      "rahbar"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "B1",
@@ -8582,12 +8588,12 @@
      "difficulty": 2,
      "question": "We ___ to Tashkent two years ago.",
      "options": [
+      "move",
       "have moved",
-      "moved",
       "have been moving",
-      "move"
+      "moved"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "B1",
@@ -8620,12 +8626,12 @@
      "difficulty": 2,
      "question": "Which sentence is correct?",
      "options": [
-      "I didn’t receive my contract yet already.",
       "I haven’t received my contract yet.",
-      "I haven’t received my contract already.",
-      "I have received not my contract yet."
+      "I didn’t receive my contract yet already.",
+      "I have received not my contract yet.",
+      "I haven’t received my contract already."
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "B1",
@@ -8727,11 +8733,11 @@
      "question": "What does “reliable” mean?",
      "options": [
       "qimmat",
-      "işonçli",
+      "eski",
       "avtomatik",
-      "eski"
+      "işonçli"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "B1",
@@ -8743,10 +8749,10 @@
      "difficulty": 2,
      "question": "Take an umbrella. It ___ rain this afternoon.",
      "options": [
-      "must",
+      "mustn’t",
       "might",
       "can’t",
-      "mustn’t"
+      "must"
      ],
      "answerIndex": 1
     },
@@ -8781,12 +8787,12 @@
      "difficulty": 2,
      "question": "Which sentence is correct?",
      "options": [
+      "It coulds be the router.",
       "It could is the router.",
       "It could be the router.",
-      "It could to be the router.",
-      "It coulds be the router."
+      "It could to be the router."
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "B1",
@@ -8885,8 +8891,8 @@
      "options": [
       "esdalik sovğasi",
       "mehmonxona",
-      "çipta",
-      "gid"
+      "gid",
+      "çipta"
      ],
      "answerIndex": 0
     },
@@ -8900,12 +8906,12 @@
      "difficulty": 2,
      "question": "These photos ___ in Termez last summer.",
      "options": [
-      "was taken",
-      "were taken",
       "are taking",
-      "took"
+      "took",
+      "were taken",
+      "was taken"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "B1",
@@ -8931,12 +8937,12 @@
      "difficulty": 2,
      "question": "Which sentence is correct?",
      "options": [
-      "The museum didn’t damaged.",
-      "The museum wasn’t damaged.",
       "The museum not was damaged.",
-      "The museum wasn’t damage."
+      "The museum didn’t damaged.",
+      "The museum wasn’t damage.",
+      "The museum wasn’t damaged."
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "B1",
@@ -9033,12 +9039,12 @@
      "difficulty": 1,
      "question": "What does “neighbour” mean?",
      "options": [
+      "hamkasb",
       "qarindoş",
       "qöşni",
-      "hamkasb",
       "mehmon"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "B1",
@@ -9050,12 +9056,12 @@
      "difficulty": 2,
      "question": "There ___ a park here, but now it’s a car park.",
      "options": [
-      "use to be",
-      "used to be",
+      "was used to be",
       "would be",
-      "was used to be"
+      "used to be",
+      "use to be"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "B1",
@@ -9088,12 +9094,12 @@
      "difficulty": 3,
      "question": "Which sentence is correct?",
      "options": [
-      "We would live in Nukus.",
-      "We used to live in Nukus.",
       "We use to live in Nukus.",
-      "We were used to live in Nukus."
+      "We were used to live in Nukus.",
+      "We used to live in Nukus.",
+      "We would live in Nukus."
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "B1",
@@ -9193,11 +9199,11 @@
      "question": "What does “ingredient” mean?",
      "options": [
       "idiş",
+      "oşpaz",
       "masalliq",
-      "retsept",
-      "oşpaz"
+      "retsept"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "B1",
@@ -9209,12 +9215,12 @@
      "difficulty": 2,
      "question": "If you don’t wash the rice, the plov ___ sticky.",
      "options": [
+      "would be",
       "is going",
       "will be",
-      "would be",
       "be"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "B1",
@@ -9227,6 +9233,11 @@
      "text": "We will start eating when everyone ___ (arrive).",
      "answers": [
       "arrives"
+     ],
+     "acceptAlternatives": [
+      [
+       "has arrived"
+      ]
      ],
      "caseSensitive": false
     },
@@ -9242,8 +9253,8 @@
      "options": [
       "Unless you don’t hurry, we’ll be late.",
       "Unless you hurry, we’ll be late.",
-      "Unless you will hurry, we’ll be late.",
-      "Unless you hurry, we are late tomorrow."
+      "Unless you hurry, we are late tomorrow.",
+      "Unless you will hurry, we’ll be late."
      ],
      "answerIndex": 1
     },
@@ -9351,11 +9362,11 @@
      "question": "What does “deadline” mean?",
      "options": [
       "ta’til",
-      "oxirgi muddat",
+      "majlis",
       "iş haqi",
-      "majlis"
+      "oxirgi muddat"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "B1",
@@ -9368,9 +9379,9 @@
      "question": "We ___ for the doctor for an hour.",
      "options": [
       "wait",
-      "are waiting",
+      "were wait",
       "have been waiting",
-      "were wait"
+      "are waiting"
      ],
      "answerIndex": 2
     },
@@ -9399,11 +9410,11 @@
      "question": "Which sentence is correct?",
      "options": [
       "I have been sending four emails today.",
-      "I have sent four emails today.",
+      "I have been sent four emails today.",
       "I am sending four emails today already.",
-      "I have been sent four emails today."
+      "I have sent four emails today."
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "B1",
@@ -9506,12 +9517,12 @@
      "difficulty": 1,
      "question": "What does “heritage” mean?",
      "options": [
-      "meros",
-      "bayram",
       "avlod",
-      "hunar"
+      "hunar",
+      "bayram",
+      "meros"
      ],
-     "answerIndex": 0
+     "answerIndex": 3
     },
     {
      "level": "B1",
@@ -9523,12 +9534,12 @@
      "difficulty": 2,
      "question": "If I spoke Korean, I ___ in Seoul.",
      "options": [
-      "will work",
-      "would work",
       "worked",
-      "work"
+      "work",
+      "will work",
+      "would work"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "B1",
@@ -9555,11 +9566,11 @@
      "question": "Which sentence is correct?",
      "options": [
       "If I would be rich, I would help everyone.",
-      "If I was rich, I will help everyone.",
       "If I were rich, I would help everyone.",
+      "If I was rich, I will help everyone.",
       "If I am rich, I would help everyone."
      ],
-     "answerIndex": 2
+     "answerIndex": 1
     },
     {
      "level": "B1",
@@ -9586,6 +9597,7 @@
      "id": "b1-ex-t7-06",
      "kind": "word-order",
      "instructionUz": "Sözlardan gap tuzing.",
+     "noteUz": "Ma’nosi: köproq vaqti bölsa, rasm çizardi.",
      "explanationUz": "ega + would + fe’l + if + Past Simple.",
      "difficulty": 2,
      "bank": [

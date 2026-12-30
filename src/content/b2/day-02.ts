@@ -124,6 +124,7 @@ export const grammar: GrammarTopic = {
       id: 'b2-ex-g2-05',
       kind: 'word-order',
       instructionUz: 'Sözlardan gap tuzing.',
+      noteUz: 'Ma’nosi: ilovasi ğolib bölgan kompaniya işga odam olyapti.',
       explanationUz: 'ot + whose + ot + fe’l …: The company whose app won is hiring.',
       difficulty: 2,
       tags: ['whose'],
@@ -508,6 +509,7 @@ export const test: SectionTest = {
       difficulty: 2,
       text: 'This is the office ___ the app was designed.',
       answers: ['where'],
+      acceptAlternatives: [['in which', 'at which']],
       caseSensitive: false,
     },
     {

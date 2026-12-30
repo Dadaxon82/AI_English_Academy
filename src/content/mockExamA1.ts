@@ -99,7 +99,7 @@ export const mockExamA1: MockExamSpec = {
         {
           id: 'a1-mock-r-04',
           kind: 'gap-fill',
-          instructionUz: 'Matndagi böş joyni töldiring (bitta söz).',
+          instructionUz: 'Dökon haqidagi matnni eslab, böş joyni töldiring (bitta söz).',
           text: 'On Sundays the shop is ___ , so Tom visits his parents.',
           answers: ['closed'],
           wordBank: ['closed', 'open', 'busy'],

@@ -74,7 +74,7 @@ fun withQuizOptions(e: Exercise, pool: List<VocabularyItem>): Exercise {
     if (opts.size >= 2) return e
     val correct = opts.firstOrNull() ?: return e
     val rnd = java.util.Random(e.id.hashCode().toLong())
-    val others = pool.map { it.translationUz }.filter { it.isNotBlank() && it != correct }.distinct().shuffled(rnd).take(3)
+    val others = pool.map { it.translationUz }.filter { it.isNotBlank() && !translationsOverlap(it, correct) }.distinct().shuffled(rnd).take(3)
     if (others.isEmpty()) return e
     val all = (others + correct).shuffled(rnd)
     return e.copy(options = all, answerIndex = all.indexOf(correct))

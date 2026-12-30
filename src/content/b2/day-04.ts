@@ -69,7 +69,7 @@ export const grammar: GrammarTopic = {
       explanationUz: 'Poyezd biz kelişimizdan OLDIN ketgan — Past Perfect: had left.',
       difficulty: 1,
       tags: ['past perfect'],
-      question: 'When we got to the platform, the train ___.',
+      question: 'When we got to the platform, it was empty: the train ___.',
       options: ['already left', 'has already left', 'had already left', 'was already leaving'],
       answerIndex: 2,
     },

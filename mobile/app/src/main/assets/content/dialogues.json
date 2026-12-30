@@ -63,7 +63,7 @@
      "answer": "meet",
      "options": [
       "meet",
-      "see",
+      "do",
       "know"
      ],
      "skill": "vocabulary",
@@ -237,8 +237,8 @@
    },
    {
     "speaker": "a",
-    "en": "OK. Let’s meet at nine.",
-    "uz": "Yaxşi. Soat töqqizda uçraşaylik."
+    "en": "OK. Let’s meet tomorrow at nine.",
+    "uz": "Yaxşi. Ertaga soat töqqizda uçraşaylik."
    },
    {
     "speaker": "b",
@@ -491,7 +491,7 @@
      "answer": "can’t",
      "options": [
       "can’t",
-      "don’t",
+      "isn’t",
       "am not"
      ],
      "skill": "grammar",
@@ -576,7 +576,7 @@
     "gap": {
      "answer": "where",
      "options": [
-      "what",
+      "when",
       "where",
       "who"
      ],
@@ -765,7 +765,7 @@
      "options": [
       "was",
       "were",
-      "is"
+      "are"
      ],
      "skill": "grammar",
      "whyUz": "Bitta uy, ötgan zamon → was."
@@ -856,7 +856,7 @@
      "options": [
       "fast",
       "faster",
-      "fastest"
+      "more fast"
      ],
      "skill": "grammar",
      "whyUz": "Ikki narsani soliştiriş: qisqa sifat + -er → faster."

@@ -52,7 +52,7 @@ export const grammar: GrammarTopic = {
     { en: 'I have two phones.', uz: 'Menda ikkita telefon bor.' },
     { en: 'How many keys? — Three keys.', uz: 'Neçta kalit? — Uçta kalit.' },
     { en: 'How old are you? — I am nineteen.', uz: 'Neça yoşdasiz? — Ön töqqiz yoşdaman.' },
-    { en: 'Two buses, please.', uz: 'Ikkita avtobus (çipta), iltimos.' },
+    { en: 'Two teas, please.', uz: 'Ikkita çoy, iltimos.' },
     { en: 'My phone number is zero-nine-nine, one-two-three.', uz: 'Telefon raqamim: nol-töqqiz-töqqiz, bir-ikki-uç.' },
   ],
   forms: {

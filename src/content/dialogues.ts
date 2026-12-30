@@ -47,7 +47,7 @@ export const DIALOGUES: readonly Dialogue[] = [
         speaker: 'b',
         en: 'I’m nineteen. Nice to ___ you too!',
         uz: 'Ön töqqiz yoşdaman. Men ham tanişganimdan xursandman!',
-        gap: { answer: 'meet', options: ['meet', 'see', 'know'], skill: 'vocabulary', whyUz: 'Birinçi tanişuvda qotib qolgan ibora: “Nice to meet you”.' },
+        gap: { answer: 'meet', options: ['meet', 'do', 'know'], skill: 'vocabulary', whyUz: 'Birinçi tanişuvda qotib qolgan ibora: “Nice to meet you”.' },
       },
     ],
     note: {
@@ -121,7 +121,7 @@ export const DIALOGUES: readonly Dialogue[] = [
         uz: 'Yetti yarimda nonuşta qilaman.',
         gap: { answer: 'have', options: ['have', 'has', 'having'], skill: 'grammar', whyUz: 'Present Simple, “I” bilan fe’l özgarmaydi: I have breakfast.' },
       },
-      { speaker: 'a', en: 'OK. Let’s meet at nine.', uz: 'Yaxşi. Soat töqqizda uçraşaylik.' },
+      { speaker: 'a', en: 'OK. Let’s meet tomorrow at nine.', uz: 'Yaxşi. Ertaga soat töqqizda uçraşaylik.' },
       {
         speaker: 'b',
         en: 'Great! See you ___.',
@@ -231,7 +231,7 @@ export const DIALOGUES: readonly Dialogue[] = [
         speaker: 'b',
         en: 'Sorry, I ___ come on Saturday. I work.',
         uz: 'Keçir, şanba kuni kela olmayman. Işlayman.',
-        gap: { answer: 'can’t', options: ['can’t', 'don’t', 'am not'], skill: 'grammar', whyUz: 'Imkoniyat yöqligi “can’t” bilan: I can’t come.' },
+        gap: { answer: 'can’t', options: ['can’t', 'isn’t', 'am not'], skill: 'grammar', whyUz: 'Imkoniyat yöqligi “can’t” bilan: I can’t come.' },
       },
       { speaker: 'a', en: 'What about Sunday?', uz: 'Yakşanba-çi?' },
       {
@@ -269,7 +269,7 @@ export const DIALOGUES: readonly Dialogue[] = [
         speaker: 'b',
         en: 'Excuse me, ___ is the railway station?',
         uz: 'Keçirasiz, temir yöl vokzali qayerda?',
-        gap: { answer: 'where', options: ['what', 'where', 'who'], skill: 'vocabulary', whyUz: 'Joy söraş — “where”: Where is…?' },
+        gap: { answer: 'where', options: ['when', 'where', 'who'], skill: 'vocabulary', whyUz: 'Joy söraş — “where”: Where is…?' },
       },
       { speaker: 'a', en: 'Go straight on and turn left at the bridge.', uz: 'Töğriga yuring va köprikda çapga buriling.' },
       {
@@ -350,7 +350,7 @@ export const DIALOGUES: readonly Dialogue[] = [
         speaker: 'b',
         en: 'I grew up in a small village. Our house ___ near a river.',
         uz: 'Kiçik qişloqda ösganman. Uyimiz daryo yonida edi.',
-        gap: { answer: 'was', options: ['was', 'were', 'is'], skill: 'grammar', whyUz: 'Bitta uy, ötgan zamon → was.' },
+        gap: { answer: 'was', options: ['was', 'were', 'are'], skill: 'grammar', whyUz: 'Bitta uy, ötgan zamon → was.' },
       },
       { speaker: 'a', en: 'What games did you play?', uz: 'Qanday öyinlar öynardingiz?' },
       {
@@ -389,7 +389,7 @@ export const DIALOGUES: readonly Dialogue[] = [
         speaker: 'b',
         en: 'To Bukhara. Which is ___, the train or the bus?',
         uz: 'Buxoroga. Qaysi biri tezroq: poyezdmi yoki avtobus?',
-        gap: { answer: 'faster', options: ['fast', 'faster', 'fastest'], skill: 'grammar', whyUz: 'Ikki narsani soliştiriş: qisqa sifat + -er → faster.' },
+        gap: { answer: 'faster', options: ['fast', 'faster', 'more fast'], skill: 'grammar', whyUz: 'Ikki narsani soliştiriş: qisqa sifat + -er → faster.' },
       },
       { speaker: 'a', en: 'The fast train. It takes four hours.', uz: 'Tezyurar poyezd. Tört soat yuradi.' },
       {

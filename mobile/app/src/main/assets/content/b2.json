@@ -99,7 +99,7 @@
       "skill": "grammar",
       "id": "b2-ex-t1-02",
       "kind": "multiple-choice",
-      "instructionUz": "Özlaştirma gapni tanlang.",
+      "instructionUz": "Zamonni bir qadam ortga surib, özlaştirma gapni tuzing.",
       "explanationUz": "can → could.",
       "difficulty": 2,
       "question": "“I can help you.” → He said he ___ help me.",
@@ -347,6 +347,12 @@
       "answers": [
        "where"
       ],
+      "acceptAlternatives": [
+       [
+        "in which",
+        "at which"
+       ]
+      ],
       "caseSensitive": false
      },
      {
@@ -592,7 +598,7 @@
       "options": [
        "If it hadn’t rained, we would have played.",
        "If it wouldn’t have rained, we would have played.",
-       "If it didn’t rain, we would have played.",
+       "If it hadn’t rain, we would have played.",
        "If it hadn’t rained, we would played."
       ],
       "answerIndex": 0
@@ -1032,7 +1038,7 @@
       "instructionUz": "Fe’lni töğri şaklda yozing.",
       "explanationUz": "Refuse + to: refused to sign.",
       "difficulty": 2,
-      "text": "He ___ (refuse) ___ (sign) the contract.",
+      "text": "Yesterday he ___ (refuse) ___ (sign) the contract.",
       "answers": [
        "refused",
        "to sign"
@@ -1476,7 +1482,7 @@
       "difficulty": 2,
       "question": "By Monday, the builders ___ the new bridge.",
       "options": [
-       "will finish",
+       "have finished",
        "will be finishing",
        "will have finished",
        "are finishing"
@@ -3151,7 +3157,7 @@
      "skill": "grammar",
      "id": "b2-ex-g1-01",
      "kind": "multiple-choice",
-     "instructionUz": "Özlaştirma gapning töğri variantini tanlang.",
+     "instructionUz": "Zamonni bir qadam ortga surib, özlaştirma gapni tuzing.",
      "explanationUz": "Present Simple → Past Simple: “I am busy” → she was busy.",
      "difficulty": 1,
      "tags": [
@@ -3161,11 +3167,11 @@
      "question": "“I am busy,” Malika said. → Malika said that she ___ busy.",
      "options": [
       "is",
-      "was",
       "has been",
-      "will be"
+      "will be",
+      "was"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "B2",
@@ -3201,10 +3207,10 @@
      ],
      "question": "“Where do you work?” → He asked me ___.",
      "options": [
-      "where do I work",
       "where did I work",
+      "where I do work",
       "where I worked",
-      "where I do work"
+      "where do I work"
      ],
      "answerIndex": 2
     },
@@ -3224,8 +3230,8 @@
      "options": [
       "said",
       "told",
-      "asked",
-      "spoke"
+      "spoke",
+      "asked"
      ],
      "answerIndex": 1
     },
@@ -3339,19 +3345,19 @@
      "text": "The client ___ me that the goods had arrived. She ___ whether we could send an invoice and asked us ___ the price.",
      "choices": [
       [
-       "said",
        "told",
-       "asked"
+       "asked",
+       "said"
       ],
       [
-       "told",
        "said",
+       "told",
        "asked"
       ],
       [
        "not to change",
-       "don’t change",
-       "not change"
+       "not change",
+       "don’t change"
       ]
      ],
      "answers": [
@@ -3464,9 +3470,9 @@
      ],
      "question": "The engineer ___ designed this bridge is only thirty.",
      "options": [
-      "which",
-      "who",
       "whose",
+      "who",
+      "which",
       "where"
      ],
      "answerIndex": 1
@@ -3510,12 +3516,12 @@
      ],
      "question": "Which sentence is correct?",
      "options": [
+      "IT Park, which it opened in 2019, has grown fast.",
       "IT Park, that opened in 2019, has grown fast.",
       "IT Park, who opened in 2019, has grown fast.",
-      "IT Park, which opened in 2019, has grown fast.",
-      "IT Park, which it opened in 2019, has grown fast."
+      "IT Park, which opened in 2019, has grown fast."
      ],
-     "answerIndex": 2
+     "answerIndex": 3
     },
     {
      "level": "B2",
@@ -3531,12 +3537,12 @@
      ],
      "question": "In which sentence can we leave out the relative pronoun?",
      "options": [
-      "The woman who called you is my boss.",
-      "The laptop that I bought is very light.",
       "The app which crashed was new.",
-      "Aziz, who lives next door, is a developer."
+      "The woman who called you is my boss.",
+      "Aziz, who lives next door, is a developer.",
+      "The laptop that I bought is very light."
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "B2",
@@ -3544,6 +3550,7 @@
      "id": "b2-ex-g2-05",
      "kind": "word-order",
      "instructionUz": "Sözlardan gap tuzing.",
+     "noteUz": "Ma’nosi: ilovasi ğolib bölgan kompaniya işga odam olyapti.",
      "explanationUz": "ot + whose + ot + fe’l …: The company whose app won is hiring.",
      "difficulty": 2,
      "tags": [
@@ -3749,12 +3756,12 @@
      ],
      "question": "If I ___ about the flood, I would have moved my car.",
      "options": [
-      "knew",
       "had known",
-      "would know",
-      "have known"
+      "have known",
+      "knew",
+      "would know"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "B2",
@@ -3797,14 +3804,14 @@
      "tags": [
       "should have"
      ],
-     "question": "The river is polluted. The factory ___ its waste more carefully.",
+     "question": "The fish died last spring. The factory ___ its waste more carefully before that.",
      "options": [
-      "should treat",
-      "should have treated",
       "should had treated",
-      "should have treat"
+      "should have treat",
+      "should treat",
+      "should have treated"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "B2",
@@ -3822,7 +3829,7 @@
      "options": [
       "If they would have listened, it wouldn’t have happened.",
       "If they had listened, it wouldn’t have happened.",
-      "If they listened, it wouldn’t have happened.",
+      "If they had listen, it wouldn’t have happened.",
       "If they had listened, it won’t have happened."
      ],
      "answerIndex": 1
@@ -3881,13 +3888,13 @@
      "skill": "grammar",
      "id": "b2-ex-g3-07",
      "kind": "gap-fill",
-     "instructionUz": "Böş joyga should have, shouldn’t have yoki could have ni yozing.",
+     "instructionUz": "Böş joyga shouldn’t have yoki could have ni (har biri bir marta) yozing.",
      "explanationUz": "Qilmaslik kerak bölgan iş — shouldn’t have; foydalanilmagan imkoniyat — could have.",
      "difficulty": 3,
      "tags": [
       "modals in the past"
      ],
-     "text": "They ___ built houses so close to the river. We ___ taken the bus, but we decided to walk.",
+     "text": "They ___ built houses so close to the river: it floods every spring. We ___ taken the bus, but we decided to walk.",
      "answers": [
       "shouldn’t have",
       "could have"
@@ -3904,8 +3911,7 @@
      ],
      "wordBank": [
       "shouldn’t have",
-      "could have",
-      "should have"
+      "could have"
      ],
      "caseSensitive": false
     },
@@ -4068,14 +4074,14 @@
      "tags": [
       "past perfect"
      ],
-     "question": "When we got to the platform, the train ___.",
+     "question": "When we got to the platform, it was empty: the train ___.",
      "options": [
-      "already left",
       "has already left",
       "had already left",
-      "was already leaving"
+      "was already leaving",
+      "already left"
      ],
-     "answerIndex": 2
+     "answerIndex": 1
     },
     {
      "level": "B2",
@@ -4109,10 +4115,10 @@
      ],
      "question": "We ___ for three hours when the bus finally arrived.",
      "options": [
-      "were waiting",
-      "had been waiting",
       "have been waiting",
-      "waited"
+      "had been waiting",
+      "waited",
+      "were waiting"
      ],
      "answerIndex": 1
     },
@@ -4130,10 +4136,10 @@
      ],
      "question": "Which sentence is correct?",
      "options": [
+      "By the time we arrive, the museum had closed.",
       "By the time we arrived, the museum closed already.",
-      "By the time we had arrived, the museum closes.",
       "By the time we arrived, the museum had closed.",
-      "By the time we arrive, the museum had closed."
+      "By the time we had arrived, the museum closes."
      ],
      "answerIndex": 2
     },
@@ -4357,12 +4363,12 @@
      ],
      "question": "We can’t afford ___ a new fridge right now.",
      "options": [
-      "buying",
-      "to buy",
       "buy",
-      "bought"
+      "buying",
+      "bought",
+      "to buy"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "B2",
@@ -4396,10 +4402,10 @@
      ],
      "question": "To save money, I ___ lunch in cafés and started cooking at home.",
      "options": [
-      "stopped to buy",
+      "stopped to buying",
       "stopped buying",
       "stopped buy",
-      "stopped to buying"
+      "stopped to buy"
      ],
      "answerIndex": 1
     },
@@ -4669,12 +4675,12 @@
      ],
      "question": "I’m so tired today. I wish I ___ so long on my phone last night.",
      "options": [
-      "didn’t spend",
-      "hadn’t spent",
+      "haven’t spent",
       "wouldn’t spend",
-      "haven’t spent"
+      "hadn’t spent",
+      "didn’t spend"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "B2",
@@ -4709,12 +4715,12 @@
      ],
      "question": "I wish my brother ___ playing games all night.",
      "options": [
+      "stop",
       "stops",
       "would stop",
-      "had stopped",
-      "stop"
+      "had stopped"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "B2",
@@ -4730,12 +4736,12 @@
      ],
      "question": "I ___ the weather is good for the charity run tomorrow.",
      "options": [
-      "wish",
       "hope",
       "wished",
-      "would wish"
+      "would wish",
+      "wish"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "B2",
@@ -4817,14 +4823,14 @@
      "text": "I wish I ___ more time for my family now. I wish I ___ that job in another city last year. And I wish my boss ___ calling me at weekends!",
      "choices": [
       [
-       "have",
+       "had had",
        "had",
-       "had had"
+       "have"
       ],
       [
-       "didn’t take",
        "hadn’t taken",
-       "wouldn’t take"
+       "wouldn’t take",
+       "didn’t take"
       ],
       [
        "stops",
@@ -4942,11 +4948,11 @@
      "question": "This time tomorrow I ___ on a beach in Antalya.",
      "options": [
       "will lie",
-      "will be lying",
       "will have lain",
-      "am lying"
+      "am lying",
+      "will be lying"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "B2",
@@ -4961,12 +4967,12 @@
      ],
      "question": "By the end of this course, you ___ more than 500 new words.",
      "options": [
-      "will learn",
       "will be learning",
-      "will have learned",
-      "have learned"
+      "have learned",
+      "learned",
+      "will have learned"
      ],
-     "answerIndex": 2
+     "answerIndex": 3
     },
     {
      "level": "B2",
@@ -4980,13 +4986,18 @@
       "future continuous",
       "future perfect"
      ],
-     "text": "At 8 a.m. I ___ ___ (drive) to work. By Friday we ___ ___ ___ (finish) the project.",
+     "text": "At 8 a.m. tomorrow I ___ (drive) to work. By Friday we ___ (finish) the project.",
      "answers": [
-      "will",
-      "be driving",
-      "will",
-      "have",
-      "finished"
+      "will be driving",
+      "will have finished"
+     ],
+     "acceptAlternatives": [
+      [
+       "’ll be driving"
+      ],
+      [
+       "’ll have finished"
+      ]
      ],
      "caseSensitive": false
     },
@@ -5004,12 +5015,12 @@
      ],
      "question": "You want to borrow your colleague’s car tonight. Which question is the most polite?",
      "options": [
-      "Will you use your car tonight?",
-      "Will you be using your car tonight?",
       "Do you use your car tonight?",
-      "Are you use your car tonight?"
+      "Are you use your car tonight?",
+      "Will you be using your car tonight?",
+      "Will you use your car tonight?"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "B2",
@@ -5077,10 +5088,10 @@
      "options": [
       "will live",
       "will be living",
-      "will have been living",
-      "have been living"
+      "have been living",
+      "will have been living"
      ],
-     "answerIndex": 2
+     "answerIndex": 3
     },
     {
      "level": "B2",
@@ -5202,11 +5213,11 @@
      "question": "What was the sales manager’s first mistake?",
      "options": [
       "He sent the wrong shirts",
-      "He promised a date without checking with the factory",
       "He refused to give a discount",
+      "He promised a date without checking with the factory",
       "He forgot to reply to the client"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "B2",
@@ -5222,12 +5233,12 @@
      "passageId": "b2-r1-text-01",
      "question": "What did the director offer the client?",
      "options": [
-      "A fifteen percent discount",
-      "To send the first three thousand shirts by air",
       "To cancel the order",
-      "A new sales manager"
+      "A new sales manager",
+      "A fifteen percent discount",
+      "To send the first three thousand shirts by air"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "B2",
@@ -5399,9 +5410,9 @@
      "passageId": "b2-r2-text-01",
      "question": "What problem did Shahzoda notice in her village?",
      "options": [
-      "There was no internet",
-      "Women sold their suzani to traders for very low prices",
       "Nobody wanted to buy suzani",
+      "Women sold their suzani to traders for very low prices",
+      "There was no internet",
       "Young women had moved to Tashkent"
      ],
      "answerIndex": 1
@@ -5420,12 +5431,12 @@
      "passageId": "b2-r2-text-01",
      "question": "Why was the voice-message function important?",
      "options": [
-      "It was cheaper than photos",
       "It helped women whose reading skills were weak",
+      "It was cheaper than photos",
       "Investors asked for it",
       "It replaced online payments"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "B2",
@@ -5596,11 +5607,11 @@
      "question": "What was the river water used for?",
      "options": [
       "To build new ports",
-      "To irrigate huge cotton fields",
       "To produce electricity",
+      "To irrigate huge cotton fields",
       "For drinking water in Tashkent"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "B2",
@@ -5617,10 +5628,10 @@
      "passageId": "b2-r3-text-01",
      "question": "According to experts, what would have reduced water losses?",
      "options": [
-      "Building more ports",
+      "Moving Muynak",
       "Building the canals properly",
-      "Catching fewer fish",
-      "Moving Muynak"
+      "Building more ports",
+      "Catching fewer fish"
      ],
      "answerIndex": 1
     },
@@ -5815,12 +5826,12 @@
      "passageId": "b2-r4-text-01",
      "question": "How did Lucy and Gulsara communicate?",
      "options": [
-      "In fluent English",
       "With gestures and a translation app",
       "Through a taxi driver",
-      "In Russian"
+      "In Russian",
+      "In fluent English"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "B2",
@@ -5991,12 +6002,12 @@
      "passageId": "b2-r5-text-01",
      "question": "What did their friend suggest?",
      "options": [
+      "Changing their jobs",
       "Taking out a loan",
       "Writing down every expense for a month",
-      "Selling their car",
-      "Changing their jobs"
+      "Selling their car"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "B2",
@@ -6012,12 +6023,12 @@
      "passageId": "b2-r5-text-01",
      "question": "What had they spent more on than rent?",
      "options": [
+      "Holidays",
       "Clothes and shoes",
       "Taxis and food delivery",
-      "Holidays",
       "Their car"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "B2",
@@ -6190,12 +6201,12 @@
      "passageId": "b2-r6-text-01",
      "question": "What made Jahongir start the project?",
      "options": [
-      "His teacher asked him to",
       "His neighbour fell ill and nobody noticed for two days",
-      "He wanted to become famous online",
-      "His parents told him to stop using his phone"
+      "His parents told him to stop using his phone",
+      "His teacher asked him to",
+      "He wanted to become famous online"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "B2",
@@ -6386,12 +6397,12 @@
      "passageId": "b2-r7-text-01",
      "question": "What does Mr Rahimov do with the letters?",
      "options": [
-      "He reads them to the class",
       "He posts them back ten years later",
       "He sends them to the parents",
+      "He reads them to the class",
       "He keeps them forever"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "B2",
@@ -6409,8 +6420,8 @@
      "options": [
       "Flying to Japan",
       "Driving",
-      "Night shifts",
-      "Medical exams"
+      "Medical exams",
+      "Night shifts"
      ],
      "answerIndex": 1
     },
@@ -6613,9 +6624,9 @@
      "question": "When will the trucks arrive?",
      "options": [
       "On Monday",
-      "On Wednesday",
+      "Before five today",
       "On Thursday",
-      "Before five today"
+      "On Wednesday"
      ],
      "answerIndex": 2
     },
@@ -6633,12 +6644,12 @@
      "passageId": "b2-l1-audio-01",
      "question": "Why are the trucks late?",
      "options": [
+      "Bekzod forgot to call",
       "There was a problem at the border",
       "The samples were not ready",
-      "The director changed the budget",
-      "Bekzod forgot to call"
+      "The director changed the budget"
      ],
-     "answerIndex": 0
+     "answerIndex": 1
     },
     {
      "level": "B2",
@@ -6801,12 +6812,12 @@
      "passageId": "b2-l2-audio-01",
      "question": "What does AquaSense do?",
      "options": [
-      "It measures how much water a plant needs",
-      "It sells cotton online",
       "It repairs mobile phones",
-      "It cleans water"
+      "It sells cotton online",
+      "It cleans water",
+      "It measures how much water a plant needs"
      ],
-     "answerIndex": 0
+     "answerIndex": 3
     },
     {
      "level": "B2",
@@ -6822,12 +6833,12 @@
      "passageId": "b2-l2-audio-01",
      "question": "What was the result of the test near Bukhara?",
      "options": [
-      "A bigger harvest",
       "Thirty percent less water and the same harvest",
       "More expensive cotton",
-      "The farm stopped using sensors"
+      "The farm stopped using sensors",
+      "A bigger harvest"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "B2",
@@ -7000,11 +7011,11 @@
      "question": "What was wrong with the drains in the old part of town?",
      "options": [
       "They were too small",
-      "They were full of plastic and leaves",
       "They were broken by cars",
+      "They were full of plastic and leaves",
       "There were no drains at all"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "B2",
@@ -7022,11 +7033,11 @@
      "question": "What should the builders of the shopping centre have done?",
      "options": [
       "Built it in another city",
-      "Included a system to collect the water",
       "Cleaned the drains in autumn",
+      "Included a system to collect the water",
       "Opened a hotline"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "B2",
@@ -7190,11 +7201,11 @@
      "question": "How long had Zafar been flying?",
      "options": [
       "About two hours",
-      "Almost five hours",
+      "All night",
       "Ten hours",
-      "All night"
+      "Almost five hours"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "B2",
@@ -7210,12 +7221,12 @@
      "passageId": "b2-l4-audio-01",
      "question": "Where had the suitcase gone?",
      "options": [
+      "To another country",
       "Back to Tashkent",
       "To a different airport in Istanbul",
-      "To the hotel",
-      "To another country"
+      "To the hotel"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "B2",
@@ -7378,12 +7389,12 @@
      "passageId": "b2-l5-audio-01",
      "question": "What did the caller ask the grandmother to do?",
      "options": [
-      "Visit the bank",
-      "Tell him the code from the text message",
+      "Buy a new card",
       "Send money to her grandson",
-      "Buy a new card"
+      "Visit the bank",
+      "Tell him the code from the text message"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "B2",
@@ -7400,12 +7411,12 @@
      "passageId": "b2-l5-audio-01",
      "question": "What does Nodir advise her to do next time?",
      "options": [
-      "Give only half of the code",
-      "Hang up straight away",
       "Ask the caller’s name",
-      "Change her phone number"
+      "Change her phone number",
+      "Give only half of the code",
+      "Hang up straight away"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "B2",
@@ -7569,8 +7580,8 @@
      "question": "What does Saida wish?",
      "options": [
       "That there were more safe playgrounds",
-      "That taxis were cheaper",
       "That she had more children",
+      "That taxis were cheaper",
       "That the canal were cleaner"
      ],
      "answerIndex": 0
@@ -7590,12 +7601,12 @@
      "passageId": "b2-l6-audio-01",
      "question": "What is Rustam unhappy about?",
      "options": [
-      "Pedestrians walk too slowly",
-      "Drivers don’t respect pedestrians",
       "There are too many taxis",
-      "The roads are closed on Sundays"
+      "The roads are closed on Sundays",
+      "Pedestrians walk too slowly",
+      "Drivers don’t respect pedestrians"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "B2",
@@ -7754,11 +7765,11 @@
      "question": "What is Timur’s long-term goal?",
      "options": [
       "To become a teacher",
-      "To start his own consulting company",
       "To work in a bank all his life",
-      "To study abroad"
+      "To study abroad",
+      "To start his own consulting company"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "B2",
@@ -7774,12 +7785,12 @@
      "passageId": "b2-l7-audio-01",
      "question": "When does the adviser suggest doing a master’s degree?",
      "options": [
-      "Immediately after graduating",
-      "After waiting two or three years",
+      "Before the internship",
       "Never",
-      "Before the internship"
+      "Immediately after graduating",
+      "After waiting two or three years"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "B2",
@@ -8454,29 +8465,29 @@
      "difficulty": 1,
      "question": "What does “postpone” mean?",
      "options": [
-      "bekor qilmoq",
-      "keyinga qoldirmoq",
       "tasdiqlamoq",
-      "muhokama qilmoq"
+      "muhokama qilmoq",
+      "keyinga qoldirmoq",
+      "bekor qilmoq"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "B2",
      "skill": "grammar",
      "id": "b2-ex-t1-02",
      "kind": "multiple-choice",
-     "instructionUz": "Özlaştirma gapni tanlang.",
+     "instructionUz": "Zamonni bir qadam ortga surib, özlaştirma gapni tuzing.",
      "explanationUz": "can → could.",
      "difficulty": 2,
      "question": "“I can help you.” → He said he ___ help me.",
      "options": [
+      "will",
       "can",
       "could",
-      "will",
       "has"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "B2",
@@ -8608,12 +8619,12 @@
      "difficulty": 1,
      "question": "What does “affordable” mean?",
      "options": [
-      "qimmatbaho",
       "hamyonbop",
       "samarali",
+      "qimmatbaho",
       "zamonaviy"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "B2",
@@ -8625,12 +8636,12 @@
      "difficulty": 2,
      "question": "The student ___ project won the competition is from Navoi.",
      "options": [
-      "who",
-      "which",
       "whose",
-      "whom"
+      "whom",
+      "which",
+      "who"
      ],
-     "answerIndex": 2
+     "answerIndex": 0
     },
     {
      "level": "B2",
@@ -8644,6 +8655,12 @@
      "answers": [
       "where"
      ],
+     "acceptAlternatives": [
+      [
+       "in which",
+       "at which"
+      ]
+     ],
      "caseSensitive": false
     },
     {
@@ -8656,12 +8673,12 @@
      "difficulty": 3,
      "question": "Which sentence is correct?",
      "options": [
-      "My laptop, that I bought in May, is broken.",
-      "My laptop, who I bought in May, is broken.",
       "My laptop, which I bought in May, is broken.",
-      "My laptop, which I bought it in May, is broken."
+      "My laptop, who I bought in May, is broken.",
+      "My laptop, which I bought it in May, is broken.",
+      "My laptop, that I bought in May, is broken."
      ],
-     "answerIndex": 2
+     "answerIndex": 0
     },
     {
      "level": "B2",
@@ -8762,12 +8779,12 @@
      "difficulty": 1,
      "question": "What does “drought” mean?",
      "options": [
-      "toşqin",
       "qurğoqçilik",
+      "toşqin",
       "böron",
       "zilzila"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "B2",
@@ -8780,11 +8797,11 @@
      "question": "If we had taken a map, we ___ lost.",
      "options": [
       "wouldn’t get",
-      "wouldn’t have got",
       "didn’t get",
+      "wouldn’t have got",
       "won’t have got"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "B2",
@@ -8818,9 +8835,9 @@
      "question": "Which sentence is correct?",
      "options": [
       "If it hadn’t rained, we would have played.",
-      "If it wouldn’t have rained, we would have played.",
-      "If it didn’t rain, we would have played.",
-      "If it hadn’t rained, we would played."
+      "If it hadn’t rained, we would played.",
+      "If it hadn’t rain, we would have played.",
+      "If it wouldn’t have rained, we would have played."
      ],
      "answerIndex": 0
     },
@@ -8924,11 +8941,11 @@
      "question": "What does “hospitality” mean?",
      "options": [
       "kasalxona",
+      "sayohat",
       "mehmondöstlik",
-      "mehmonxona",
-      "sayohat"
+      "mehmonxona"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "B2",
@@ -8940,12 +8957,12 @@
      "difficulty": 2,
      "question": "It ___ heavily when we left the hotel.",
      "options": [
-      "rained",
       "was raining",
       "had rained",
+      "rained",
       "has been raining"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "B2",
@@ -8978,10 +8995,10 @@
      "difficulty": 3,
      "question": "Which sentence is correct?",
      "options": [
-      "I was knowing nobody in the city.",
-      "I knew nobody in the city.",
       "I had been knowing nobody.",
-      "I was know nobody in the city."
+      "I knew nobody in the city.",
+      "I was know nobody in the city.",
+      "I was knowing nobody in the city."
      ],
      "answerIndex": 1
     },
@@ -9087,10 +9104,10 @@
      "difficulty": 1,
      "question": "What does “income” mean?",
      "options": [
-      "xarajat",
+      "soliq",
       "daromad",
-      "qarz",
-      "soliq"
+      "xarajat",
+      "qarz"
      ],
      "answerIndex": 1
     },
@@ -9104,12 +9121,12 @@
      "difficulty": 2,
      "question": "Have you considered ___ a cheaper phone plan?",
      "options": [
+      "get",
       "to get",
       "getting",
-      "get",
       "got"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "B2",
@@ -9119,7 +9136,7 @@
      "instructionUz": "Fe’lni töğri şaklda yozing.",
      "explanationUz": "Refuse + to: refused to sign.",
      "difficulty": 2,
-     "text": "He ___ (refuse) ___ (sign) the contract.",
+     "text": "Yesterday he ___ (refuse) ___ (sign) the contract.",
      "answers": [
       "refused",
       "to sign"
@@ -9137,11 +9154,11 @@
      "question": "Which sentence is correct?",
      "options": [
       "I look forward to hear from you.",
-      "I look forward to hearing from you.",
+      "I look forward for hearing from you.",
       "I look forward hearing from you.",
-      "I look forward for hearing from you."
+      "I look forward to hearing from you."
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "B2",
@@ -9242,12 +9259,12 @@
      "difficulty": 1,
      "question": "What does “volunteer” mean?",
      "options": [
-      "köngilli",
       "xodim",
       "mehmon",
+      "köngilli",
       "qöşni"
      ],
-     "answerIndex": 0
+     "answerIndex": 2
     },
     {
      "level": "B2",
@@ -9259,12 +9276,12 @@
      "difficulty": 2,
      "question": "I wish my best friend ___ in the same city.",
      "options": [
-      "lives",
       "lived",
+      "lives",
       "has lived",
       "will live"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "B2",
@@ -9297,12 +9314,12 @@
      "difficulty": 3,
      "question": "Which sentence is correct?",
      "options": [
-      "I wish I would speak Chinese.",
-      "I wish I could speak Chinese.",
       "I wish I can speak Chinese.",
-      "I wish I will speak Chinese."
+      "I wish I will speak Chinese.",
+      "I wish I could speak Chinese.",
+      "I wish I would speak Chinese."
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "B2",
@@ -9406,12 +9423,12 @@
      "difficulty": 1,
      "question": "What does “priority” mean?",
      "options": [
-      "ustuvor vazifa",
-      "muddat",
       "intiliş",
+      "muddat",
+      "ustuvor vazifa",
       "tajriba"
      ],
-     "answerIndex": 0
+     "answerIndex": 2
     },
     {
      "level": "B2",
@@ -9423,12 +9440,12 @@
      "difficulty": 2,
      "question": "By Monday, the builders ___ the new bridge.",
      "options": [
-      "will finish",
-      "will be finishing",
       "will have finished",
+      "have finished",
+      "will be finishing",
       "are finishing"
      ],
-     "answerIndex": 2
+     "answerIndex": 0
     },
     {
      "level": "B2",
@@ -9463,11 +9480,11 @@
      "question": "Which sentence is correct?",
      "options": [
       "By ten, everyone will have went home.",
-      "By ten, everyone will have gone home.",
       "By ten, everyone will gone home.",
-      "By ten, everyone will be gone home already."
+      "By ten, everyone will be gone home already.",
+      "By ten, everyone will have gone home."
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "B2",

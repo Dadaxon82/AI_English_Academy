@@ -539,6 +539,7 @@ export const test: SectionTest = {
       id: 'b1-ex-t7-06',
       kind: 'word-order',
       instructionUz: 'Sözlardan gap tuzing.',
+      noteUz: 'Ma’nosi: köproq vaqti bölsa, rasm çizardi.',
       explanationUz: 'ega + would + fe’l + if + Past Simple.',
       difficulty: 2,
       bank: ['more', 'if', 'She', 'had', 'would', 'time', 'paint', 'she'],
