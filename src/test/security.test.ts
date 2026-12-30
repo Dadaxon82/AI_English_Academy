@@ -29,7 +29,7 @@ describe('Content-Security-Policy', () => {
     expect(c).not.toMatch(/script-src[^;]*unsafe-inline/)
     expect(c).not.toContain('unsafe-eval')
     expect(c).toContain("object-src 'none'")
-    expect(c).toContain('connect-src \'self\' https://abc.supabase.co wss://abc.supabase.co')
+    expect(c).toContain('connect-src \'self\' https://abc.supabase.co wss://abc.supabase.co https://api.github.com/repos/Dadaxon82/AI_English_Academy/releases;')
   })
 
   it('noto‘g‘ri yoki bo‘sh URL — umumiy *.supabase.co (kod in’ekciyasi yo‘q)', () => {
