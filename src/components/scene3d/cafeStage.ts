@@ -134,6 +134,7 @@ export async function createCafeStage(canvas: HTMLCanvasElement, base: string, q
       Promise.all([
         ...[...(real ? [] : ['ikat', 'trim', 'sash', 'apron', 'vest', 'doppi']), 'china', 'non', 'soup', 'apple', 'menu'].map((n) => tex(n).then((t) => [n, t] as const)),
         tex('non_n', { srgb: false }).then((t) => ['non_n', t] as const),
+        ...(real ? ['doppi', 'doppi_n'] : []).map((n) => tex(`${people}${n}${half}`, { srgb: n === 'doppi' }).then((t) => [n, t] as const)),
         ...(real ? [] : ([['doppi_n'], ['shirt_n'], ['weave_n', 24], ['pore_n', 26]] as [string, number?][])).map(([n, rep]) => tex(n, { srgb: false, ...(rep ? { rep } : {}) }).then((t) => [n, t] as const)),
       ]).then((e) => new Map<string, Texture>(e)),
     ])
@@ -202,7 +203,7 @@ export async function createCafeStage(canvas: HTMLCanvasElement, base: string, q
     const dress = (g: GLTF, w: Who, t: readonly Texture[]): Actor => {
       if (real) {
         scene.add(g.scene)
-        return dressReal(g, w, Object.fromEntries(parts.map((n, i) => [n.replace('_s', ''), t[i]!])), trash)
+        return dressReal(g, w, Object.fromEntries(parts.map((n, i) => [n.replace('_s', ''), t[i]!])), { map: T('doppi'), normal: T('doppi_n') }, trash)
       }
       const [sk, eye, hair, brow, lash, teeth, shirt] = t as [Texture, Texture, Texture, Texture, Texture, Texture, Texture]
       const boy = w === 'boy'

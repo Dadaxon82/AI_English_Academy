@@ -37,6 +37,8 @@ export class Actor {
   turnMax = 0.36
   /** Qovoq yumilişi (0–1) materialga uzatiladi. */
   blink: { value: number } | undefined
+  /** Tinç holatda qovoqning yumilganligi (0 — keng oçiq) */
+  lidRest = 0
   /** Lab harakati kuçi. */
   mouth = 1
   private armSpeed: number
@@ -232,7 +234,7 @@ export class Actor {
   }
 
   private expression(dt: number, t: number, still: boolean) {
-    const want: Record<string, number> = { smile: 0.5, smileOpen: 0, blink: 0, browUp: 0, browSad: 0, squint: 0 }
+    const want: Record<string, number> = { smile: 0.5, smileOpen: 0, blink: this.lidRest, browUp: 0, browSad: 0, squint: 0 }
     if (this.mood === 'happy') Object.assign(want, this.low ? { smile: 0.1, smileOpen: 0.7, browUp: 0.15 } : { smile: 0.95, squint: 0.35, browUp: 0.25 })
     if (this.mood === 'sorry') Object.assign(want, { smile: 0, browSad: 0.8 })
     for (const m of MOUTHS) want[m] = 0
