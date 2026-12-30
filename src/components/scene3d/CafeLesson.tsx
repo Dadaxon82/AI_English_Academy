@@ -30,7 +30,10 @@ export default function CafeLesson({
   d,
   onClose,
   Player,
+  real = false,
 }: Pick<CafePlayerProps, 'd' | 'onClose'> & {
+  /** Fotorealistik qahramonlar sinovi. */
+  real?: boolean
   Player: ComponentType<CafePlayerProps>
 }) {
   const { data } = useStore()
@@ -144,7 +147,7 @@ export default function CafeLesson({
     root.current?.scrollIntoView({ block: 'start' })
     const ac = new AbortController()
     void import('./cafeStage')
-      .then((m) => m.createCafeStage(el, import.meta.env.BASE_URL, start.current, { onPick: pick, onProgress: setPct, onFps: setFps }, ac.signal))
+      .then((m) => m.createCafeStage(el, import.meta.env.BASE_URL, start.current, { onPick: pick, onProgress: setPct, onFps: setFps }, ac.signal, real))
       .then((s) => {
         if (ac.signal.aborted) return s.dispose()
         stage.current = s
@@ -166,7 +169,7 @@ export default function CafeLesson({
       stage.current = null
       el.remove()
     }
-  }, [webgl, pick])
+  }, [webgl, pick, real])
 
   useEffect(() => stage.current?.setQuality(quality), [quality, state])
   useEffect(() => stage.current?.setStill(still), [still, state])
@@ -350,7 +353,7 @@ export default function CafeLesson({
                 </li>
               ))}
             </ul>
-            <p className="text-[11px] muted">Ovoz: qurilmangizning nutq sintezi. 3D qahramonlar: MakeHuman (CC0) asosida.</p>
+            <p className="text-[11px] muted">Ovoz: qurilmangizning nutq sintezi. 3D qahramonlar: MakeHuman (CC0) asosida{real && ', yuz va kiyim teksturasi loyiha egasi bergan rasmdan'}.</p>
           </div>
         )}
       </section>

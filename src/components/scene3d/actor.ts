@@ -28,7 +28,15 @@ export class Actor {
   private pitch = 0
   private lean = 0
   readonly root: Object3D
+  /** Fotorealistik model: köksidagi öng qölning tinç holatdagi örni (model öqlarida). */
+  private low: { drop: Vector3; turn: Quaternion } | undefined
   private seed: number
+  /** Idiş uşlaganda kaft burilişi (model öqlarida). */
+  grip: Quaternion | undefined
+  /** Boş burilişi çegarasi (rad): suratdan olingan yuz juda yondan körinmasin. */
+  turnMax = 0.36
+  /** Lab harakati kuçi. */
+  mouth = 1
   private armSpeed: number
   private home: Vector3
   mood: Mood = 'calm'
@@ -37,6 +45,9 @@ export class Actor {
   /** Öng qöl maqsadi va kuçi (0 — tinç holat). */
   readonly reach = new Vector3()
   reachTo = 0
+  /** 1 — qöl köksida, 0 — tuşirilgan (faqat `low` bor modelda). */
+  heartTo = 0
+  private heart = 1
   private reachW = 0
   leanTo = 0
   readonly stepTo = new Vector3()
@@ -45,7 +56,9 @@ export class Actor {
     root: Object3D,
     seed: number,
     armSpeed = 5,
+    low?: { drop: Vector3; turn: Quaternion },
   ) {
+    this.low = low
     this.root = root
     this.seed = seed
     this.armSpeed = armSpeed
@@ -125,7 +138,7 @@ export class Actor {
     this.headPos(B)
     C.copy(this.look).sub(B)
     D.copy(C).applyQuaternion(P.copy(this.root.quaternion).invert())
-    const wantYaw = MathUtils.clamp(Math.atan2(D.x, D.z), -0.36, 0.36)
+    const wantYaw = MathUtils.clamp(Math.atan2(D.x, D.z), -this.turnMax, this.turnMax)
     const wantPitch = MathUtils.clamp(-Math.atan2(D.y, Math.hypot(D.x, D.z)), -0.45, 0.5)
     this.yaw = damp(this.yaw, wantYaw, 4, dt)
     this.pitch = damp(this.pitch, wantPitch, 4, dt)
@@ -151,7 +164,23 @@ export class Actor {
     }
 
     this.reachW = damp(this.reachW, this.reachTo, this.armSpeed, dt)
-    if (this.reachW > 0.004) this.ik()
+    if (this.low) {
+      this.heart = damp(this.heart, this.heartTo, 3, dt)
+      const k = 1 - MathUtils.smootherstep(this.heart, 0, 1)
+      if (k > 0.002) {
+        const r = this.root.getWorldQuaternion(new Quaternion())
+        // yoy böylab: yarim yölda gavdadan uzoqlaşadi — kiyimga tegmaydi
+        A.copy(this.low.drop).multiplyScalar(k).applyQuaternion(r).multiplyScalar(this.root.scale.x)
+        B.set(0, 0, 0.05 * Math.sin(k * Math.PI)).applyQuaternion(r)
+        this.ik(this.palm(new Vector3()).add(A).add(B), 1, new Quaternion().slerp(r.clone().multiply(this.low.turn).multiply(r.clone().invert()), k))
+      }
+    }
+    if (this.reachW > 0.004) {
+      const r = this.root.getWorldQuaternion(new Quaternion())
+      // yöl örtasida qöl oldinga çiqadi — nimça içiga kirmaydi
+      A.set(0, 0, this.grip ? 0.2 * Math.sin(this.reachW * Math.PI) : 0).applyQuaternion(r).add(this.reach)
+      this.ik(A, this.reachW, this.grip && new Quaternion().slerp(r.clone().multiply(this.grip).multiply(r.clone().invert()), this.reachW))
+    }
     this.expression(dt, t, still)
   }
 
@@ -169,7 +198,7 @@ export class Actor {
     return this.headInv
   }
 
-  private ik() {
+  private ik(target: Vector3, weight: number, twist?: Quaternion) {
     const s = this.bone('upperarm01R')
     const e = this.bone('lowerarm01R')
     const w = this.bone('wristR')
@@ -179,7 +208,7 @@ export class Actor {
     const palm = this.palm(new Vector3()).sub(W)
     const a = S.distanceTo(E)
     const b = E.distanceTo(W)
-    const T = W.clone().lerp(this.reach.clone().sub(palm), this.reachW)
+    const T = W.clone().lerp(target.clone().sub(twist ? palm.applyQuaternion(twist) : palm), weight)
     const dir = T.clone().sub(S)
     const d = MathUtils.clamp(dir.length(), Math.abs(a - b) + 0.01, a + b - 0.004)
     dir.normalize()
@@ -191,6 +220,7 @@ export class Actor {
     const x = (a * a - b * b + d * d) / (2 * d)
     const E2 = S.clone().addScaledVector(dir, x).addScaledVector(pole, Math.sqrt(Math.max(0, a * a - x * x)))
     const wq = w.getWorldQuaternion(new Quaternion())
+    if (twist) wq.premultiply(twist)
     this.turn(s, new Quaternion().setFromUnitVectors(E.sub(S).normalize(), E2.clone().sub(S).normalize()))
     e.getWorldPosition(E)
     w.getWorldPosition(W)
@@ -200,8 +230,8 @@ export class Actor {
   }
 
   private expression(dt: number, t: number, still: boolean) {
-    const want: Record<string, number> = { smile: 0.5, blink: 0, browUp: 0, browSad: 0, squint: 0 }
-    if (this.mood === 'happy') Object.assign(want, { smile: 0.95, squint: 0.35, browUp: 0.25 })
+    const want: Record<string, number> = { smile: 0.5, smileOpen: 0, blink: 0, browUp: 0, browSad: 0, squint: 0 }
+    if (this.mood === 'happy') Object.assign(want, this.low ? { smile: 0.1, smileOpen: 0.7, browUp: 0.15 } : { smile: 0.95, squint: 0.35, browUp: 0.25 })
     if (this.mood === 'sorry') Object.assign(want, { smile: 0, browSad: 0.8 })
     for (const m of MOUTHS) want[m] = 0
     if (this.clock >= 0) {
@@ -209,8 +239,9 @@ export class Actor {
       let k = this.keys.length - 1
       while (k > 0 && this.keys[k]!.t > this.clock + 0.03) k--
       const key = this.keys[k]
-      if (key?.shape && this.clock < this.talkEnd) want[key.shape] = key.weight
+      if (key?.shape && this.clock < this.talkEnd) want[key.shape] = key.weight * this.mouth
       want.smile! *= 0.45
+      want.smileOpen! *= 0.12
       want.browUp! += 0.25 * Math.max(0, Math.sin(t * 1.9))
     }
     if (t > this.blinkAt) {

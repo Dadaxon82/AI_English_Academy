@@ -13,6 +13,7 @@ import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js'
 import type { CafeItemId } from '../../content/cafeScene'
 import { Actor } from './actor'
+import { dressReal, REAL_MAPS } from './realPeople'
 import type { Quality } from './quality'
 
 /** Oldindan hisoblangan yoruğlik teksturasining ölçovi (`tools/scene3d/pub.sh` dagi SC). */
@@ -56,9 +57,13 @@ export interface CafeStage {
 
 const ITEMS: CafeItemId[] = ['teapot', 'cup', 'soup', 'bread', 'apple', 'water', 'menu', 'spoon', 'samovar']
 /** Ofitsiant qöyadigan joylar: bola oldida, qöl yetadigan masofada. */
-const PLACE = { cup: new Vector3(-0.19, 0.757, 0.1), soup: new Vector3(-0.44, 0.757, 0.06) }
+const PLACES = { cup: new Vector3(-0.19, 0.757, 0.1), soup: new Vector3(-0.44, 0.757, 0.06) }
+/** Fotorealistik ofitsiantning qöli kaltaroq: idiş bolaga yaqinroq qöyiladi. */
+const PLACES_REAL = { cup: new Vector3(-0.17, 0.757, -0.16), soup: new Vector3(-0.33, 0.757, -0.18) }
+const GRIPS_REAL = { cup: new Vector3(0.02, 0.09, -0.05), soup: new Vector3(0.05, 0.105, -0.07) }
 const FROM = new Vector3(0.3, 0.86, -0.5)
-const GRIP = { cup: new Vector3(0.045, 0.045, -0.01), soup: new Vector3(0.095, 0.075, -0.02) }
+const FROM_REAL = new Vector3(0, 0.92, -0.3)
+const GRIPS = { cup: new Vector3(0.045, 0.045, -0.01), soup: new Vector3(0.095, 0.075, -0.02) }
 
 async function loadGlb(loader: GLTFLoader, url: string): Promise<GLTF> {
   const res = await fetch(url)
@@ -70,8 +75,10 @@ async function loadGlb(loader: GLTFLoader, url: string): Promise<GLTF> {
   return loader.parseAsync(buf, '')
 }
 
-export async function createCafeStage(canvas: HTMLCanvasElement, base: string, quality: Quality, ev: StageEvents, signal: AbortSignal): Promise<CafeStage> {
+export async function createCafeStage(canvas: HTMLCanvasElement, base: string, quality: Quality, ev: StageEvents, signal: AbortSignal, real = false): Promise<CafeStage> {
   const dir = `${base}scene3d/cafe/`
+  const PLACE = real ? PLACES_REAL : PLACES
+  const GRIP = real ? GRIPS_REAL : GRIPS
   const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' })
   renderer.toneMapping = CustomToneMapping
   renderer.toneMappingExposure = 1.05
@@ -112,8 +119,9 @@ export async function createCafeStage(canvas: HTMLCanvasElement, base: string, q
   try {
     const gl = new GLTFLoader()
     const half = quality === 'low' ? '_s' : ''
-    const person = (w: Who) =>
-      Promise.all([track(loadGlb(gl, `${dir}${w}.glb.gz`)), ...['skin', 'eye', 'hair', 'brow', 'lash', 'teeth', 'shirt'].map((n) => tex(`${w}_${n}`))] as const)
+    const people = real ? '../cafe-real/' : ''
+    const parts = real ? [...REAL_MAPS.map((n) => n + half), 'teeth', 'eye'] : ['skin', 'eye', 'hair', 'brow', 'lash', 'teeth', 'shirt']
+    const person = (w: Who) => Promise.all([track(loadGlb(gl, `${dir}${people}${w}.glb.gz`)), ...parts.map((n) => tex(`${people}${w}_${n}`))] as const)
     const [boyL, waiterL, propsG, roomG, env, roomT, clothT, gardenT, maps] = await Promise.all([
       person('boy'),
       person('waiter'),
@@ -121,15 +129,12 @@ export async function createCafeStage(canvas: HTMLCanvasElement, base: string, q
       track(loadGlb(gl, `${dir}room.glb.gz`)),
       track(new RGBELoader().loadAsync(`${dir}env.hdr`)),
       tex(`room${half}`),
-      tex(`cloth${half}`),
+      tex(real ? `${people}table${half}` : `cloth${half}`),
       tex('garden'),
       Promise.all([
-        ...['ikat', 'trim', 'sash', 'apron', 'vest', 'doppi', 'china', 'non', 'soup', 'apple', 'menu'].map((n) => tex(n).then((t) => [n, t] as const)),
-        tex('doppi_n', { srgb: false }).then((t) => ['doppi_n', t] as const),
+        ...[...(real ? [] : ['ikat', 'trim', 'sash', 'apron', 'vest', 'doppi']), 'china', 'non', 'soup', 'apple', 'menu'].map((n) => tex(n).then((t) => [n, t] as const)),
         tex('non_n', { srgb: false }).then((t) => ['non_n', t] as const),
-        tex('shirt_n', { srgb: false }).then((t) => ['shirt_n', t] as const),
-        tex('weave_n', { srgb: false, rep: 24 }).then((t) => ['weave_n', t] as const),
-        tex('pore_n', { srgb: false, rep: 26 }).then((t) => ['pore_n', t] as const),
+        ...(real ? [] : ([['doppi_n'], ['shirt_n'], ['weave_n', 24], ['pore_n', 26]] as [string, number?][])).map(([n, rep]) => tex(n, { srgb: false, ...(rep ? { rep } : {}) }).then((t) => [n, t] as const)),
       ]).then((e) => new Map<string, Texture>(e)),
     ])
     if (signal.aborted) throw new DOMException('bekor', 'AbortError')
@@ -195,6 +200,10 @@ export async function createCafeStage(canvas: HTMLCanvasElement, base: string, q
       return m
     }
     const dress = (g: GLTF, w: Who, t: readonly Texture[]): Actor => {
+      if (real) {
+        scene.add(g.scene)
+        return dressReal(g, w, Object.fromEntries(parts.map((n, i) => [n.replace('_s', ''), t[i]!])), trash)
+      }
       const [sk, eye, hair, brow, lash, teeth, shirt] = t as [Texture, Texture, Texture, Texture, Texture, Texture, Texture]
       const boy = w === 'boy'
       const skinM = skin(sk)
@@ -482,13 +491,14 @@ export async function createCafeStage(canvas: HTMLCanvasElement, base: string, q
       const { id, t } = serving
       const o = items.get(id)!
       const place = PLACE[id]
-      waiter.stepTo.set(id === 'soup' ? -0.4 : -0.24, 0, 0.05)
+      if (real) waiter.stepTo.set(id === 'soup' ? -0.27 : -0.1, 0, 0.2)
+      else waiter.stepTo.set(id === 'soup' ? -0.4 : -0.24, 0, 0.05)
       if (t < 3) {
         // olib keliş: pastdan kötarib, yoy böylab bola oldiga
         const k = MathUtils.smootherstep(t, 0.5, 2.9)
         waiter.leanTo = 0.38 * MathUtils.smoothstep(t, 0.9, 2.6)
         waiter.reachTo = 1
-        u.copy(FROM).lerp(place, k)
+        u.copy(real ? FROM_REAL : FROM).lerp(place, k)
         u.y += Math.sin(k * Math.PI) * 0.16 + (t < 0.5 ? (0.5 - t) * -0.5 : 0)
         o.position.copy(u)
         o.visible = t > 0.35
@@ -549,7 +559,8 @@ export async function createCafeStage(canvas: HTMLCanvasElement, base: string, q
         waiter.look.lerp(boy.headPos(v).setY(v.y + 0.05), 0.1)
       }
       if (time > moodUntil) boy.mood = waiter.mood = 'calm'
-      if (time < greetUntil) {
+      boy.heartTo = time < greetUntil ? 1 : 0
+      if (time < greetUntil && !real) {
         // qöl köksida — özbekça salom
         boy.reachTo = 1
         boy.bone('spine01').getWorldPosition(boy.reach)
@@ -625,7 +636,11 @@ export async function createCafeStage(canvas: HTMLCanvasElement, base: string, q
         if (ok) waiter.bow()
       },
       greet() {
-        greetUntil = time + 2.4
+        greetUntil = time + (real ? 3.4 : 2.4)
+        if (real) {
+          boy.mood = 'happy'
+          moodUntil = greetUntil
+        }
         boy.bow()
       },
       serve(id) {
