@@ -555,7 +555,7 @@
     <string name="letters_option_wrong">%1$s, notöğri</string>
     <string name="letters_mark_right">Töğri</string>
     <string name="letters_mark_wrong">Notöğri</string>
-    <string name="letters_listen_first">Avval yozuvlarni oxirigaça tinglang: %1$d/%2$d</string>
+    <string name="letters_pick_first">Tekşiriş uçun bitta javobni tanlang.</string>
     <string name="letters_skip">Savolni qoldiriş</string>
     <string name="letters_why_later">Izohi natija sahifasida.</string>
     <string name="letters_canvas_clear">Yozuvni tozalaş</string>

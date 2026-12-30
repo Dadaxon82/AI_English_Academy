@@ -16,8 +16,6 @@ class ClipPlayer(
     /** Yozuv ID si → `assets/` dagi yo'l. */
     private val pathOf: (String) -> String?,
     private val onChange: () -> Unit,
-    /** Yozuv OXIRIGACHA eshitildi. */
-    private val onHeard: (String) -> Unit,
 ) {
     enum class Status { IDLE, PLAYING, PAUSED, ERROR }
 
@@ -73,10 +71,7 @@ class ClipPlayer(
         current = id
         val mp = MediaPlayer()
         player = mp
-        mp.setOnCompletionListener {
-            onHeard(id)
-            change(Status.IDLE)
-        }
+        mp.setOnCompletionListener { change(Status.IDLE) }
         mp.setOnErrorListener { _, _, _ ->
             fail()
             true
