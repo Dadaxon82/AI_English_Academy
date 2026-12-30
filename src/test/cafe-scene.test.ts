@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import { describe, expect, it } from 'vitest'
 import { guessQuality, lowerQuality } from '../components/scene3d/quality'
+import { PERSON_MAPS } from '../components/scene3d/person'
 import { timeOfChar, visemes } from '../components/scene3d/visemes'
 import { CAFE_DIALOGUE_ID, cafeItems, CAFE_SERVES } from '../content/cafeScene'
 import { loadLevels } from '../content'
@@ -37,17 +38,18 @@ describe('3D kafe sahnasi', () => {
   it('kod soragan har fayl joyida, siqilmagan model qolmagan', () => {
     const dir = 'public/scene3d/cafe/'
     const code = readFileSync('src/components/scene3d/cafeStage.ts', 'utf8')
-    for (const n of ['boy', 'waiter', 'props', 'room']) expect(existsSync(`${dir}${n}.glb.gz`)).toBe(true)
+    for (const n of ['person/boy', 'person/waiter', 'props', 'room']) expect(existsSync(`${dir}${n}.glb.gz`)).toBe(true)
     for (const m of code.matchAll(/tex\('(\w+)'/g)) expect(existsSync(`${dir}${m[1]}.webp`), m[1]).toBe(true)
-    expect(readdirSync(dir).filter((f) => f.endsWith('.glb'))).toEqual([])
+    for (const w of ['boy', 'waiter'] as const) for (const n of PERSON_MAPS(w)) for (const s of ['', '_s']) expect(existsSync(`${dir}person/${n}${s}.webp`), n + s).toBe(true)
+    expect(readdirSync(dir, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.glb'))).toEqual([])
   })
 
   it('mimika jonli: har qahramonda 12 ta yuz harakati noldan farqli', () => {
     for (const who of ['boy', 'waiter']) {
-      const glb = gunzipSync(readFileSync(`public/scene3d/cafe/${who}.glb.gz`))
+      const glb = gunzipSync(readFileSync(`public/scene3d/cafe/person/${who}.glb.gz`))
       const len = glb.readUInt32LE(12)
       const j = JSON.parse(glb.toString('utf8', 20, 20 + len))
-      const head = j.meshes.find((m: { name: string }) => /^head/.test(m.name))
+      const head = j.meshes.find((m: { name: string }) => m.name === 'skin')
       expect(head.extras.targetNames, who).toHaveLength(12)
       for (const [i, t] of head.primitives[0].targets.entries()) {
         const a = j.accessors[t.POSITION]

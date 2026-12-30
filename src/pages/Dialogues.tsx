@@ -137,7 +137,7 @@ export default function Dialogues() {
 
   if (active) {
     const props = { d: active, onClose: () => setActive(null) }
-    return in3d ? <CafeLesson {...props} Player={DialoguePlayer} real={new URLSearchParams(window.location.search).get('qahramon') === 'yangi'} /> : <DialoguePlayer {...props} />
+    return in3d ? <CafeLesson {...props} Player={DialoguePlayer} /> : <DialoguePlayer {...props} />
   }
 
   return (
