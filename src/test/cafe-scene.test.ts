@@ -1,0 +1,43 @@
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
+import { guessQuality, lowerQuality } from '../components/scene3d/quality'
+import { timeOfChar, visemes } from '../components/scene3d/visemes'
+import { CAFE_DIALOGUE_ID, cafeItems, CAFE_SERVES } from '../content/cafeScene'
+import { loadLevels } from '../content'
+import { dialoguesFor, gapLineIndexes } from '../content/dialogues'
+
+describe('3D kafe sahnasi', () => {
+  it('har buyumning nomi, talaffuzi, izohi va misoli bor', async () => {
+    await loadLevels()
+    const CAFE_ITEMS = cafeItems()
+    expect(new Set(CAFE_ITEMS.map((x) => x.id)).size).toBe(CAFE_ITEMS.length)
+    for (const x of CAFE_ITEMS) for (const v of [x.word, x.uz, x.ipa, x.explanationEn, x.exampleEn, x.exampleUz]) expect(v, x.id).toBeTruthy()
+  })
+
+  it('ofitsiant faqat maşqli qatordan keyin narsa keltiradi', () => {
+    const d = dialoguesFor('A1').find((x) => x.id === CAFE_DIALOGUE_ID)!
+    for (const i of Object.keys(CAFE_SERVES)) expect(gapLineIndexes(d)).toContain(Number(i))
+  })
+
+  it('lab harakati matn oxirigaça yetadi va söz boşiga tenglaşadi', () => {
+    const { keys, duration } = visemes('Hello! What would you like?')
+    expect(duration).toBeGreaterThan(1)
+    expect(keys.every((k, i) => i === 0 || k.t >= keys[i - 1]!.t)).toBe(true)
+    expect(timeOfChar(keys, 7)).toBeGreaterThan(timeOfChar(keys, 0))
+  })
+
+  it('grafika: kuçsiz qurilmaga past, rejim faqat pastga tuşadi', () => {
+    expect(guessQuality({ coarse: true, cores: 4, memoryGb: 4 })).toBe('low')
+    expect(guessQuality({ coarse: true, cores: 8, memoryGb: 4 })).toBe('medium')
+    expect(guessQuality({ coarse: false, cores: 8, memoryGb: undefined })).toBe('high')
+    expect([lowerQuality('high'), lowerQuality('medium'), lowerQuality('low')]).toEqual(['medium', 'low', null])
+  })
+
+  it('kod soragan har fayl joyida, siqilmagan model qolmagan', () => {
+    const dir = 'public/scene3d/cafe/'
+    const code = readFileSync('src/components/scene3d/cafeStage.ts', 'utf8')
+    for (const n of ['boy', 'waiter', 'props', 'room']) expect(existsSync(`${dir}${n}.glb.gz`)).toBe(true)
+    for (const m of code.matchAll(/tex\('(\w+)'/g)) expect(existsSync(`${dir}${m[1]}.webp`), m[1]).toBe(true)
+    expect(readdirSync(dir).filter((f) => f.endsWith('.glb'))).toEqual([])
+  })
+})
