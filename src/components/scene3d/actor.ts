@@ -35,6 +35,8 @@ export class Actor {
   grip: Quaternion | undefined
   /** Boş burilişi çegarasi (rad): suratdan olingan yuz juda yondan körinmasin. */
   turnMax = 0.36
+  /** Qovoq yumilişi (0–1) materialga uzatiladi. */
+  blink: { value: number } | undefined
   /** Lab harakati kuçi. */
   mouth = 1
   private armSpeed: number
@@ -249,6 +251,7 @@ export class Actor {
       if (t > this.blinkAt + 0.13) this.blinkAt = t + (still ? 5 : 2.2 + ((this.seed * 7.3 + t * 3.1) % 2.6))
     }
     for (const n in want) this.face[n] = damp(this.face[n] ?? 0, want[n]!, n === 'blink' ? 32 : n.startsWith('v_') || n === 'jawOpen' ? 20 : 6, dt)
+    if (this.blink) this.blink.value = this.face.blink ?? 0
     for (const m of this.faces) for (const n in this.face) {
       const i = m.morphTargetDictionary![n]
       if (i !== undefined) m.morphTargetInfluences![i] = this.face[n]!
