@@ -93,7 +93,7 @@ export default defineConfig({
         navigateFallbackDenylist: [/^\/api\//],
         runtimeCaching: [
           {
-            // 3D sahna fayllari (~4.6 MB): faqat sahnani oçgan öquvçi yuklaydi, keyin keşdan.
+            // 3D sahna fayllari (telefonda ~11 MB, kompyuterda ~15 MB): faqat sahnani oçgan öquvçi yuklaydi, keyin keşdan.
             // Rasm qoidasidan OLDIN turadi — aks holda teksturalar `aea-images`ni töldirib yuboradi.
             urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.includes('/scene3d/'),
             handler: 'CacheFirst',

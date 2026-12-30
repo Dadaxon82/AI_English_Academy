@@ -5,14 +5,14 @@
  * jonli yoritiladigani — faqat qahramonlar va buyumlar. Rejimlar `applyQuality` da.
  */
 import {
-  AdditiveBlending, BufferAttribute, BufferGeometry, CanvasTexture, CustomToneMapping, DirectionalLight, DoubleSide, EquirectangularReflectionMapping,
+  AdditiveBlending, BufferAttribute, BufferGeometry, CanvasTexture, CustomToneMapping, CylinderGeometry, DirectionalLight, DoubleSide, EquirectangularReflectionMapping,
   Group, MathUtils, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, MultiplyBlending, PCFSoftShadowMap, PerspectiveCamera, PlaneGeometry, PMREMGenerator, Points,
   Raycaster, RepeatWrapping, Scene, ShaderChunk, ShaderMaterial, SRGBColorSpace, TextureLoader, Vector2, Vector3, WebGLRenderer, type Material, type Object3D, type Texture,
 } from 'three'
 import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js'
 import type { CafeItemId } from '../../content/cafeScene'
-import { Actor } from './actor'
+import { dressPerson, personMaps } from './person'
 import type { Quality } from './quality'
 
 /** Oldindan hisoblangan yoruğlik teksturasining ölçovi (`tools/scene3d/pub.sh` dagi SC). */
@@ -56,9 +56,11 @@ export interface CafeStage {
 
 const ITEMS: CafeItemId[] = ['teapot', 'cup', 'soup', 'bread', 'apple', 'water', 'menu', 'spoon', 'samovar']
 /** Ofitsiant qöyadigan joylar: bola oldida, qöl yetadigan masofada. */
-const PLACE = { cup: new Vector3(-0.19, 0.757, 0.1), soup: new Vector3(-0.44, 0.757, 0.06) }
-const FROM = new Vector3(0.3, 0.86, -0.5)
-const GRIP = { cup: new Vector3(0.045, 0.045, -0.01), soup: new Vector3(0.095, 0.075, -0.02) }
+const PLACE = { cup: new Vector3(-0.17, 0.757, -0.16), soup: new Vector3(-0.33, 0.757, -0.18) }
+const GRIP = { cup: new Vector3(0.045, 0.05, -0.045), soup: new Vector3(0.08, 0.075, -0.08) }
+const FROM = new Vector3(0, 0.92, -0.3)
+/** Qahramonlar stol ortida: modellar özi 0 nuqtada, şu yerda joylanadi. */
+const SEAT = { boy: { at: new Vector3(-0.44, 0.8, -0.53), turn: 0.035, scale: 1.12 }, waiter: { at: new Vector3(0.45, 0.75, -0.72), turn: -0.244, scale: 1 } }
 
 async function loadGlb(loader: GLTFLoader, url: string): Promise<GLTF> {
   const res = await fetch(url)
@@ -113,7 +115,7 @@ export async function createCafeStage(canvas: HTMLCanvasElement, base: string, q
     const gl = new GLTFLoader()
     const half = quality === 'low' ? '_s' : ''
     const person = (w: Who) =>
-      Promise.all([track(loadGlb(gl, `${dir}${w}.glb.gz`)), ...['skin', 'eye', 'hair', 'brow', 'lash', 'teeth', 'shirt'].map((n) => tex(`${w}_${n}`))] as const)
+      Promise.all([track(loadGlb(gl, `${dir}person/${w}.glb.gz`)), track(personMaps(w, (n) => `${dir}person/${n}${quality === 'high' ? '' : '_s'}.webp`))])
     const [boyL, waiterL, propsG, roomG, env, roomT, clothT, gardenT, maps] = await Promise.all([
       person('boy'),
       person('waiter'),
@@ -124,12 +126,8 @@ export async function createCafeStage(canvas: HTMLCanvasElement, base: string, q
       tex(`cloth${half}`),
       tex('garden'),
       Promise.all([
-        ...['ikat', 'trim', 'sash', 'apron', 'vest', 'doppi', 'china', 'non', 'soup', 'apple', 'menu'].map((n) => tex(n).then((t) => [n, t] as const)),
-        tex('doppi_n', { srgb: false }).then((t) => ['doppi_n', t] as const),
+        ...['china', 'non', 'soup', 'apple', 'menu'].map((n) => tex(n).then((t) => [n, t] as const)),
         tex('non_n', { srgb: false }).then((t) => ['non_n', t] as const),
-        tex('shirt_n', { srgb: false }).then((t) => ['shirt_n', t] as const),
-        tex('weave_n', { srgb: false, rep: 24 }).then((t) => ['weave_n', t] as const),
-        tex('pore_n', { srgb: false, rep: 26 }).then((t) => ['pore_n', t] as const),
       ]).then((e) => new Map<string, Texture>(e)),
     ])
     if (signal.aborted) throw new DOMException('bekor', 'AbortError')
@@ -149,6 +147,7 @@ export async function createCafeStage(canvas: HTMLCanvasElement, base: string, q
     sun.shadow.bias = -0.0006
     sun.shadow.normalBias = 0.012
     sun.shadow.radius = 5
+    sun.shadow.intensity = 0.8
     scene.add(sun, sun.target)
 
     // ---- xona va dasturxon: yoruğligi teksturada
@@ -178,60 +177,26 @@ export async function createCafeStage(canvas: HTMLCanvasElement, base: string, q
       trash.push(m)
       return m
     }
-    /** Teri: yoruğ-soya çegarasida nur teri ostidan qizğiş ötadi (sirt ostida soçiliş). */
-    const skin = (map: Texture) => {
-      const m = std({ map, color: '#e6dcd6', roughness: 0.5, envMapIntensity: 0.85 }, T('pore_n'), 0.25)
-      m.onBeforeCompile = (s) => {
-        s.fragmentShader = s.fragmentShader.replace(
-          '#include <lights_fragment_end>',
-          `#include <lights_fragment_end>
-          #if NUM_DIR_LIGHTS > 0
-          { float n = dot( normal, directionalLights[ 0 ].direction );
-            float w = smoothstep( -0.4, 0.15, n ) * ( 1.0 - smoothstep( 0.05, 0.6, n ) );
-            reflectedLight.directDiffuse += diffuseColor.rgb * vec3( 0.12, 0.03, 0.015 ) * w * directionalLights[ 0 ].color; }
-          #endif`,
-        )
-      }
-      return m
-    }
-    const dress = (g: GLTF, w: Who, t: readonly Texture[]): Actor => {
-      const [sk, eye, hair, brow, lash, teeth, shirt] = t as [Texture, Texture, Texture, Texture, Texture, Texture, Texture]
-      const boy = w === 'boy'
-      const skinM = skin(sk)
-      const teethM = std({ map: teeth, roughness: 0.3, envMapIntensity: 0.45 })
-      const by: Record<string, Material | Material[]> = {
-        head: skinM,
-        hands: skinM,
-        eyes: std({ map: eye, roughness: 0.08, alphaTest: 0.3 }), // şaffof şox parda çizilmaydi — aks holda köz olmasini yopadi,
-        teeth: teethM,
-        tongue: teethM,
-        brows: std({ map: brow, roughness: 0.9, transparent: true, depthWrite: false }),
-        lashes: std({ map: lash, roughness: 0.9, transparent: true, depthWrite: false, side: DoubleSide }),
-        hair: std({ map: hair, roughness: 0.45, alphaTest: 0.45, side: DoubleSide }),
-        shirt: std({ map: shirt, roughness: 0.85, side: DoubleSide }, T('shirt_n'), 0.9),
-        robe: std({ map: T(boy ? 'ikat' : 'vest'), roughness: boy ? 0.45 : 0.75, sheen: 0.5, sheenRoughness: 0.45 }, T('weave_n'), 0.35),
-        robe1: std({ map: T(boy ? 'trim' : 'ikat'), roughness: 0.6 }, T('weave_n'), 0.35),
-        sash: std({ map: T(boy ? 'sash' : 'apron'), roughness: 0.6, side: DoubleSide }, T('weave_n'), 0.35),
-        doppi: std({ map: T('doppi'), roughness: 0.72 }, T('doppi_n'), 0.9),
-      }
-      g.scene.traverse((o) => {
-        const m = o as Mesh
-        if (!m.isMesh) return
-        // Kötarilgan nom: "boy_robe" yoki material böyiça bölingan "boy_robe_1"
-        const key = (m.material as Material).name.replace(`${w}_`, '').replace(/\.\d+$/, '')
-        m.material = by[key] ?? skinM
-        m.castShadow = !['brows', 'lashes', 'eyes', 'teeth', 'tongue'].includes(key)
-        m.receiveShadow = true
-        m.frustumCulled = false
-        if (key === 'lashes') m.renderOrder = 3
-        if (key === 'brows') m.renderOrder = 2
-        trash.push(m.geometry)
-      })
+    const dress = ([g, maps]: Awaited<ReturnType<typeof person>>, w: Who) => {
+      const { at, turn, scale } = SEAT[w]
+      const root = g.scene.getObjectByName(w)!
+      const actor = dressPerson(g, w, maps, trash, { gain: 0.66, sat: 1.35, sun: SUN })
+      root.position.copy(at)
+      root.rotation.y = turn
+      root.scale.setScalar(scale)
+      actor.settle()
       scene.add(g.scene)
-      return new Actor(g.scene.getObjectByName(w)!, boy ? 1.3 : 4.1, boy ? 4 : 5)
+      return actor
     }
-    const boy = dress(boyL[0], 'boy', boyL.slice(1) as Texture[])
-    const waiter = dress(waiterL[0], 'waiter', waiterL.slice(1) as Texture[])
+    const boy = dress(boyL, 'boy')
+    const waiter = dress(waiterL, 'waiter')
+    // Nimça etagi ostidan şim körinadi: model beligaça
+    const hipsG = new CylinderGeometry(0.15, 0.165, 0.34, 32, 1).scale(1, 1, 0.72)
+    const hips = new Mesh(hipsG, std({ color: '#15171c', roughness: 0.9 }))
+    hips.position.set(0, -0.12, -0.01)
+    hips.receiveShadow = true
+    trash.push(hipsG)
+    waiter.root.add(hips)
 
     // ---- buyumlar
     const pm2: Record<string, Material> = {
@@ -482,7 +447,7 @@ export async function createCafeStage(canvas: HTMLCanvasElement, base: string, q
       const { id, t } = serving
       const o = items.get(id)!
       const place = PLACE[id]
-      waiter.stepTo.set(id === 'soup' ? -0.4 : -0.24, 0, 0.05)
+      waiter.stepTo.set(id === 'soup' ? -0.27 : -0.1, 0, 0.2)
       if (t < 3) {
         // olib keliş: pastdan kötarib, yoy böylab bola oldiga
         const k = MathUtils.smootherstep(t, 0.5, 2.9)
@@ -549,13 +514,7 @@ export async function createCafeStage(canvas: HTMLCanvasElement, base: string, q
         waiter.look.lerp(boy.headPos(v).setY(v.y + 0.05), 0.1)
       }
       if (time > moodUntil) boy.mood = waiter.mood = 'calm'
-      if (time < greetUntil) {
-        // qöl köksida — özbekça salom
-        boy.reachTo = 1
-        boy.bone('spine01').getWorldPosition(boy.reach)
-        v.set(0.02, -0.02, 0.17).applyQuaternion(boy.root.quaternion)
-        boy.reach.add(v)
-      } else boy.reachTo = 0
+      boy.heartTo = waiter.heartTo = time < greetUntil ? 1 : 0
       boy.update(dt, time, still)
       waiter.update(dt, time, still)
       for (const [id, s] of steams) {
@@ -625,7 +584,8 @@ export async function createCafeStage(canvas: HTMLCanvasElement, base: string, q
         if (ok) waiter.bow()
       },
       greet() {
-        greetUntil = time + 2.4
+        greetUntil = moodUntil = time + 3.4
+        boy.mood = 'happy'
         boy.bow()
       },
       serve(id) {

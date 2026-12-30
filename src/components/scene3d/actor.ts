@@ -28,6 +28,8 @@ export class Actor {
   private pitch = 0
   private lean = 0
   readonly root: Object3D
+  /** Salomlaşiş klipi: 0 — öng qöl tuşgan, 1 — köksida. */
+  private arm: (k: number) => void
   private seed: number
   private armSpeed: number
   private home: Vector3
@@ -37,6 +39,9 @@ export class Actor {
   /** Öng qöl maqsadi va kuçi (0 — tinç holat). */
   readonly reach = new Vector3()
   reachTo = 0
+  /** 1 — qöl köksida, 0 — tuşirilgan. */
+  heartTo = 0
+  private heart = 0
   private reachW = 0
   leanTo = 0
   readonly stepTo = new Vector3()
@@ -44,8 +49,10 @@ export class Actor {
   constructor(
     root: Object3D,
     seed: number,
-    armSpeed = 5,
+    armSpeed: number,
+    arm: (k: number) => void,
   ) {
+    this.arm = arm
     this.root = root
     this.seed = seed
     this.armSpeed = armSpeed
@@ -58,6 +65,11 @@ export class Actor {
       if (m.isMesh && m.morphTargetDictionary) this.faces.push(m)
     })
     this.home = root.position.clone()
+  }
+
+  /** Model joyiga qöyilgaç: şu nuqta — uyi. */
+  settle() {
+    this.home.copy(this.root.position)
   }
 
   bone(name: string): Bone {
@@ -108,6 +120,8 @@ export class Actor {
 
   update(dt: number, t: number, still: boolean) {
     for (const [n, q] of this.rest) this.bone(n).quaternion.copy(q)
+    this.heart = damp(this.heart, this.heartTo, 3.2, dt)
+    this.arm(MathUtils.smoothstep(this.heart, 0.02, 0.98))
     this.root.position.x = damp(this.root.position.x, this.home.x + this.stepTo.x, 3, dt)
     this.root.position.z = damp(this.root.position.z, this.home.z + this.stepTo.z, 3, dt)
     this.root.updateWorldMatrix(true, true)
@@ -151,7 +165,11 @@ export class Actor {
     }
 
     this.reachW = damp(this.reachW, this.reachTo, this.armSpeed, dt)
-    if (this.reachW > 0.004) this.ik()
+    if (this.reachW > 0.004) {
+      // yöl örtasida qöl oldinga çiqadi — nimça içiga kirmaydi
+      A.set(0, 0, 0.1 * Math.sin(this.reachW * Math.PI)).applyQuaternion(this.root.quaternion).add(this.reach)
+      this.ik(A, this.reachW)
+    }
     this.expression(dt, t, still)
   }
 
@@ -169,17 +187,15 @@ export class Actor {
     return this.headInv
   }
 
-  private ik() {
+  private ik(target: Vector3, weight: number) {
     const s = this.bone('upperarm01R')
     const e = this.bone('lowerarm01R')
-    const w = this.bone('wristR')
     const S = s.getWorldPosition(new Vector3())
     const E = e.getWorldPosition(new Vector3())
-    const W = w.getWorldPosition(new Vector3())
-    const palm = this.palm(new Vector3()).sub(W)
+    const W = this.palm(new Vector3()) // zanjir uçi — kaft: panja bilakning davomi bölib qoladi
     const a = S.distanceTo(E)
     const b = E.distanceTo(W)
-    const T = W.clone().lerp(this.reach.clone().sub(palm), this.reachW)
+    const T = W.clone().lerp(target, weight)
     const dir = T.clone().sub(S)
     const d = MathUtils.clamp(dir.length(), Math.abs(a - b) + 0.01, a + b - 0.004)
     dir.normalize()
@@ -190,18 +206,15 @@ export class Actor {
     pole.addScaledVector(dir, -pole.dot(dir)).normalize()
     const x = (a * a - b * b + d * d) / (2 * d)
     const E2 = S.clone().addScaledVector(dir, x).addScaledVector(pole, Math.sqrt(Math.max(0, a * a - x * x)))
-    const wq = w.getWorldQuaternion(new Quaternion())
     this.turn(s, new Quaternion().setFromUnitVectors(E.sub(S).normalize(), E2.clone().sub(S).normalize()))
     e.getWorldPosition(E)
-    w.getWorldPosition(W)
+    this.palm(W)
     this.turn(e, new Quaternion().setFromUnitVectors(W.sub(E).normalize(), T.sub(E).normalize()))
-    // kaft burilişi saqlanadi — qöl panjasi ağdarilib ketmaydi
-    this.turn(w, wq.multiply(w.getWorldQuaternion(new Quaternion()).invert()))
   }
 
   private expression(dt: number, t: number, still: boolean) {
-    const want: Record<string, number> = { smile: 0.5, blink: 0, browUp: 0, browSad: 0, squint: 0 }
-    if (this.mood === 'happy') Object.assign(want, { smile: 0.95, squint: 0.35, browUp: 0.25 })
+    const want: Record<string, number> = { smile: 0, smileOpen: 0, blink: 0, browUp: 0, browSad: 0, squint: 0 }
+    if (this.mood === 'happy') Object.assign(want, { smile: 0.55, smileOpen: 0.45, squint: 0.25, browUp: 0.15 })
     if (this.mood === 'sorry') Object.assign(want, { smile: 0, browSad: 0.8 })
     for (const m of MOUTHS) want[m] = 0
     if (this.clock >= 0) {
@@ -211,6 +224,7 @@ export class Actor {
       const key = this.keys[k]
       if (key?.shape && this.clock < this.talkEnd) want[key.shape] = key.weight
       want.smile! *= 0.45
+      want.smileOpen! *= 0.12
       want.browUp! += 0.25 * Math.max(0, Math.sin(t * 1.9))
     }
     if (t > this.blinkAt) {

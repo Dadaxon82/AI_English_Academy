@@ -350,7 +350,7 @@ export default function CafeLesson({
                 </li>
               ))}
             </ul>
-            <p className="text-[11px] muted">Ovoz: qurilmangizning nutq sintezi. 3D qahramonlar: MakeHuman (CC0) asosida.</p>
+            <p className="text-[11px] muted">Ovoz: qurilmangizning nutq sintezi. 3D qahramonlar: ICT-FaceKit (USC, MIT) va MakeHuman (CC0) asosida.</p>
           </div>
         )}
       </section>
