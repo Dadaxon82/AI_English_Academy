@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test'
 import { expectClean, watchErrors } from './helpers'
 
 test('3D kafe: buyum bosiladi, suhbat ötiladi, natija qayta oçilganda ham turadi', async ({ page }) => {
+  test.slow() // CI’da WebGL protsessorda çiziladi: test main’da ham 50–80 s oladi, çegara 90 s edi
   // CI brauzerida grafika karta yöq — eng yengil rejim
   await page.addInitScript(() => localStorage.setItem('aea-3d-grafika', 'low'))
   const errors = watchErrors(page)
