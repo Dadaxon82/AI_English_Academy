@@ -449,6 +449,7 @@ class VocabularyFragment : Fragment() {
     }
 
     private fun setEnglish(engine: TextToSpeech): Boolean {
+        engine.setSpeechRate(DevicePrefs.speechRate(requireContext()))
         val res = runCatching { engine.setLanguage(Locale.ENGLISH) }.getOrNull() ?: return false
         return res != TextToSpeech.LANG_MISSING_DATA && res != TextToSpeech.LANG_NOT_SUPPORTED
     }

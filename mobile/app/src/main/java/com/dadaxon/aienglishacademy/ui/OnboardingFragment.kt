@@ -23,6 +23,7 @@ import com.dadaxon.aienglishacademy.data.sliderMinutes
 import com.dadaxon.aienglishacademy.databinding.FragmentOnboardingBinding
 import com.dadaxon.aienglishacademy.domain.DiagnosticOutcome
 import com.dadaxon.aienglishacademy.domain.diagnose
+import com.dadaxon.aienglishacademy.domain.optionOrder
 import com.dadaxon.aienglishacademy.domain.tfngOptions
 import com.dadaxon.aienglishacademy.domain.translationBank
 import com.dadaxon.aienglishacademy.store.StoreAction
@@ -303,7 +304,7 @@ class OnboardingFragment : Fragment() {
             if (tfng) {
                 tfngOptions(q)
             } else {
-                (q.options ?: emptyList()).mapIndexed { i, o -> i.toString() to o }
+                (q.options ?: emptyList()).let { opts -> optionOrder(q.id, opts.size).map { it.toString() to opts[it] } }
             }
         if (choices.isEmpty()) {
             b.diagOptions.addView(Rows.small(ctx, getString(R.string.ex_unsupported)))

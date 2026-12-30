@@ -10,6 +10,8 @@ import android.graphics.RectF
 import android.util.AttributeSet
 import android.view.View
 import com.dadaxon.aienglishacademy.R
+import com.dadaxon.aienglishacademy.data.Levels
+import com.dadaxon.aienglishacademy.data.Skills
 
 /**
  * Qahramon: asosiy bolakay va yordamçi qahramonlar (`Hero`). Bolakayning rasmi
@@ -23,14 +25,18 @@ class MascotView @JvmOverloads constructor(
     defStyleAttr: Int = 0,
 ) : View(context, attrs, defStyleAttr) {
 
-    /** Qahramonlar: Lola, Karim bobo, Qoplon, öqituvçi va sayohatçi. */
-    enum class Hero(val image: Int) {
+    /** Qahramonlar. Munira, Bahrom, Kamron va Malikaning quvongan va tuşuntirayotgan holati ham bor. */
+    enum class Hero(val image: Int, val happy: Int = image, val fix: Int = image) {
         BOY(R.drawable.hero_boy),
         LOLA(R.drawable.hero_lola),
         TEACHER(R.drawable.hero_teacher),
         TRAVELER(R.drawable.hero_traveler),
         BOBO(R.drawable.hero_bobo),
         QOPLON(R.drawable.hero_qoplon),
+        MUNIRA(R.drawable.hero_munira_neutral, R.drawable.hero_munira_happy, R.drawable.hero_munira_fix),
+        BAHROM(R.drawable.hero_bahrom_neutral, R.drawable.hero_bahrom_happy, R.drawable.hero_bahrom_fix),
+        KAMRON(R.drawable.hero_kamron_neutral, R.drawable.hero_kamron_happy, R.drawable.hero_kamron_fix),
+        MALIKA(R.drawable.hero_malika_neutral, R.drawable.hero_malika_happy, R.drawable.hero_malika_fix),
     }
 
     private var hero = Hero.BOY
@@ -42,7 +48,11 @@ class MascotView @JvmOverloads constructor(
         invalidate()
     }
 
-    private fun image(): Int = if (hero != Hero.BOY) hero.image else when (mood) {
+    private fun image(): Int = if (hero != Hero.BOY) when (mood) {
+        Mood.NEUTRAL -> hero.image
+        Mood.SAD -> hero.fix
+        else -> hero.happy
+    } else when (mood) {
         Mood.NEUTRAL -> R.drawable.hero_boy
         Mood.HAPPY -> R.drawable.hero_boy_wave
         Mood.SAD -> R.drawable.hero_boy_sad
@@ -179,6 +189,18 @@ class MascotView @JvmOverloads constructor(
             correct -> Mood.HAPPY
             partial > 0.0 -> Mood.NEUTRAL
             else -> Mood.SAD
+        }
+
+        /** Savol yonidagi qahramon: könikma va darajaga mos (veb `src/lib/art.ts::heroFor`). */
+        fun heroFor(skill: String, level: String): Hero {
+            val grown = level in listOf(Levels.B1, Levels.B2, Levels.C1)
+            return when (skill) {
+                Skills.GRAMMAR -> Hero.TEACHER
+                Skills.VOCABULARY -> Hero.BAHROM
+                Skills.LISTENING -> Hero.KAMRON
+                Skills.SPEAKING -> if (grown) Hero.MALIKA else Hero.LOLA
+                else -> if (grown) Hero.MALIKA else Hero.MUNIRA
+            }
         }
 
         val COLOR_NEUTRAL = Color.parseColor("#60A5FA")

@@ -2,6 +2,7 @@ package com.dadaxon.aienglishacademy.ui
 
 import android.content.Context
 import android.media.MediaPlayer
+import android.media.PlaybackParams
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -232,11 +233,17 @@ class ListeningFragment : Fragment() {
             // Ijro "birinchi tinglash" hisoblanadi — transkript shundan keyin ochiladi.
             playedOnce = true
             renderTranscript(current)
-            mp.start()
+            start(mp)
             b.listeningPlayPause.setText(R.string.listening_pause)
             showTime()
             startTicker()
         }
+    }
+
+    /** Tezlikni qo'llamaydigan qurilmada yozuv oddiy tezlikda eshitiladi. */
+    private fun start(mp: MediaPlayer) {
+        mp.start()
+        if (DevicePrefs.slow(requireContext())) runCatching { mp.playbackParams = PlaybackParams().setPitch(1f).setSpeed(ClipPlayer.SLOW_RATE) }
     }
 
     private fun replay() {
@@ -247,7 +254,7 @@ class ListeningFragment : Fragment() {
         playedOnce = true
         renderTranscript(current)
         mp.seekTo(0)
-        mp.start()
+        start(mp)
         b.listeningPlayPause.setText(R.string.listening_pause)
         showTime()
         startTicker()
@@ -303,7 +310,7 @@ class ListeningFragment : Fragment() {
             return
         }
         val noAudio = !task.audio.fileAvailable || task.audio.src.isBlank()
-        val unlocked = playedOnce || task.transcriptPolicy != POLICY_AFTER_FIRST || noAudio
+        val unlocked = playedOnce || DevicePrefs.captions(requireContext()) || task.transcriptPolicy != POLICY_AFTER_FIRST || noAudio
 
         box.listeningTranscriptButton.visibility = if (unlocked) View.GONE else View.VISIBLE
         box.listeningTranscriptButton.setOnClickListener {

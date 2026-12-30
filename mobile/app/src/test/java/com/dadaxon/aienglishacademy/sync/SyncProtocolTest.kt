@@ -197,6 +197,20 @@ class SyncProtocolTest {
         assertEquals(8, ls.queueSize("u-1"))
     }
 
+    /** Liga yoqilmaguncha ism boshqalarga ko'rinadigan jadvalga yozilmaydi (veb `syncQueue.ts`). */
+    @Test
+    fun ligaYoqilmagunchaIsmYuborilmaydi() {
+        val (ls, _) = store()
+        val p = SyncProtocol(ls)
+        val off = AppData.empty("u-1").copy(profileName = "Aziza")
+        fun row(d: AppData, table: String) = JsonParser.parseString(p.toQueueItems(d).first { it.table == table }.payloadJson).asJsonObject
+        assertEquals("", row(off, "weekly_xp")["display_name"].asString)
+        assertEquals(false, row(off, "learning_plans")["plan"].asJsonObject["leagueOptIn"].asBoolean)
+        val on = off.copy(settings = off.settings.copy(leagueOptIn = true))
+        assertEquals("Aziza", row(on, "weekly_xp")["display_name"].asString)
+        assertEquals(true, row(on, "learning_plans")["plan"].asJsonObject["leagueOptIn"].asBoolean)
+    }
+
     @Test
     fun fingerprintKeyUsesDedupeKey() {
         val (ls, _) = store()

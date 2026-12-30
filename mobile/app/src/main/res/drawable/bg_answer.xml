@@ -8,20 +8,20 @@
     </item>
     <item android:state_checked="true">
         <layer-list>
-            <item android:top="2dp"><shape><corners android:radius="16dp" /><solid android:color="@color/mint_edge" /></shape></item>
-            <item android:bottom="4dp"><shape><corners android:radius="16dp" /><solid android:color="#118A6B" /></shape></item>
-            <item android:bottom="6dp" android:left="2dp" android:right="2dp" android:top="2dp"><shape><corners android:radius="14dp" /><gradient android:angle="270" android:startColor="#A9F7DE" android:centerColor="#5FE3BD" android:endColor="#35C79F" /></shape></item>
-            <item android:width="16dp" android:height="3dp" android:gravity="top|start" android:start="12dp" android:top="6dp"><shape><corners android:radius="2dp" /><solid android:color="#E3FFF5" /></shape></item>
-            <item android:width="5dp" android:height="3dp" android:gravity="top|start" android:start="31dp" android:top="6dp"><shape><corners android:radius="2dp" /><solid android:color="#E3FFF5" /></shape></item>
+            <item android:top="2dp"><shape><corners android:radius="16dp" /><solid android:color="@color/blue_edge" /></shape></item>
+            <item android:bottom="4dp"><shape><corners android:radius="16dp" /><solid android:color="#123F92" /></shape></item>
+            <item android:bottom="6dp" android:left="2dp" android:right="2dp" android:top="2dp"><shape><corners android:radius="14dp" /><gradient android:angle="270" android:startColor="#4D9BFF" android:centerColor="#2673EA" android:endColor="#1A5DCC" /></shape></item>
+            <item android:width="16dp" android:height="3dp" android:gravity="top|start" android:start="12dp" android:top="6dp"><shape><corners android:radius="2dp" /><solid android:color="#D3E8FF" /></shape></item>
+            <item android:width="5dp" android:height="3dp" android:gravity="top|start" android:start="31dp" android:top="6dp"><shape><corners android:radius="2dp" /><solid android:color="#D3E8FF" /></shape></item>
         </layer-list>
     </item>
     <item android:state_activated="true">
         <layer-list>
-            <item android:top="2dp"><shape><corners android:radius="16dp" /><solid android:color="@color/mint_edge" /></shape></item>
-            <item android:bottom="4dp"><shape><corners android:radius="16dp" /><solid android:color="#118A6B" /></shape></item>
-            <item android:bottom="6dp" android:left="2dp" android:right="2dp" android:top="2dp"><shape><corners android:radius="14dp" /><gradient android:angle="270" android:startColor="#A9F7DE" android:centerColor="#5FE3BD" android:endColor="#35C79F" /></shape></item>
-            <item android:width="16dp" android:height="3dp" android:gravity="top|start" android:start="12dp" android:top="6dp"><shape><corners android:radius="2dp" /><solid android:color="#E3FFF5" /></shape></item>
-            <item android:width="5dp" android:height="3dp" android:gravity="top|start" android:start="31dp" android:top="6dp"><shape><corners android:radius="2dp" /><solid android:color="#E3FFF5" /></shape></item>
+            <item android:top="2dp"><shape><corners android:radius="16dp" /><solid android:color="@color/blue_edge" /></shape></item>
+            <item android:bottom="4dp"><shape><corners android:radius="16dp" /><solid android:color="#123F92" /></shape></item>
+            <item android:bottom="6dp" android:left="2dp" android:right="2dp" android:top="2dp"><shape><corners android:radius="14dp" /><gradient android:angle="270" android:startColor="#4D9BFF" android:centerColor="#2673EA" android:endColor="#1A5DCC" /></shape></item>
+            <item android:width="16dp" android:height="3dp" android:gravity="top|start" android:start="12dp" android:top="6dp"><shape><corners android:radius="2dp" /><solid android:color="#D3E8FF" /></shape></item>
+            <item android:width="5dp" android:height="3dp" android:gravity="top|start" android:start="31dp" android:top="6dp"><shape><corners android:radius="2dp" /><solid android:color="#D3E8FF" /></shape></item>
         </layer-list>
     </item>
     <item android:state_pressed="true">

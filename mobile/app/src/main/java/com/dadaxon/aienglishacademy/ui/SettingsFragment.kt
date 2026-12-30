@@ -196,58 +196,21 @@ class SettingsFragment : Fragment() {
             b.rows.addView(themeGroup)
         }
 
-        /* ---- AI tahlili ---- */
-        b.rows.addView(Rows.sectionTitle(ctx, getString(R.string.settings_ai_title)))
-        b.rows.addView(
-            Rows.row(
-                ctx,
-                getString(if (st.aiEnabled) R.string.settings_ai_on else R.string.settings_ai_off),
-                null,
-                null,
-                onClick = { patch { it.copy(aiEnabled = !st.aiEnabled) } },
-            ),
-        )
-
-        /* ---- harakatlar (animatsiya) ---- */
-        // Namunaviy ilova barcha harakatni `res/raw`da saqlaydi; bizda byudjet
-        // `res/raw/motion_manifest.json`da, chizish `Motion`da. Foydalanuvchi
-        // o'chirsa — hammasi darhol holatida ko'rinadi (qoida: joyidan siljimaydi).
-        b.rows.addView(Rows.sectionTitle(ctx, getString(R.string.settings_motion_title)))
-        b.rows.addView(
-            Rows.row(
-                ctx,
-                getString(if (st.motionEnabled) R.string.settings_motion_on else R.string.settings_motion_off),
-                null,
-                null,
-                onClick = {
-                    patch { it.copy(motionEnabled = !st.motionEnabled) }
-                    Motion.reset()
-                },
-            ),
-        )
-        b.rows.addView(Rows.small(ctx, getString(R.string.settings_motion_hint)))
-        if (st.motionEnabled && !Motion.enabled(ctx)) {
-            // Halol izoh: kalit yoniq, lekin tizim animatsiyalari o'chirilgan
-            // bo'lishi mumkin — sabab ochiq aytiladi (holat ixtir qilinmaydi).
-            b.rows.addView(Rows.small(ctx, getString(R.string.settings_motion_scale_off)))
+        addToggle(R.string.settings_motion_title, if (st.motionEnabled && !Motion.enabled(ctx)) R.string.settings_motion_scale_off else R.string.settings_motion_note, !st.motionEnabled) { on ->
+            patch { it.copy(motionEnabled = !on) }
+            Motion.reset()
         }
+        b.rows.addView(Rows.small(ctx, getString(R.string.settings_text_size)))
+        b.rows.addView(textSizeToggle())
 
-        /* ---- Immersion (qurilma sozlamasi) — veb Sozlamalar «Immersion rejimi» ---- */
-        b.rows.addView(Rows.sectionTitle(ctx, getString(R.string.imm_title)))
-        val imm = DevicePrefs.immersion(ctx)
-        b.rows.addView(
-            Rows.row(
-                ctx,
-                getString(if (imm) R.string.imm_on else R.string.imm_off),
-                null,
-                null,
-                onClick = {
-                    DevicePrefs.setImmersion(ctx, !imm)
-                    render()
-                },
-            ),
-        )
-        b.rows.addView(Rows.small(ctx, getString(R.string.imm_hint)))
+        /* ---- ovoz va matn: AI dan boshqasi faqat shu qurilmada (veb Sozlamalar bilan bir xil) ---- */
+        b.rows.addView(Rows.sectionTitle(ctx, getString(R.string.settings_sound_title)))
+        addToggle(R.string.settings_sound, R.string.settings_sound_note, DevicePrefs.sound(ctx)) { DevicePrefs.setSound(ctx, it) }
+        addToggle(R.string.settings_slow, R.string.settings_slow_note, DevicePrefs.slow(ctx)) { DevicePrefs.setSlow(ctx, it) }
+        addToggle(R.string.settings_captions, R.string.settings_captions_note, DevicePrefs.captions(ctx)) { DevicePrefs.setCaptions(ctx, it) }
+        addToggle(R.string.imm_title, R.string.imm_note, DevicePrefs.immersion(ctx)) { DevicePrefs.setImmersion(ctx, it) }
+        addToggle(R.string.settings_ai_title, if (st.aiEnabled) R.string.settings_ai_on else R.string.settings_ai_off, st.aiEnabled) { on -> patch { it.copy(aiEnabled = on) } }
+        b.rows.addView(Rows.small(ctx, getString(R.string.settings_device_note)))
 
         /* ---- hisob ---- */
         b.rows.addView(Rows.sectionTitle(ctx, getString(R.string.settings_account_title)))
@@ -301,35 +264,14 @@ class SettingsFragment : Fragment() {
         val goal = com.dadaxon.aienglishacademy.domain.GameLogic.goalView(data)
 
         b.rows.addView(Rows.sectionTitle(ctx, getString(R.string.settings_game_title)))
-        b.rows.addView(
-            Rows.small(
-                ctx,
-                getString(if (st.heartsEnabled) R.string.settings_hearts_state_on else R.string.settings_hearts_state_off) +
-                    " · " + getString(R.string.settings_goal_today, goal.value, goal.target),
-            ),
-        )
-
-        /* ---- yuraklar ---- */
-        b.rows.addView(
-            Rows.row(
-                ctx,
-                getString(R.string.settings_hearts_on),
-                getString(R.string.settings_hearts_count, hearts.count, hearts.max) +
-                    if (hearts.count < hearts.max && hearts.minutesLeft > 0) {
-                        getString(R.string.settings_hearts_next, hearts.minutesLeft)
-                    } else {
-                        ""
-                    },
-                null,
-                onClick = { patch { it.copy(heartsEnabled = !it.heartsEnabled) } },
-            ),
-        )
+        val heartsNote = if (!st.heartsEnabled) getString(R.string.settings_hearts_off) else getString(R.string.settings_hearts_count, hearts.count, hearts.max) +
+            if (hearts.count < hearts.max && hearts.minutesLeft > 0) getString(R.string.settings_hearts_next, hearts.minutesLeft) else ""
+        addToggle(getString(R.string.settings_hearts), heartsNote, st.heartsEnabled) { on -> patch { it.copy(heartsEnabled = on) } }
         b.rows.addView(
             Rows.small(
                 ctx,
                 getString(
                     R.string.settings_hearts_hint,
-                    com.dadaxon.aienglishacademy.data.GameConfig.HEARTS_MAX,
                     com.dadaxon.aienglishacademy.data.GameConfig.HEARTS_COST_WRONG,
                     com.dadaxon.aienglishacademy.data.GameConfig.HEART_REFILL_MINUTES,
                     com.dadaxon.aienglishacademy.data.GameConfig.HEART_PRACTICE_REVIEWS,
@@ -337,9 +279,16 @@ class SettingsFragment : Fragment() {
                 ),
             ),
         )
+        val guest = container().auth.session() == null
+        addToggle(
+            getString(R.string.league_join),
+            getString(if (guest) R.string.league_off_guest else R.string.settings_league_note),
+            st.leagueOptIn && !guest,
+            enabled = !guest,
+        ) { on -> patch { it.copy(leagueOptIn = on) } }
 
         /* ---- kunlik XP maqsadi ---- */
-        b.rows.addView(Rows.small(ctx, getString(R.string.settings_xp_goal_title)))
+        b.rows.addView(Rows.small(ctx, getString(R.string.settings_xp_goal_title) + " · " + getString(R.string.settings_goal_today, goal.value, goal.target)))
         val goalGroup = MaterialButtonToggleGroup(ctx).apply {
             // Beshta yozuv yonma-yon 360 dp ekranga sig'maydi: oxirgi uchtasi chetda qolardi.
             orientation = LinearLayout.VERTICAL
@@ -383,6 +332,47 @@ class SettingsFragment : Fragment() {
                 ),
             ),
         )
+    }
+
+    /** Yoqiladigan qator: nomi, izohi va «Yoniq/Öçiq» holati. */
+    private fun addToggle(title: CharSequence, note: CharSequence, on: Boolean, enabled: Boolean = true, onChange: (Boolean) -> Unit) {
+        val state = getString(if (on) R.string.toggle_on else R.string.toggle_off)
+        val row = Rows.row(requireContext(), title, note, state, enabled = enabled) {
+            onChange(!on)
+            render()
+        }
+        row.contentDescription = "$title, $state. $note"
+        b.rows.addView(row)
+    }
+
+    private fun addToggle(title: Int, note: Int, on: Boolean, onChange: (Boolean) -> Unit) =
+        addToggle(getString(title), getString(note), on, onChange = onChange)
+
+    /** Matn ölçami: tanlangaç ekran yangi ölçamda qayta oçiladi. */
+    private fun textSizeToggle(): MaterialButtonToggleGroup {
+        val ctx = requireContext()
+        val group = MaterialButtonToggleGroup(ctx).apply {
+            isSingleSelection = true
+            setSelectionRequired(true)
+        }
+        val now = DevicePrefs.textScale(ctx)
+        for ((scale, label) in DevicePrefs.TEXT_SCALES.zip(listOf(R.string.text_normal, R.string.text_large, R.string.text_larger))) {
+            val btn = com.google.android.material.button.MaterialButton(ctx, null, R.attr.segmentButtonStyle).apply {
+                setText(label)
+                id = View.generateViewId()
+                tag = scale
+                evenWidth(this)
+            }
+            group.addView(btn)
+            if (scale == now) group.check(btn.id)
+        }
+        group.addOnButtonCheckedListener { g, id, isChecked ->
+            val scale = g.findViewById<View>(id)?.tag as? Float
+            if (!isChecked || scale == null) return@addOnButtonCheckedListener
+            DevicePrefs.setTextScale(ctx, scale)
+            requireActivity().recreate()
+        }
+        return group
     }
 
     /** Guruhdagi tugmalar eni teng bo'linadi: aks holda 360 dp ekranda oxirgilari chetga chiqib, ko'rinmay qolardi. */

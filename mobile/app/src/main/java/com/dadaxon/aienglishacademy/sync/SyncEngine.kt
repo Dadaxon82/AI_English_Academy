@@ -763,7 +763,7 @@ class SyncEngine(
         }.sortedBy { it.completedAt }
 
         return RemoteSnapshot(
-            settings = settingsFromRow(settings, baseSettings),
+            settings = withLeagueOptIn(settingsFromRow(settings, baseSettings), plan, baseSettings),
             plan = planFromRow(plan, today),
             attempts = att,
             srs = srs,
@@ -849,6 +849,12 @@ class SyncEngine(
             out = out.copy(heartsEnabled = it.asBoolean)
         }
         return out
+    }
+
+    /** Ligada qatnaşiş `plan` jsonb içida yuradi (veb `syncRows.ts::withLeagueOptIn`). */
+    private fun withLeagueOptIn(s: UserSettings?, plan: JsonObject?, base: UserSettings): UserSettings? {
+        val on = plan?.let { obj(it, "plan") }?.get("leagueOptIn")?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isBoolean } ?: return s
+        return (s ?: base).copy(leagueOptIn = on.asBoolean)
     }
 
     private fun planFromRow(r: JsonObject?, today: String = todayKey()): RemotePlan? {

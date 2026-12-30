@@ -22,10 +22,7 @@
          functionlar ulardan foydalanadi: `SettingsFragment` (yoqish/o'chirish),
          `LearningPathFragment` (kunlar zanjiri kartasi),
          `ExerciseFragment` (natija + XP). -->
-    <string name="settings_motion_title">Harakatlar</string>
-    <string name="settings_motion_on">Yoniq — ekranlar jonli çiziladi</string>
-    <string name="settings_motion_off">Öçiq — hammasi darhol körinadi</string>
-    <string name="settings_motion_hint">Telefon sozlamalarida animatsiyalar öçirilgan bölsa, bu yerda ham körinmaydi.</string>
+    <string name="settings_motion_title">Animatsiyani kamaytiriş</string>
     <string name="settings_motion_scale_off">Telefoningizda animatsiyalar öçirilgan, şuning uçun bu yerda ham öçiq.</string>
 
     <!-- O'quv yo'lidagi kunlar zanjiri kartasi (DULO `hardcoded_sessions`
@@ -46,13 +43,10 @@
          `GameConfig`dan beriladi, shuning uchun bir joy o‘zgarsa matndagi son
          ham o‘zgaradi (ixtira yo‘q). Duolingoga tegishli sonlar (350/200 gem)
          esa izohda ochiq aytilgan manba. -->
-    <string name="settings_game_title">Öyin qatlami</string>
-    <string name="settings_hearts_on">Yuraklar tizimi (har xato javobda bitta yurak ketadi)</string>
-    <string name="settings_hearts_state_on">Yuraklar yoqilgan</string>
-    <string name="settings_hearts_state_off">Yuraklar öçiq</string>
-    <string name="settings_hearts_hint">Yuraklar soni %1$d ta, har xato javob uçun %2$d tasi ketadi va %3$d daqiqada bittasi qaytadi. Yuraklar tugasa takrorlaş darsi oçiladi — %4$d ta söz takrorlansa bitta yurak qaytadi. Ketma-ket %5$d ta töğri javob uçun ham bitta yurak qaytariladi. Mock imtihon, diagnostika va bölim testlarida yurak jarima qilinmaydi. Öçirilsa — heç qanday jarima darvozasi qolmaydi. Bu sozlama veb bilan ham sinxronlanadi.</string>
-    <string name="settings_hearts_count">%1$d / %2$d yurak</string>
-    <string name="settings_hearts_next"> · keyingi yurak: %1$d daqiqa</string>
+    <string name="settings_game_title">Öyin</string>
+    <string name="settings_hearts_hint">Xato javob uçun %1$d yurak ketadi va %2$d daqiqada bittasi qaytadi. %3$d ta sözni takrorlasangiz yoki ketma-ket %4$d ta töğri javob bersangiz ham bittasi qaytadi. Mock imtihon, diagnostika va testlarda yurak ketmaydi.</string>
+    <string name="settings_hearts_count">Hozir %1$d/%2$d</string>
+    <string name="settings_hearts_next">, keyingisi %1$d daqiqadan keyin</string>
     <string name="settings_goal_today">Bugun %1$d/%2$d XP</string>
     <string name="settings_xp_goal_title">Kunlik XP maqsadi</string>
     <string name="settings_xp_goal_row">%1$s — %2$d XP</string>
@@ -242,10 +236,7 @@
     <string name="pron_extra">Namunada yöq sözlar: %1$s</string>
     <string name="pron_tip">Qizil sözni avval tinglang, keyin sekinroq va aniqroq ayting. Şovqinli joyda tizim sözni notöğri tanişi mumkin.</string>
     <string name="pron_dash_body">Gapni tinglang, ayting — sözma-söz soliştiriladi.</string>
-    <string name="imm_title">Immersion rejimi</string>
-    <string name="imm_on">Yoqilgan — özbekça tarjimalar yaşirin (bosib öçiriş)</string>
-    <string name="imm_off">Öçiq — özbekça tarjimalar körinadi (bosib yoqiş)</string>
-    <string name="imm_hint">Luğat kartalari, «5 daqiqa» va Talaffuz maşqida tarjima yaşiriladi — söz ma’nosi inglizça izoh orqali; istalgan paytda «Tarjimani körsatiş» bilan oçiladi. B1 dan tavsiya etiladi. Bu sozlama faqat şu qurilmada saqlanadi.</string>
+    <string name="imm_title">Özbekça tarjimalarni yaşiriş</string>
     <string name="imm_reveal">Tarjimani körsatiş</string>
     <string name="usage_title">Yangi funksiyalardan foydalaniş</string>
     <string name="usage_hint">Faqat şu qurilmada: sonlar heç qayerga yuborilmaydi va javoblaringiz saqlanmaydi — faqat neça marta boşlangan va oxirigaça yetkazilgani.</string>
@@ -298,4 +289,30 @@
     <string name="ex_close_stay">Darsda qolaman</string>
     <string name="ex_done_title">Dars tugadi!</string>
     <string name="ex_done_accuracy">Aniqlik</string>
+
+    <!-- Sozlamalar, liga va natija paneli: matnlar saytdagi bilan bir xil -->
+    <string name="ex_why">Mana nega</string>
+    <string name="toggle_on">Yoniq</string>
+    <string name="toggle_off">Öçiq</string>
+    <string name="settings_motion_note">Qahramonlar va ötişlar qimirlamaydi</string>
+    <string name="settings_text_size">Matn ölçami</string>
+    <string name="text_normal">Oddiy</string>
+    <string name="text_large">Katta</string>
+    <string name="text_larger">Juda katta</string>
+    <string name="settings_sound_title">Ovoz va matn</string>
+    <string name="settings_sound">Tovuş</string>
+    <string name="settings_sound_note">Töğri va xato javob belgisi</string>
+    <string name="settings_slow">Ovozni sekin öqiş</string>
+    <string name="settings_slow_note">Har yozuv sekin boşlanadi</string>
+    <string name="settings_captions">Suhbat matnini doim körsatiş</string>
+    <string name="settings_captions_note">Eşitişi qiyin öquvçilar uçun</string>
+    <string name="imm_note">Söz ma’nosi inglizça izoh va misoldan. B1 dan tavsiya etiladi</string>
+    <string name="settings_device_note">Ovoz, matn ölçami va tarjima sozlamasi faqat şu telefonda saqlanadi.</string>
+    <string name="settings_hearts">Yuraklar</string>
+    <string name="settings_hearts_off">Xato javob darsni töxtatmaydi</string>
+    <string name="settings_league_note">Ismingiz va haftalik XP boşqa öquvçilarga körinadi</string>
+    <string name="league_join">Ligada qatnaşiş</string>
+    <string name="league_off_title">Liga hozir öçiq</string>
+    <string name="league_off_text">Ligada bir hafta davomida kim köproq maşq qilgani körinadi. Yoqsangiz, ismingiz va haftalik XP şu ligadagi boşqa öquvçilarga körinadi. Istalgan payt Sozlamalardan öçirasiz.</string>
+    <string name="league_off_guest">Liga uçun hisob kerak: röyxatdan ötganlar qatnaşadi.</string>
 </resources>

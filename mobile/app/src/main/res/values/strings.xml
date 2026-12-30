@@ -372,8 +372,8 @@
     <string name="settings_theme_title">Mavzu</string>
     <string name="settings_allocation_title">Könikmalar taqsimoti</string>
     <string name="settings_ai_title">Sun’iy intellekt tahlili</string>
-    <string name="settings_ai_on">Yoniq</string>
-    <string name="settings_ai_off">Öçiq — faqat qoidaviy tahlil</string>
+    <string name="settings_ai_on">Yozuvingizni sun’iy intellekt ham tekşiradi</string>
+    <string name="settings_ai_off">Yozuvni faqat qoidalar tekşiradi</string>
     <string name="settings_account_title">Hisob</string>
     <string name="settings_account_guest">Mehmon (hisobsiz)</string>
     <string name="settings_account_user">Foydalanuvçi: %1$s</string>

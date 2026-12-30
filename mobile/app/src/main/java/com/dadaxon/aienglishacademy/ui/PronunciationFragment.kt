@@ -102,6 +102,7 @@ class PronunciationFragment : Fragment() {
 
     private fun speak(text: String) {
         val e = tts
+        e?.setSpeechRate(DevicePrefs.speechRate(requireContext()))
         val ok = e != null && ttsReady && runCatching { e.setLanguage(Locale.ENGLISH) }.getOrNull().let {
             it != null && it != TextToSpeech.LANG_MISSING_DATA && it != TextToSpeech.LANG_NOT_SUPPORTED
         } && runCatching { e!!.speak(text, TextToSpeech.QUEUE_FLUSH, null, "pron-$idx") }.getOrDefault(-1) == TextToSpeech.SUCCESS

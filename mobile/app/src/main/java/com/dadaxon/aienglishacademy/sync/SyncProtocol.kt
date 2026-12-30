@@ -136,6 +136,7 @@ class SyncProtocol(
                     put("xp", data.xp)
                     put("diagnostic", tree(data.diagnostic))
                     put("onboardedAt", tree(data.onboardedAt))
+                    put("leagueOptIn", data.settings.leagueOptIn)
                     // Nishonlar (yutuqlar) — serverda `plan.badges` da yuradi;
                     // `settleAchievements` bu ro'yxatni HAQIQIY to'ldiradi.
                     put("badges", tree(data.badges))
@@ -172,7 +173,7 @@ class SyncProtocol(
                     // Ko'rsatish nomi — `weekly_xp`da saqlanadi (9-so'rov
                     // o'rniga bitta so'rovda tabla o'qilsin). Uzunlik DB
                     // cheklovi bo'yicha 60 belgi bilan kesiladi.
-                    put("display_name", data.profileName.take(60))
+                    put("display_name", if (data.settings.leagueOptIn) data.profileName.take(60) else "")
                 }),
                 System.currentTimeMillis(),
             )

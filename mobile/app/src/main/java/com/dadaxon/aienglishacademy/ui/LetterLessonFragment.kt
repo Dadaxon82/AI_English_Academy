@@ -572,7 +572,7 @@ class LetterLessonFragment : Fragment() {
                 )
             }
             card.setContentPadding(Rows.dp(ctx, 8), Rows.dp(ctx, 2), Rows.dp(ctx, 12), Rows.dp(ctx, 2))
-            if (right || (mine && outcome?.correct == true)) tint(card, R.color.ok) else if (mine) tint(card, R.color.err)
+            if (right || (mine && outcome?.correct == true)) tint(card, R.color.ok) else if (mine) tint(card, R.color.warn)
             host.addView(card)
         }
 
@@ -623,7 +623,7 @@ class LetterLessonFragment : Fragment() {
             if (outcome.xp > 0) it.addView(Rows.small(ctx, getString(R.string.ex_result_xp, outcome.xp)))
             it.addView(primary(R.string.letters_next) { next() })
         }
-        tint(card, if (outcome.correct) R.color.ok else R.color.err)
+        tint(card, if (outcome.correct) R.color.ok else R.color.warn)
         host.addView(card)
         focus = card
     }
