@@ -6,7 +6,7 @@
  * Qoidalar sof modullarda: javob va dalillar `lib/letterLesson.ts`, yurak va XP
  * `lib/learningEvents.ts`.
  */
-import { useCallback, useState } from 'react'
+import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import LessonFrame from '../components/LessonFrame'
 import { chunkyGreen, chunkyPlain } from '../components/chunky'
@@ -85,9 +85,8 @@ function Player({ lesson }: { lesson: Lesson }) {
   const run = data.letters[lesson.id] ?? fresh
   const [shown, setShown] = useState<{ ask: Ask; outcome: Outcome } | null>(null)
   const [review, setReview] = useState<LetterItem[]>([])
-  const [heard, setHeard] = useState<ReadonlySet<string>>(() => new Set())
   const [askedAt, setAskedAt] = useState(nowMs)
-  const clips = useClips(useCallback((id: string) => setHeard((h) => new Set(h).add(id)), []))
+  const clips = useClips()
   usePreloadedClips(lessonAudioIds(lesson))
 
   const states = skillStates(lesson, data.attempts, run.attemptId)
@@ -104,10 +103,9 @@ function Player({ lesson }: { lesson: Lesson }) {
   const ask = shown?.ask ?? live
   const gated = !shown && hearts.blocked && ask !== null && ask.mode !== 'sample' && ask.mode !== 'recovery'
 
-  /** Keyingi ekranga o'tish: ovoz to'xtaydi, tinglash hisobi yangidan boshlanadi. */
+  /** Keyingi ekranga o'tish: ovoz to'xtaydi. */
   const turnPage = () => {
     clips.stop()
-    setHeard(new Set())
     setShown(null)
     setAskedAt(nowMs())
   }
@@ -207,7 +205,6 @@ function Player({ lesson }: { lesson: Lesson }) {
                 item={ask.item}
                 options={optionsInOrder(ask.item, run)}
                 clips={clips}
-                heard={heard}
                 badgeUz={ask.mode === 'recovery' && !shown ? `${BADGE.recovery} · ${run.recovery! + 1}/${lesson.recovery.length}` : BADGE[ask.mode]}
                 noteUz={NOTE[ask.mode]}
                 outcome={shown?.outcome ?? null}

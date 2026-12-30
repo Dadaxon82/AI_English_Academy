@@ -383,7 +383,6 @@ class ExerciseFragment : Fragment() {
             requireContext(),
             pathOf = { "audio/" + it.substringAfterLast('/') },
             onChange = ::renderSource,
-            onHeard = {},
         ).also { clips = it }
         player.toggle(clip)
         if (player.failed) Toast.makeText(requireContext(), R.string.listening_audio_missing, Toast.LENGTH_SHORT).show()
