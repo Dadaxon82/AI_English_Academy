@@ -20,16 +20,14 @@ export function Button({
   ...rest
 }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant; size?: 'sm' | 'md' | 'lg'; busy?: boolean }) {
   const base =
-    'inline-flex items-center justify-center gap-2 font-semibold rounded-xl transition-all duration-150 select-none ' +
-    'focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98]'
-  const sizes = { sm: 'text-xs px-3 py-1.5', md: 'text-sm px-4 py-2.5', lg: 'text-base px-5 py-3' }
+    'inline-flex items-center justify-center gap-2 font-extrabold select-none disabled:opacity-60 disabled:cursor-not-allowed'
+  const sizes = { sm: 'text-xs px-3 py-1.5 min-h-11', md: 'text-sm px-4 py-2 min-h-12', lg: 'text-base px-5 py-2.5 min-h-13' }
   const variants: Record<Variant, string> = {
-    primary: 'bg-navy-700 text-white hover:bg-navy-600 shadow-sm dark:bg-navy-300 dark:hover:bg-navy-200 dark:text-navy-950',
-    secondary:
-      'bg-white text-navy-900 border hover:bg-slate-50 dark:bg-[var(--panel)] dark:text-[var(--text)] dark:hover:bg-[var(--panel-2)]',
-    ghost: 'bg-transparent text-[var(--text)] hover:bg-[var(--panel-2)]',
-    danger: 'bg-rose-700 text-white hover:bg-rose-800',
-    success: 'bg-emerald-700 text-white hover:bg-emerald-800',
+    primary: 'btn3d btn-blue',
+    secondary: 'btn3d btn-plain',
+    ghost: 'rounded-xl bg-transparent text-[var(--text)] hover:bg-[var(--panel-2)]',
+    danger: 'btn3d btn-rose',
+    success: 'btn3d btn-green',
   }
   return (
     <button
@@ -185,7 +183,7 @@ export function ErrorState({ message, retry }: { message: string; retry?: () => 
 
 export function SuccessBanner({ children }: { children: ReactNode }) {
   return (
-    <div className="rounded-xl bg-emerald-50 dark:bg-emerald-900/25 border border-emerald-300/50 px-4 py-3 text-sm animate-[var(--animate-pop)]" role="status">
+    <div className="rounded-xl bg-[var(--good)] border border-[var(--good-line)] text-[var(--good-text)] px-4 py-3 text-sm animate-[var(--animate-pop)]" role="status">
       {children}
     </div>
   )
@@ -193,8 +191,8 @@ export function SuccessBanner({ children }: { children: ReactNode }) {
 
 export function InfoBanner({ children, tone = 'info' }: { children: ReactNode; tone?: 'info' | 'warn' | 'muted' }) {
   const map = {
-    info: 'bg-navy-50 dark:bg-navy-900/30 border-navy-200 dark:border-navy-700',
-    warn: 'bg-amber-50 dark:bg-amber-900/20 border-amber-300/60',
+    info: 'bg-[var(--info)] border-[var(--info-line)]',
+    warn: 'bg-[var(--hint)] border-[var(--hint-line)] text-[var(--hint-text)]',
     muted: 'bg-[var(--panel-2)] border-[var(--border)]',
   }
   return <div className={`rounded-xl border px-4 py-3 text-sm ${map[tone]}`}>{children}</div>

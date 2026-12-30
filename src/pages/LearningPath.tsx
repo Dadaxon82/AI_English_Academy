@@ -23,14 +23,13 @@ import { MascotAvatar } from '../components/Mascot'
 import SectionBanner from '../components/SectionBanner'
 import ExerciseRunner from '../components/ExerciseRunner'
 import { Button, Card, Chip, EmptyState, InfoBanner, LoadingBlock, ProgressRing, SpeakButton, SuccessBanner } from '../components/ui'
-import { LOADED_LEVELS, findExercise, getBundle, vocabQuizExercise } from '../content'
+import { LOADED_LEVELS, getBundle } from '../content'
 import type { LevelBundle } from '../content'
 import { CEFR_LEVELS, type CefrLevel, type DailyPlanDay, type DaySection, type Skill, type VocabularyItem } from '../content/types'
 import type { CheckResult } from '../lib/check'
-import { buildChain, exerciseIdsForSection } from '../lib/lessonChain'
+import { useLevelPath } from '../lib/useLevelPath'
 import { buildPathLayout, focalNode } from '../lib/pathMap'
 import { pathMilestoneSpecs, pathLevel } from '../lib/sections'
-import { stepDoneChecker, stepScoreReader } from '../lib/stepProgress'
 import { buildWorld, loadPathView, savePathView, type PathView } from '../lib/world3d'
 import { skillLabelUz } from '../lib/planning'
 import { useStore } from '../lib/storeContext'
@@ -80,21 +79,7 @@ export default function LearningPath() {
   const shownLevel: CefrLevel = viewLevel ?? pLevel
   // Joriy darajaga nisbatan: past — ochiq (takrorlash), yuqori — qulflangan (sakrash testi bilan ochiladi).
   const rel = Math.sign(CEFR_LEVELS.indexOf(shownLevel) - CEFR_LEVELS.indexOf(pLevel))
-  const bundle = useMemo(() => getBundle(shownLevel), [shownLevel])
-  const stepDone = useMemo(() => stepDoneChecker(data), [data])
-  const stepScore = useMemo(() => stepScoreReader(data), [data])
-  const days = bundle.days
-  const completed = data.path.completedDays
-
-  const currentIdx = useMemo(() => {
-    if (rel > 0) return -1
-    if (rel === 0) {
-      const i = days.findIndex((d) => d.id === data.path.currentDayId)
-      if (i >= 0) return i
-    }
-    const open = days.findIndex((d) => !completed.includes(d.id))
-    return open >= 0 ? open : days.length - 1
-  }, [days, data.path.currentDayId, completed, rel])
+  const { bundle, days, completed, currentIdx, chains, stepDone, stepScore } = useLevelPath(shownLevel)
   const doneInLevel = days.filter((d) => completed.includes(d.id)).length
 
   // Ochiq kun: yuklangandan keyin joriy kun avtomatik ochiladi; foydalanuvchi
@@ -117,38 +102,6 @@ export default function LearningPath() {
     if (idx <= currentIdx) return 'current'
     return 'locked'
   }
-
-  // ---------- Xarita joylash (ScenePathMap) ----------
-  // `buildChain` — mavjud HALOL manba (`ChainOverview` ham aynan shu yerdan
-  // oladi), shuning uchun qulf/holat qoidasi IKKI MARTA YOZILMAYDI.
-  const chains = useMemo(
-    () =>
-      days.map((day, i) =>
-        buildChain(
-          day,
-          Object.fromEntries(
-            day.sections.map((s) => [
-              s.skill,
-              exerciseIdsForSection(s, {
-                vocabQuizIds: (ids) =>
-                  ids
-                    .map((id) => bundle.vocab.find((v) => v.id === id))
-                    .filter((v): v is VocabularyItem => v !== undefined)
-                    .map((v) => vocabQuizExercise(v).id),
-                grammarExercises: (id) => bundle.grammar.find((g) => g.id === id)?.exercises ?? [],
-                readingExercises: (id) => bundle.reading.find((r) => r.id === id)?.exercises ?? [],
-                listeningExercises: (id) => bundle.listening.find((l) => l.id === id)?.exercises ?? [],
-                findExercise,
-              }),
-            ]),
-          ),
-          i,
-          rel < 0 ? !completed.includes(day.id) : day.id === (days[currentIdx]?.id ?? ''),
-          completed.includes(day.id),
-        ),
-      ),
-    [days, completed, currentIdx, bundle, rel],
-  )
 
   const layout = useMemo(
     () => buildPathLayout(chains, 360, pathMilestoneSpecs(shownLevel), stepDone, stepScore),
@@ -365,7 +318,7 @@ export default function LearningPath() {
                     : null
                 }
                 onVictoryClose={() => setAckDays(completed.length)}
-                onStartStation={(st) => nav(`/lesson/${world.dayId}/${st.skill}`)}
+                onStartStation={(st) => nav(`/lesson/${world.dayId}/${st.skill}`, { state: { from: '/path' } })}
                 onStartFinish={() => {
                   startDayTest(world.dayId)
                   // Sinov shu sahifada, 3D olam ostidagi kun kartasida ochiladi
@@ -385,7 +338,7 @@ export default function LearningPath() {
           onSelect={(node) => {
             // Tugun — biriktirilgan bo'lim topshirig'ini to'g'ridan-to'g'ri ochadi.
             if (!node.isTest) {
-              nav(`/lesson/${node.dayId}/${node.skill}`)
+              nav(`/lesson/${node.dayId}/${node.skill}`, { state: { from: '/path' } })
               return
             }
             startDayTest(node.dayId)

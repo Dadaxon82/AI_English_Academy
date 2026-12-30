@@ -23,7 +23,7 @@ async function settleAnimations(page: import('@playwright/test').Page): Promise<
 }
 
 const ROUTES = [
-  'dashboard', 'path', 'sections', 'vocabulary', 'grammar', 'reading', 'listening',
+  'dashboard', 'today', 'day/a1-day-01', 'practice', 'league', 'profile', 'path', 'sections', 'vocabulary', 'grammar', 'reading', 'listening',
   'writing', 'speaking', 'mock-exam', 'progress', 'errors', 'settings', 'mobile-app', 'onboarding', 'quick', 'dialogues', 'community', 'conversation', 'pronunciation', 'shorts', 'support',
   'alphabet/a0-p1-letter-a', 'login', 'lang/de', 'yoq-sahifa',
 ]
@@ -66,7 +66,7 @@ for (const scheme of ['light', 'dark'] as const) {
     found.push(...(await seriousViolations(page)))
     await lesson.getByRole('button', { name: 'Ötkazib yuboriş' }).click()
     found.push(...(await seriousViolations(page)))
-    await lesson.getByRole('button', { name: /Keyingi maşq|Yakunlaş/ }).click()
+    await lesson.getByRole('button', { name: /^(Davom etiş|Tuşundim)$/ }).click()
     await skipThroughLesson(page)
     found.push(...(await seriousViolations(page)))
     expect([...new Set(found)], 'serious/critical axe buzilişlari').toEqual([])

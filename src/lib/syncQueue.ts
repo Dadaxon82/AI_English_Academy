@@ -77,6 +77,7 @@ export function toQueueItems(data: AppData): Omit<QueueItem, 'id' | 'tries'>[] {
         onboardedAt: data.onboardedAt,
         badges: data.badges,
         selfAssessment: data.selfAssessment,
+        leagueOptIn: data.settings.leagueOptIn,
         game: { ...data.game, league: null },
       },
     },
@@ -97,7 +98,8 @@ export function toQueueItems(data: AppData): Omit<QueueItem, 'id' | 'tries'>[] {
         week_start: wk.weekStart,
         xp: wk.xp,
         league_id: wk.leagueId,
-        display_name: (data.profileName || '').slice(0, 60),
+        // Ligada qatnaşmasa ism yuborilmaydi (oldin yuborilgani ham böşatiladi).
+        display_name: data.settings.leagueOptIn ? (data.profileName || '').slice(0, 60) : '',
       },
     })
   }

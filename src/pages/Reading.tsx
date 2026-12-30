@@ -88,7 +88,7 @@ export default function Reading() {
         {passages.length === 0 ? (
           <EmptyState
             title={`${data.settings.currentLevel} darajasi matnlari hali yuklanmagan`}
-            body="Hozirça faqat A1 kontenti yuklangan. A1 darajasida işlab, keyinroq qaytaning."
+            body="Sozlamalarda boşqa darajani tanlang."
           />
         ) : (
           <div className="grid sm:grid-cols-2 gap-3">
@@ -334,7 +334,7 @@ function PassageDetail({ passage, onBack }: { passage: ReadingPassage; onBack: (
 
       {!timerHere && data.timer.sessionId !== null && data.timer.sessionId !== passage.id && (
         <InfoBanner tone="warn">
-          Taymer hozir boşqa maşğulotda yurmoqda (<code>{data.timer.sessionId}</code>). Bu matn uçun boşlasangiz
+          Taymer hozir boşqa maşğulotda yurmoqda. Bu matn uçun boşlasangiz
           oldingi hisob şu maşğulotga yoziladi.
         </InfoBanner>
       )}

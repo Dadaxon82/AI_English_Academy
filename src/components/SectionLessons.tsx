@@ -13,8 +13,9 @@ import { MascotFigure } from './Mascot'
 import { LessonAudio, PassageText } from './QuestionSource'
 import { Card, SpeakButton } from './ui'
 
+/** Töliq ekranli dars sahifasida ramka kerak emas (`.aea-focus .shell`). */
 function Shell({ children }: { children: ReactNode }) {
-  return <Card className="p-4 sm:p-6">{children}</Card>
+  return <Card className="shell p-4 sm:p-6 [.aea-focus_&]:!p-0">{children}</Card>
 }
 
 /* ------------------------------ Grammatika ------------------------------ */

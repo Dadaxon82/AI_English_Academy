@@ -1,10 +1,15 @@
 @import 'tailwindcss';
 
+/* Nunito (OFL, litsenziya: public/fonts/nunito-OFL.txt) — Android ilovadagi shrift bilan bir xil. */
+@font-face { font-family: 'Nunito'; font-weight: 400 600; font-display: swap; src: url('/fonts/nunito-600.woff2') format('woff2'); }
+@font-face { font-family: 'Nunito'; font-weight: 700 800; font-display: swap; src: url('/fonts/nunito-800.woff2') format('woff2'); }
+@font-face { font-family: 'Nunito'; font-weight: 900; font-display: swap; src: url('/fonts/nunito-900.woff2') format('woff2'); }
+
 /* Klass asosida dark rejim (prefers-color-scheme emas) */
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+  --font-sans: 'Nunito', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
     'Helvetica Neue', Arial, sans-serif;
 
   /* To'q ko'k → ko'k aksent palitrasi */
@@ -28,7 +33,7 @@
   --color-ink: #0f172a;
   --color-ink-soft: #475569;
 
-  --radius-card: 1rem;
+  --radius-card: 1.25rem;
 
   /* Harakat byudjeti — yagona manba `src/lib/motionManifest.ts`
      (mobil tomon: `res/raw/motion_manifest.json`). Sonlar millisekundda;
@@ -135,13 +140,29 @@ html.no-motion *, html.no-motion *::before, html.no-motion *::after {
 @layer base {
   :root {
     color-scheme: light;
-    --bg: #f4f7fb;
+    --bg: #f6f9ff;
+    --bg-lesson: #fffaf0;
     --panel: #ffffff;
-    --panel-2: #f8fafc;
-    --border: #e2e8f0;
-    --text: #0f172a;
-    --muted: #55637a;
-    --accent: #2451eb;
+    --panel-2: #f1f5fb;
+    --border: #d9e2f0;
+    --edge: #c9d5e8;
+    --text: #1e2b45;
+    --muted: #53627a;
+    --title: #7a4a00;
+    --teal: #0b7a68;
+    --teal-soft: #dff3fa;
+    --teal-line: #9fd0ea;
+    --track: #dde5f1;
+    --info: #e4f2ff;
+    --info-line: #b8dcfb;
+    --info-text: #1a5dcc;
+    --hint: #fff0c8;
+    --hint-line: #f0d48a;
+    --hint-text: #6b4300;
+    --good: #d5f7ea;
+    --good-line: #8ddcc2;
+    --good-text: #075a47;
+    --accent: #1a5dcc;
     --ring: #608cfa;
     --ok: #15803d;
     --warn: #b45309;
@@ -155,18 +176,9 @@ html.no-motion *, html.no-motion *::before, html.no-motion *::after {
     --league: #7c3aed;
 
     /* 3D ("chunky") tugmalar — `components/chunky.ts`. Oq matn bilan ≥4.5:1 (axe e2e). */
-    --btn-go: var(--color-emerald-700);
-    --btn-go-hover: var(--color-emerald-800);
-    --btn-go-edge: var(--color-emerald-900);
-    --btn-no: var(--color-rose-700);
-    --btn-no-hover: var(--color-rose-800);
-    --btn-no-edge: var(--color-rose-900);
-    --btn-alt: var(--color-navy-600);
-    --btn-alt-hover: var(--color-navy-700);
-    --btn-alt-edge: var(--color-navy-800);
-    --btn-off: var(--color-slate-200);
-    --btn-off-text: var(--color-slate-500);
-    --btn-off-edge: var(--color-slate-300);
+    --btn-off: #dfe7f2;
+    --btn-off-text: #5b6a80;
+    --btn-off-edge: #b9c6d9;
 
     /* O'quv yo'li xaritasi — `ScenePathMap.tsx` (qorong'ida ham o'qiladigan). */
     --map-done: #f5b301;
@@ -215,17 +227,33 @@ html.no-motion *, html.no-motion *::before, html.no-motion *::after {
   }
   .dark {
     color-scheme: dark;
-    --bg: #0b1b34;
-    --panel: #102444;
-    --panel-2: #0d1f3c;
-    --border: #1e3a63;
-    --text: #eaf1fb;
-    --muted: #9fb3d1;
-    --accent: #608cfa;
+    --bg: #0f1b2d;
+    --bg-lesson: #0f1b2d;
+    --panel: #1a2b47;
+    --panel-2: #22365a;
+    --border: #34496f;
+    --edge: #0a1424;
+    --text: #f1f5f9;
+    --muted: #b4c4da;
+    --title: #ffe3a1;
+    --teal: #7ff0d3;
+    --teal-soft: #173d55;
+    --teal-line: #2f7ea3;
+    --track: #2b3f63;
+    --info: #17365c;
+    --info-line: #2c5c92;
+    --info-text: #a9d6ff;
+    --hint: #46360f;
+    --hint-line: #7a5f1c;
+    --hint-text: #ffe3a1;
+    --good: #0f4a3d;
+    --good-line: #23806a;
+    --good-text: #b5f7e2;
+    --accent: #8cc8ff;
     --ring: #3b6bf6;
     --ok: #4ade80;
     --warn: #fbbf24;
-    --bad: #fb7185;
+    --bad: #fc8a9b;
 
     /* O'yin belgilari — qorong'uda biroz yorqinroq (mobil `colors.xml` dag
        `heart_dark` va h.k. bilan BIR XIL). */
@@ -234,9 +262,9 @@ html.no-motion *, html.no-motion *::before, html.no-motion *::after {
     --star: #ffc53d;
     --league: #a78bfa;
 
-    --btn-off: var(--color-slate-700);
-    --btn-off-text: var(--color-slate-300);
-    --btn-off-edge: var(--color-slate-600);
+    --btn-off: #2b3f63;
+    --btn-off-text: #b4c4da;
+    --btn-off-edge: #1a2a45;
 
     --map-current-ink: #4ade80;
     /* Qorong'ida qulflangan tugun oq dog' bo'lib qolmasin. */
@@ -272,6 +300,10 @@ html.no-motion *, html.no-motion *::before, html.no-motion *::after {
     --scene-wood-ink: #fff4e3;
   }
 
+  /* Sozlamalar → «Yuqori kontrast»: ikkinchi darajali matn va chegaralar to'qroq. */
+  html.contrast { --muted: #26344d; --border: #5f7391; --edge: #5f7391; --track: #b9c6d9; }
+  html.contrast.dark { --muted: #e6eefa; --border: #8ba4cb; --track: #46608f; }
+
   * { border-color: var(--border); }
 
   html { -webkit-text-size-adjust: 100%; }
@@ -292,7 +324,7 @@ html.no-motion *, html.no-motion *::before, html.no-motion *::after {
     border-radius: 6px;
   }
 
-  h1, h2, h3 { letter-spacing: -0.015em; }
+  h1, h2, h3 { letter-spacing: -0.01em; font-weight: 800; }
 
   /* Grid elementlari kontentning (truncate / nowrap matn) tabiiy kengligidan
      torayishi mumkin bo'lsin. ESKI BUG: 375px telefonda Dashboard 395px,
@@ -313,7 +345,88 @@ html.no-motion *, html.no-motion *::before, html.no-motion *::after {
     background: var(--panel);
     border: 1px solid var(--border);
     border-radius: var(--radius-card);
-    box-shadow: 0 1px 2px rgb(11 27 52 / 0.06), 0 8px 24px -12px rgb(11 27 52 / 0.18);
+    box-shadow: 0 4px 0 var(--edge);
+  }
+
+  /* Yaltiroq «3D» tugmalar (1.7.0 uslubi, Android bilan bir xil ranglar). */
+  .btn3d {
+    --lip: #123f92;
+    border: 2px solid var(--lip);
+    border-radius: 1rem;
+    box-shadow: 0 4px 0 var(--lip), inset 0 2px 0 rgb(255 255 255 / 0.45);
+    transition: transform var(--aea-press) ease-out, box-shadow var(--aea-press) ease-out, filter var(--aea-press) ease-out;
+  }
+  .btn3d:not(:disabled):hover { filter: brightness(1.05); }
+  .btn3d:not(:disabled):active { transform: translateY(3px); box-shadow: 0 1px 0 var(--lip), inset 0 2px 0 rgb(255 255 255 / 0.45); }
+  .btn3d:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; border-radius: 1rem; }
+  .btn-blue { background: linear-gradient(#3f8cf5, #226ce4 50%, #1a5dcc); color: #fff; }
+  .btn-amber { --lip: #b8730c; background: linear-gradient(#ffe083, #ffc641 45%, #f2a51f); color: #4a2a04; }
+  .btn-green { --lip: #0d7a62; background: linear-gradient(#a5f5da, #5fe3bd 45%, #35c79d); color: #053d2f; }
+  .btn-orange { --lip: #a85a12; background: linear-gradient(#ffe0b8, #ffc78a 45%, #f7a95c); color: #4a2204; }
+  .btn-rose { --lip: #8a1230; background: linear-gradient(#d93a5d, #c0264a 50%, #a81c3e); color: #fff; }
+  .btn-plain { --lip: var(--border); background: var(--panel); color: var(--text); box-shadow: 0 4px 0 var(--edge); }
+  .btn-off { --lip: var(--btn-off-edge); background: var(--btn-off); color: var(--btn-off-text); box-shadow: none; }
+
+  /* Javob variantlari: oddiy sariq, tanlangan ko'k, to'g'ri yashil, xato to'q sariq. */
+  .opt { --lip: #b8730c; border: 2px solid var(--lip); box-shadow: 0 3px 0 var(--lip), inset 0 2px 0 rgb(255 255 255 / 0.5); background: linear-gradient(#ffe083, #ffc641 45%, #f2a51f); color: #4a2a04; font-weight: 800; }
+  .opt-on { --lip: #123f92; background: linear-gradient(#3f8cf5, #226ce4 50%, #1a5dcc); color: #fff; box-shadow: 0 3px 0 var(--lip), 0 0 0 4px rgb(77 155 255 / 0.3), inset 0 2px 0 rgb(255 255 255 / 0.45); }
+  .opt-good { --lip: #0d7a62; background: linear-gradient(#a5f5da, #5fe3bd 45%, #35c79d); color: #053d2f; }
+  .opt-fix { --lip: #a85a12; background: linear-gradient(#ffe0b8, #ffc78a 45%, #f7a95c); color: #4a2204; }
+  .opt-paired { --lip: #1fa286; background: var(--panel); color: var(--teal); border-style: dashed; box-shadow: none; }
+  .opt-pic { background: var(--panel); color: var(--text); --lip: var(--border); box-shadow: 0 4px 0 var(--edge); }
+  .opt-pic.opt-on { --lip: #3a86f5; background: var(--info); color: var(--text); box-shadow: 0 4px 0 #1f66d8, 0 0 0 4px rgb(77 155 255 / 0.3); }
+  .opt-pic.opt-good { --lip: #0d7a62; background: var(--good); color: var(--text); }
+  .opt-pic.opt-fix { --lip: #a85a12; background: var(--hint); color: var(--text); }
+
+  .bar { height: 0.6rem; border-radius: 999px; background: var(--track); overflow: hidden; }
+  .bar > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(#45dcc0, #1fb79b); }
+  .title { color: var(--title); font-weight: 900; letter-spacing: -0.01em; }
+  .eyebrow { color: var(--info-text); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; }
+  .switch { appearance: none; flex: none; width: 3rem; height: 1.75rem; border-radius: 999px; background: var(--btn-off-edge); position: relative; cursor: pointer; transition: background-color var(--aea-press); }
+  .switch::after { content: ''; position: absolute; left: 3px; top: 3px; width: 1.375rem; height: 1.375rem; border-radius: 999px; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 0.35); transition: transform var(--aea-press); }
+  .switch:checked { background: #149b7f; }
+  .switch:checked::after { transform: translateX(1.25rem); }
+  .switch:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; border-radius: 999px; }
+  .dark .switch:not(:checked) { background: #5b7299; }
+  .scrub { appearance: none; background: none; cursor: pointer; }
+  .scrub::-webkit-slider-runnable-track { height: 0.6rem; border-radius: 999px; background: linear-gradient(#1fb79b, #1fb79b) 0 / var(--at) 100% no-repeat var(--track); }
+  .scrub::-moz-range-track { height: 0.6rem; border-radius: 999px; background: linear-gradient(#1fb79b, #1fb79b) 0 / var(--at) 100% no-repeat var(--track); }
+  .scrub::-webkit-slider-thumb { appearance: none; width: 1.4rem; height: 1.4rem; margin-top: -0.4rem; border-radius: 999px; background: #fff; border: 3px solid #149b7f; }
+  .scrub::-moz-range-thumb { width: 1.1rem; height: 1.1rem; border-radius: 999px; background: #fff; border: 3px solid #149b7f; }
+  .seg { min-height: 2.75rem; padding: 0.25rem 0.3rem; border-radius: 0.8rem; border: 1px solid var(--border); background: var(--panel); font-weight: 800; font-size: 0.875rem; }
+  .seg:disabled { opacity: 0.5; }
+  .seg-on { --lip: #0d7a62; border-color: var(--lip); background: linear-gradient(#a5f5da, #5fe3bd 45%, #35c79d); color: #053d2f; }
+  .pill { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; min-height: 2.75rem; min-width: 3.4rem; padding: 0 0.7rem; border-radius: 0.9rem; background: var(--panel); border: 1px solid var(--border); box-shadow: 0 3px 0 var(--edge); font-weight: 800; font-variant-numeric: tabular-nums; }
+  .row { display: flex; align-items: center; gap: 0.75rem; min-height: 3.5rem; padding: 0.6rem 0.9rem; border-radius: 1rem; background: var(--panel); border: 1px solid var(--border); box-shadow: 0 3px 0 var(--edge); }
+
+  /* To'liq ekranli dars: panel pastda turadi, menyu yo'q (Layout.tsx). */
+  .aea-focus .aea-lesson { min-height: calc(100dvh - 1.5rem); }
+  .aea-focus .shell { background: none; border: 0; box-shadow: none; padding: 0; }
+  .aea-focus .aea-sheet { margin: auto 0 -0.75rem; padding-inline: 0; position: sticky; bottom: 0; z-index: 5; border-radius: 0; border-width: 0; box-shadow: 0 0 0 100vmax var(--sheet); clip-path: inset(0 -100vmax); padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+  .aea-sheet { background: var(--panel-2); border: 1px solid var(--border); border-radius: 1.25rem; padding: 0.9rem 1rem; }
+  .aea-focus .aea-sheet:not(.sheet-good):not(.sheet-fix) { --sheet: var(--bg-lesson); background: var(--sheet); }
+  .aea-sheet.sheet-good { --sheet: var(--good); background: var(--good); border-color: var(--good-line); color: var(--good-text); }
+  .aea-sheet.sheet-fix { --sheet: var(--hint); background: var(--hint); border-color: var(--hint-line); color: var(--hint-text); }
+
+  /* Darslar yo'li: tor va keng manzara, tugun joylari foizda (sceneSpots.ts). */
+  .path-tile { position: relative; background: var(--scene-n) center / 100% 100%; aspect-ratio: 360 / 880; }
+  .path-map { --scene-n: url('/ui/scene-narrow-day.svg'); --scene-w: url('/ui/scene-wide-day.svg'); }
+  .dark .path-map { --scene-n: url('/ui/scene-narrow-night.svg'); --scene-w: url('/ui/scene-wide-night.svg'); }
+  .path-node { display: block; border-radius: 999px; transition: transform var(--aea-press) ease-out; }
+  .path-node:hover { transform: scale(1.05); }
+  .path-node:active { transform: translateY(3px); }
+  .path-node:focus-visible { outline: 4px solid var(--accent); outline-offset: 2px; border-radius: 999px; }
+  .path-focus { background: radial-gradient(circle, rgb(255 226 120 / 0.95) 40%, rgb(255 226 120 / 0) 70%); padding: 0.5rem; margin: -0.5rem; }
+  .path-label { margin-top: -0.15rem; padding: 0 0.5rem; border-radius: 999px; background: color-mix(in srgb, var(--panel) 88%, transparent); font-size: 0.8rem; font-weight: 800; white-space: nowrap; }
+  .path-start { position: relative; margin-bottom: 0.35rem; padding: 0.45rem 0.9rem; border-radius: 0.8rem; background: var(--panel); border: 2px solid var(--border); box-shadow: 0 3px 0 var(--edge); color: var(--teal); font-weight: 900; text-transform: uppercase; }
+  .path-start::after { content: ''; position: absolute; left: calc(50% - 6px); bottom: -8px; width: 12px; height: 12px; rotate: 45deg; background: var(--panel); border: solid var(--border); border-width: 0 2px 2px 0; }
+  .path-lead { background: var(--scene-n) bottom / 100% auto; height: 12rem; }
+  @media (min-width: 1280px) { .path-lead { height: 8.5rem; } }
+  .path-spot { position: absolute; left: var(--nx); top: var(--y); transform: translate(-50%, -50%); }
+  @media (min-width: 640px) {
+    .path-tile { background-image: var(--scene-w); aspect-ratio: 680 / 880; }
+    .path-lead { background-image: var(--scene-w); }
+    .path-spot { left: var(--wx); }
   }
   .muted { color: var(--muted); }
   .chip {
@@ -344,13 +457,12 @@ html.no-motion *, html.no-motion *::before, html.no-motion *::after {
     position: relative;
     height: 16px;
     border-radius: 999px;
-    background: var(--panel-2);
-    border: 1px solid var(--border);
+    background: var(--track);
     overflow: hidden;
   }
   /* Dars ichida 3+ ketma-ket to'g'ri javob — chiziq oltin rangga o'tadi. */
   .aea-step-bar-gold > span {
-    background: #f5b301 !important;
+    background: linear-gradient(90deg, #ffd34d, #f5b301) !important;
   }
   .aea-step-bar > span {
     position: absolute;
@@ -358,8 +470,7 @@ html.no-motion *, html.no-motion *::before, html.no-motion *::after {
     top: 0;
     bottom: 0;
     border-radius: 999px;
-    /* Dars rejimi: yashil to'lish (yorug' chiziq bilan) — rang bizniki. */
-    background: #22c55e;
+    background: linear-gradient(90deg, #ffc641, #ff8a4c 55%, #f0529c);
     box-shadow: inset 0 3px 0 rgb(255 255 255 / 0.35);
     transition: width var(--aea-step) cubic-bezier(0.16, 1, 0.3, 1);
   }

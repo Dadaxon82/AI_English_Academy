@@ -2,6 +2,7 @@
 import { getBundle } from '../../content'
 import type { Exercise } from '../../content/types'
 import { isRuleJudgement } from '../../lib/check'
+import { optionOrder } from '../../lib/optionOrder'
 
 export function toggleIndex(prev: unknown, i: number): number[] {
   const arr = Array.isArray(prev) ? (prev as number[]) : []
@@ -65,16 +66,23 @@ export function choiceCount(ex: Exercise): number {
   return 0
 }
 
-export function choiceLabels(ex: Exercise): string[] {
-  if (ex.kind === 'multiple-choice') return ex.options
-  if (ex.kind === 'true-false-notgiven') return tfngOptions(ex).map((o) => o.label)
-  return []
+/** Ekrandagi variant: `value` — tekshiruvchi kutgan javob, `index` — kontentdagi o'rni. */
+export interface Choice {
+  index: number
+  label: string
+  value: unknown
+  right: boolean
 }
 
-/** i-variant tanlanganda javob qiymati (tekshiruvchi kutgan shaklda). */
-export function choiceValue(ex: Exercise, i: number): unknown {
-  if (ex.kind === 'true-false-notgiven') return tfngOptions(ex)[i]?.v ?? ''
-  return i
+/** Variantlar ekrandagi tartibda (tanlov savollari aralashtiriladi, True/False tartibi doimiy). */
+export function choicesOf(ex: Exercise): Choice[] {
+  if (ex.kind === 'multiple-choice' || ex.kind === 'multi-select' || ex.kind === 'listening-choice') {
+    const right = ex.kind === 'multi-select' ? ex.answerIndexes : [ex.answerIndex]
+    return optionOrder(ex.id, ex.options.length).map((i) => ({ index: i, label: ex.options[i]!, value: i, right: right.includes(i) }))
+  }
+  if (ex.kind === 'true-false-notgiven')
+    return tfngOptions(ex).map((o, i) => ({ index: i, label: o.label, value: o.v, right: o.v === ex.answer }))
+  return []
 }
 
 /** Gap pufagidagi matn: savol, da'vo yoki tarjima manbasi. */
@@ -127,6 +135,31 @@ export function translationBank(ex: Extract<Exercise, { kind: 'translation' }>):
     .filter((w) => /^[^\s]+$/.test(w) && !lower.has(w.toLowerCase()))
   const extra = shuffle(Array.from(new Set(pool)), ex.id).slice(0, 3)
   return shuffle([...words, ...extra], `${ex.id}:bank`)
+}
+
+/** Xato izohi yonidagi töğri inglizça gap (eşitib köriş uçun). Savolning özidan quriladi, bölmasa `null`. */
+export function exampleOf(ex: Exercise): string | null {
+  const fill = (text: string, answers: readonly string[]) => {
+    if (!text.includes('___') || guessLang(text) !== 'en') return null
+    let i = 0
+    return text.replace(/_{3,}/g, () => answers[i++] ?? '')
+  }
+  switch (ex.kind) {
+    case 'multiple-choice':
+      return ex.question.split('___').length === 2 ? fill(ex.question, [ex.options[ex.answerIndex]!]) : null
+    case 'gap-fill':
+    case 'dropdown-cloze':
+      return fill(ex.text, ex.answers)
+    case 'word-order':
+      return ex.answer.join(' ')
+    case 'translation':
+      return ex.sourceLang === 'uz' ? (ex.accepted[0] ?? null) : null
+    case 'listening-fill':
+    case 'listening-choice':
+      return ex.audioText
+    default:
+      return null
+  }
 }
 
 export function isAnswerEmpty(ex: Exercise, a: unknown): boolean {

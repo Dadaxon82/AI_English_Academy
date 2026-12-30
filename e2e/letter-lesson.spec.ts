@@ -12,7 +12,7 @@ const URL = `alphabet/${letterA.id}`
 const items = allLetterItems(letterA)
 
 const lesson = (page: Page) => page.locator('.aea-lesson')
-const go = (page: Page) => lesson(page).getByRole('button', { name: 'Davom etiş', exact: true })
+const go = (page: Page) => lesson(page).getByRole('button', { name: /^(Davom etiş|Tuşundim)$/ })
 const hearts = (page: Page) => lesson(page).locator('[title^="Yuraklar:"]')
 
 async function openItem(page: Page) {
@@ -176,17 +176,18 @@ test('harf darsi: yozuv oxirigaça tinglanmasa ham tanlangan javob tekşiriladi'
 test('harf darsi: 360 px kenglikda sahifa yonga surilmaydi', async ({ page, context, isMobile }) => {
   test.skip(!isMobile, 'telefon kengligi')
   await page.setViewportSize({ width: 360, height: 740 })
-  for (const route of ['path', 'dashboard', 'settings', URL]) {
+  for (const route of ['path', 'dashboard', 'today', 'practice', 'league', 'profile', 'vocabulary', 'settings', URL]) {
     await page.goto(route)
     await page.locator('main').first().waitFor()
     await page.waitForLoadState('networkidle')
     await expectNoHorizontalScroll(page)
   }
-  // Oflaynda sarlavhaga «Offline» belgisi qo'shiladi
+  // Oflaynda sahifa tepasida xabar çiqadi, menyu joyida qoladi
+  await page.goto('practice')
   await context.setOffline(true)
-  await expect(page.getByText('Offline', { exact: true })).toBeVisible()
+  await expect(page.getByText(/Internet yöq\. Natija şu qurilmada saqlanadi/)).toBeVisible()
   await expectNoHorizontalScroll(page)
-  await expect(page.getByRole('button', { name: 'Menyu' })).toBeInViewport({ ratio: 1 })
+  await expect(page.getByRole('navigation', { name: 'Tez navigatsiya' })).toBeInViewport({ ratio: 1 })
 })
 
 test('harf darsi: faqat klaviatura bilan', async ({ page, isMobile }) => {

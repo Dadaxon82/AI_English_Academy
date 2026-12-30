@@ -19,7 +19,7 @@ export default function GuestUpsell() {
           Bu bölim röyxatdan ötganlar uçun
         </h1>
         <p className="muted">
-          Mehmon sifatida faqat <b>A1.1-bölim</b> oçiq. Qolgan bölimlar, luğat, maşqlar, Mock Exam va progressdan
+          Mehmon sifatida <b>A0.1</b> va <b>A1.1</b> bölimlari hamda alifbo oçiq. Qolgan bölimlar, luğat, maşqlar, Mock Exam va progressdan
           foydalaniş uçun bepul röyxatdan öting — natijalaringiz hisobingizda saqlanadi.
         </p>
       </div>
@@ -27,8 +27,8 @@ export default function GuestUpsell() {
         <button type="button" className={`${CHUNKY} ${CHUNKY_GO} px-6 py-3`} onClick={openSignUp}>
           Röyxatdan ötiş
         </button>
-        <button type="button" className={chunkyPlain} onClick={() => nav('/path')}>
-          A1.1 ga qaytiş
+        <button type="button" className={chunkyPlain} onClick={() => nav('/dashboard')}>
+          Darslar yöliga qaytiş
         </button>
       </div>
     </section>
@@ -42,7 +42,7 @@ export function GuestNotice() {
     <InfoBanner>
       <div className="flex flex-wrap items-center gap-3">
         <span>
-          <b>Mehmon rejimi:</b> faqat A1.1-bölim oçiq.
+          <b>Mehmon rejimi:</b> A0.1 va A1.1 bölimlari oçiq.
         </span>
         <span className="flex-1" />
         <button type="button" className={`${CHUNKY} ${CHUNKY_GO} px-4 py-2 text-xs`} onClick={openSignUp}>

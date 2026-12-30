@@ -8,6 +8,7 @@
  * emasligi ko'rsatiladi.
  */
 
+import AudioPlayer from '../components/AudioPlayer'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Button, Card, Chip, EmptyState, InfoBanner, LoadingBlock, SuccessBanner } from '../components/ui'
@@ -258,7 +259,7 @@ function Recorder({ task, history }: { task: SpeakingTask; history: ReturnType<t
         {audioUrl && (
           <div className="grid gap-1.5">
             <label className="text-xs font-semibold muted">Yozuvni qayta tinglaş</label>
-            <audio src={audioUrl} controls className="w-full" />
+            <AudioPlayer src={audioUrl} title="Sizning yozuvingiz" />
           </div>
         )}
 

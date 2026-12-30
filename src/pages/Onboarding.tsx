@@ -5,10 +5,10 @@
  * bo'lsa aniq CEFR darajasi deb ko'rsatilmaydi.
  */
 
-import { useMemo, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useMemo, useState, type CSSProperties } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import { Button, Card, Chip, Field, InfoBanner, inputCls } from '../components/ui'
-import { MascotAvatar } from '../components/Mascot'
+import { Hero } from '../components/Art'
 import ExerciseRunner from '../components/ExerciseRunner'
 import { diagnosticTest, diagnose } from '../content/diagnostic'
 import { useStore } from '../lib/storeContext'
@@ -21,7 +21,6 @@ export default function Onboarding() {
   const { data, actions } = useStore()
   const nav = useNavigate()
   const [step, setStep] = useState(0)
-  const steps = ['Maqsadlar', 'Kundalik reja', 'Diagnostika', 'Tayyor']
 
   const [level, setLevel] = useState<CefrLevel>(data.settings.currentLevel)
   const [target, setTarget] = useState<CefrLevel>(data.settings.targetLevel)
@@ -51,21 +50,15 @@ export default function Onboarding() {
   }
 
   return (
-    <div className="min-h-dvh grid place-items-center p-4">
-      <div className="w-full max-w-2xl grid gap-4">
-        <header className="text-center grid gap-1.5">
-          <div className="flex justify-center mb-1">
-            <MascotAvatar size="lg" mood="greeting" alt="AI English Academy qahramoni" className="shadow-md" />
-          </div>
-          <h1 className="text-2xl font-bold">Xuş kelibsiz!</h1>
-          <p className="muted text-sm">3 ta savol — söng boşlaymiz. Bularning barçasini keyin sozlamalardan özgartirasiz.</p>
-          <ol className="flex justify-center gap-2 mt-2">
-            {steps.map((s, i) => (
-              <li key={s} className={`text-[11px] font-semibold px-2.5 py-1 rounded-full ${i === step ? 'bg-navy-700 text-white dark:bg-navy-300 dark:text-navy-950' : i < step ? 'text-[var(--ok)]' : 'muted'}`}>
-                {i + 1}. {s}
-              </li>
-            ))}
-          </ol>
+    <div className="grid content-start min-h-[calc(100dvh-1.5rem)]">
+      <div className="w-full max-w-xl mx-auto grid gap-4">
+        <header className="flex items-center gap-3 min-h-11">
+          <Link to="/dashboard" aria-label="Darslar yöliga qaytiş" className="inline-grid place-items-center size-11 -ml-1.5 rounded-xl muted">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden>
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </Link>
+          {step < 3 && <span className="font-extrabold text-[var(--info-text)]">{step + 1}-qadam · 3 tadan</span>}
         </header>
 
         {step === 0 && <Basics level={level} setLevel={pickLevel} target={target} setTarget={setTarget} onNext={saveBasics} />}
@@ -84,32 +77,33 @@ export default function Onboarding() {
           />
         )}
         {step === 3 && (
-          <Card className="text-center grid gap-3">
-            <h2 className="text-xl font-bold">Hammasi tayyor 🎉</h2>
-            <p className="muted text-sm">
-              Boşlanğiç darajangiz: <b>{data.settings.currentLevel}</b> · Maqsad: <b>{data.settings.targetLevel}</b> ·
-              Kunlik reja: <b>{data.settings.dailyMinutes} daqiqa</b>
+          <div className="text-center grid gap-4 justify-items-center">
+            <Hero name="boy" mood="cheer" className="h-56" />
+            <h1 className="title text-2xl">Hammasi tayyor</h1>
+            <p className="font-bold">
+              {data.settings.currentLevel} darajasidan boşlaymiz. Maqsad: {data.settings.targetLevel}, kuniga {data.settings.dailyMinutes} daqiqa.
             </p>
             {data.diagnostic && <InfoBanner>{data.diagnostic.labelUz}</InfoBanner>}
-            {!data.diagnostic && (
-              <InfoBanner tone="muted">
-                Diagnostika ötkazilmadi — özingiz tanlagan {data.settings.currentLevel} darajasidan boşlaysiz. Testni Progress bölimidan keyin ham topşirişingiz
-                mumkin.
-              </InfoBanner>
-            )}
-            <div className="flex gap-2 justify-center">
-              <Button size="lg" onClick={() => nav('/dashboard')}>
-                Dashboardga ötiş
-              </Button>
-              <Button size="lg" variant="secondary" onClick={() => nav('/path')}>
-                Darsni boşlaş
-              </Button>
-            </div>
-          </Card>
+            <p className="text-sm muted">
+              {data.diagnostic ? 'Bularni' : 'Darajani aniqlaydigan testni keyin «Progress» sahifasidan topşirasiz. Bularni'} sozlamalardan özgartirsa böladi.
+            </p>
+            <Button size="lg" className="w-full sm:w-auto" onClick={() => nav('/dashboard')}>
+              Darslarni boşlaş
+            </Button>
+          </div>
         )}
       </div>
     </div>
   )
+}
+
+const ABOUT: Record<CefrLevel, [string, string]> = {
+  A0: ['Noldan', 'Harflar, salomlaşiş, sonlar'],
+  A1: ['Boşlanğiç', 'Oila, dökon, kun tartibi'],
+  A2: ['Asosiy', 'Ötgan zamon, yöl söraş, xarid'],
+  B1: ['Örta', 'Iş, sayohat, öz fikri'],
+  B2: ['Örtadan yuqori', 'Dalil bilan suhbat, iş xatlari'],
+  C1: ['Ilğor', 'Murakkab matn, taqdimot, esse'],
 }
 
 function Basics({
@@ -127,9 +121,10 @@ function Basics({
 }) {
   const loaded = new Set(LOADED_LEVELS)
   return (
-    <Card className="grid gap-4">
-      <Field group label="Hozirgi darajangiz" hint="Işonçsiz bölsangiz A1 ni tanlang — dastur diagnostika bilan tekşiradi.">
-        <div className="flex flex-wrap gap-2">
+    <div className="grid gap-4">
+      <h1 className="title text-2xl">Ingliz tilini qayerdan boşlaymiz?</h1>
+      <Field group label="Hozirgi darajangiz" hint="Işonçsiz bölsangiz, pastroğini tanlang: test darajani keyingi qadamda aniqlaydi.">
+        <div className="grid gap-2.5">
           {CEFR_LEVELS.map((l) => (
             <button
               key={l}
@@ -137,16 +132,19 @@ function Basics({
               aria-pressed={level === l}
               onClick={() => setLevel(l)}
               disabled={!loaded.has(l)}
-              title={loaded.has(l) ? undefined : `${l} kontenti hali yuklanmagan — A1 dan boşlang`}
-              className={`px-4 py-2 rounded-xl border font-bold ${level === l ? 'border-[var(--accent)] bg-navy-50 dark:bg-navy-900/40' : 'hover:bg-[var(--panel-2)]'} ${!loaded.has(l) ? 'opacity-50' : ''}`}
+              className={`row text-left disabled:opacity-50 ${level === l ? '!bg-[var(--teal-soft)] !border-[var(--teal-line)]' : ''}`}
             >
-              {l === 'A0' ? 'A0 · noldan' : l}
+              <span className={`grid place-items-center size-10 rounded-xl font-black ${level === l ? 'bg-[#5fe3bd] text-[#053d2f]' : 'bg-[var(--panel-2)] text-[var(--info-text)]'}`}>{l}</span>
+              <span>
+                <b className="block">{ABOUT[l][0]}</b>
+                <span className="block text-sm font-semibold muted">{ABOUT[l][1]}</span>
+              </span>
             </button>
           ))}
         </div>
       </Field>
       <Field group label="Qaysi darajaga yetmoqçisiz?">
-        <div className="flex flex-wrap gap-2">
+        <div className="grid grid-cols-5 gap-1.5">
           {CEFR_LEVELS.filter((l) => l !== 'A0').map((l) => (
             <button
               key={l}
@@ -154,23 +152,15 @@ function Basics({
               aria-pressed={target === l}
               onClick={() => setTarget(l)}
               disabled={CEFR_LEVELS.indexOf(l) < CEFR_LEVELS.indexOf(level)}
-              className={`px-4 py-2 rounded-xl border font-bold disabled:opacity-50 ${target === l ? 'border-[var(--accent)] bg-navy-50 dark:bg-navy-900/40' : 'hover:bg-[var(--panel-2)]'}`}
+              className={`seg ${target === l ? 'seg-on' : ''}`}
             >
               {l}
             </button>
           ))}
         </div>
       </Field>
-      <Field group label="Asosiy könikmalar">
-        <div className="flex flex-wrap gap-1.5">
-          {(['reading', 'listening', 'writing', 'speaking'] as const).map((s) => (
-            <Chip key={s} tone="brand">{skillLabelUz(s)}</Chip>
-          ))}
-        </div>
-      </Field>
-      <InfoBanner tone="muted">Interfeys tili: özbekça · Örganiladigan til: inglizça · Platformalar: kompyuter va telefon.</InfoBanner>
       <Button size="lg" onClick={onNext}>Davom etiş</Button>
-    </Card>
+    </div>
   )
 }
 
@@ -200,10 +190,11 @@ function Schedule({
   ] as const
   return (
     <Card className="grid gap-4">
-      <Field label="Kunlik öqiş vaqti (daqiqa)" hint={`Boşlanğiç: 90 daqiqa. ${minutes} daqiqaga taqsimlanadi.`}>
+      <h1 className="title text-2xl">Kuniga qança vaqt ajratasiz?</h1>
+      <Field label="Kunlik öqiş vaqti (daqiqa)">
         <div className="flex items-center gap-3">
           {/* Minimal 30 — reja (6 × 5 daq) va DB CHECK bilan bir xil; 15–25 serverga yozilmasdi. */}
-          <input type="range" min={MIN_DAILY_MINUTES} max={180} step={5} value={minutes} onChange={(e) => setMinutes(Number(e.target.value))} className="flex-1 accent-[var(--accent)]" />
+          <input type="range" min={MIN_DAILY_MINUTES} max={180} step={5} value={minutes} onChange={(e) => setMinutes(Number(e.target.value))} className="scrub flex-1 h-11" style={{ '--at': `${((minutes - MIN_DAILY_MINUTES) / (180 - MIN_DAILY_MINUTES)) * 100}%` } as CSSProperties} />
           <span className="font-bold tabular-nums w-16 text-right">{minutes}′</span>
         </div>
       </Field>
@@ -215,7 +206,7 @@ function Schedule({
           </div>
         ))}
       </div>
-      <Field label="Imtihon sanangiz (agar ma'lum bölsa)" hint="Milliy CEFR / Multilevel imtihoniga tayyorgarlik rejasi şu sanaga moslaşadi.">
+      <Field label="Imtihon sanangiz (agar ma'lum bölsa)" hint="Imtihonga 30 kun qolganda öqiş va yoziş maşqlari köpayadi.">
         <input type="date" className={inputCls} value={examDate} onChange={(e) => setExamDate(e.target.value)} min={todayKey()} />
       </Field>
       <div className="flex gap-2">

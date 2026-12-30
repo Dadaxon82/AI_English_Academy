@@ -472,8 +472,7 @@ function TopicDetail({ topic, onBack }: { topic: GrammarTopic; onBack: () => voi
               onNext={onNext}
             />
             <p className="text-[11px] muted">
-              Maşq ketma-ketligi natijaga qarab tanlanadi (check.ts → nextExerciseIndex): töğri javob qiyinlikni
-              oşiradi, xato bölsa şu darajada mustahkamlaydi.
+              Töğri javobdan keyin maşq qiyinlaşadi, xatodan keyin şu qoida yana bir marta maşq qilinadi.
             </p>
           </Card>
         ) : null}

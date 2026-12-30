@@ -17,6 +17,11 @@ import { guestRemembered, isGuestAllowedPath, rememberGuest } from './lib/guest'
 // yuklanadi (PWA service worker barchasini oflayn uchun oldindan keshlaydi).
 const Onboarding = lazy(() => import('./pages/Onboarding'))
 const Dashboard = lazy(() => import('./pages/Dashboard'))
+const PathHome = lazy(() => import('./pages/PathHome'))
+const DayGuide = lazy(() => import('./pages/DayGuide'))
+const Practice = lazy(() => import('./pages/Practice'))
+const League = lazy(() => import('./pages/League'))
+const Profile = lazy(() => import('./pages/Profile'))
 const LearningPath = lazy(() => import('./pages/LearningPath'))
 const Sections = lazy(() => import('./pages/Sections'))
 const Vocabulary = lazy(() => import('./pages/Vocabulary'))
@@ -83,7 +88,7 @@ function Shell({
   // Onboarding yakunlanmagan bo'lsa taklif qilamiz. Diagnostikani o'tkazib
   // yuborish ham yakunlash hisoblanadi (`onboardedAt`).
   const needsOnboarding = data.diagnostic === null && data.onboardedAt === null
-  // Supabase ulangan saytdagi mehmon — faqat A1.1-bölim (`lib/guest.ts`).
+  // Supabase ulangan saytdagi mehmon — faqat A0.1 va A1.1 (`lib/guest.ts`).
   const guest = supabaseConfigured && auth.kind === 'local-only'
   const locked = guest && !isGuestAllowedPath(loc.pathname)
 
@@ -102,7 +107,8 @@ function Shell({
 
   return (
     <Layout>
-      {guest && !locked && loc.pathname !== '/login' && <GuestNotice />}
+      {needsOnboarding && loc.pathname === '/dashboard' && <FirstRunHint />}
+      {guest && !locked && loc.pathname !== '/login' && !/^\/(lesson|alphabet)\//.test(loc.pathname) && <GuestNotice />}
       <Suspense fallback={<LoadingBlock label="Sahifa yuklanmoqda…" />}>
         {locked ? (
           <GuestUpsell />
@@ -111,7 +117,12 @@ function Shell({
               <Route path="/" element={<Navigate to="/dashboard" replace />} />
               <Route path="/login" element={<Login authState={auth} onAuth={onAuth} />} />
               <Route path="/onboarding" element={<Onboarding />} />
-              <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/dashboard" element={<PathHome />} />
+              <Route path="/today" element={<Dashboard />} />
+              <Route path="/day/:dayId" element={<DayGuide />} />
+              <Route path="/practice" element={<Practice />} />
+              <Route path="/league" element={<League />} />
+              <Route path="/profile" element={<Profile />} />
               <Route path="/path" element={<LearningPath />} />
               <Route path="/lesson/:dayId/:skill" element={<StepLesson />} />
               <Route path="/alphabet/:lessonId" element={<LetterLesson />} />
@@ -155,24 +166,23 @@ function Shell({
             </Routes>
         )}
       </Suspense>
-      {needsOnboarding && loc.pathname === '/dashboard' && <FirstRunHint />}
     </Layout>
   )
 }
 
 function FirstRunHint() {
+  const { data } = useStore()
   const [hidden, setHidden] = useState(false)
   const nav = useNavigate()
   if (hidden) return null
   return (
     <InfoBanner>
-      <div className="flex items-center gap-3">
-        <span>Boşlanğiç sozlamalar töldirilmagan.</span>
-        <span className="flex-1" />
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <span className="flex-1 basis-48 font-bold">Hozir {data.settings.currentLevel} dan boşlanadi. Darajangizni özingiz tanlang.</span>
         {/* Router orqali: Pages'da `/onboarding` to'g'ridan-to'g'ri havolasi
             bazani (`/AI_English_Academy/`) tashlab yuborib 404 beradi. */}
         <Button size="sm" onClick={() => nav('/onboarding')}>
-          Sozlamalarni töldiriş
+          Darajani tanlaş
         </Button>
         <Button size="sm" variant="ghost" onClick={() => setHidden(true)}>
           Keyin
@@ -188,7 +198,7 @@ function NotFound() {
       <h1 className="text-2xl font-bold">404</h1>
       <p className="muted">Bunday sahifa mavjud emas.</p>
       <Link to="/dashboard" className="inline-flex justify-center">
-        <Button>Dashboardga qaytiş</Button>
+        <Button>Darslar yöliga qaytiş</Button>
       </Link>
     </div>
   )

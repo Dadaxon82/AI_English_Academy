@@ -81,3 +81,16 @@ export function hasAudio(manifestOk: boolean | null, audio: { id: string; fileAv
 export function audioItem(id: string): AudioManifestItem | null {
   return cached?.[id] ?? null
 }
+
+/**
+ * Dars yozuvining manzili; `null` — bu suhbatga hali yozuv qilinmagan.
+ * Manifest o'qilmasa (tarmoq uzilgan) kontentdagi manzil qaytadi: yozuv bor,
+ * u ochilmasa pleyer «Yozuv ochilmadi» deydi — «yozuv yo'q» deyish yolg'on bo'lardi.
+ */
+export async function lessonAudioSrc(audio: { id: string; src: string; fileAvailable: boolean }): Promise<string | null> {
+  if (!audio.fileAvailable) return null
+  const items = await loadAudioManifest()
+  if (!items) return assetUrl(audio.src)
+  const it = items[audio.id]
+  return it?.available ? it.src : null
+}

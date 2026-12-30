@@ -63,7 +63,7 @@ export function DropdownInput({
                 key={c}
                 type="button"
                 onClick={() => pick(c)}
-                className={`${tileCls} ${arr[active] === c ? cardOn : 'hover:bg-[var(--panel-2)]'}`}
+                className={`${tileCls} ${arr[active] === c ? cardOn : ''}`}
               >
                 {c}
               </button>
@@ -103,7 +103,7 @@ export function SequenceInput({
                   type="button"
                   disabled={locked}
                   onClick={() => onChange(chosen.filter((x) => x !== it))}
-                  className={`${cardCls} hover:bg-[var(--panel-2)]`}
+                  className={`${cardCls}`}
                   title="Olib taşlaş"
                 >
                   <span lang="en">{it}</span>
@@ -123,7 +123,7 @@ export function SequenceInput({
               type="button"
               disabled={locked}
               onClick={() => onChange([...chosen, it])}
-              className={`${cardCls} hover:bg-[var(--panel-2)]`}
+              className={`${cardCls}`}
             >
               <span lang="en">{it}</span>
             </button>
@@ -204,7 +204,7 @@ export function CategorizeInput({
               disabled={locked}
               aria-pressed={pick === it.text}
               onClick={() => setPick(pick === it.text ? null : it.text)}
-              className={`${tileCls} ${pick === it.text ? cardOn : 'hover:bg-[var(--panel-2)]'}`}
+              className={`${tileCls} ${pick === it.text ? cardOn : ''}`}
             >
               {it.text}
             </button>

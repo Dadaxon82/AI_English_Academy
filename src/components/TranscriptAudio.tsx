@@ -9,6 +9,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Button, InfoBanner } from './ui'
 import type { TranscriptSegment } from '../content/types'
+import { prefOn } from '../lib/prefs'
 import { speakDialogue, splitSpeaker, ttsSupported } from '../lib/speech'
 
 const RATES = [
@@ -32,8 +33,8 @@ export default function TranscriptAudio({
   const lines = useMemo(() => transcript.map((t) => splitSpeaker(t.text)), [transcript])
   const [playing, setPlaying] = useState(false)
   const [current, setCurrent] = useState<number | null>(null)
-  const [rate, setRate] = useState<number>(RATES[0].value)
-  const [shown, setShown] = useState(false)
+  const [rate, setRate] = useState<number>(RATES[prefOn('slow') ? 1 : 0].value)
+  const [shown, setShown] = useState(() => prefOn('captions'))
   const [listened, setListened] = useState(false)
   const stopRef = useRef<(() => void) | null>(null)
 
@@ -44,7 +45,7 @@ export default function TranscriptAudio({
     if (!withText) return null
     return (
       <div className="grid gap-2">
-        <InfoBanner tone="warn">Bu qurilmada nutq sintezi yöq va audio fayl hali yaratilmagan — transkript bilan işlang.</InfoBanner>
+        <InfoBanner tone="warn">Qurilmangizda ovoz öqiydigan dastur yöq. Suhbatni matndan öqing.</InfoBanner>
         <Transcript lines={lines} current={null} />
       </div>
     )
@@ -74,7 +75,7 @@ export default function TranscriptAudio({
   return (
     <div className="grid gap-2.5">
       <div className="flex flex-wrap items-center gap-2">
-        <Button size="sm" onClick={playing ? stop : play} aria-label={playing ? 'Töxtatiş' : `Tinglaş: ${title}`}>
+        <Button onClick={playing ? stop : play} aria-label={playing ? 'Töxtatiş' : `Tinglaş: ${title}`}>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
             {playing ? <path d="M7 5h4v14H7zM13 5h4v14h-4z" /> : <path d="M8 5v14l11-7z" />}
           </svg>
@@ -94,7 +95,7 @@ export default function TranscriptAudio({
           </Button>
         )}
       </div>
-      <p className="text-[11px] muted">Ovoz: qurilmangizning nutq sintezi (bu suhbat uçun audio fayl hali yöq). Avval matnsiz tinglang.</p>
+      <p className="text-xs muted">Ovoz: qurilmangizning nutq sintezi, bu suhbatga hali yozuv qilinmagan. Avval matnsiz tinglang.</p>
       {withText && shown && <Transcript lines={lines} current={current} />}
     </div>
   )

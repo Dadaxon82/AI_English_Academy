@@ -89,6 +89,7 @@ export default function MobileApp() {
               körasiz.
             </InfoBanner>
           )}
+          <InstallAppCard />
           <InfoBanner tone="warn">
             <strong>Telefoningizda eski ilova bormi?</strong> 1.3.0 dan yangi bölsa, öçirmang: yangi versiya uning ustiga
             örnatiladi. 1.3.0 yoki undan eski bölsa, ustiga örnatilmaydi: uni bir marta öçiriş kerak. Akkauntga kirib işlagan bölsangiz, avval eski ilovada internet yoniq holda sinxronlaş tugaşini

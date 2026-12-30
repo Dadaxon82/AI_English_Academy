@@ -5,7 +5,7 @@ import { useMemo, useState } from 'react'
 import type { Exercise, PronunciationSource } from '../../content/types'
 import { inputCls } from '../ui'
 import { shuffle, translationBank } from './helpers'
-import { cardCls, cardOn, tileCls } from './styles'
+import { cardCls, cardOn, cardPaired, tileCls } from './styles'
 /**
  * So'z plitkalari: yuqorida chiziqlar ustida tanlangan so'zlar (bosilsa
  * qaytadi), pastda bank — ishlatilgan plitka o'rnida bo'sh "soya" qoladi.
@@ -41,7 +41,7 @@ export function TileBuilder({
             type="button"
             disabled={locked}
             onClick={() => onChange(chosen.filter((_, j) => j !== i))}
-            className={`${tileCls} hover:bg-[var(--panel-2)]`}
+            className={`${tileCls}`}
             title="Olib taşlaş"
           >
             {w}
@@ -60,7 +60,7 @@ export function TileBuilder({
               type="button"
               disabled={locked}
               onClick={() => onChange([...chosen, w])}
-              className={`${tileCls} hover:bg-[var(--panel-2)]`}
+              className={`${tileCls}`}
             >
               {w}
             </button>
@@ -115,7 +115,7 @@ export function MatchingInput({
   }
 
   const tone = (paired: boolean, picked: boolean) =>
-    picked ? cardOn : paired ? 'border-sky-400 bg-sky-50 dark:bg-sky-950/30 dark:border-sky-600' : 'hover:bg-[var(--panel-2)]'
+    picked ? cardOn : paired ? cardPaired : ''
 
   return (
     <div className="grid gap-2">
@@ -132,7 +132,7 @@ export function MatchingInput({
               onClick={() => tapLeft(l)}
               className={`${cardCls} justify-center ${tone(Boolean(map[l]), pick === l)}`}
             >
-              {map[l] && <span className="text-xs font-extrabold text-sky-600">{pairNo(l)}</span>}
+              {map[l] && <span className="text-xs font-extrabold ">{pairNo(l)}</span>}
               <span className="text-center break-words">{l}</span>
             </button>
           ))}
@@ -149,7 +149,7 @@ export function MatchingInput({
                 onClick={() => tapRight(r)}
                 className={`${cardCls} justify-center ${tone(Boolean(owner), false)}`}
               >
-                {owner && <span className="text-xs font-extrabold text-sky-600">{pairNo(owner)}</span>}
+                {owner && <span className="text-xs font-extrabold ">{pairNo(owner)}</span>}
                 <span className="text-center break-words">{r}</span>
               </button>
             )
@@ -211,7 +211,7 @@ export function AudioMatchingInput({
   }
 
   const tone = (paired: boolean, picked: boolean) =>
-    picked ? cardOn : paired ? 'border-sky-400 bg-sky-50 dark:bg-sky-950/30 dark:border-sky-600' : 'hover:bg-[var(--panel-2)]'
+    picked ? cardOn : paired ? cardPaired : ''
 
   return (
     <div className="grid gap-2">
@@ -244,7 +244,7 @@ export function AudioMatchingInput({
                 onClick={() => tapRight(r)}
                 className={`${cardCls} justify-center ${tone(Boolean(owner), false)}`}
               >
-                {owner && <span className="text-xs font-extrabold text-sky-600">{pairNo(owner.word)}</span>}
+                {owner && <span className="text-xs font-extrabold ">{pairNo(owner.word)}</span>}
                 <span className="text-center break-words">{r}</span>
               </button>
             )
@@ -309,7 +309,7 @@ function AudioMatchCard({
       onClick={onClick}
       className={`${cardCls} justify-center ${toneCls}`}
     >
-      {paired && <span className="text-xs font-extrabold text-sky-600">{pairNo}</span>}
+      {paired && <span className="text-xs font-extrabold ">{pairNo}</span>}
       {canPlay && (
         <span
           role="button"

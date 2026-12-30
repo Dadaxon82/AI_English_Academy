@@ -21,10 +21,12 @@ import { countWords } from '../lib/analyze'
 import { useStore } from '../lib/storeContext'
 import ExerciseRunner from './ExerciseRunner'
 import LessonFrame from './LessonFrame'
-import { MascotExerciseFeedback, MascotFigure } from './Mascot'
+import { MascotExerciseFeedback } from './Mascot'
+import { Hero } from './Art'
+import { type HeroName } from '../lib/art'
 import { ContextToggle } from './QuestionSource'
 import { InfoBanner } from './ui'
-import { CHUNKY, CHUNKY_NO, chunkyGreen, chunkyPlain } from './chunky'
+import { CHUNKY, CHUNKY_NO, CHUNKY_OFF, CHUNKY_OK, chunkyGreen, chunkyPlain } from './chunky'
 
 
 interface QueueItem {
@@ -139,10 +141,10 @@ export default function LessonPlayer({ steps, onClose, renderInfo, renderContext
   if (step.type === 'info') {
     return wrap(
       <LessonFrame pos={pos} total={queue.length} streak={streak} onExit={onClose}>
-        <h2 className="text-xl sm:text-2xl font-extrabold leading-tight">{step.titleUz}</h2>
+        <h2 className="title text-xl sm:text-2xl leading-tight">{step.titleUz}</h2>
         <div className="grid gap-3">{renderInfo?.(step)}</div>
-        <div className="flex justify-end rounded-2xl border-2 bg-[var(--panel-2)] px-3.5 sm:px-5 py-3.5">
-          <button type="button" className={chunkyGreen} onClick={next} autoFocus>
+        <div className="aea-sheet flex justify-end">
+          <button type="button" className={`${chunkyGreen} w-full sm:w-auto`} onClick={next} autoFocus>
             Davom etiş
           </button>
         </div>
@@ -182,6 +184,7 @@ export default function LessonPlayer({ steps, onClose, renderInfo, renderContext
       onNext={next}
       prevResult={null}
       skippable
+      repeats={!item.retry}
       onExit={onClose}
       streak={streak}
       badge={badge}
@@ -234,7 +237,7 @@ function SpeakStep({
   onResult: (r: { correct: boolean; partial: number; given: string }, seconds: number) => void
   onNext: () => void
 }) {
-  const { data, hearts } = useStore()
+  const { hearts } = useStore()
   const Ctor = recognizerCtor()
   const [mode, setMode] = useState<'mic' | 'tiles'>(Ctor ? 'mic' : 'tiles')
   const [listening, setListening] = useState(false)
@@ -264,6 +267,7 @@ function SpeakStep({
         onNext={onNext}
         prevResult={null}
         skippable
+        repeats={!badge}
         onExit={onExit}
         streak={streak}
         badge={badge ?? (Ctor ? undefined : 'Mikrofon yöq — plitkalar bilan')}
@@ -278,7 +282,7 @@ function SpeakStep({
     const correct = score >= SPEECH_PASS
     setResult({ correct, score })
     onResult({ correct, partial: correct ? 1 : Math.round(score * 100) / 100, given: text }, Math.round((Date.now() - startedAt) / 1000))
-    playFeedback(correct ? 'correct' : 'wrong', data.settings.motionEnabled)
+    playFeedback(correct ? 'correct' : 'wrong')
   }
 
   const listen = () => {
@@ -298,7 +302,7 @@ function SpeakStep({
         if (e.results[e.results.length - 1]?.isFinal) finalText = t
       }
       rec.onerror = (e) => {
-        setError(e.error === 'not-allowed' ? 'Mikrofonga ruxsat berilmadi.' : 'Ovoz tanilmadi — qayta urinib köring.')
+        setError(e.error === 'not-allowed' ? 'Mikrofonga ruxsat berilmagan. Yurak va ball özgarmaydi: gapni sözlardan yiğing yoki brauzerda ruxsat bering.' : 'Ovoz tanilmadi — qayta urinib köring.')
       }
       rec.onend = () => {
         recRef.current = null
@@ -316,44 +320,43 @@ function SpeakStep({
   return (
     <LessonFrame pos={result ? pos + 1 : pos} total={total} streak={streak} onExit={onExit}>
       <div className="grid gap-1">
-        <p className={`text-[11px] font-extrabold uppercase tracking-wider ${badge ? 'text-orange-700 dark:text-orange-400' : 'text-violet-600 dark:text-violet-400'}`}>
+        <p className={`text-[11px] font-extrabold uppercase tracking-wider ${badge ? 'text-[var(--hint-text)]' : 'text-[var(--info-text)]'}`}>
           {badge ?? 'Gapiriş'}
         </p>
-        <h2 className="text-xl sm:text-2xl font-extrabold leading-tight">Ovoz çiqarib ayting</h2>
+        <h2 className="title text-xl sm:text-2xl leading-tight">Ovoz çiqarib ayting</h2>
       </div>
       <SentenceBubble sentence={step.sentence} />
-      {blocked && <InfoBanner tone="warn">Yuraklar tugadi — Luğat bölimida söz takrorlab yurak qaytaring.</InfoBanner>}
-      <button
-        type="button"
-        onClick={listen}
-        disabled={listening || result !== null || blocked}
-        className={`w-full rounded-2xl border-2 border-b-4 py-5 text-sm font-extrabold uppercase tracking-wide text-sky-600 dark:text-sky-400 ${
-          listening ? 'bg-sky-50 dark:bg-sky-950/30 border-sky-400 animate-pulse' : 'bg-[var(--panel)] hover:bg-[var(--panel-2)]'
-        } disabled:cursor-not-allowed`}
-      >
-        🎤 {listening ? 'Tinglayapman… gapiring' : 'Gapiriş uçun bosing'}
-      </button>
+      {blocked && <InfoBanner tone="warn">Yurak tugadi. U vaqt ötişi bilan özi qaytadi; kutmasangiz, sozlamada yuraklarni öçirib davom eting.</InfoBanner>}
+      <div className="grid gap-2 justify-items-center">
+        <button
+          type="button"
+          onClick={listen}
+          disabled={listening || result !== null || blocked}
+          aria-label={listening ? 'Tinglayapman, gapiring' : 'Gapiriş uçun bosing'}
+          className={`btn3d btn-rose grid place-items-center size-24 !rounded-full disabled:opacity-60 ${listening ? 'animate-pulse ring-8 ring-rose-500/25' : ''}`}
+        >
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
+            <rect x="9" y="3" width="6" height="11" rx="3" />
+            <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" />
+          </svg>
+        </button>
+        <p aria-hidden className="font-extrabold">{listening ? 'Tinglayapman…' : 'Bosing va gapni ayting'}</p>
+        <p className="text-sm muted font-semibold">Biz ovozingizni saqlamaymiz</p>
+      </div>
       {heard && (
         <p className="text-sm text-center">
           Eşitildi: <b lang="en">{heard}</b>
         </p>
       )}
       {error && <InfoBanner tone="warn">{error}</InfoBanner>}
-      <div
-        className={`rounded-2xl border-2 px-3.5 sm:px-5 py-3.5 grid gap-3 ${
-          result
-            ? result.correct
-              ? 'bg-emerald-50 border-emerald-300 dark:bg-emerald-950/30 dark:border-emerald-700'
-              : 'bg-rose-50 border-rose-300 dark:bg-rose-950/30 dark:border-rose-700'
-            : 'bg-[var(--panel-2)]'
-        }`}
-      >
+      <div className={`aea-sheet grid gap-3 ${result ? (result.correct ? 'sheet-good' : 'sheet-fix') : ''}`}>
         {result && (
           <div className={result.correct ? 'aea-outcome-correct' : 'aea-outcome-wrong'}>
             <MascotExerciseFeedback
               bare
               correct={result.correct}
               expected={step.sentence}
+              example={result.correct ? null : step.sentence}
               whyUz={`Gapdagi sözlarning ${Math.round(result.score * 100)}% i aniq eşitildi (ötiş: ${Math.round(SPEECH_PASS * 100)}%).`}
             />
           </div>
@@ -366,16 +369,13 @@ function SpeakStep({
                 dropMic()
                 setMode('tiles')
               }}
-              className="rounded-2xl border-2 border-b-4 px-3 sm:px-4 py-2.5 text-[11px] sm:text-xs font-extrabold uppercase tracking-wide muted bg-[var(--panel)] hover:bg-[var(--panel-2)]"
+              className="min-h-12 px-2 mx-auto text-sm font-extrabold text-[var(--info-text)] hover:underline"
             >
               Hozir gapira olmayman
             </button>
           ) : (
-            <span />
-          )}
-          {result && (
-            <button type="button" onClick={onNext} className={result.correct ? chunkyGreen : `${CHUNKY} px-6 py-3 ${CHUNKY_NO}`}>
-              Keyingi maşq
+            <button type="button" onClick={onNext} className={`${CHUNKY} ml-auto w-full sm:w-auto px-6 py-3 ${result.correct ? CHUNKY_OK : CHUNKY_NO}`}>
+              {result.correct ? 'Davom etiş' : 'Tuşundim'}
             </button>
           )}
         </div>
@@ -428,8 +428,8 @@ function WriteStep({
   return (
     <LessonFrame pos={pos} total={total} streak={streak} onExit={onExit}>
       <div className="grid gap-1">
-        <p className="text-[11px] font-extrabold uppercase tracking-wider text-violet-600 dark:text-violet-400">Yoziş</p>
-        <h2 className="text-xl sm:text-2xl font-extrabold leading-tight">Endi özingiz yozing</h2>
+        <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--info-text)]">Yoziş</p>
+        <h2 className="title text-xl sm:text-2xl leading-tight">Endi özingiz yozing</h2>
       </div>
       <blockquote className="rounded-2xl border-2 bg-[var(--panel-2)] p-3.5 font-medium" lang="en">
         {task.promptEn}
@@ -453,9 +453,9 @@ function WriteStep({
           <MascotExerciseFeedback bare correct expected={task.promptEn} whyUz="Javobingiz saqlandi — tahlilni «Yoziş» bölimida köriş mumkin." />
         </div>
       )}
-      <div className="flex justify-end rounded-2xl border-2 bg-[var(--panel-2)] px-3.5 sm:px-5 py-3.5">
+      <div className="aea-sheet flex justify-end">
         {!done ? (
-          <button type="button" onClick={submit} disabled={!enough} className={enough ? chunkyGreen : `${CHUNKY} px-6 py-3 ${CHUNKY_NO}`}>
+          <button type="button" onClick={submit} disabled={!enough} className={`${CHUNKY} px-6 py-3 ${enough ? 'btn-blue' : CHUNKY_OFF}`}>
             Yuboriş
           </button>
         ) : (
@@ -476,14 +476,14 @@ function SentenceBubble({ sentence, hidden = false }: { sentence: string; hidden
   const [shown, setShown] = useState(!hidden)
   return (
     <div className="flex items-end gap-2 sm:gap-3">
-      <MascotFigure className="shrink-0" maxHeight="max-h-24 sm:max-h-32" alt="" />
+      <Hero name="lola" className="shrink-0 h-28 sm:h-36" />
       <div className="relative mb-6 sm:mb-8 rounded-2xl border-2 bg-[var(--panel)] px-3.5 py-2.5 min-w-0 flex items-center gap-2">
         <span aria-hidden className="absolute -left-[7px] bottom-4 w-3 h-3 rotate-45 border-l-2 border-b-2 bg-[var(--panel)]" />
         <button
           type="button"
           onClick={() => speak(sentence)}
           aria-label={`Tinglaş: ${sentence}`}
-          className="shrink-0 inline-grid place-items-center w-8 h-8 rounded-lg text-sky-700 dark:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/40"
+          className="shrink-0 inline-grid place-items-center size-11 rounded-xl text-[var(--info-text)] hover:bg-[var(--info)]"
         >
           <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
             <path d="M11 5 6 9H3v6h3l5 4V5Z" />
@@ -533,44 +533,54 @@ function lessonAccuracy(results: readonly ResultRow[]): number {
 function LessonEnd({ results, xp, onClose, timedOut = false }: { results: ResultRow[]; xp: number; onClose: () => void; timedOut?: boolean }) {
   const [review, setReview] = useState(false)
   const pct = lessonAccuracy(results)
-  const praise = pct >= 90 ? 'Zör!' : pct >= 70 ? 'Yaxşi!' : 'Aniqlik'
+  const trio: HeroName[] = ['lola', 'boy', 'munira']
+  const fixed = results.filter((r) => r.retry && r.correct).length
+  const tiles = [
+    { label: 'Jami XP', value: String(xp), top: '#f0ab1f', ink: '#4a2a04' },
+    { label: 'Aniqlik', value: `${pct}%`, top: '#0b7a68', ink: '#fff' },
+    { label: 'Savollar', value: String(results.filter((r) => !r.retry && isGraded(r.step)).length), top: '#226ce4', ink: '#fff' },
+  ]
   return (
-    <div className="grid gap-5 py-2 sm:py-4 text-center justify-items-center animate-[var(--animate-pop)]">
-      <MascotFigure maxHeight="max-h-36" alt="" />
-      <h2 className="text-2xl sm:text-3xl font-extrabold text-amber-700 dark:text-amber-400">{timedOut ? 'Vaqt tugadi!' : 'Dars tugadi!'}</h2>
-      {timedOut && (
-        <p className="text-sm font-bold muted">
-          {results.filter((r) => r.correct).length} ta maşq töğri yeçildi — keyingi safar köproğiga harakat qiling!
-        </p>
-      )}
-      <div className="grid grid-cols-2 gap-3 w-full max-w-sm">
-        <div className="rounded-2xl border-2 border-amber-400 overflow-hidden">
-          <p className="bg-amber-400 text-amber-950 text-[11px] font-extrabold uppercase py-1">Tajriba oçkolari</p>
-          <p className="py-3 text-2xl font-extrabold text-amber-700 dark:text-amber-400 tabular-nums">⚡ {xp}</p>
-        </div>
-        <div className="rounded-2xl border-2 border-emerald-500 overflow-hidden">
-          <p className="bg-emerald-700 text-white text-[11px] font-extrabold uppercase py-1">{praise}</p>
-          <p className="py-3 text-2xl font-extrabold text-emerald-700 dark:text-emerald-400 tabular-nums">🎯 {pct}%</p>
-        </div>
+    <div className="aea-lesson flex flex-col items-center gap-5 py-2 text-center animate-[var(--animate-pop)]">
+      <div className="flex items-end justify-center mt-auto pt-6" aria-hidden>
+        {trio.map((n, i) => (
+          <Hero key={n} name={n} mood="cheer" className={i === 1 ? 'h-52 z-10' : 'h-40 -mx-3'} />
+        ))}
       </div>
+      <h2 className="title text-3xl">{timedOut ? 'Vaqt tugadi!' : 'Dars tugadi!'}</h2>
+      {timedOut ? (
+        <p className="font-bold muted">{results.filter((r) => r.correct).length} ta maşq töğri yeçildi.</p>
+      ) : (
+        fixed > 0 && <p className="font-bold muted">{fixed} ta xatoni dars oxirida özingiz tuzatdingiz.</p>
+      )}
+      <dl className="grid grid-cols-3 gap-3 w-full max-w-md">
+        {tiles.map((t) => (
+          <div key={t.label} className="rounded-2xl overflow-hidden border-2 border-b-4" style={{ background: t.top, borderColor: t.top }}>
+            <dt className="text-xs font-extrabold uppercase py-1" style={{ color: t.ink }}>
+              {t.label}
+            </dt>
+            <dd className="rounded-xl bg-[var(--panel)] py-3 text-2xl font-black tabular-nums">{t.value}</dd>
+          </div>
+        ))}
+      </dl>
       {review && (
-        <ol className="grid gap-1.5 w-full max-w-lg text-left text-sm">
+        <ol className="grid gap-2 w-full max-w-lg text-left text-sm">
           {results.map((r, i) => {
             const ex = exerciseOf(r.step)
             const label = r.step.type === 'speak' ? r.step.sentence : r.step.type === 'write' ? 'Özingiz yozgan javob' : ex?.instructionUz ?? ''
             return (
-              <li key={i} className={`rounded-xl border-2 px-3 py-2 flex items-start gap-2 ${r.correct ? 'border-emerald-300' : 'border-rose-300'}`}>
-                <span aria-hidden>{r.correct ? '✅' : '❌'}</span>
+              <li key={i} className={`rounded-xl border-2 px-3 py-2 flex items-start gap-2 ${r.correct ? 'bg-[var(--good)] border-[var(--good-line)]' : 'bg-[var(--hint)] border-[var(--hint-line)]'}`}>
+                <b className="shrink-0">{r.correct ? 'Töğri' : 'Xato'}</b>
                 <span className="flex-1 min-w-0 break-words">
                   {label}
-                  {r.retry && <span className="ml-1 text-[11px] font-bold text-orange-700 dark:text-orange-400">(qayta)</span>}
+                  {r.retry && <span className="ml-1 text-xs font-bold">(qayta)</span>}
                 </span>
               </li>
             )
           })}
         </ol>
       )}
-      <div className="flex flex-wrap justify-center gap-2">
+      <div className="aea-sheet w-full self-stretch grid sm:flex sm:justify-between gap-3">
         <button type="button" onClick={() => setReview((v) => !v)} className={chunkyPlain} aria-expanded={review}>
           {review ? 'Röyxatni yopiş' : 'Darsni körib çiqiş'}
         </button>

@@ -9,6 +9,7 @@ import { aiRuntimeEnabled } from '../lib/ai'
 import { BET_COST_GEMS, BET_DAYS, BET_STREAK_DAYS, BET_WIN_GEMS } from '../lib/gameConfig'
 import { StoreProvider } from '../lib/store'
 import { useStore } from '../lib/storeContext'
+import { choicesOf } from '../components/exercise/helpers'
 import { getBundle } from '../content'
 import { emptyData, emptyGame, todayKey } from '../lib/types'
 import MockExam from '../pages/MockExam'
@@ -130,9 +131,12 @@ describe('Mock imtihon — xatolar tahlili', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Imtihonni boşlaş' }))
     await advance()
     const check = () => fireEvent.click(screen.getByRole('button', { name: /Tekşiriş/ }))
-    fireEvent.click(screen.getAllByRole('radio')[1]!) // 1-savol, töğri javob
+    // 1-savol: töğri javob. Variantlar ekranda aralaştirilgan, şuning uçun matnidan topiladi.
+    const q = getBundle('A1').mockExam!.sections[0]!.exercises![0]!
+    const right = choicesOf(q).find((c) => c.right)!
+    fireEvent.click(screen.getAllByRole('radio').find((r) => r.textContent!.includes(right.label))!)
     check()
-    fireEvent.click(screen.getByRole('button', { name: /Keyingi maşq/ }))
+    fireEvent.click(screen.getByRole('button', { name: /^(Davom etiş|Tuşundim)$/ }))
     fireEvent.click(screen.getByRole('radio', { name: /Not Given/ })) // 2-savol, kaliti True
     check()
     finishExam()
@@ -290,7 +294,7 @@ describe('Yoziş — AI ulanmagan bölsa "AI" deb körsatilmaydi', () => {
   it('standart sozlamada (AI bayroği yoqiq, internet bor) tahlil "qoidaviy" deb yoziladi', async () => {
     renderPage(<Writing />)
     await advance()
-    expect(screen.getByText('qoidaviy dvigatel')).toBeInTheDocument()
+    expect(screen.getByText(/qoidalar böyiça dastur \(sun’iy intellekt emas\) tekşiradi/)).toBeInTheDocument()
     expect(screen.queryByText(/\+ AI/)).toBeNull()
   })
 
@@ -331,7 +335,7 @@ describe('Yoziş — AI ulanmagan bölsa "AI" deb körsatilmaydi', () => {
         await advance()
         continue
       }
-      const advanceBtn = screen.queryByRole('button', { name: /Keyingi maşq|Yakunlaş/ })
+      const advanceBtn = screen.queryByRole('button', { name: /^(Davom etiş|Tuşundim)$/ })
       if (advanceBtn) {
         fireEvent.click(advanceBtn)
         await advance()

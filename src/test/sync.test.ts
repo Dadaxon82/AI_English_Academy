@@ -104,6 +104,7 @@ describe('Sinxronlaş payload — PostgREST ustun nomlari (snake_case)', () => {
       xp: 42,
       diagnostic: null,
       onboardedAt: null,
+      leagueOptIn: false,
       badges: d.badges,
       selfAssessment: {},
       game: { ...d.game, league: null },

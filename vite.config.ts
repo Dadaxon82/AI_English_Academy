@@ -49,8 +49,8 @@ export default defineConfig({
         // Project page: start_url/scope bazaga nisbatan ('./' → /AI_English_Academy/)
         start_url: './',
         scope: './',
-        background_color: '#0b1b34',
-        theme_color: '#0b1b34',
+        background_color: '#f6f9ff',
+        theme_color: '#1a5dcc',
         categories: ['education'],
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
@@ -64,15 +64,15 @@ export default defineConfig({
         ],
         // Do'kon / o'rnatish oynasidagi skrinshotlar — haqiqiy ilovadan (scripts/make-share-images.mjs).
         screenshots: [
-          { src: 'screenshots/wide-dashboard.png', sizes: '1280x800', type: 'image/png', form_factor: 'wide', label: 'Boş sahifa: kunlik reja va darslar xaritasi' },
-          { src: 'screenshots/wide-path.png', sizes: '1280x800', type: 'image/png', form_factor: 'wide', label: 'Öquv yöli xaritasi' },
-          { src: 'screenshots/narrow-dashboard.png', sizes: '390x844', type: 'image/png', form_factor: 'narrow', label: 'Boş sahifa (telefon)' },
-          { src: 'screenshots/narrow-path.png', sizes: '390x844', type: 'image/png', form_factor: 'narrow', label: 'Öquv yöli (telefon)' },
+          { src: 'screenshots/wide-dashboard.png', sizes: '1280x800', type: 'image/png', form_factor: 'wide', label: 'Darslar yöli' },
+          { src: 'screenshots/wide-practice.png', sizes: '1280x800', type: 'image/png', form_factor: 'wide', label: 'Maşq' },
+          { src: 'screenshots/narrow-dashboard.png', sizes: '390x844', type: 'image/png', form_factor: 'narrow', label: 'Darslar yöli (telefon)' },
+          { src: 'screenshots/narrow-practice.png', sizes: '390x844', type: 'image/png', form_factor: 'narrow', label: 'Maşq (telefon)' },
         ],
         shortcuts: [
-          { name: 'Dashboard', url: 'dashboard', description: 'Asosiy panel' },
-          { name: 'Vocabulary', url: 'vocabulary', description: "Luğat va flashcard" },
-          { name: 'Mock Exam', url: 'mock-exam', description: 'Sinov namunasi' },
+          { name: 'Darslar yöli', url: 'dashboard', description: 'Keyingi darsni boşlaş' },
+          { name: 'Maşq va takror', url: 'practice', description: 'Söz va xatolarni takrorlaş' },
+          { name: 'Luğat', url: 'vocabulary', description: 'Sözlar va kartalar' },
         ],
       },
       workbox: {
@@ -82,7 +82,7 @@ export default defineConfig({
         // `webp` SHART: 2D xarita sahnasi (`map/`) va short personajlari (`characters/`)
         // shu formatda. Ular faqat pastdagi `aea-images` keshida tursa, hisobdan
         // chiqishda o'chadi (`lib/auth.ts`) va oflaynda xarita singan rasm bo'ladi.
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,webmanifest,json}'],
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,woff2,webmanifest,json}'],
         // Ulashish rasmlari oflayn kerak emas — precache'ni og'irlashtirmaydi.
         // Admin panel (grafiklar ~400 KB) oflayn keshga KIRMAYDI: u faqat
         // server bilan ishlaydi va o'quvchilarga kerak emas.

@@ -9,8 +9,9 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { findQuestionSource } from '../content'
 import type { Exercise, ListeningTask, ReadingPassage } from '../content/types'
-import { audioItem, loadAudioManifest } from '../lib/audio'
-import { MascotFigure } from './Mascot'
+import { lessonAudioSrc } from '../lib/audio'
+import { Ic } from './Art'
+import AudioPlayer from './AudioPlayer'
 import TranscriptAudio from './TranscriptAudio'
 
 /**
@@ -39,9 +40,9 @@ export function ContextToggle({ kind, startOpen = false, children }: { kind: 'pa
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="justify-self-start inline-flex items-center gap-1.5 rounded-xl border-2 border-b-4 px-3 py-1.5 text-xs font-extrabold uppercase tracking-wide text-sky-700 dark:text-sky-300 bg-[var(--panel)] hover:bg-[var(--panel-2)]"
+        className="justify-self-start inline-flex items-center gap-1.5 rounded-xl border-2 border-b-4 px-3 py-1.5 text-xs font-extrabold uppercase tracking-wide min-h-11 text-[var(--info-text)] bg-[var(--panel)] hover:bg-[var(--panel-2)]"
       >
-        {kind === 'passage' ? '📖' : '🎧'} {open ? 'Yopiş' : kind === 'passage' ? 'Matnni köriş' : 'Audioni qayta tinglaş'}
+        <Ic name={kind === 'passage' ? 'book' : 'ear'} size={22} /> {open ? 'Yopiş' : kind === 'passage' ? 'Matnni köriş' : 'Audioni qayta tinglaş'}
       </button>
       {open && (
         // Uzun matn klaviaturada ham aylansin: maydon fokus oladi.
@@ -75,29 +76,29 @@ export function PassageText({ passage }: { passage: ReadingPassage }) {
  * soxta pleyer yo'q). Bo'lmasa ochiq xabar va transkript.
  */
 export function LessonAudio({ task }: { task: ListeningTask }) {
-  const [state, setState] = useState<'loading' | 'ok' | 'missing'>('loading')
-  const [src, setSrc] = useState<string | null>(null)
+  const [src, setSrc] = useState<string | null>()
   useEffect(() => {
     let alive = true
-    void loadAudioManifest().then(() => {
-      if (!alive) return
-      const it = audioItem(task.audio.id)
-      if (it && it.available && task.audio.fileAvailable) {
-        setSrc(it.src)
-        setState('ok')
-      } else setState('missing')
-    })
+    void lessonAudioSrc(task.audio).then((v) => alive && setSrc(v))
     return () => {
       alive = false
     }
-  }, [task.audio.id, task.audio.fileAvailable])
+  }, [task.audio])
 
-  if (state === 'loading') return <p className="text-sm muted">Audio tekşirilmoqda…</p>
-  if (state === 'missing' || !src) return <TranscriptAudio transcript={task.audio.transcript} title={task.title} />
+  if (src === undefined) return <p className="text-sm muted">Yozuv yuklanmoqda…</p>
+  if (src === null) return <TranscriptAudio transcript={task.audio.transcript} title={task.title} />
   return (
-    <div className="grid gap-2 justify-items-center">
-      <MascotFigure maxHeight="max-h-24" alt="" />
-      <audio controls preload="metadata" src={src} className="w-full max-w-md" aria-label={`Audio: ${task.title}`} />
-    </div>
+    <AudioPlayer
+      src={src}
+      title={task.title}
+      durationSec={task.audio.durationSec}
+      text={
+        <div className="grid gap-1.5" lang="en">
+          {task.audio.transcript.map((l, i) => (
+            <p key={i}>{l.text}</p>
+          ))}
+        </div>
+      }
+    />
   )
 }

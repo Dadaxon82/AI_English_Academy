@@ -6,7 +6,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import UzTranslation from '../components/UzTranslation'
 import { comparePronunciation, pronunciationSentences } from '../lib/pronunciation'
-import { setImmersion } from '../lib/prefs'
+import { setPref } from '../lib/prefs'
 import { StoreProvider } from '../lib/store'
 import Pronunciation from '../pages/Pronunciation'
 
@@ -47,12 +47,12 @@ describe('Immersion rejimi', () => {
   it('öçiq — tarjima körinadi; yoqilsa — yaşirin, tugma bilan oçiladi; boşqa komponent ham yangilanadi', () => {
     render(<UzTranslation>non</UzTranslation>)
     expect(screen.getByText('non')).toBeTruthy()
-    act(() => setImmersion(true))
+    act(() => setPref('immersion', true))
     expect(screen.queryByText('non')).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'Tarjimani körsatiş' }))
     expect(screen.getByText('non')).toBeTruthy()
     expect(localStorage.getItem('aea-immersion')).toBe('1')
-    act(() => setImmersion(false))
+    act(() => setPref('immersion', false))
     expect(localStorage.getItem('aea-immersion')).toBeNull()
   })
 })

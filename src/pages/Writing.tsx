@@ -106,8 +106,8 @@ export default function Writing() {
       <Card className="grid gap-3">
         <h1 className="text-xl font-bold">Yoziş</h1>
         <p className="muted text-sm">
-          Javobingiz şu brauzerda saqlanadi (qoralama) va sinxronlaşda Supabase’ga yuboriladi. Tahlil{' '}
-          <b>{aiRuntimeEnabled(data.settings.aiEnabled, netOnline) ? 'qoidaviy + AI' : 'qoidaviy'} dvigatel</b> bilan bajariladi.
+          Qoralama şu qurilmada saqlanadi. Yuborganingizdan keyin yozuvingizni{' '}
+          {aiRuntimeEnabled(data.settings.aiEnabled, netOnline) ? 'qoidalar va sun’iy intellekt' : 'qoidalar böyiça dastur (sun’iy intellekt emas)'} tekşiradi.
         </p>
         <div className="flex flex-wrap gap-1.5">
           {tasks.map((t) => (
@@ -287,7 +287,7 @@ export default function Writing() {
             {compareTarget.analysis && newest?.analysis && (
               <SuccessBanner>
                 Örtaça ball: {avg(compareTarget.analysis)}/5 → <b>{avg(newest.analysis)}/5</b>
-                {avg(newest.analysis) > avg(compareTarget.analysis) ? ' — ösiş bor 👏' : ''}
+                {avg(newest.analysis) > avg(compareTarget.analysis) ? ' — ösiş bor' : ''}
               </SuccessBanner>
             )}
           </div>

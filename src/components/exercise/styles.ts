@@ -1,16 +1,16 @@
-/** Mashq ekrani klasslari (variant kartasi, so'z plitkasi). */
+/** Mashq ekrani klasslari (variant kartasi, so'z plitkasi). Ranglar — `index.css` dagi `.opt-*`. */
 import { CHUNKY } from '../chunky'
 
 /** Katta "3D" tugma (pastki chegara — chuqurlik). */
 export const chunkyBtn = `min-w-32 sm:min-w-40 ${CHUNKY} px-4 sm:px-6 py-3`
 
 /** Variant kartasi (raqamli belgi bilan). */
-export const cardCls =
-  'aea-choice w-full flex items-center gap-3 rounded-2xl border-2 border-b-4 px-3.5 py-3 text-sm sm:text-base text-left ' +
-  'bg-[var(--panel)] disabled:cursor-default'
-export const cardOn = 'border-navy-400 bg-navy-50 text-navy-800 dark:bg-navy-900/40 dark:text-navy-100 dark:border-navy-500 font-bold'
+export const cardCls = 'aea-choice opt w-full min-h-12 flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-base text-left disabled:cursor-default'
+export const cardOn = 'opt-on'
+/** Variant rangi: tekşirilgandan keyin töğrisi yaşil, tanlangan xatosi töq sariq. */
+export const optTone = (on: boolean, right: boolean, locked: boolean) => (locked && right ? 'opt-good' : locked && on ? 'opt-fix' : on ? cardOn : '')
+/** Juftlangan karta — hali tekshirilmagan. */
+export const cardPaired = 'opt-paired'
 
 /** So'z plitkasi. */
-export const tileCls =
-  'aea-choice inline-flex items-center rounded-xl border-2 border-b-4 px-3 py-1.5 text-sm sm:text-base font-semibold ' +
-  'bg-[var(--panel)] disabled:cursor-default'
+export const tileCls = 'aea-choice opt inline-flex items-center min-h-11 rounded-xl px-3.5 py-1.5 text-base disabled:cursor-default'

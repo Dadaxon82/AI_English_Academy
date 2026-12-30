@@ -8,14 +8,13 @@
  * sinxronlanadi) va xaritada tugun ustida ko'rsatiladi. Daraja O'ZGARMAYDI.
  */
 import { useMemo, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { LOADED_LEVELS, getBundle, type LevelBundle } from '../content'
 import type { DailyPlanDay, Skill } from '../content/types'
 import LessonPlayer from '../components/LessonPlayer'
 import { GrammarLesson, ListeningLesson, ReadingLesson, SpeakingLesson, WritingLesson } from '../components/SectionLessons'
-import { Card, EmptyState } from '../components/ui'
+import { EmptyState } from '../components/ui'
 import type { LessonStep } from '../lib/lessons'
-import { skillLabelUz } from '../lib/planning'
 import { useStore } from '../lib/storeContext'
 import { buildWordGame } from '../lib/wordGame'
 
@@ -37,7 +36,6 @@ export default function StepLesson() {
   const found = useMemo(() => findDay(dayId), [dayId])
   const sk = SKILLS.find((s) => s === skill)
   const section = sk ? found?.day.sections.find((s) => s.skill === sk) : undefined
-  const [result, setResult] = useState<number | null>(null)
 
   // So'z o'yini qadamlari bir marta quriladi (SRS o'zgarsa ham dars davomida qotadi).
   const [vocabSteps] = useState<LessonStep[] | null>(() => {
@@ -49,11 +47,12 @@ export default function StepLesson() {
     )
   })
 
-  const back = () => nav('/path')
+  // 3D olam va kunlar röyxatidan kelgan bölsa, öşa yerga qaytadi (mukofot öşa yerda beriladi).
+  const from = (useLocation().state as { from?: string } | null)?.from ?? '/dashboard'
+  const back = () => nav(from)
   const onFinish = (pct: number) => {
     if (!sk) return
     actions.recordStepScore(dayId, sk, pct)
-    setResult(pct)
   }
 
   if (!found || !sk || !section) {
@@ -62,8 +61,8 @@ export default function StepLesson() {
         title="Bölim topilmadi"
         body="Bu tugun uçun dars topilmadi — öquv yöliga qaytib, boşqa bölimni tanlang."
         action={
-          <Link to="/path" className="underline font-semibold">
-            Öquv yöli
+          <Link to="/dashboard" className="underline font-semibold">
+            Darslar yöliga qaytiş
           </Link>
         }
       />
@@ -102,22 +101,5 @@ export default function StepLesson() {
     body = t ? <SpeakingLesson task={t} onClose={back} onFinish={onFinish} /> : null
   }
 
-  return (
-    <div className="grid gap-3">
-      <div className="flex flex-wrap items-center gap-2 text-sm">
-        <Link to="/path" className="font-semibold underline">
-          ← Öquv yöli
-        </Link>
-        <span className="muted">
-          {found.day.dayNumber}-kun · {skillLabelUz(sk)} · {section.titleUz}
-        </span>
-        {result !== null && <span className="font-extrabold">Natija: {result}%</span>}
-      </div>
-      {body ? (
-        <Card className="p-3 sm:p-5">{body}</Card>
-      ) : (
-        <EmptyState title="Bu bölimda dars yöq" body="Kontent topilmadi — öquv yölidagi boşqa bölimni tanlang." />
-      )}
-    </div>
-  )
+  return body ?? <EmptyState title="Bu bölimda dars yöq" body="Kontent topilmadi: darslar yölidan boşqa bölimni tanlang." />
 }

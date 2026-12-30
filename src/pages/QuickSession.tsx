@@ -175,7 +175,7 @@ export default function QuickSession() {
     return (
       <div className="grid content-start gap-4 max-w-2xl mx-auto w-full">
         <Card as="section" className="grid gap-3">
-          <h1 className="text-2xl font-extrabold tracking-tight">⚡ Bugungi 5 daqiqa davom etmoqda</h1>
+          <h1 className="text-2xl font-extrabold tracking-tight">Bugungi 5 daqiqa davom etmoqda</h1>
           <p className="text-sm">
             Qolgan vaqt: <b className="tabular-nums">{formatDuration(remaining)}</b>. Takror navbati hozirgi holatdan qayta tuziladi.
           </p>
@@ -198,7 +198,7 @@ export default function QuickSession() {
     return (
       <div className="grid content-start gap-4 max-w-2xl mx-auto w-full">
         <Card as="section" className="grid gap-3">
-          <h1 className="text-2xl font-extrabold tracking-tight">⚡ 5 daqiqa — tezkor takror</h1>
+          <h1 className="text-2xl font-extrabold tracking-tight">5 daqiqa — tezkor takror</h1>
           <p className="text-sm leading-relaxed">
             Qisqa, har kungi odat: avval takrorlaş navbatidagi sözlar, keyin bitta mavzudan yangi sözlar.
             Kartani öngga suring — <b>«Bilaman»</b>, çapga — <b>«Yana»</b>.

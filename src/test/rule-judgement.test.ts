@@ -1,6 +1,6 @@
 /** Matnsiz «to'g'ri / noto'g'ri» savolida ikki javob, matn yoki audioli savolda uch javob. */
 import { describe, expect, it } from 'vitest'
-import { choiceCount, choiceLabels, choiceValue } from '../components/exercise/helpers'
+import { choiceCount, choicesOf } from '../components/exercise/helpers'
 import { LOADED_LEVELS, allExercises } from '../content'
 import type { Exercise } from '../content/types'
 import { checkAnswer, isRuleJudgement } from '../lib/check'
@@ -12,8 +12,8 @@ describe('to‘g‘ri / noto‘g‘ri savollari', () => {
     const rules = all.filter(isRuleJudgement)
     expect(rules.length).toBeGreaterThan(20)
     for (const e of rules) {
-      expect(choiceLabels(e), e.id).toEqual(['Töğri', 'Notöğri'])
-      expect([choiceValue(e, 0), choiceValue(e, 1), choiceValue(e, 2)], e.id).toEqual(['true', 'false', ''])
+      expect(choicesOf(e).map((c) => c.label), e.id).toEqual(['Töğri', 'Notöğri'])
+      expect(choicesOf(e).map((c) => c.value), e.id).toEqual(['true', 'false'])
       expect(e.answer, e.id).not.toBe('notgiven')
       expect(checkAnswer(e, e.answer), e.id).toMatchObject({ correct: true, expected: e.answer === 'true' ? 'Töğri' : 'Notöğri' })
     }
