@@ -55,6 +55,19 @@ export interface LevelBundle {
 }
 
 /**
+ * Matn yoki audioga tayanadigan savolga manbasining id'sini yozadi.
+ *
+ * ESKI XATO: «My first ___ is Malika» kabi savollarda `passageId` yo'q edi:
+ * Xatolar daftarida matnsiz chiqardi va moslashtirilgan mashqqa ham tushardi.
+ * Lug'at savoli (skill: vocabulary) manbasiz ham tushunarli, unga tegilmaydi.
+ */
+function linkSources<T extends { id: string; exercises: Exercise[] }>(xs: T[]): T[] {
+  const needs = (e: Exercise) =>
+    (e.skill === 'reading' || e.skill === 'listening') && !e.passageId && !('passageExcerpt' in e && e.passageExcerpt)
+  return xs.map((x) => ({ ...x, exercises: x.exercises.map((e) => (needs(e) ? { ...e, passageId: x.id } : e)) }))
+}
+
+/**
  * Variantlar tartibi id böyiça aralaştiriladi. Kontent fayllarida töğri javob köpinça
  * bir örinda yozilgan (A0 da doim birinçi, B1–C1 da ikkinçi) va uni topib olsa bölardi.
  */
@@ -74,7 +87,7 @@ function shuffleOptions(b: LevelBundle): LevelBundle {
     return e
   }
   const all = <T extends { exercises: Exercise[] }>(xs: T[]): T[] => xs.map((x) => ({ ...x, exercises: x.exercises.map(one) }))
-  return { ...b, grammar: all(b.grammar), reading: all(b.reading), listening: all(b.listening), tests: all(b.tests) }
+  return { ...b, grammar: all(b.grammar), reading: linkSources(all(b.reading)), listening: linkSources(all(b.listening)), tests: all(b.tests) }
 }
 
 export const a1: LevelBundle = shuffleOptions({

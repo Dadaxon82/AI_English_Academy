@@ -548,7 +548,7 @@ export const extraGrammar: Exercise[] = [
     id: 'a0-d6-dc-01',
     kind: 'dropdown-cloze',
     instructionUz: 'Röyxatdan töğri variantni tanlang.',
-    text: 'I work ___ Monday. I rest ___.',
+    text: 'The class is ___ Monday. See you ___!',
     choices: [
       ['on', 'in'],
       ['tomorrow', 'on tomorrow'],

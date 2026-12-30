@@ -123,11 +123,12 @@ interface ExerciseBase {
   /** Qiyinlik 1..5 — moslashtirilgan mashq tanlash uchun */
   difficulty: number
   tags?: string[]
+  /** Savol tayanadigan matn yoki tinglash id'si (yozilmasa, `linkSources` to'ldiradi) */
+  passageId?: string
 }
 
 export interface MultipleChoiceExercise extends ExerciseBase {
   kind: 'multiple-choice'
-  passageId?: string
   /** Matn iqtibosi — savol matnga bog'liq bo'lsa ko'rsatiladi */
   passageExcerpt?: string
   question: string
@@ -140,7 +141,6 @@ export interface MultipleChoiceExercise extends ExerciseBase {
 
 export interface TrueFalseNotGivenExercise extends ExerciseBase {
   kind: 'true-false-notgiven'
-  passageId?: string
   /** Matn iqtibosi — matn o'quvchi ko'zinda bo'lmasa shu yerda ko'rsatiladi */
   passageExcerpt?: string
   statement: string
@@ -265,7 +265,6 @@ export interface DropdownClozeExercise extends ExerciseBase {
 /** Ketma-ketlik: gap / voqea / dialog qatorlarini tartiblash. */
 export interface SequenceExercise extends ExerciseBase {
   kind: 'sequence'
-  passageId?: string
   /** Qo'shimcha izoh (masalan, "Dialogni tartiblang") */
   question?: string
   /** TO'G'RI tartibda */
@@ -286,7 +285,6 @@ export interface CategorizeExercise extends ExerciseBase {
 /** Qisqa javob: 1–3 so'z yozish. */
 export interface ShortAnswerExercise extends ExerciseBase {
   kind: 'short-answer'
-  passageId?: string
   question: string
   /** Qabul qilinadigan javoblar (registr/tinish belgisiga bardoshli) */
   accepted: string[]

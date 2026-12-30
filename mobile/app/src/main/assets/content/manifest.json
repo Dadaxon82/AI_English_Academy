@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T00:58:23.435Z",
+  "generatedAt": "2026-12-30T21:36:44.199Z",
   "source": "web/src/content",
   "levels": [
     {
@@ -7,42 +7,42 @@
       "days": 7,
       "vocab": 84,
       "exercises": 217,
-      "bytes": 217863
+      "bytes": 218704
     },
     {
       "level": "A1",
       "days": 7,
       "vocab": 84,
       "exercises": 246,
-      "bytes": 317740
+      "bytes": 318503
     },
     {
       "level": "A2",
       "days": 7,
       "vocab": 84,
       "exercises": 238,
-      "bytes": 286770
+      "bytes": 287512
     },
     {
       "level": "B1",
       "days": 7,
       "vocab": 84,
       "exercises": 218,
-      "bytes": 286011
+      "bytes": 286753
     },
     {
       "level": "B2",
       "days": 7,
       "vocab": 84,
       "exercises": 217,
-      "bytes": 295018
+      "bytes": 295760
     },
     {
       "level": "C1",
       "days": 7,
       "vocab": 84,
       "exercises": 217,
-      "bytes": 302536
+      "bytes": 303350
     }
   ]
 }

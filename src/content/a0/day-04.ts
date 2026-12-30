@@ -253,7 +253,7 @@ export const reading: ReadingPassage = {
       difficulty: 2,
       tags: ['not given'],
       passageId: 'a0-r4-text-01',
-      statement: 'Sardor’s father is in the photo.',
+      statement: 'Sardor’s father is a doctor.',
       answer: 'notgiven',
       evidence: 'Matnda bu haqda ma’lumot yöq.',
     },
