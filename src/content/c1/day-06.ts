@@ -111,6 +111,7 @@ export const grammar: GrammarTopic = {
       tags: ['participle forms'],
       text: '___ (live) near the Aral Sea, Bekzod saw the changes himself. ___ (write) in Uzbek and Karakalpak, the leaflet reached many families.',
       answers: ['Living', 'Written'],
+      acceptAlternatives: [['Having lived'], ['Having been written']],
       caseSensitive: false,
     },
     {
@@ -508,7 +509,7 @@ export const test: SectionTest = {
       instructionUz: 'Perfect participle bilan töldiring.',
       explanationUz: 'Having + V3.',
       difficulty: 2,
-      text: '___ ___ the experiment twice, they were sure of the result.',
+      text: '___ ___ (repeat) the experiment twice, they were sure of the result.',
       answers: ['Having', 'repeated'],
       caseSensitive: false,
     },

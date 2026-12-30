@@ -115,6 +115,7 @@ export const grammar: GrammarTopic = {
       id: 'a2-ex-g2-05',
       kind: 'word-order',
       instructionUz: 'Sözlardan gap tuzing.',
+      noteUz: 'Ma’nosi: yetti yoşimda velosipedli böldim.',
       explanationUz: 'When + ega + was …, ega + fe’l: When I was seven I got a bike.',
       difficulty: 2,
       tags: ['when', 'word order'],

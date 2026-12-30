@@ -41,7 +41,7 @@
   {
    "id": "dg-03",
    "kind": "gap-fill",
-   "instructionUz": "Böş joyni töldiring.",
+   "instructionUz": "some yoki any dan mosini yozing.",
    "text": "There isn't ___ milk in the fridge.",
    "answers": [
     "any"
@@ -131,16 +131,14 @@
    "id": "dg-09",
    "kind": "gap-fill",
    "instructionUz": "Böş joyni töldiring.",
-   "text": "By this time next year, she ___ her degree.",
+   "text": "By this time next year, she ___ (finish) her degree.",
    "answers": [
     "will have finished"
    ],
    "acceptAlternatives": [
     [
      "will have finished",
-     "will have completed",
-     "will have got",
-     "will have gotten"
+     "will have completed"
     ]
    ],
    "level": "B2",

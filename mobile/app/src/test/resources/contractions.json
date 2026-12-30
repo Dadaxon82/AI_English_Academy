@@ -35,5 +35,15 @@
   {"accepted": "He doesn't work on Sunday", "given": "He don't work on Sunday", "correct": false},
   {"accepted": "I will help you", "given": "I would help you", "correct": false},
   {"accepted": "She is at home", "given": "She has at home", "correct": false},
-  {"accepted": "This is my friend's house", "given": "a's b's c's d's e's f's g's h's i's j's k's l's m's n's o's p's q's r's s's t's u's v's w's x's y's z's house", "correct": false}
+  {"accepted": "This is my friend's house", "given": "a's b's c's d's e's f's g's h's i's j's k's l's m's n's o's p's q's r's s's t's u's v's w's x's y's z's house", "correct": false},
+  {"accepted": "I go to school every day", "given": "Every day I go to school", "correct": true},
+  {"accepted": "Last weekend we visited our grandparents in Bukhara", "given": "We visited our grandparents in Bukhara last weekend", "correct": true},
+  {"accepted": "By 2028 I will have graduated", "given": "I'll have graduated by 2028", "correct": true},
+  {"accepted": "When I was a child, we lived in a village", "given": "We lived in a village when I was a child", "correct": true},
+  {"accepted": "I will call you as soon as the dough is ready", "given": "I will call the dough as soon as you are ready", "correct": false},
+  {"accepted": "She would paint if she had more time", "given": "If she had more time, she would paint", "correct": true},
+  {"accepted": "She would paint if she had more time", "given": "She would paint more if she had time", "correct": false},
+  {"accepted": "When did you see the film", "given": "The film when did you see", "correct": false},
+  {"accepted": "Where did you go last weekend", "given": "Last weekend where did you go", "correct": false},
+  {"accepted": "The village is quieter than the city", "given": "The city is quieter than the village", "correct": false}
 ]

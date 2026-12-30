@@ -419,7 +419,8 @@
     <string name="ex_tf_true">True</string>
     <string name="ex_tf_false">False</string>
     <string name="ex_tf_notgiven">Not Given</string>
-    <string name="ex_translation_hint">Tarjimani yozing.</string>
+    <string name="ex_translation_type">Klaviatura bilan yoziş</string>
+    <string name="ex_translation_tiles">Söz plitkalari bilan</string>
     <string name="ex_translation_give_up">Javobni körsatiş</string>
     <string name="ex_shown_title">Javob körsatildi</string>
     <string name="ex_shown_note">Bu maşq natijaga yozilmadi: XP ham, yurak ham özgarmadi.</string>

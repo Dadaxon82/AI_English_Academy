@@ -13,7 +13,7 @@
  */
 
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { allGlossaryVocab, allVocab, getBundle, vocabQuizExercise } from '../content'
+import { allGlossaryVocab, allVocab, getBundle, translationsOverlap, vocabQuizExercise } from '../content'
 import { CEFR_LEVELS, type CefrLevel, type MultipleChoiceExercise, type PartOfSpeech, type VocabularyItem } from '../content/types'
 import { checkAnswer, type CheckResult } from '../lib/check'
 import { initialSrsState, isDue, review } from '../lib/srs'
@@ -655,7 +655,7 @@ function buildQuiz(pool: readonly VocabularyItem[], srs: Record<string, SrsState
   const picked = order.slice(0, Math.min(limit, pool.length))
 
   return picked.map((v) => {
-    const others = new Map(pool.filter((o) => flat(o.translationUz) !== flat(v.translationUz)).map((o) => [flat(o.translationUz), o.translationUz]))
+    const others = new Map(pool.filter((o) => !translationsOverlap(o.translationUz, v.translationUz)).map((o) => [flat(o.translationUz), o.translationUz]))
     const options = shuffle([v.translationUz, ...shuffle([...others.values()]).slice(0, 3)])
     // Savol tuzilishi content/index'dagi bilan bir xil — Xatolar daftari uni id bo'yicha tiklaydi.
     return { exercise: vocabQuizExercise(v, options), vocab: v }

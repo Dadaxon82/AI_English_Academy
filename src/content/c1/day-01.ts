@@ -81,7 +81,7 @@ export const grammar: GrammarTopic = {
       explanationUz: 'Rarely + do + ega + fe’l; Not only + did + ega + fe’l.',
       difficulty: 2,
       tags: ['inversion'],
-      text: 'Rarely ___ people check who funded a study. Not only ___ the report ignore key data, but it also misquoted experts.',
+      text: 'Rarely ___ people check who funded a study. Yesterday’s report was poor: not only ___ it ignore key data, but it also misquoted experts.',
       answers: ['do', 'did'],
       caseSensitive: false,
     },

@@ -13,6 +13,7 @@
  */
 
 import {
+  translationsOverlap,
   vocabAudioMatchExercise,
   vocabListenChoiceExercise,
   vocabListenFillExercise,
@@ -91,7 +92,7 @@ export function buildWordGame(
   const distinct = pool.filter((o, i) => pool.findIndex((x) => key(x.word) === key(o.word) || key(x.translationUz) === key(o.translationUz)) === i)
   for (const v of picked) {
     const isNew = !srs[v.id] || srs[v.id]!.learnedAt === null
-    const others = distinct.filter((o) => key(o.word) !== key(v.word) && key(o.translationUz) !== key(v.translationUz))
+    const others = distinct.filter((o) => key(o.word) !== key(v.word) && !translationsOverlap(o.translationUz, v.translationUz))
 
     if (isNew && others.length >= 2) {
       const opts = shuffled([v.translationUz, ...shuffled(others, rand).slice(0, 2).map((o) => o.translationUz)], rand)
@@ -146,7 +147,7 @@ export function buildWordGame(
 
   const matchable: VocabularyItem[] = []
   for (const v of picked) {
-    if (matchable.some((m) => key(m.translationUz) === key(v.translationUz))) continue
+    if (matchable.some((m) => translationsOverlap(m.translationUz, v.translationUz))) continue
     matchable.push(v)
     if (matchable.length === 4) break
   }

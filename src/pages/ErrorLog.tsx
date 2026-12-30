@@ -10,7 +10,7 @@ import { useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Button, Card, Chip, EmptyState, Field, InfoBanner, inputCls } from '../components/ui'
 import { useStore } from '../lib/storeContext'
-import { allGlossaryVocab, allVocab, findExercise, vocabQuizExercise } from '../content'
+import { allGlossaryVocab, allVocab, findExercise, translationsOverlap, vocabQuizExercise } from '../content'
 import LessonPlayer from '../components/LessonPlayer'
 import MistakeGames from '../components/MistakeGames'
 import type { LessonStep } from '../lib/lessons'
@@ -340,7 +340,7 @@ function pathForSkill(s: Skill) {
 
 /** Lug'at savoli uchun variantlar: to'g'ri tarjima + 3 ta boshqa tarjima, aralash. */
 function quizOptions(v: VocabularyItem, pool: readonly VocabularyItem[]): string[] {
-  const others = [...new Set(pool.map((x) => x.translationUz).filter((t) => t !== v.translationUz))]
+  const others = [...new Set(pool.map((x) => x.translationUz).filter((t) => !translationsOverlap(t, v.translationUz)))]
   for (let i = others.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1))
     ;[others[i], others[j]] = [others[j]!, others[i]!]

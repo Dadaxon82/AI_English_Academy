@@ -84,4 +84,24 @@ class ReviewManagerTest {
         assertSame(grammarEx[0], withQuizOptions(grammarEx[0], vocab))
         assertEquals(Kinds.MULTIPLE_CHOICE, a.kind)
     }
+
+    @Test
+    fun ikkiTogriJavobliVariantVaTarjimaPlitkalari() {
+        assertTrue(translationsOverlap("qarz, kredit", "qarz"))
+        assertTrue(translationsOverlap("salom (norasmiy)", "salom"))
+        assertTrue(!translationsOverlap("non", "nonuşta"))
+        for (v in vocab) {
+            val q = withQuizOptions(repo.vocabQuizExercise(v), vocab)
+            assertEquals(v.id, 1, q.options!!.count { translationsOverlap(it, v.translationUz) })
+        }
+        val e = vocabSentenceExercise(vocab[0], "en")
+        val bank = translationBank(e, vocab)
+        val words = wordsOf(e.accepted!![0])
+        assertTrue(bank.size > words.size && bank.containsAll(words))
+        assertTrue(checkAnswer(e, words.joinToString(" ")).correct)
+        // Özbekça söz tartibi erkin, kesim oxirida qoladi (veb `question-quality.test.ts`).
+        val home = e.copy(accepted = listOf("Men har kuni maktabga boraman"))
+        assertTrue(checkAnswer(home, "Har kuni men maktabga boraman").correct)
+        assertTrue(!checkAnswer(home, "Boraman men har kuni maktabga").correct)
+    }
 }

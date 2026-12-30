@@ -123,7 +123,7 @@ export const grammar: GrammarTopic = {
       id: 'c1-ex-g2-05',
       kind: 'word-order',
       instructionUz: 'Sözlardan ta’kidli gap tuzing.',
-      explanationUz: 'All + ega + fe’l + is + …: All I need is time.',
+      explanationUz: 'All + ega + fe’l + is + …: All I need is more time.',
       difficulty: 2,
       tags: ['all cleft'],
       bank: ['is', 'need', 'All', 'more', 'I', 'time'],
@@ -157,6 +157,7 @@ export const grammar: GrammarTopic = {
       tags: ['it-cleft', 'time'],
       text: 'It ___ in 2017 ___ the reform began.',
       answers: ['was', 'that'],
+      acceptAlternatives: [[], ['when']],
       caseSensitive: false,
     },
     {
@@ -506,6 +507,7 @@ export const test: SectionTest = {
       difficulty: 2,
       text: 'It ___ the lack of experience ___ worried the employers.',
       answers: ['was', 'that'],
+      acceptAlternatives: [[], ['which']],
       caseSensitive: false,
     },
     {

@@ -114,7 +114,7 @@ export const grammar: GrammarTopic = {
       explanationUz: 'Unless = if … not; as soon as — “… bilanoq”.',
       difficulty: 3,
       tags: ['unless', 'time clauses'],
-      text: '___ you stir the sauce, it will stick to the pan. Turn off the oven ___ the bread is golden.',
+      text: '___ you stir the sauce, it will stick to the pan. Turn off the oven ___ (… bilanoq) the bread is golden.',
       answers: ['Unless', 'as soon as'],
       acceptAlternatives: [
         ['Unless'],
@@ -507,6 +507,7 @@ export const test: SectionTest = {
       difficulty: 2,
       text: 'We will start eating when everyone ___ (arrive).',
       answers: ['arrives'],
+      acceptAlternatives: [['has arrived']],
       caseSensitive: false,
     },
     {

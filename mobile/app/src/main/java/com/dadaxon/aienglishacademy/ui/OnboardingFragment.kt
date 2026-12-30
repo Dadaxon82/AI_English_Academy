@@ -24,6 +24,7 @@ import com.dadaxon.aienglishacademy.databinding.FragmentOnboardingBinding
 import com.dadaxon.aienglishacademy.domain.DiagnosticOutcome
 import com.dadaxon.aienglishacademy.domain.diagnose
 import com.dadaxon.aienglishacademy.domain.tfngOptions
+import com.dadaxon.aienglishacademy.domain.translationBank
 import com.dadaxon.aienglishacademy.store.StoreAction
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.Chip
@@ -276,7 +277,7 @@ class OnboardingFragment : Fragment() {
             -> buildDiagChoice(q)
 
             com.dadaxon.aienglishacademy.data.Kinds.GAP_FILL -> buildDiagGap(q)
-            com.dadaxon.aienglishacademy.data.Kinds.TRANSLATION -> buildDiagTranslation(q)
+            com.dadaxon.aienglishacademy.data.Kinds.TRANSLATION -> buildDiagOrder(q.copy(bank = translationBank(q, runCatching { container().content.bundle(q.level).vocab }.getOrElse { emptyList() })))
             com.dadaxon.aienglishacademy.data.Kinds.WORD_ORDER -> buildDiagOrder(q)
             com.dadaxon.aienglishacademy.data.Kinds.MATCHING -> buildDiagMatching(q)
             else -> {
@@ -337,14 +338,6 @@ class OnboardingFragment : Fragment() {
         }
         diagGapFields = fields
         addDiagCheckButton(q) { fields.map { it.text?.toString()?.trim() ?: "" } }
-    }
-
-    /** translation — bitta erkin javob. */
-    private fun buildDiagTranslation(q: Exercise) {
-        val ctx = requireContext()
-        val f = editText(ctx, getString(R.string.ex_translation_hint), 3)
-        b.diagOptions.addView(f)
-        addDiagCheckButton(q) { f.text?.toString()?.trim() }
     }
 
     /**

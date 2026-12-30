@@ -54,7 +54,30 @@ export interface LevelBundle {
   mockExam?: MockExamSpec
 }
 
-export const a1: LevelBundle = {
+/**
+ * Variantlar tartibi id böyiça aralaştiriladi. Kontent fayllarida töğri javob köpinça
+ * bir örinda yozilgan (A0 da doim birinçi, B1–C1 da ikkinçi) va uni topib olsa bölardi.
+ */
+function shuffleOptions(b: LevelBundle): LevelBundle {
+  const hash = (s: string) => {
+    let h = 2166136261
+    for (const ch of s) h = Math.imul(h ^ ch.charCodeAt(0), 16777619)
+    return Math.imul(h ^ (h >>> 15), 2246822507) >>> 8
+  }
+  const mixed = (xs: string[], seed: string) => [...xs].sort((x, y) => hash(`${seed}|${x}`) - hash(`${seed}|${y}`))
+  const one = (e: Exercise): Exercise => {
+    if (e.kind === 'multiple-choice') {
+      const options = mixed(e.options, e.id)
+      return { ...e, options, answerIndex: options.indexOf(e.options[e.answerIndex]!) }
+    }
+    if (e.kind === 'dropdown-cloze') return { ...e, choices: e.choices.map((c, i) => mixed(c, `${e.id}:${i}`)) }
+    return e
+  }
+  const all = <T extends { exercises: Exercise[] }>(xs: T[]): T[] => xs.map((x) => ({ ...x, exercises: x.exercises.map(one) }))
+  return { ...b, grammar: all(b.grammar), reading: all(b.reading), listening: all(b.listening), tests: all(b.tests) }
+}
+
+export const a1: LevelBundle = shuffleOptions({
   level: 'A1',
   days: [day1, day2, day3, day4, day5, day6, day7],
   vocab: [...vocabDay1, ...vocabDay2, ...vocabDay3, ...vocabDay4, ...vocabDay5, ...vocabDay6, ...vocabDay7],
@@ -72,7 +95,7 @@ export const a1: LevelBundle = {
   speaking: [...speakingDay1, ...speakingDay2, ...speakingDay3, ...speakingDay4, ...speakingDay5, ...speakingDay6, ...speakingDay7],
   tests: [testDay1, testDay2, testDay3, testDay4, testDay5, testDay6, testDay7],
   mockExam: mockExamA1,
-}
+})
 
 /**
  * Kundalik bo'lim minutlarini kunlik rejaga (90′) moslashtirish.
@@ -232,7 +255,7 @@ export function loadLevels(): Promise<void> {
     Object.entries(LEVEL_LOADERS).map(async ([lvl, load]) => {
       const level = lvl as CefrLevel
       if (loadedBundles.has(level) || !load) return
-      loadedBundles.set(level, await load())
+      loadedBundles.set(level, shuffleOptions(await load()))
     }),
   ).then(() => {
     LOADED_LEVELS.splice(0, LOADED_LEVELS.length, ...LEVEL_ORDER.filter((l) => loadedBundles.has(l)))
@@ -273,6 +296,20 @@ export function allExercises(level: CefrLevel = 'A1'): Exercise[] {
     ...b.listening.flatMap((l) => l.exercises),
     ...b.tests.flatMap((t) => t.exercises),
   ]
+}
+
+const meanings = (uz: string) =>
+  uz
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, '')
+    .split(/[,;/]/)
+    .map((p) => p.trim())
+    .filter(Boolean)
+
+/** Ma’nosi ustma-ust tuşgan tarjimalar («qarz» va «qarz, kredit») bitta savolda variant bölmaydi: ikkalasi ham töğri. */
+export function translationsOverlap(a: string, b: string): boolean {
+  const x = meanings(a)
+  return meanings(b).some((p) => x.includes(p))
 }
 
 /** Lug'at testidagi savollar shu prefiks + so'z idsi bilan yoziladi. */
@@ -550,11 +587,16 @@ function wordOrder(
   }
 }
 
+/** Imzo («Best regards, Nigora»), sarlavha («Phone: …») va telefon raqami gap emas: tartibi bitta bölmaydi. */
+function isTileSentence(s: string): boolean {
+  return /[.!?]$/.test(s) && !/^\S+( \S+)?:/.test(s) && !/\d \d/.test(s)
+}
+
 /** Yozish darsi: namuna javob gaplarini plitkalardan tuzish. */
 export function writingSentenceExercise(task: WritingTask, i: number): WordOrderExercise | undefined {
   const s = shortSentences(task.modelAnswerEn ?? '')[i]
-  if (!s) return undefined
-  return wordOrder(`${LESSON_WRITING_PREFIX}${task.id}-${i}`, s, task.level, 'writing', 'Gapni töğri tartibda tuzing', `Namuna javobdan: “${s}”`)
+  if (!s || !isTileSentence(s)) return undefined
+  return wordOrder(`${LESSON_WRITING_PREFIX}${task.id}-${i}`, s, task.level, 'writing', 'Gapni tinglang va sözlardan tuzing', `Namuna javobdan: “${s}”`)
 }
 
 /** Gapirish darsi gaplari: savol va qo'shimcha savollar (qisqalari). */

@@ -64,7 +64,7 @@ class GeneratedExercisesParityTest {
         "id" to e.id, "kind" to e.kind, "instructionUz" to e.instructionUz, "explanationUz" to e.explanationUz,
         "level" to e.level, "skill" to e.skill, "difficulty" to e.difficulty, "tags" to e.tags,
         "question" to e.question, "options" to e.options, "answerIndex" to if (e.kind == Kinds.MULTIPLE_CHOICE) e.answerIndex else null,
-        "text" to e.text, "answers" to e.answers, "bank" to e.bank, "choices" to e.choices,
+        "text" to e.text, "answers" to e.answers, "bank" to e.bank, "choices" to e.choices, "wordBank" to e.wordBank,
         "source" to e.source, "sourceLang" to e.sourceLang, "accepted" to e.accepted, "maxWords" to e.maxWords,
         "pairs" to e.pairs?.map { it.left to it.right },
     )

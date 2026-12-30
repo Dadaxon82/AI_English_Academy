@@ -107,7 +107,6 @@ export const vocabDay1: VocabularyItem[] = [
     pos: 'noun',
     topic: 'school',
     level: 'A1',
-    relations: { antonym: ['student'] },
   },
   {
     id: 'a1-v1-book',

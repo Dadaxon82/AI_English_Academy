@@ -490,7 +490,7 @@ export const test: SectionTest = {
       instructionUz: 'Fe’lni töğri şaklda yozing.',
       explanationUz: 'Refuse + to: refused to sign.',
       difficulty: 2,
-      text: 'He ___ (refuse) ___ (sign) the contract.',
+      text: 'Yesterday he ___ (refuse) ___ (sign) the contract.',
       answers: ['refused', 'to sign'],
       caseSensitive: false,
     },

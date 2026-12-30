@@ -81,12 +81,8 @@ export const grammar: GrammarTopic = {
       explanationUz: 'It + is + V3 + that …; ega + is expected + to + fe’l.',
       difficulty: 2,
       tags: ['impersonal passive'],
-      text: 'It ___ estimated that trade will double. The project is ___ to create new jobs.',
+      text: 'It ___ now estimated that trade will double. The project is ___ (expect) to create new jobs.',
       answers: ['is', 'expected'],
-      acceptAlternatives: [
-        ['is'],
-        ['expected', 'thought', 'believed'],
-      ],
       caseSensitive: false,
     },
     {
