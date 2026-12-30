@@ -415,6 +415,10 @@ today = datetime.date.fromisoformat(adb('shell', 'date', '+%F').strip())
 rows_ = [{'userId': uid if i == 2 else f'n{i}', 'name': f'Namuna {i}', 'xp': 400 - 60 * i} for i in range(6)]
 league = {'weekStart': str(today - datetime.timedelta(days=today.weekday())), 'leagueId': 'silver', 'rank': 3, 'boardSize': 6,
           'at': int(time.time() * 1000), 'entries': rows_}
+# Liga ixtiyoriy: jadval faqat öquvçi qöşilgandan keyin körinadi
+if '&quot;leagueOptIn&quot;:false' not in xml:
+    sys.exit('XATO: yangi öquvçida liga öçiq bölişi kerak edi')
+xml = xml.replace('&quot;leagueOptIn&quot;:false', '&quot;leagueOptIn&quot;:true')
 at = xml.index('&quot;game&quot;:{', xml.index('name="aea:data:')) + len('&quot;game&quot;:{')
 (OUT / 'aea.xml').write_text(xml[:at] + '&quot;league&quot;:' + json.dumps(league).replace('"', '&quot;') + ',' + xml[at:])
 adb('push', str(OUT / 'aea.xml'), '/data/local/tmp/aea.xml')
