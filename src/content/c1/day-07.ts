@@ -544,10 +544,11 @@ export const test: SectionTest = {
       id: 'c1-ex-t7-06',
       kind: 'word-order',
       instructionUz: 'Sözlardan gap tuzing.',
+      noteUz: 'Ma’nosi: şaharlar ösdi, qişloqlar esa kiçraydi.',
       explanationUz: 'Gap, whereas gap.',
       difficulty: 2,
-      bank: ['cities', 'whereas', 'grew,', 'villages', 'shrank'],
-      answer: ['cities', 'grew,', 'whereas', 'villages', 'shrank'],
+      bank: ['Cities', 'whereas', 'grew,', 'villages', 'shrank'],
+      answer: ['Cities', 'grew,', 'whereas', 'villages', 'shrank'],
     },
     {
       ...V,

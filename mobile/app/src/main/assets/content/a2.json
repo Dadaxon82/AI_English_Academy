@@ -673,7 +673,7 @@
       "wordBank": [
        "as",
        "than",
-       "so"
+       "more"
       ],
       "caseSensitive": false
      }
@@ -1127,9 +1127,9 @@
       "id": "a2-ex-t5-08",
       "kind": "gap-fill",
       "instructionUz": "just, already yoki yet qöying.",
-      "explanationUz": "Söroq oxirida — yet.",
+      "explanationUz": "Inkor gap oxirida “hali” ma’nosida — yet.",
       "difficulty": 2,
-      "text": "Have you booked the hotel ___?",
+      "text": "I haven’t booked the hotel ___.",
       "answers": [
        "yet"
       ],
@@ -1476,9 +1476,9 @@
       "id": "a2-ex-t7-02",
       "kind": "gap-fill",
       "instructionUz": "some yoki any qöying.",
-      "explanationUz": "Söroq — any.",
+      "explanationUz": "Inkor gapda — any.",
       "difficulty": 1,
-      "text": "Is there ___ bread on the table?",
+      "text": "There isn’t ___ bread on the table.",
       "answers": [
        "any"
       ],
@@ -3233,11 +3233,11 @@
      "question": "What is the past form of “study”?",
      "options": [
       "studyed",
+      "studdied",
       "studied",
-      "studed",
-      "studdied"
+      "studed"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "A2",
@@ -3282,12 +3282,12 @@
      ],
      "question": "Which question is correct?",
      "options": [
-      "Did you visited your aunt?",
-      "You did visit your aunt?",
       "Did you visit your aunt?",
-      "Do you visited your aunt?"
+      "Did you visited your aunt?",
+      "Do you visited your aunt?",
+      "You did visit your aunt?"
      ],
-     "answerIndex": 2
+     "answerIndex": 0
     },
     {
      "level": "A2",
@@ -3387,12 +3387,12 @@
      ],
      "question": "I started this course two weeks ___.",
      "options": [
-      "last",
-      "ago",
       "before yesterday",
-      "next"
+      "next",
+      "ago",
+      "last"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "A2",
@@ -3430,14 +3430,14 @@
        "visits"
       ],
       [
-       "didn’t",
        "don’t",
-       "wasn’t"
+       "wasn’t",
+       "didn’t"
       ],
       [
+       "Are",
        "Do",
-       "Did",
-       "Are"
+       "Did"
       ]
      ],
      "answers": [
@@ -3659,10 +3659,10 @@
      ],
      "question": "Which question is correct?",
      "options": [
-      "Did you had a bike?",
-      "Did you have a bike?",
       "Had you a bike?",
-      "Do you had a bike?"
+      "Did you have a bike?",
+      "Do you had a bike?",
+      "Did you had a bike?"
      ],
      "answerIndex": 1
     },
@@ -3693,6 +3693,7 @@
      "id": "a2-ex-g2-05",
      "kind": "word-order",
      "instructionUz": "Sözlardan gap tuzing.",
+     "noteUz": "Ma’nosi: yetti yoşimda velosipedli böldim.",
      "explanationUz": "When + ega + was …, ega + fe’l: When I was seven I got a bike.",
      "difficulty": 2,
      "tags": [
@@ -3831,13 +3832,13 @@
        "did"
       ],
       [
+       "moving",
        "move",
-       "moved",
-       "moving"
+       "moved"
       ],
       [
-       "Did",
        "Was",
+       "Did",
        "Were"
       ]
      ],
@@ -4071,12 +4072,12 @@
      ],
      "question": "Which sentence is correct?",
      "options": [
-      "The traffic is badder today.",
-      "The traffic is more bad today.",
       "The traffic is worse today.",
-      "The traffic is worst today."
+      "The traffic is more bad today.",
+      "The traffic is worst today.",
+      "The traffic is badder today."
      ],
-     "answerIndex": 2
+     "answerIndex": 0
     },
     {
      "level": "A2",
@@ -4084,6 +4085,7 @@
      "id": "a2-ex-g3-05",
      "kind": "word-order",
      "instructionUz": "Sözlardan gap tuzing.",
+     "noteUz": "Ma’nosi: qişloq şahardan tinçroq.",
      "explanationUz": "ega + is + qiyosiy sifat + than + …",
      "difficulty": 2,
      "tags": [
@@ -4122,12 +4124,12 @@
      ],
      "question": "Which sentence is correct?",
      "options": [
-      "Bukhara is not as bigger as Tashkent.",
       "Bukhara is not as big as Tashkent.",
       "Bukhara is not so big than Tashkent.",
-      "Bukhara is not as big than Tashkent."
+      "Bukhara is not as big than Tashkent.",
+      "Bukhara is not as bigger as Tashkent."
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "A2",
@@ -4200,19 +4202,19 @@
      "text": "The metro is faster ___ the bus. It is ___ fastest way to travel. A taxi is ___ expensive.",
      "choices": [
       [
-       "than",
+       "as",
        "that",
-       "as"
+       "than"
       ],
       [
        "a",
-       "the",
-       "more"
+       "more",
+       "the"
       ],
       [
-       "more",
+       "the",
        "most",
-       "the"
+       "more"
       ]
      ],
      "answers": [
@@ -4410,11 +4412,11 @@
      "question": "The phone is ringing. — “Don’t worry, I ___ answer it!”",
      "options": [
       "am going to",
-      "’ll",
       "answered",
-      "am answer"
+      "am answer",
+      "’ll"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "A2",
@@ -4429,9 +4431,9 @@
      ],
      "question": "Which sentence is correct?",
      "options": [
-      "She will goes to Bukhara.",
-      "She will go to Bukhara.",
       "She wills go to Bukhara.",
+      "She will go to Bukhara.",
+      "She will goes to Bukhara.",
       "She will to go to Bukhara."
      ],
      "answerIndex": 1
@@ -4450,12 +4452,12 @@
      ],
      "question": "Look at those black clouds! It ___ rain.",
      "options": [
+      "goes to",
       "is going to",
       "will to",
-      "goes to",
       "is go to"
      ],
-     "answerIndex": 0
+     "answerIndex": 1
     },
     {
      "level": "A2",
@@ -4594,19 +4596,19 @@
      "text": "We ___ going to travel to Khiva. I think it ___ be hot. Oh, you forgot your hat? I ___ lend you mine!",
      "choices": [
       [
+       "is",
        "are",
+       "will"
+      ],
+      [
        "will",
+       "are",
        "is"
       ],
       [
-       "is",
-       "will",
-       "are"
-      ],
-      [
-       "’ll",
+       "am",
        "’m going",
-       "am"
+       "’ll"
       ]
      ],
      "answers": [
@@ -4825,12 +4827,12 @@
      ],
      "question": "Which sentence is correct?",
      "options": [
-      "I have been to Turkey last year.",
       "I went to Turkey last year.",
+      "I have been to Turkey last year.",
       "I have went to Turkey last year.",
       "I have go to Turkey last year."
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "A2",
@@ -4845,12 +4847,12 @@
      ],
      "question": "I haven’t packed my suitcase ___.",
      "options": [
-      "already",
+      "ever",
       "just",
-      "yet",
-      "ever"
+      "already",
+      "yet"
      ],
-     "answerIndex": 2
+     "answerIndex": 3
     },
     {
      "level": "A2",
@@ -4892,10 +4894,10 @@
      ],
      "question": "Which sentence is correct?",
      "options": [
-      "I haven’t never been to Dubai.",
+      "I have ever been to Dubai.",
       "I have never been to Dubai.",
-      "I never have been to Dubai yet.",
-      "I have ever been to Dubai."
+      "I haven’t never been to Dubai.",
+      "I never have been to Dubai yet."
      ],
      "answerIndex": 1
     },
@@ -4972,19 +4974,19 @@
      "text": "___ you ever been abroad? — No, I have ___ been abroad. My brother ___ flown to Moscow.",
      "choices": [
       [
+       "Has",
        "Have",
-       "Did",
-       "Has"
+       "Did"
       ],
       [
-       "ever",
        "never",
-       "yet"
+       "yet",
+       "ever"
       ],
       [
        "has",
-       "have",
-       "is"
+       "is",
+       "have"
       ]
      ],
      "answers": [
@@ -5183,10 +5185,10 @@
      ],
      "question": "Which sentence is correct?",
      "options": [
-      "You should to see a doctor.",
+      "You shoulds see a doctor.",
       "You should see a doctor.",
       "You should seeing a doctor.",
-      "You shoulds see a doctor."
+      "You should to see a doctor."
      ],
      "answerIndex": 1
     },
@@ -5228,11 +5230,11 @@
      "question": "In the hospital: “You ___ use your phone in this room.” (It is not allowed.)",
      "options": [
       "don’t have to",
-      "mustn’t",
+      "haven’t to",
       "shouldn’t to",
-      "haven’t to"
+      "mustn’t"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "A2",
@@ -5247,12 +5249,12 @@
      ],
      "question": "It’s Sunday. You ___ get up early.",
      "options": [
-      "mustn’t",
-      "don’t have to",
+      "has to",
       "must",
-      "has to"
+      "don’t have to",
+      "mustn’t"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "A2",
@@ -5357,19 +5359,19 @@
      "text": "You have a fever, so you ___ stay in bed. You ___ go to school. Tomorrow is Saturday, so you ___ get up early.",
      "choices": [
       [
-       "must",
+       "mustn’t",
        "don’t have to",
+       "must"
+      ],
+      [
+       "should",
+       "must",
        "mustn’t"
       ],
       [
-       "must",
-       "mustn’t",
-       "should"
-      ],
-      [
        "don’t have to",
-       "must",
-       "have to"
+       "have to",
+       "must"
       ]
      ],
      "answers": [
@@ -5571,12 +5573,12 @@
      ],
      "question": "How ___ sugar do you want in your tea?",
      "options": [
-      "many",
-      "much",
       "a lot",
-      "any"
+      "any",
+      "many",
+      "much"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "A2",
@@ -5591,12 +5593,12 @@
      ],
      "question": "How ___ eggs do we need for the cake?",
      "options": [
-      "much",
-      "many",
       "some",
-      "a"
+      "a",
+      "much",
+      "many"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "A2",
@@ -5611,10 +5613,10 @@
      ],
      "question": "Which sentence is correct?",
      "options": [
-      "Can I have two breads, please?",
-      "Can I have two loaves of bread, please?",
       "Can I have a bread, please?",
-      "Can I have two bread, please?"
+      "Can I have two loaves of bread, please?",
+      "Can I have two bread, please?",
+      "Can I have two breads, please?"
      ],
      "answerIndex": 1
     },
@@ -5741,18 +5743,18 @@
      "text": "We need ___ flour for the bread. How ___ eggs have we got? There isn’t ___ butter.",
      "choices": [
       [
+       "many",
        "some",
-       "any",
-       "many"
+       "any"
       ],
       [
-       "much",
        "many",
+       "much",
        "some"
       ],
       [
-       "some",
        "any",
+       "some",
        "many"
       ]
      ],
@@ -5896,12 +5898,12 @@
      "passageId": "a2-r1-text-01",
      "question": "How did Malika’s family travel to Samarkand?",
      "options": [
-      "By car",
       "By plane",
       "By train",
+      "By car",
       "By bus"
      ],
-     "answerIndex": 2
+     "answerIndex": 1
     },
     {
      "level": "A2",
@@ -5917,12 +5919,12 @@
      "passageId": "a2-r1-text-01",
      "question": "Why did they stay at home on Sunday morning?",
      "options": [
-      "Because Malika was tired",
       "Because it rained",
       "Because the market was closed",
+      "Because Malika was tired",
       "Because they cooked plov"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "A2",
@@ -6094,12 +6096,12 @@
      "passageId": "a2-r2-text-01",
      "question": "What was big at grandmother’s house?",
      "options": [
-      "The kitchen",
-      "The garden",
       "The river",
-      "The car"
+      "The car",
+      "The kitchen",
+      "The garden"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "A2",
@@ -6115,10 +6117,10 @@
      "passageId": "a2-r2-text-01",
      "question": "Who took Akmal to the doctor?",
      "options": [
-      "His grandmother",
+      "The writer",
       "His cousin",
       "The neighbour",
-      "The writer"
+      "His grandmother"
      ],
      "answerIndex": 2
     },
@@ -6292,12 +6294,12 @@
      "passageId": "a2-r3-text-01",
      "question": "Why did Sardor move to Tashkent?",
      "options": [
-      "To find a job",
-      "To study at university",
+      "To work in the fields",
       "To live with his parents",
-      "To work in the fields"
+      "To find a job",
+      "To study at university"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "A2",
@@ -6313,9 +6315,9 @@
      "passageId": "a2-r3-text-01",
      "question": "What does Sardor say about the air in the city?",
      "options": [
-      "It is fresher than in the village",
-      "It is not as fresh as in the village",
       "It is the freshest in Uzbekistan",
+      "It is not as fresh as in the village",
+      "It is fresher than in the village",
       "It is as fresh as in the village"
      ],
      "answerIndex": 1
@@ -6490,12 +6492,12 @@
      "passageId": "a2-r4-text-01",
      "question": "How is the family going to travel from Tashkent?",
      "options": [
+      "By bus",
       "By plane",
-      "By night train",
       "By car",
-      "By bus"
+      "By night train"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "A2",
@@ -6511,12 +6513,12 @@
      "passageId": "a2-r4-text-01",
      "question": "What is Zarina’s mother going to do?",
      "options": [
-      "See the minaret",
-      "Ride a camel",
       "Visit the craft workshops",
-      "Write a blog"
+      "See the minaret",
+      "Write a blog",
+      "Ride a camel"
      ],
-     "answerIndex": 2
+     "answerIndex": 0
     },
     {
      "level": "A2",
@@ -6688,12 +6690,12 @@
      "passageId": "a2-r5-text-01",
      "question": "How many countries has Laylo visited?",
      "options": [
-      "Three",
-      "Four",
+      "Twenty-two",
       "Six",
-      "Twenty-two"
+      "Three",
+      "Four"
      ],
-     "answerIndex": 2
+     "answerIndex": 1
     },
     {
      "level": "A2",
@@ -6710,12 +6712,12 @@
      "passageId": "a2-r5-text-01",
      "question": "What hasn’t Laylo done yet?",
      "options": [
-      "Bought a ticket to Georgia",
       "Booked a hotel",
+      "Bought a ticket to Georgia",
       "Finished her third year",
       "Flown on a plane"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "A2",
@@ -6885,12 +6887,12 @@
      "passageId": "a2-r6-text-01",
      "question": "How many hours does Shoxrux sleep?",
      "options": [
-      "Eight or nine",
-      "Five and a half",
       "Eleven",
-      "Six and a half"
+      "Six and a half",
+      "Eight or nine",
+      "Five and a half"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "A2",
@@ -6907,11 +6909,11 @@
      "question": "What does the doctor say about the phone?",
      "options": [
       "He should buy a new phone",
-      "He should put it in another room at night",
       "He has to play games after school",
+      "He should put it in another room at night",
       "He must call her every day"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "A2",
@@ -7084,12 +7086,12 @@
      "passageId": "a2-r7-text-01",
      "question": "How many onions do you need?",
      "options": [
-      "One",
-      "Two",
+      "A kilo",
       "Three",
-      "A kilo"
+      "One",
+      "Two"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "A2",
@@ -7105,12 +7107,12 @@
      "passageId": "a2-r7-text-01",
      "question": "What do you do first?",
      "options": [
-      "Wash the rice",
-      "Fry the meat in hot oil",
+      "Cut the carrots",
       "Add the garlic",
-      "Cut the carrots"
+      "Wash the rice",
+      "Fry the meat in hot oil"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "A2",
@@ -7319,12 +7321,12 @@
      "passageId": "a2-l1-audio-01",
      "question": "Where did Malika go last weekend?",
      "options": [
-      "To Bukhara",
       "To Samarkand",
+      "To her uncle’s house",
       "To the football match",
-      "To her uncle’s house"
+      "To Bukhara"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "A2",
@@ -7340,10 +7342,10 @@
      "passageId": "a2-l1-audio-01",
      "question": "What did Jasur do on Saturday afternoon?",
      "options": [
-      "He played football",
+      "He travelled by train",
       "He watched a film",
       "He cleaned the kitchen",
-      "He travelled by train"
+      "He played football"
      ],
      "answerIndex": 2
     },
@@ -7513,11 +7515,11 @@
      "question": "What did Bobur’s parents do?",
      "options": [
       "They were doctors",
+      "They were farmers",
       "They were teachers",
-      "They were writers",
-      "They were farmers"
+      "They were writers"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "A2",
@@ -7533,8 +7535,8 @@
      "passageId": "a2-l2-audio-01",
      "question": "What was Bobur’s first story about?",
      "options": [
-      "His school library",
       "His mother",
+      "His school library",
       "His dog",
       "The canal in summer"
      ],
@@ -7700,12 +7702,12 @@
      "passageId": "a2-l3-audio-01",
      "question": "Where are the most expensive flats?",
      "options": [
-      "In the new district",
       "In the centre",
-      "Near the park",
-      "Near the bus station"
+      "In the new district",
+      "Near the bus station",
+      "Near the park"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "A2",
@@ -7721,12 +7723,12 @@
      "passageId": "a2-l3-audio-01",
      "question": "What is true about the new district?",
      "options": [
-      "It has more cafés",
       "Its flats are bigger and more modern",
       "It is noisier than the centre",
+      "It has more cafés",
       "It has a metro station"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "A2",
@@ -7892,12 +7894,12 @@
      "passageId": "a2-l4-audio-01",
      "question": "What will the weather be like in Tashkent on Saturday?",
      "options": [
-      "Rainy and cold",
       "Sunny, twenty-eight degrees",
       "Cloudy and windy",
-      "Hot, thirty-four degrees"
+      "Hot, thirty-four degrees",
+      "Rainy and cold"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "A2",
@@ -7914,11 +7916,11 @@
      "question": "Where will there be strong wind?",
      "options": [
       "In Bukhara",
+      "In Khiva",
       "In Fergana",
-      "In the mountains",
-      "In Khiva"
+      "In the mountains"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "A2",
@@ -8089,12 +8091,12 @@
      "passageId": "a2-l5-audio-01",
      "question": "How many times has Dilshod flown before?",
      "options": [
-      "Never",
       "Once",
       "Five times",
-      "Seven times"
+      "Seven times",
+      "Never"
      ],
-     "answerIndex": 0
+     "answerIndex": 3
     },
     {
      "level": "A2",
@@ -8110,12 +8112,12 @@
      "passageId": "a2-l5-audio-01",
      "question": "Where are they flying to?",
      "options": [
-      "Istanbul",
       "Seoul",
       "Moscow",
+      "Istanbul",
       "Dubai"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "A2",
@@ -8289,11 +8291,11 @@
      "question": "What is wrong with Nigora?",
      "options": [
       "She broke her arm",
-      "She has the flu",
       "She has a toothache",
+      "She has the flu",
       "She is tired from exams"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "A2",
@@ -8309,9 +8311,9 @@
      "passageId": "a2-l6-audio-01",
      "question": "When must Nigora take the tablets?",
      "options": [
-      "Before every meal",
-      "After breakfast and after dinner",
       "Only at night",
+      "After breakfast and after dinner",
+      "Before every meal",
       "Three times a day"
      ],
      "answerIndex": 1
@@ -8487,12 +8489,12 @@
      "passageId": "a2-l7-audio-01",
      "question": "How much is a kilo of tomatoes?",
      "options": [
-      "Ten thousand som",
       "Twelve thousand som",
-      "Forty thousand som",
-      "Six thousand som"
+      "Six thousand som",
+      "Ten thousand som",
+      "Forty thousand som"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "A2",
@@ -8509,12 +8511,12 @@
      "passageId": "a2-l7-audio-01",
      "question": "What doesn’t the seller have today?",
      "options": [
-      "Tomatoes",
+      "Onions",
       "Peppers",
-      "Cucumbers",
-      "Onions"
+      "Tomatoes",
+      "Cucumbers"
      ],
-     "answerIndex": 2
+     "answerIndex": 3
     },
     {
      "level": "A2",
@@ -9174,12 +9176,12 @@
      "difficulty": 1,
      "question": "What does “relax” mean?",
      "options": [
-      "tozalamoq",
-      "dam olmoq",
       "pişirmoq",
-      "borib körmoq"
+      "borib körmoq",
+      "tozalamoq",
+      "dam olmoq"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "A2",
@@ -9205,10 +9207,10 @@
      "difficulty": 2,
      "question": "Which sentence is correct?",
      "options": [
-      "She didn’t cooked dinner.",
+      "She doesn’t cooked dinner.",
       "She not cooked dinner.",
       "She didn’t cook dinner.",
-      "She doesn’t cooked dinner."
+      "She didn’t cooked dinner."
      ],
      "answerIndex": 2
     },
@@ -9260,12 +9262,12 @@
      "difficulty": 2,
      "question": "We visited Khiva ___ .",
      "options": [
-      "last summer",
       "in last summer",
-      "summer ago",
-      "at last summer"
+      "last summer",
+      "at last summer",
+      "summer ago"
      ],
-     "answerIndex": 0
+     "answerIndex": 1
     },
     {
      "level": "A2",
@@ -9325,11 +9327,11 @@
      "question": "What is the past form of “take”?",
      "options": [
       "taked",
-      "took",
+      "tooked",
       "taken",
-      "tooked"
+      "took"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "A2",
@@ -9359,10 +9361,10 @@
      "difficulty": 2,
      "question": "Which sentence is correct?",
      "options": [
-      "We didn’t went to school.",
-      "We didn’t go to school.",
       "We not went to school.",
-      "We don’t went to school."
+      "We didn’t go to school.",
+      "We don’t went to school.",
+      "We didn’t went to school."
      ],
      "answerIndex": 1
     },
@@ -9376,12 +9378,12 @@
      "difficulty": 1,
      "question": "What does “neighbour” mean?",
      "options": [
-      "qarindoş",
       "qöşni",
+      "döst",
       "öqituvçi",
-      "döst"
+      "qarindoş"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "A2",
@@ -9480,9 +9482,9 @@
      "difficulty": 1,
      "question": "Today is ___ than yesterday.",
      "options": [
-      "hoter",
-      "hotter",
       "more hot",
+      "hotter",
+      "hoter",
       "hottest"
      ],
      "answerIndex": 1
@@ -9511,12 +9513,12 @@
      "difficulty": 1,
      "question": "What does “crowded” mean?",
      "options": [
+      "xavfsiz",
       "böm-böş",
-      "odam gavjum",
       "arzon",
-      "xavfsiz"
+      "odam gavjum"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "A2",
@@ -9528,12 +9530,12 @@
      "difficulty": 2,
      "question": "Which sentence is correct?",
      "options": [
-      "This bus is more modern than that one.",
-      "This bus is moderner than that one.",
       "This bus is most modern than that one.",
+      "This bus is moderner than that one.",
+      "This bus is more modern than that one.",
       "This bus is more modern that that one."
      ],
-     "answerIndex": 0
+     "answerIndex": 2
     },
     {
      "level": "A2",
@@ -9620,7 +9622,7 @@
      "wordBank": [
       "as",
       "than",
-      "so"
+      "more"
      ],
      "caseSensitive": false
     }
@@ -9643,12 +9645,12 @@
      "difficulty": 1,
      "question": "She has the tickets. She ___ fly to Istanbul on Monday.",
      "options": [
-      "is going to",
       "going to",
+      "is going to",
       "will to",
       "goes to"
      ],
-     "answerIndex": 0
+     "answerIndex": 1
     },
     {
      "level": "A2",
@@ -9680,12 +9682,12 @@
      "difficulty": 1,
      "question": "What does “forecast” mean?",
      "options": [
-      "çipta",
-      "ob-havo ma’lumoti",
       "mehmonxona",
-      "harorat"
+      "harorat",
+      "ob-havo ma’lumoti",
+      "çipta"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "A2",
@@ -9699,8 +9701,8 @@
      "options": [
       "It will is cold tomorrow.",
       "It will be cold tomorrow.",
-      "It will being cold tomorrow.",
-      "It wills be cold tomorrow."
+      "It wills be cold tomorrow.",
+      "It will being cold tomorrow."
      ],
      "answerIndex": 1
     },
@@ -9810,12 +9812,12 @@
      "difficulty": 1,
      "question": "He ___ Bukhara three times.",
      "options": [
+      "visiting",
       "have visited",
-      "has visited",
       "has visit",
-      "visiting"
+      "has visited"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "A2",
@@ -9841,12 +9843,12 @@
      "difficulty": 1,
      "question": "What does “abroad” mean?",
      "options": [
-      "uyda",
       "çet elda",
+      "qişloqda",
       "aeroportda",
-      "qişloqda"
+      "uyda"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "A2",
@@ -9858,10 +9860,10 @@
      "difficulty": 3,
      "question": "Which sentence is correct?",
      "options": [
-      "I have seen him yesterday.",
+      "I seen him yesterday.",
       "I saw him yesterday.",
-      "I have saw him yesterday.",
-      "I seen him yesterday."
+      "I have seen him yesterday.",
+      "I have saw him yesterday."
      ],
      "answerIndex": 1
     },
@@ -9934,9 +9936,9 @@
      "id": "a2-ex-t5-08",
      "kind": "gap-fill",
      "instructionUz": "just, already yoki yet qöying.",
-     "explanationUz": "Söroq oxirida — yet.",
+     "explanationUz": "Inkor gap oxirida “hali” ma’nosida — yet.",
      "difficulty": 2,
-     "text": "Have you booked the hotel ___?",
+     "text": "I haven’t booked the hotel ___.",
      "answers": [
       "yet"
      ],
@@ -9967,9 +9969,9 @@
      "question": "You look tired. You ___ go to bed early.",
      "options": [
       "should",
-      "mustn’t",
       "don’t have to",
-      "has to"
+      "has to",
+      "mustn’t"
      ],
      "answerIndex": 0
     },
@@ -10001,12 +10003,12 @@
      "difficulty": 1,
      "question": "What does “pharmacy” mean?",
      "options": [
-      "kasalxona",
-      "dorixona",
       "oşxona",
-      "maktab"
+      "maktab",
+      "kasalxona",
+      "dorixona"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "A2",
@@ -10018,12 +10020,12 @@
      "difficulty": 3,
      "question": "The museum is free. You ___ pay.",
      "options": [
-      "mustn’t",
       "don’t have to",
-      "must",
-      "should"
+      "should",
+      "mustn’t",
+      "must"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "A2",
@@ -10130,10 +10132,10 @@
      "difficulty": 1,
      "question": "How ___ money have you got?",
      "options": [
-      "many",
+      "few",
       "much",
       "a",
-      "few"
+      "many"
      ],
      "answerIndex": 1
     },
@@ -10143,9 +10145,9 @@
      "id": "a2-ex-t7-02",
      "kind": "gap-fill",
      "instructionUz": "some yoki any qöying.",
-     "explanationUz": "Söroq — any.",
+     "explanationUz": "Inkor gapda — any.",
      "difficulty": 1,
-     "text": "Is there ___ bread on the table?",
+     "text": "There isn’t ___ bread on the table.",
      "answers": [
       "any"
      ],
@@ -10165,12 +10167,12 @@
      "difficulty": 1,
      "question": "What does “flour” mean?",
      "options": [
-      "gul",
       "un",
-      "yoğ",
-      "guruç"
+      "gul",
+      "guruç",
+      "yoğ"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "A2",
@@ -10183,11 +10185,11 @@
      "question": "Which sentence is correct?",
      "options": [
       "I bought two waters.",
+      "I bought a waters.",
       "I bought two bottles of water.",
-      "I bought two bottle of waters.",
-      "I bought a waters."
+      "I bought two bottle of waters."
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "A2",

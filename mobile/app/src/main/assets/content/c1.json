@@ -347,6 +347,12 @@
        "was",
        "that"
       ],
+      "acceptAlternatives": [
+       [],
+       [
+        "which"
+       ]
+      ],
       "caseSensitive": false
      },
      {
@@ -1260,7 +1266,7 @@
       "instructionUz": "Perfect participle bilan töldiring.",
       "explanationUz": "Having + V3.",
       "difficulty": 2,
-      "text": "___ ___ the experiment twice, they were sure of the result.",
+      "text": "___ ___ (repeat) the experiment twice, they were sure of the result.",
       "answers": [
        "Having",
        "repeated"
@@ -1533,17 +1539,18 @@
       "id": "c1-ex-t7-06",
       "kind": "word-order",
       "instructionUz": "Sözlardan gap tuzing.",
+      "noteUz": "Ma’nosi: şaharlar ösdi, qişloqlar esa kiçraydi.",
       "explanationUz": "Gap, whereas gap.",
       "difficulty": 2,
       "bank": [
-       "cities",
+       "Cities",
        "whereas",
        "grew,",
        "villages",
        "shrank"
       ],
       "answer": [
-       "cities",
+       "Cities",
        "grew,",
        "whereas",
        "villages",
@@ -3111,12 +3118,12 @@
      ],
      "question": "Never ___ such a weak argument in a published article.",
      "options": [
-      "I have read",
-      "have I read",
+      "did I read it",
       "I read",
-      "did I read it"
+      "have I read",
+      "I have read"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "C1",
@@ -3129,7 +3136,7 @@
      "tags": [
       "inversion"
      ],
-     "text": "Rarely ___ people check who funded a study. Not only ___ the report ignore key data, but it also misquoted experts.",
+     "text": "Rarely ___ people check who funded a study. Yesterday’s report was poor: not only ___ it ignore key data, but it also misquoted experts.",
      "answers": [
       "do",
       "did"
@@ -3149,12 +3156,12 @@
      ],
      "question": "Which sentence is correct?",
      "options": [
-      "No sooner the video was posted than it went viral.",
       "No sooner had the video been posted than it went viral.",
       "No sooner had the video been posted when it went viral.",
-      "No sooner did the video posted than it went viral."
+      "No sooner did the video posted than it went viral.",
+      "No sooner the video was posted than it went viral."
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "C1",
@@ -3169,12 +3176,12 @@
      ],
      "question": "Only when we read the original paper ___ the mistake.",
      "options": [
+      "noticed we",
       "we noticed",
-      "did we notice",
       "we did notice",
-      "noticed we"
+      "did we notice"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "C1",
@@ -3387,12 +3394,12 @@
      ],
      "question": "It was the young designers ___ suggested the new product.",
      "options": [
-      "which",
       "who",
-      "what",
-      "whom they"
+      "whom they",
+      "which",
+      "what"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "C1",
@@ -3447,11 +3454,11 @@
      "question": "Which sentence is correct?",
      "options": [
       "The reason why he resigned is because the stress.",
-      "The reason why he resigned is that the workload was too heavy.",
+      "Why he resigned the reason is the workload.",
       "The reason why he resigned it was the workload.",
-      "Why he resigned the reason is the workload."
+      "The reason why he resigned is that the workload was too heavy."
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "C1",
@@ -3459,7 +3466,7 @@
      "id": "c1-ex-g2-05",
      "kind": "word-order",
      "instructionUz": "Sözlardan ta’kidli gap tuzing.",
-     "explanationUz": "All + ega + fe’l + is + …: All I need is time.",
+     "explanationUz": "All + ega + fe’l + is + …: All I need is more time.",
      "difficulty": 2,
      "tags": [
       "all cleft"
@@ -3519,6 +3526,12 @@
       "was",
       "that"
      ],
+     "acceptAlternatives": [
+      [],
+      [
+       "when"
+      ]
+     ],
      "caseSensitive": false
     },
     {
@@ -3550,18 +3563,18 @@
      "text": "___ worries me is the cost. It was my teacher ___ encouraged me. The reason why I left is ___ the pay was low.",
      "choices": [
       [
-       "What",
+       "It",
        "That",
-       "It"
+       "What"
       ],
       [
-       "who",
+       "what",
        "which",
-       "what"
+       "who"
       ],
       [
-       "that",
        "because",
+       "that",
        "why"
       ]
      ],
@@ -3675,12 +3688,12 @@
      ],
      "question": "The caravanserai is believed ___ in the 11th century.",
      "options": [
+      "to have been built",
       "to build",
       "to be building",
-      "to have been built",
       "that it was built"
      ],
-     "answerIndex": 2
+     "answerIndex": 0
     },
     {
      "level": "C1",
@@ -3693,20 +3706,10 @@
      "tags": [
       "impersonal passive"
      ],
-     "text": "It ___ estimated that trade will double. The project is ___ to create new jobs.",
+     "text": "It ___ now estimated that trade will double. The project is ___ (expect) to create new jobs.",
      "answers": [
       "is",
       "expected"
-     ],
-     "acceptAlternatives": [
-      [
-       "is"
-      ],
-      [
-       "expected",
-       "thought",
-       "believed"
-      ]
      ],
      "caseSensitive": false
     },
@@ -3723,12 +3726,12 @@
      ],
      "question": "It is said that the businessman owns five factories. → The businessman ___",
      "options": [
+      "is said to have owned five factories now.",
       "is said owning five factories.",
       "is said to own five factories.",
-      "is said to have owned five factories now.",
       "said to own five factories."
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "C1",
@@ -3743,12 +3746,12 @@
      ],
      "question": "Which sentence is correct?",
      "options": [
-      "There are thought to be many problems with the plan.",
       "There is thought being many problems with the plan.",
       "It is thought to be many problems with the plan.",
-      "There are thought that many problems are with the plan."
+      "There are thought that many problems are with the plan.",
+      "There are thought to be many problems with the plan."
      ],
-     "answerIndex": 0
+     "answerIndex": 3
     },
     {
      "level": "C1",
@@ -3973,12 +3976,12 @@
      ],
      "question": "If I had grown up in London, my English ___ perfect now.",
      "options": [
-      "would have been",
       "would be",
       "will be",
-      "had been"
+      "had been",
+      "would have been"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "C1",
@@ -3995,11 +3998,11 @@
      "question": "If Kamol weren’t so forgetful, he ___ his passport at home yesterday.",
      "options": [
       "wouldn’t leave",
-      "wouldn’t have left",
       "didn’t leave",
-      "won’t have left"
+      "won’t have left",
+      "wouldn’t have left"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "C1",
@@ -4045,12 +4048,12 @@
      ],
      "question": "Which sentence is a mixed conditional?",
      "options": [
-      "If it rains, we’ll stay at home.",
       "If I had known, I would have come.",
       "If we hadn’t missed the flight, we would be in Seoul now.",
+      "If it rains, we’ll stay at home.",
       "If I were you, I would apologise."
      ],
-     "answerIndex": 2
+     "answerIndex": 1
     },
     {
      "level": "C1",
@@ -4290,9 +4293,9 @@
      "question": "One small survey: “The results ___ that customers prefer refillable bottles.”",
      "options": [
       "prove",
-      "clearly show",
+      "confirm beyond doubt",
       "may indicate",
-      "confirm beyond doubt"
+      "clearly show"
      ],
      "answerIndex": 2
     },
@@ -4301,13 +4304,13 @@
      "skill": "grammar",
      "id": "c1-ex-g5-02",
      "kind": "gap-fill",
-     "instructionUz": "Böş joylarni appear, tend yoki arguably bilan töldiring.",
+     "instructionUz": "Böş joylarni appear, tend yoki arguably bilan töldiring (har biri bir marta).",
      "explanationUz": "appear to + fe’l; tend to + fe’l; arguably — raviş.",
      "difficulty": 2,
      "tags": [
       "hedging"
      ],
-     "text": "Large firms ___ to recover from scandals more quickly. The new rules ___ to have reduced fraud. This is ___ the best solution so far.",
+     "text": "In general, large firms ___ to recover from scandals more quickly. The new rules ___ to have reduced fraud. This is ___ the best solution so far.",
      "answers": [
       "tend",
       "appear",
@@ -4346,12 +4349,12 @@
      ],
      "question": "“The law is useless.” → Which is the most appropriate in an academic essay?",
      "options": [
-      "The law is totally useless.",
-      "It could be argued that the law has had limited effect.",
+      "The law is useless, obviously.",
       "Everybody knows the law is useless.",
-      "The law is useless, obviously."
+      "The law is totally useless.",
+      "It could be argued that the law has had limited effect."
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "C1",
@@ -4368,11 +4371,11 @@
      "question": "Which sentence uses too much hedging?",
      "options": [
       "The company closed its factory in 2019.",
-      "It might possibly perhaps be the case that the company may have closed its factory in 2019.",
+      "This suggests that customers lost trust.",
       "Sales appear to have fallen since 2019.",
-      "This suggests that customers lost trust."
+      "It might possibly perhaps be the case that the company may have closed its factory in 2019."
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "C1",
@@ -4437,6 +4440,11 @@
      "text": "To some ___, both sides are responsible for the conflict.",
      "answers": [
       "extent"
+     ],
+     "acceptAlternatives": [
+      [
+       "degree"
+      ]
      ],
      "caseSensitive": false
     },
@@ -4582,12 +4590,12 @@
      ],
      "question": "___ by the government, the research lasted five years.",
      "options": [
-      "Funding",
-      "Funded",
       "Having funded",
-      "To fund"
+      "To fund",
+      "Funding",
+      "Funded"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "C1",
@@ -4602,10 +4610,10 @@
      ],
      "question": "___ the data, the team began the analysis.",
      "options": [
-      "Collected",
-      "Having collected",
       "Being collected",
-      "Collect"
+      "Having collected",
+      "Collect",
+      "Collected"
      ],
      "answerIndex": 1
     },
@@ -4624,8 +4632,8 @@
      "options": [
       "Looking at the results, the scientist smiled.",
       "Looking at the results, my phone rang.",
-      "Looking at the results, we noticed an error.",
-      "Looking at the results, she called her colleague."
+      "Looking at the results, she called her colleague.",
+      "Looking at the results, we noticed an error."
      ],
      "answerIndex": 1
     },
@@ -4644,6 +4652,14 @@
      "answers": [
       "Living",
       "Written"
+     ],
+     "acceptAlternatives": [
+      [
+       "Having lived"
+      ],
+      [
+       "Having been written"
+      ]
      ],
      "caseSensitive": false
     },
@@ -4710,9 +4726,9 @@
      "question": "Because she didn’t have enough data, she postponed the article. →",
      "options": [
       "Not having enough data, she postponed the article.",
+      "Didn’t having enough data, she postponed the article.",
       "Having not enough data, she postponed the article.",
-      "Not had enough data, she postponed the article.",
-      "Didn’t having enough data, she postponed the article."
+      "Not had enough data, she postponed the article."
      ],
      "answerIndex": 0
     },
@@ -4879,12 +4895,12 @@
      ],
      "question": "The course was free. ___, very few students joined.",
      "options": [
+      "Consequently",
       "Furthermore",
-      "Nevertheless",
       "For instance",
-      "Consequently"
+      "Nevertheless"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "C1",
@@ -4901,8 +4917,8 @@
      "question": "Fees doubled; ___, the number of applicants fell.",
      "options": [
       "consequently",
-      "whereas",
       "moreover",
+      "whereas",
       "for example"
      ],
      "answerIndex": 0
@@ -4921,12 +4937,12 @@
      ],
      "question": "Which sentence is correct?",
      "options": [
-      "Rents in Tashkent are high, however salaries are low.",
-      "Rents in Tashkent are high, whereas salaries are low.",
+      "Rents in Tashkent are high, therefore salaries low.",
       "Rents in Tashkent are high, moreover salaries are low.",
-      "Rents in Tashkent are high, therefore salaries low."
+      "Rents in Tashkent are high, whereas salaries are low.",
+      "Rents in Tashkent are high, however salaries are low."
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "C1",
@@ -4961,12 +4977,12 @@
      ],
      "question": "Because prices increased, people bought less. →",
      "options": [
+      "Because of increase, people less buying.",
       "The increase in prices led to a fall in demand.",
       "The increasing prices they bought less.",
-      "Prices increase, so the buying is less.",
-      "Because of increase, people less buying."
+      "Prices increase, so the buying is less."
      ],
-     "answerIndex": 0
+     "answerIndex": 1
     },
     {
      "level": "C1",
@@ -5152,12 +5168,12 @@
      "passageId": "c1-r1-text-01",
      "question": "What is the writer’s main point in the first paragraph?",
      "options": [
-      "Only poorly educated people believe false news",
-      "Intelligence does not reliably protect people from misinformation",
+      "Smart people never share headlines",
       "Psychologists cannot explain why people share news",
-      "Smart people never share headlines"
+      "Intelligence does not reliably protect people from misinformation",
+      "Only poorly educated people believe false news"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "C1",
@@ -5174,11 +5190,11 @@
      "question": "Why is the false version remembered longer than the correction?",
      "options": [
       "It is published first",
+      "It is repeated by teachers",
       "It is simpler and more emotional",
-      "It comes from experts",
-      "It is repeated by teachers"
+      "It comes from experts"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "C1",
@@ -5348,11 +5364,11 @@
      "question": "What is the paradox described in the first paragraph?",
      "options": [
       "Universities are full, but colleges are empty",
-      "Graduates cannot find jobs while employers cannot find qualified staff",
       "Salaries are rising while unemployment is rising",
+      "Graduates cannot find jobs while employers cannot find qualified staff",
       "Students study too little theory"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "C1",
@@ -5369,12 +5385,12 @@
      "passageId": "c1-r2-text-01",
      "question": "What do many graduates lack, according to the text?",
      "options": [
-      "Theoretical knowledge",
       "Practical experience",
       "Foreign languages",
+      "Theoretical knowledge",
       "Motivation"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "C1",
@@ -5543,12 +5559,12 @@
      "passageId": "c1-r3-text-01",
      "question": "Why did the overland routes lose importance?",
      "options": [
-      "Wars closed the borders",
-      "Sea routes became cheaper",
+      "Cities stopped trading",
       "Silk went out of fashion",
-      "Cities stopped trading"
+      "Sea routes became cheaper",
+      "Wars closed the borders"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "C1",
@@ -5564,12 +5580,12 @@
      "passageId": "c1-r3-text-01",
      "question": "What is one of the critics’ main points?",
      "options": [
+      "Customs are already perfect",
       "Railways are slower than ships",
       "Rail freight is still more expensive than sea freight for most goods",
-      "Uzbekistan has no fruit to export",
-      "Customs are already perfect"
+      "Uzbekistan has no fruit to export"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "C1",
@@ -5738,12 +5754,12 @@
      "passageId": "c1-r4-text-01",
      "question": "Why didn’t Lola’s parents insist on Uzbek at home?",
      "options": [
-      "They had forgotten it",
       "They worked long hours and Russian was easier",
-      "Her school did not allow it",
-      "Her grandmother spoke only Russian"
+      "Her grandmother spoke only Russian",
+      "They had forgotten it",
+      "Her school did not allow it"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "C1",
@@ -5759,10 +5775,10 @@
      "passageId": "c1-r4-text-01",
      "question": "According to the pattern, when does the language often disappear?",
      "options": [
-      "In the first generation",
+      "Never",
       "In the second generation",
       "By the third generation",
-      "Never"
+      "In the first generation"
      ],
      "answerIndex": 2
     },
@@ -5929,10 +5945,10 @@
      "passageId": "c1-r5-text-01",
      "question": "What does the writer question in the first paragraph?",
      "options": [
-      "Whether shoppers care about the environment",
-      "How many green claims would survive close scrutiny",
       "Why supermarkets sell eco products",
-      "Whether recycled plastic exists"
+      "How many green claims would survive close scrutiny",
+      "Whether recycled plastic exists",
+      "Whether shoppers care about the environment"
      ],
      "answerIndex": 1
     },
@@ -5951,9 +5967,9 @@
      "passageId": "c1-r5-text-01",
      "question": "How do responsible firms tend to describe their products?",
      "options": [
-      "With emotional words",
-      "By stating exactly what has changed and by how much",
       "By calling them “green”",
+      "By stating exactly what has changed and by how much",
+      "With emotional words",
       "They avoid any environmental claims"
      ],
      "answerIndex": 1
@@ -6123,12 +6139,12 @@
      "passageId": "c1-r6-text-01",
      "question": "What is the main idea of the text?",
      "options": [
-      "Laboratories are the most important part of science.",
-      "After a discovery, earning people’s trust is often the hardest part.",
       "Farmers should stop growing wheat.",
-      "Research papers should be shorter."
+      "Laboratories are the most important part of science.",
+      "Research papers should be shorter.",
+      "After a discovery, earning people’s trust is often the hardest part."
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "C1",
@@ -6144,12 +6160,12 @@
      "passageId": "c1-r6-text-01",
      "question": "Why do researchers plant trial plots on ordinary farms?",
      "options": [
-      "It is cheaper than using research stations.",
       "Seeing results in a neighbour’s field is more convincing.",
       "Research stations are closed.",
-      "The government requires it."
+      "The government requires it.",
+      "It is cheaper than using research stations."
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "C1",
@@ -6315,12 +6331,12 @@
      "passageId": "c1-r7-text-01",
      "question": "According to experienced writers, what is the purpose of an essay?",
      "options": [
-      "To impress the reader with long words",
       "To guide the reader towards a clear conclusion",
+      "To sound difficult and intelligent",
       "To use as many discourse markers as possible",
-      "To sound difficult and intelligent"
+      "To impress the reader with long words"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "C1",
@@ -6336,12 +6352,12 @@
      "passageId": "c1-r7-text-01",
      "question": "What does the writer compare discourse markers to?",
      "options": [
-      "Bridges",
       "Road signs",
       "Building blocks",
+      "Bridges",
       "Traffic lights"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "C1",
@@ -6530,12 +6546,12 @@
      "passageId": "c1-l1-audio-01",
      "question": "According to Dr Yusupova, what do algorithms reward?",
      "options": [
-      "Accuracy",
-      "Outrage",
       "Experts",
-      "Education"
+      "Accuracy",
+      "Education",
+      "Outrage"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "C1",
@@ -6552,11 +6568,11 @@
      "question": "What is Mr Karimov’s main argument?",
      "options": [
       "Newspapers were always more accurate",
+      "Experts should control public debate",
       "Social media has given ordinary people a platform",
-      "Algorithms should be banned",
-      "Experts should control public debate"
+      "Algorithms should be banned"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "C1",
@@ -6715,12 +6731,12 @@
      "passageId": "c1-l2-audio-01",
      "question": "What got Nigora started in business?",
      "options": [
-      "A detailed business plan",
       "Frustration at not finding a job",
+      "Advice from her uncle",
       "A bank loan",
-      "Advice from her uncle"
+      "A detailed business plan"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "C1",
@@ -6736,12 +6752,12 @@
      "passageId": "c1-l2-audio-01",
      "question": "What made the difference for her business?",
      "options": [
-      "Cheap prices",
       "Listening to customers",
+      "Advertising on TV",
       "A good location",
-      "Advertising on TV"
+      "Cheap prices"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "C1",
@@ -6889,12 +6905,12 @@
      "passageId": "c1-l3-audio-01",
      "question": "When is the logistics centre expected to open?",
      "options": [
-      "Next month",
       "Next spring",
       "This winter",
+      "Next month",
       "In five years"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "C1",
@@ -6910,12 +6926,12 @@
      "passageId": "c1-l3-audio-01",
      "question": "Why did apricot exporters have a good season?",
      "options": [
-      "Prices doubled abroad",
-      "New storage facilities reduced losses",
+      "They received government loans",
       "The weather was perfect",
-      "They received government loans"
+      "Prices doubled abroad",
+      "New storage facilities reduced losses"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "C1",
@@ -7073,12 +7089,12 @@
      "passageId": "c1-l4-audio-01",
      "question": "What did Davron’s father want him to become?",
      "options": [
-      "An artist",
       "An engineer",
+      "A museum director",
       "A teacher",
-      "A museum director"
+      "An artist"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "C1",
@@ -7252,12 +7268,12 @@
      "passageId": "c1-l5-audio-01",
      "question": "What does the audit suggest?",
      "options": [
+      "The cotton was of poor quality",
       "The supplier used child workers",
-      "The supplier may have employed workers without proper contracts",
       "The company paid too little tax",
-      "The cotton was of poor quality"
+      "The supplier may have employed workers without proper contracts"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "C1",
@@ -7275,8 +7291,8 @@
      "options": [
       "Cancelling the contract immediately",
       "Waiting for a second audit",
-      "Publishing the report",
-      "Firing Shirin"
+      "Firing Shirin",
+      "Publishing the report"
      ],
      "answerIndex": 1
     },
@@ -7431,12 +7447,12 @@
      "passageId": "c1-l6-audio-01",
      "question": "What problem did Malika want to solve?",
      "options": [
+      "Expensive seeds",
       "Lack of schools",
       "Salty soil",
-      "Too much rain",
-      "Expensive seeds"
+      "Too much rain"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "C1",
@@ -7452,12 +7468,12 @@
      "passageId": "c1-l6-audio-01",
      "question": "What was Ravshan aka’s condition?",
      "options": [
-      "He wanted to be paid",
       "He could stop at any time",
-      "He wanted free seeds for the village",
-      "He needed a written contract"
+      "He needed a written contract",
+      "He wanted to be paid",
+      "He wanted free seeds for the village"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "C1",
@@ -7616,10 +7632,10 @@
      "passageId": "c1-l7-audio-01",
      "question": "What is the tutor’s main concern?",
      "options": [
-      "The essay is too short",
+      "The topic is boring",
       "There is no clear thesis statement",
       "The research is weak",
-      "The topic is boring"
+      "The essay is too short"
      ],
      "answerIndex": 1
     },
@@ -8320,12 +8336,12 @@
      "difficulty": 1,
      "question": "What does “bias” mean?",
      "options": [
-      "dalil",
       "tarafkaşlik",
       "manba",
-      "xulosa"
+      "xulosa",
+      "dalil"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "C1",
@@ -8337,12 +8353,12 @@
      "difficulty": 2,
      "question": "Seldom ___ such a detailed report.",
      "options": [
+      "received we",
       "we have received",
       "have we received",
-      "we received",
-      "received we"
+      "we received"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "C1",
@@ -8368,12 +8384,12 @@
      "difficulty": 3,
      "question": "Which sentence is correct?",
      "options": [
-      "Not until the next day they realised the mistake.",
-      "Not until the next day did they realise the mistake.",
+      "Not until the next day realised they the mistake.",
       "Not until the next day they did realise the mistake.",
-      "Not until the next day realised they the mistake."
+      "Not until the next day did they realise the mistake.",
+      "Not until the next day they realised the mistake."
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "C1",
@@ -8473,12 +8489,12 @@
      "difficulty": 1,
      "question": "What does “vacancy” mean?",
      "options": [
-      "ta’til",
       "böş iş örni",
+      "ta’til",
       "maoş",
       "işsizlik"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "C1",
@@ -8491,11 +8507,11 @@
      "question": "___ is better public transport.",
      "options": [
       "That our town needs",
-      "What our town needs",
       "It our town needs",
+      "What our town needs",
       "Which our town needs"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "C1",
@@ -8510,6 +8526,12 @@
       "was",
       "that"
      ],
+     "acceptAlternatives": [
+      [],
+      [
+       "which"
+      ]
+     ],
      "caseSensitive": false
     },
     {
@@ -8522,12 +8544,12 @@
      "difficulty": 3,
      "question": "Which sentence is correct?",
      "options": [
-      "The reason is because of the cost.",
       "The reason is that it costs too much.",
-      "The reason it is that the cost.",
-      "The reason is what it costs too much."
+      "The reason is what it costs too much.",
+      "The reason is because of the cost.",
+      "The reason it is that the cost."
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "C1",
@@ -8628,12 +8650,12 @@
      "difficulty": 1,
      "question": "What does “tariff” mean?",
      "options": [
-      "boj",
       "kredit",
+      "narx",
       "foyda",
-      "narx"
+      "boj"
      ],
-     "answerIndex": 0
+     "answerIndex": 3
     },
     {
      "level": "C1",
@@ -8645,12 +8667,12 @@
      "difficulty": 2,
      "question": "The new minister ___ very experienced.",
      "options": [
-      "is said being",
       "is said to be",
-      "said to be",
-      "is saying to be"
+      "is said being",
+      "is saying to be",
+      "said to be"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "C1",
@@ -8678,11 +8700,11 @@
      "question": "Which sentence is correct?",
      "options": [
       "The company is reported that it has lost money.",
-      "It is reported that the company has lost money.",
       "It is reported the company to have lost money.",
-      "The company reported to have lost money."
+      "The company reported to have lost money.",
+      "It is reported that the company has lost money."
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "C1",
@@ -8783,12 +8805,12 @@
      "difficulty": 1,
      "question": "What does “bilingual” mean?",
      "options": [
-      "ikki tilli",
+      "muhojir",
       "tilşunos",
       "tarjimon",
-      "muhojir"
+      "ikki tilli"
      ],
-     "answerIndex": 0
+     "answerIndex": 3
     },
     {
      "level": "C1",
@@ -8800,12 +8822,12 @@
      "difficulty": 2,
      "question": "If I had accepted that job, I ___ in Dubai now.",
      "options": [
-      "would live",
       "would have lived",
       "will live",
+      "would live",
       "lived"
      ],
-     "answerIndex": 0
+     "answerIndex": 2
     },
     {
      "level": "C1",
@@ -8845,10 +8867,10 @@
      "difficulty": 3,
      "question": "Which sentence is correct?",
      "options": [
-      "If I had studied law, I would have been a lawyer now.",
-      "If I had studied law, I would be a lawyer now.",
       "If I studied law, I would have been a lawyer now.",
-      "If I would study law, I would be a lawyer now."
+      "If I had studied law, I would be a lawyer now.",
+      "If I would study law, I would be a lawyer now.",
+      "If I had studied law, I would have been a lawyer now."
      ],
      "answerIndex": 1
     },
@@ -8958,12 +8980,12 @@
      "difficulty": 1,
      "question": "What does “transparency” mean?",
      "options": [
-      "foyda",
-      "şaffoflik",
+      "soliq",
       "raqobat",
-      "soliq"
+      "şaffoflik",
+      "foyda"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "C1",
@@ -8975,12 +8997,12 @@
      "difficulty": 2,
      "question": "The new policy ___ effective so far.",
      "options": [
-      "seems to be",
       "seems being",
+      "seems to be",
       "is seem to be",
       "seems be"
      ],
-     "answerIndex": 0
+     "answerIndex": 1
     },
     {
      "level": "C1",
@@ -9007,12 +9029,12 @@
      "difficulty": 2,
      "question": "A single interview ___ that staff are unhappy.",
      "options": [
+      "confirms",
       "proves",
       "suggests",
-      "confirms",
       "demonstrates beyond doubt"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "C1",
@@ -9111,12 +9133,12 @@
      "difficulty": 1,
      "question": "What does “replicate” mean?",
      "options": [
+      "rad etmoq",
       "çop etmoq",
-      "takrorlab tasdiqlamoq",
       "moliyalaştirmoq",
-      "rad etmoq"
+      "takrorlab tasdiqlamoq"
      ],
-     "answerIndex": 1
+     "answerIndex": 3
     },
     {
      "level": "C1",
@@ -9128,12 +9150,12 @@
      "difficulty": 2,
      "question": "___ in large letters, the leaflet was easy to read.",
      "options": [
-      "Printing",
       "Printed",
       "Having printed",
+      "Printing",
       "To print"
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "C1",
@@ -9143,7 +9165,7 @@
      "instructionUz": "Perfect participle bilan töldiring.",
      "explanationUz": "Having + V3.",
      "difficulty": 2,
-     "text": "___ ___ the experiment twice, they were sure of the result.",
+     "text": "___ ___ (repeat) the experiment twice, they were sure of the result.",
      "answers": [
       "Having",
       "repeated"
@@ -9160,12 +9182,12 @@
      "difficulty": 3,
      "question": "Choose the correct sentence.",
      "options": [
-      "Not having enough water, the crops failed.",
-      "Having not enough water, the crops failed.",
       "Not had enough water, the crops failed.",
-      "No having enough water, the crops failed."
+      "Having not enough water, the crops failed.",
+      "No having enough water, the crops failed.",
+      "Not having enough water, the crops failed."
      ],
-     "answerIndex": 0
+     "answerIndex": 3
     },
     {
      "level": "C1",
@@ -9268,12 +9290,12 @@
      "difficulty": 1,
      "question": "What does “coherent” mean?",
      "options": [
-      "izçil, mantiqli",
+      "rasmiy",
       "uzun",
-      "qiyin",
-      "rasmiy"
+      "izçil, mantiqli",
+      "qiyin"
      ],
-     "answerIndex": 0
+     "answerIndex": 2
     },
     {
      "level": "C1",
@@ -9286,11 +9308,11 @@
      "question": "The scheme is cheap. ___, it is easy to manage.",
      "options": [
       "Nevertheless",
-      "Furthermore",
       "Whereas",
+      "Furthermore",
       "Consequently"
      ],
-     "answerIndex": 1
+     "answerIndex": 2
     },
     {
      "level": "C1",
@@ -9316,12 +9338,12 @@
      "difficulty": 3,
      "question": "Choose the correct sentence.",
      "options": [
-      "The data were limited, despite the results were useful.",
       "The data were limited. However, the results were useful.",
       "The data were limited, nevertheless the results useful.",
+      "The data were limited, despite the results were useful.",
       "However the data were limited, the results were useful."
      ],
-     "answerIndex": 1
+     "answerIndex": 0
     },
     {
      "level": "C1",
@@ -9346,17 +9368,18 @@
      "id": "c1-ex-t7-06",
      "kind": "word-order",
      "instructionUz": "Sözlardan gap tuzing.",
+     "noteUz": "Ma’nosi: şaharlar ösdi, qişloqlar esa kiçraydi.",
      "explanationUz": "Gap, whereas gap.",
      "difficulty": 2,
      "bank": [
-      "cities",
+      "Cities",
       "whereas",
       "grew,",
       "villages",
       "shrank"
      ],
      "answer": [
-      "cities",
+      "Cities",
       "grew,",
       "whereas",
       "villages",

@@ -120,6 +120,7 @@ export const grammar: GrammarTopic = {
       id: 'b1-ex-g2-05',
       kind: 'word-order',
       instructionUz: 'Sözlardan gap tuzing.',
+      noteUz: 'Ma’nosi: ilova oflayn işlamasligi mumkin.',
       explanationUz: 'ega + might + not + fe’l: The app might not work offline.',
       difficulty: 2,
       tags: ['modals', 'negative'],

@@ -156,7 +156,7 @@ export const GRAMMAR_EXTRA: Record<string, Exercise[]> = {
       ...g,
       id: 'a1-d3-cat-01',
       kind: 'categorize',
-      instructionUz: 'Azizaning işlarini kun vaqti böyiça saralang.',
+      instructionUz: 'Azizaning işlarini matnga köra kun vaqti böyiça saralang.',
       categories: ['Ertalab', 'Kunduzi', 'Keçqurun'],
       sortItems: [
         { text: 'wake up', category: 0 },
@@ -190,7 +190,7 @@ export const GRAMMAR_EXTRA: Record<string, Exercise[]> = {
       id: 'a1-d4-dc-01',
       kind: 'dropdown-cloze',
       instructionUz: 'Joy bildiruvçi predlogni tanlang.',
-      text: 'My school bag is ___ the chair. The kitchen is ___ to the bathroom. A picture of my family is ___ the wall.',
+      text: 'My school bag is ___ (ostida) the chair. The kitchen is ___ to the bathroom. A picture of my family is ___ the wall.',
       choices: [
         ['under', 'on', 'next'],
         ['next', 'under', 'in'],
@@ -204,7 +204,7 @@ export const GRAMMAR_EXTRA: Record<string, Exercise[]> = {
       ...g,
       id: 'a1-d4-cat-01',
       kind: 'categorize',
-      instructionUz: 'Narsalarni xonalar böyiça saralang.',
+      instructionUz: 'Narsalarni odatda turadigan xonasi böyiça saralang.',
       categories: ['Kitchen', 'Bedroom', 'Living room'],
       sortItems: [
         { text: 'fridge', category: 0 },
@@ -284,7 +284,7 @@ export const GRAMMAR_EXTRA: Record<string, Exercise[]> = {
       id: 'a1-d6-dc-01',
       kind: 'dropdown-cloze',
       instructionUz: 'Matnga mos sözni tanlang.',
-      text: 'Sardor ___ play football very well. His sister ___ swim. On Saturday Sardor and Farrukh ___ going to watch a film.',
+      text: 'Sardor ___ play football very well. His sister ___ swim, so she doesn’t go to the pool. On Saturday Sardor and Farrukh ___ going to watch a film.',
       choices: [
         ['can', 'can’t'],
         ['can', 'can’t'],
@@ -342,7 +342,7 @@ export const GRAMMAR_EXTRA: Record<string, Exercise[]> = {
       id: 'a1-d7-dc-01',
       kind: 'dropdown-cloze',
       instructionUz: 'Töğri sözni tanlang.',
-      text: 'Go straight ahead and turn ___ at the crossing. The museum is ___ to the blue gate. Last weekend we ___ in Samarkand.',
+      text: 'Go straight ahead and turn ___ (çapga) at the crossing. The museum is ___ to the blue gate. Last weekend we ___ in Samarkand.',
       choices: [
         ['left', 'right'],
         ['next', 'under', 'on'],

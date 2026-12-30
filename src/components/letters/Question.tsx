@@ -1,7 +1,7 @@
 /**
  * Harf darsidagi bitta savol. Tinglash va tanlash alohida amallar: tovush
- * tugmasi javobni tanlamaydi. Savolning hamma yozuvi oxirigacha eshitilmaguncha
- * «Tekşiriş» ochilmaydi, yozuv ochilmasa savol baholanmasdan qoldiriladi.
+ * tugmasi javobni tanlamaydi. Javob tanlansa «Tekşiriş» ochiladi: tinglash shart
+ * emas. Yozuv ochilmasa savol baholanmaydi, uni qoldirsa bo'ladi.
  */
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { findLetterAudio, ipaOf, type LetterExample, type LetterItem, type LetterOption } from '../../content/a0/letters'
@@ -28,7 +28,6 @@ export interface QuestionProps {
   item: LetterItem
   options: LetterOption[]
   clips: Clips
-  heard: ReadonlySet<string>
   badgeUz: string
   noteUz?: string
   outcome: Outcome | null
@@ -58,7 +57,7 @@ export function ExampleBox({ example, clips }: { example: LetterExample; clips: 
   )
 }
 
-export default function Question({ item, options, clips, heard, badgeUz, noteUz, outcome, retry, allowTranscript, children, onAnswer, onNext, onSkip }: QuestionProps) {
+export default function Question({ item, options, clips, badgeUz, noteUz, outcome, retry, allowTranscript, children, onAnswer, onNext, onSkip }: QuestionProps) {
   const [choice, setChoice] = useState<string | null>(null)
   const [transcript, setTranscript] = useState(false)
   const heading = useRef<HTMLHeadingElement>(null)
@@ -67,10 +66,8 @@ export default function Question({ item, options, clips, heard, badgeUz, noteUz,
   useEffect(() => heading.current?.focus(), [retry?.wrongId])
 
   const needed = [...new Set([item.audioId, ...options.map((o) => o.audioId)].filter((x): x is string => x !== undefined))]
-  const played = needed.filter((id) => heard.has(id)).length
-  const allHeard = played === needed.length
   const picked = choice !== null && choice !== retry?.wrongId ? choice : null
-  const canCheck = allHeard && picked !== null
+  const canCheck = picked !== null && !clips.failed
 
   const main = outcome ? onNext : canCheck ? () => onAnswer(picked!, transcript) : null
 
@@ -199,11 +196,7 @@ export default function Question({ item, options, clips, heard, badgeUz, noteUz,
             whyUz={[outcome.reveal ? item.whyUz : 'Izohi natija sahifasida.', outcome.noteUz].filter(Boolean).join(' ')}
           />
         )}
-        {!outcome && !allHeard && (
-          <p className="text-sm" role="status">
-            Avval yozuvlarni oxirigaça tinglang: <b className="tabular-nums">{`${played}/${needed.length}`}</b>
-          </p>
-        )}
+        {!outcome && picked === null && <p className="text-sm">Tekşiriş uçun bitta javobni tanlang.</p>}
         <div className="flex flex-wrap items-center justify-end gap-2">
           {!outcome && clips.failed && (
             <button type="button" className={chunkyPlain} onClick={onSkip}>

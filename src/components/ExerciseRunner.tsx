@@ -14,6 +14,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { LESSON_WRITING_PREFIX } from '../content'
 import type { Exercise } from '../content/types'
 import { checkAnswer, type CheckResult } from '../lib/check'
 import { nowMs, secondsSince } from '../lib/clock'
@@ -343,6 +344,9 @@ export default function ExerciseRunner({
           </div>
         </div>
       )}
+
+      {/* Dars gapi: söz tartibi bitta bölişi uçun gapning özi eşittiriladi */}
+      {exercise.kind === 'word-order' && exercise.id.startsWith(LESSON_WRITING_PREFIX) && <SpeakIcon text={exercise.answer.join(' ')} />}
 
       <AnswerInput
         key={exercise.id}

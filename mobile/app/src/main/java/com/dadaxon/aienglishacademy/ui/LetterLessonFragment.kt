@@ -73,12 +73,11 @@ class LetterLessonFragment : Fragment() {
     /** Berilgan javobning ekrandagi natijasi. [reveal] — to'g'ri variant va izoh ko'rsatiladimi. */
     data class Outcome(val ask: Ask, val optionId: String, val correct: Boolean, val xp: Int, val note: String?, val reveal: Boolean)
 
-    /** Ekran aylantirilganda ham saqlanadigan holat: tanlov, javob izohi va tinglangan yozuvlar. */
+    /** Ekran aylantirilganda ham saqlanadigan holat: tanlov va javob izohi. */
     class Screen : ViewModel() {
         var fresh: LetterRun? = null
         var shown: Outcome? = null
         var review: List<LetterItem> = emptyList()
-        val heard = HashSet<String>()
         var choice: String? = null
         var transcript = false
         var peek = false
@@ -114,7 +113,7 @@ class LetterLessonFragment : Fragment() {
         lesson = found
         b.shellTitle.text = found.headingUz
         b.shellSubtitle.text = found.moduleUz
-        clips = ClipPlayer(requireContext(), { letters.audio(it)?.src }, onChange = ::refresh) { s.heard += it }
+        clips = ClipPlayer(requireContext(), { letters.audio(it)?.src }, onChange = ::refresh)
         render()
     }
 
@@ -154,10 +153,9 @@ class LetterLessonFragment : Fragment() {
     private fun practiceStep(run: LetterRun): LetterPracticeStep? =
         if (run.part == LetterPart.PRACTICE) lesson.practice.getOrNull(run.step) else null
 
-    /** Keyingi ekranga o'tish: ovoz to'xtaydi, tinglash hisobi yangidan boshlanadi. */
+    /** Keyingi ekranga o'tish: ovoz to'xtaydi. */
     private fun turnPage() {
         clips.stop()
-        s.heard.clear()
         s.shown = null
         s.choice = null
         s.transcript = false
@@ -580,7 +578,7 @@ class LetterLessonFragment : Fragment() {
 
         val needed = (listOf(item.audioId) + options.map { it.audioId }).filterNotNull().distinct()
         if (needed.isNotEmpty()) addClipControls(host, needed)
-        if (outcome == null) addCheck(host, needed, wrongId) else addFeedback(host, item, outcome)
+        if (outcome == null) addCheck(host, wrongId) else addFeedback(host, item, outcome)
     }
 
     private fun addQuestionAudio(host: ViewGroup, audioId: String, mode: String, outcome: Outcome?) {
@@ -600,19 +598,18 @@ class LetterLessonFragment : Fragment() {
         }
     }
 
-    /** Tinglash va tanlash alohida amallar: hamma yozuv oxirigacha eshitilmaguncha tekshirilmaydi. */
-    private fun addCheck(host: ViewGroup, needed: List<String>, wrongId: String?) {
-        val left = Rows.small(host.context, "")
+    /** Javob tanlansa tekshiriladi: tinglash shart emas. Yozuv ochilmasa savol baholanmaydi, uni qoldirsa bo'ladi. */
+    private fun addCheck(host: ViewGroup, wrongId: String?) {
+        val hint = Rows.small(host.context, getString(R.string.letters_pick_first))
         val skip = plain(R.string.letters_skip) { skip() }
         val check = primary(R.string.ex_check) { answer() }
         updaters += {
-            val played = needed.count { it in s.heard }
-            left.text = getString(R.string.letters_listen_first, played, needed.size)
-            left.isVisible = played < needed.size
+            val picked = s.choice != null && s.choice != wrongId
+            hint.isVisible = !picked
             skip.isVisible = clips.failed
-            check.isEnabled = played == needed.size && s.choice != null && s.choice != wrongId
+            check.isEnabled = picked && !clips.failed
         }
-        host.addView(left)
+        host.addView(hint)
         host.addView(skip)
         host.addView(check)
     }

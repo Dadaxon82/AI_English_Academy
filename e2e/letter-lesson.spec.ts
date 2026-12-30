@@ -5,7 +5,7 @@ import { expectClean, expectNoHorizontalScroll, waitPersist, watchErrors } from 
 
 /**
  * A0 harf darsi (A a): darslik → mashq daftari → mavzu testi → natija.
- * Audio haqiqatan o'ynatiladi: yozuv oxirigacha eshitilmaguncha savol tekshirilmaydi.
+ * Javob tanlansa tekshiriladi: yozuvlarni tinglash shart emas.
  */
 const letterA = LETTER_LESSONS[0]!
 const URL = `alphabet/${letterA.id}`
@@ -20,24 +20,8 @@ async function openItem(page: Page) {
   return items.find((i) => i.id === id)!
 }
 
-/** Savolning hamma yozuvini oxirigacha tinglaydi. */
-async function listen(page: Page): Promise<void> {
-  const left = lesson(page).getByText('Avval yozuvlarni oxirigaça tinglang')
-  if (!(await left.count())) return
-  const item = await openItem(page)
-  const main = item.audioId ? [lesson(page).getByRole('button', { name: /^Tinglaş/ }).first()] : []
-  const own = lesson(page).locator('fieldset button')
-  const all = [...main, ...(await own.all())]
-  for (const [i, b] of all.entries()) {
-    await b.click()
-    if (i + 1 < all.length) await expect(left).toContainText(`${i + 1}/${all.length}`)
-    else await expect(left).toHaveCount(0)
-  }
-}
-
 async function answer(page: Page, correct = true): Promise<void> {
   const item = await openItem(page)
-  await listen(page)
   const wrong = lesson(page).locator('fieldset input:enabled')
   const value = correct ? item.answerId : (await wrong.evaluateAll((els, key) => els.map((e) => (e as HTMLInputElement).value).find((v) => v !== key), item.answerId))!
   await lesson(page).locator('label', { has: page.locator(`input[value="${value}"]`) }).click()
@@ -172,6 +156,23 @@ test('harf darsi: qayta oçilganda qadam va variantlar tartibi özgarmaydi', asy
   expect(await order()).toEqual(before)
 })
 
+test('harf darsi: yozuv oxirigaça tinglanmasa ham tanlangan javob tekşiriladi', async ({ page }) => {
+  const errors = watchErrors(page)
+  await page.goto(URL)
+  await readBook(page)
+  await answer(page)
+  await go(page).click()
+  const check = lesson(page).getByRole('button', { name: 'Tekşiriş' })
+  await expect(check).toBeDisabled()
+  await expect(lesson(page).getByText('Tekşiriş uçun bitta javobni tanlang.')).toBeVisible()
+  const play = lesson(page).getByRole('button', { name: /^Tinglaş/ })
+  await play.click()
+  await expect(play).toHaveAccessibleName(/pauza/)
+  await answer(page)
+  await expect(go(page)).toBeVisible()
+  await expectClean(page, errors)
+})
+
 test('harf darsi: 360 px kenglikda sahifa yonga surilmaydi', async ({ page, context, isMobile }) => {
   test.skip(!isMobile, 'telefon kengligi')
   await page.setViewportSize({ width: 360, height: 740 })
@@ -204,7 +205,7 @@ test('harf darsi: faqat klaviatura bilan', async ({ page, isMobile }) => {
   await page.keyboard.press('Tab')
   await expect(lesson(page).getByRole('button', { name: /^Tinglaş/ })).toBeFocused()
   await page.keyboard.press('Enter')
-  await expect(lesson(page).getByText('Avval yozuvlarni oxirigaça tinglang')).toHaveCount(0)
+  await expect(lesson(page).getByRole('button', { name: /^Tinglaş/ })).toHaveAccessibleName(/pauza/)
 })
 
 test('mikrofon rad etilganda: harf darsi uni söramaydi, gapiriş matn bilan davom etadi', async ({ page }) => {
@@ -245,11 +246,14 @@ test.describe('audio uzilganda', () => {
     await go(page).click()
     const play = lesson(page).getByRole('button', { name: /^Tinglaş/ })
     await play.click()
+    await lesson(page).locator('fieldset label').first().click()
     await expect(lesson(page).getByRole('alert')).toContainText('Yozuv oçilmadi.')
     await expect(lesson(page).getByRole('button', { name: 'Tekşiriş' })).toBeDisabled()
     await expect(lesson(page).getByRole('button', { name: 'Savolni qoldiriş' })).toBeVisible()
     await expect(hearts(page)).toHaveText('5')
     await page.unroute('**/audio/a0-p1-*.wav')
+    await play.click()
+    await expect(lesson(page).getByRole('alert')).toHaveCount(0)
     await answer(page)
     await expect(go(page)).toBeVisible()
     await expect(hearts(page)).toHaveText('5')

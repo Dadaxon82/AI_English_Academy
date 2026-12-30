@@ -215,7 +215,7 @@ export const grammarDay6: GrammarTopic = {
       explanationUz: 'Ma’no ijobiy bölsa — can, qila olmaslik bölsa — can’t.',
       difficulty: 1,
       tags: ['can', 'can’t'],
-      text: 'I ___ swim, but I ___ dance. My brother ___ play football very well. ___ you ride a bike?',
+      text: 'I ___ swim very well, but I ___ dance at all. My brother ___ play football very well. ___ you ride a bike?',
       answers: ['can', "can't", 'can', 'Can'],
       acceptAlternatives: [['can'], ['can not', "can't"], ['can'], ['Can', 'can']],
       wordBank: ['can', "can't"],

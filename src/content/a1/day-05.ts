@@ -70,7 +70,7 @@ export const vocabDay5: VocabularyItem[] = [
     id: 'a1-v5-cheese',
     word: 'cheese',
     translationUz: 'pişloq',
-    explanationEn: 'A white food made from milk. It is uncountable.',
+    explanationEn: 'A food made from milk. We say “some cheese”, not “a cheese”.',
     ipa: '/tʃiːz/',
     pronunciation: { kind: 'browser-tts', ttsText: 'cheese', lang: 'en-US' },
     exampleEn: 'There isn’t any cheese at home.',
@@ -130,7 +130,6 @@ export const vocabDay5: VocabularyItem[] = [
     pos: 'verb',
     topic: 'food and drinks',
     level: 'A1',
-    relations: { antonym: ['drink'] },
   },
   {
     id: 'a1-v5-drink',
@@ -170,9 +169,6 @@ export const vocabDay5: VocabularyItem[] = [
     pos: 'adjective',
     topic: 'food and drinks',
     level: 'A1',
-    // ESKI XATO: 'hungry' antonym emas (chanqoqlik va ochlik — har xil holat).
-    // To'g'ri juft: thirsty ↔ full (to'q / ichgan).
-    relations: { antonym: ['full'] },
   },
 ]
 
@@ -694,10 +690,10 @@ export const testDay5: SectionTest = {
       instructionUz: 'Test: böş joyga töğri sözni tanlang.',
       level: 'A1',
       skill: 'grammar',
-      explanationUz: 'Söroq gapda any işlatiladi.',
+      explanationUz: 'Inkor gapda any işlatiladi: There aren’t any …',
       difficulty: 1,
       tags: ['some', 'any'],
-      question: 'Are there ___ bananas in the bag?',
+      question: 'There aren’t ___ bananas in the bag.',
       options: ['some', 'any', 'a', 'much'],
       answerIndex: 1,
     },

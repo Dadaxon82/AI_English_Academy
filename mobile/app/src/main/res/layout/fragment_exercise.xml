@@ -286,6 +286,16 @@
                         android:orientation="vertical"
                         android:visibility="gone">
 
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/orderListen"
+                            style="@style/Widget.Aea.Button.Text"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/speaking_play"
+                            android:visibility="gone"
+                            app:icon="@drawable/ic_listen"
+                            app:iconGravity="textStart" />
+
                         <!-- ChipGroup minHeight'ni hisobga olmaydi: boş joy ham körinsin -->
                         <FrameLayout
                             android:layout_width="match_parent"
@@ -341,6 +351,14 @@
                                 android:minHeight="96dp"
                                 android:gravity="top|start" />
                         </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/transMode"
+                            style="@style/Widget.Aea.Button.Text"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/gap_s"
+                            android:text="@string/ex_translation_type" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/transGiveUp"

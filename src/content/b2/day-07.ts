@@ -81,7 +81,7 @@ export const grammar: GrammarTopic = {
       difficulty: 2,
       tags: ['future perfect'],
       question: 'By the end of this course, you ___ more than 500 new words.',
-      options: ['will learn', 'will be learning', 'will have learned', 'have learned'],
+      options: ['learned', 'will be learning', 'will have learned', 'have learned'],
       answerIndex: 2,
     },
     {
@@ -92,8 +92,9 @@ export const grammar: GrammarTopic = {
       explanationUz: 'Soat 8 da davom etayotgan iş — will be driving; juma kunigaça tugagan — will have finished.',
       difficulty: 2,
       tags: ['future continuous', 'future perfect'],
-      text: 'At 8 a.m. I ___ ___ (drive) to work. By Friday we ___ ___ ___ (finish) the project.',
-      answers: ['will', 'be driving', 'will', 'have', 'finished'],
+      text: 'At 8 a.m. tomorrow I ___ (drive) to work. By Friday we ___ (finish) the project.',
+      answers: ['will be driving', 'will have finished'],
+      acceptAlternatives: [['’ll be driving'], ['’ll have finished']],
       caseSensitive: false,
     },
     {
@@ -480,7 +481,7 @@ export const test: SectionTest = {
       explanationUz: 'By + vaqtgaça tugagan — will have + V3.',
       difficulty: 2,
       question: 'By Monday, the builders ___ the new bridge.',
-      options: ['will finish', 'will be finishing', 'will have finished', 'are finishing'],
+      options: ['have finished', 'will be finishing', 'will have finished', 'are finishing'],
       answerIndex: 2,
     },
     {

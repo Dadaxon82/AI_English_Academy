@@ -8,6 +8,7 @@ import com.dadaxon.aienglishacademy.domain.withQuizOptions
 import android.content.Context
 import android.os.Bundle
 import android.os.SystemClock
+import android.speech.tts.TextToSpeech
 import android.text.InputType
 import android.view.LayoutInflater
 import android.view.View
@@ -39,6 +40,8 @@ import com.dadaxon.aienglishacademy.domain.buildChain
 import com.dadaxon.aienglishacademy.domain.checkAnswer
 import com.dadaxon.aienglishacademy.domain.GameLogic
 import com.dadaxon.aienglishacademy.domain.evaluateLevelPromotion
+import com.dadaxon.aienglishacademy.domain.LESSON_SPEAK_PREFIX
+import com.dadaxon.aienglishacademy.domain.LESSON_WRITING_PREFIX
 import com.dadaxon.aienglishacademy.domain.isRuleJudgement
 import com.dadaxon.aienglishacademy.domain.jumpPassed
 import com.dadaxon.aienglishacademy.domain.jumpScore
@@ -47,6 +50,8 @@ import com.dadaxon.aienglishacademy.domain.sectionLabelForId
 import com.dadaxon.aienglishacademy.domain.skillEvidence
 import com.dadaxon.aienglishacademy.domain.stepDoneChecker
 import com.dadaxon.aienglishacademy.domain.tfngOptions
+import com.dadaxon.aienglishacademy.domain.translationBank
+import com.dadaxon.aienglishacademy.domain.wordOrderAnswer
 import com.dadaxon.aienglishacademy.domain.xpForAttempt
 import com.dadaxon.aienglishacademy.store.AppStore
 import com.dadaxon.aienglishacademy.store.StoreAction
@@ -63,6 +68,7 @@ import com.google.android.material.chip.ChipGroup
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
+import java.util.Locale
 import java.util.UUID
 
 /**
@@ -109,6 +115,11 @@ class ExerciseFragment : Fragment() {
     private val matches = LinkedHashMap<String, String>()
     private var gapFields: List<TextInputEditText> = emptyList()
     private var bankTokens: List<String> = emptyList()
+
+    /** Tarjima klaviaturada yozilmoqda; `false` — söz plitkalari. */
+    private var transTyping = false
+    private var tts: TextToSpeech? = null
+    private var ttsReady = false
     private val orderChosen = ArrayList<Int>()
 
     // 2026-11-08 — yangi turlar holati
@@ -187,6 +198,10 @@ class ExerciseFragment : Fragment() {
         b.matchClear.setOnClickListener { clearMatches() }
         b.orderClear.setOnClickListener { clearOrder() }
         b.transGiveUp.setOnClickListener { onGiveUp() }
+        b.transMode.setOnClickListener { pool.getOrNull(index)?.takeIf { !checked }?.let { showTranslationInput(it, typing = !transTyping) } }
+        b.orderListen.setOnClickListener { pool.getOrNull(index)?.let(::speakSentence) }
+        // Dars gaplari ovozsiz çiqmasin: dvigatel oldindan tayyorlanadi.
+        if (pool.any(::isSpoken)) tts = TextToSpeech(requireContext().applicationContext) { ttsReady = it == TextToSpeech.SUCCESS }
         b.exSource.setOnClickListener { onSource() }
         // Darvoza havolalari (veb: `<Link to="/vocabulary">` va `/settings`):
         // birinchi HAQIQIY takrorlash darsini ochadi (SRS navbati — yurak
@@ -368,7 +383,6 @@ class ExerciseFragment : Fragment() {
             requireContext(),
             pathOf = { "audio/" + it.substringAfterLast('/') },
             onChange = ::renderSource,
-            onHeard = {},
         ).also { clips = it }
         player.toggle(clip)
         if (player.failed) Toast.makeText(requireContext(), R.string.listening_audio_missing, Toast.LENGTH_SHORT).show()
@@ -722,6 +736,25 @@ class ExerciseFragment : Fragment() {
         orderChosen.clear()
 
         b.exQuestion.text = e.noteUz?.ifBlank { null } ?: getString(R.string.ex_word_hint)
+        fillOrderBank(bank)
+        updateOrderUi()
+        b.orderListen.visibility = if (isSpoken(e)) View.VISIBLE else View.GONE
+        b.orderCard.visibility = View.VISIBLE
+        return true
+    }
+
+    /** Dars gapi (yoziş, gapiriş): «Gapni tinglang…» topşiriği ovoz bilan beriladi. */
+    private fun isSpoken(e: Exercise): Boolean = e.id.startsWith(LESSON_WRITING_PREFIX) || e.id.startsWith(LESSON_SPEAK_PREFIX)
+
+    private fun speakSentence(e: Exercise) {
+        val engine = tts
+        val ok = engine != null && ttsReady &&
+            runCatching { engine.setLanguage(Locale.ENGLISH) >= TextToSpeech.LANG_AVAILABLE }.getOrDefault(false) &&
+            engine.speak(wordOrderAnswer(e).joinToString(" "), TextToSpeech.QUEUE_FLUSH, null, e.id) == TextToSpeech.SUCCESS
+        if (!ok) Toast.makeText(requireContext(), R.string.vocab_tts_missing, Toast.LENGTH_SHORT).show()
+    }
+
+    private fun fillOrderBank(bank: List<String>) {
         b.orderBank.removeAllViews()
         for ((i, token) in bank.withIndex()) {
             val chip = orderChip(token)
@@ -729,9 +762,6 @@ class ExerciseFragment : Fragment() {
             chip.setOnClickListener { takeToken(i) }
             b.orderBank.addView(chip)
         }
-        updateOrderUi()
-        b.orderCard.visibility = View.VISIBLE
-        return true
     }
 
     /** Söz plitkasi: matn eniga teng oltin tugma. */
@@ -775,12 +805,33 @@ class ExerciseFragment : Fragment() {
         }
     }
 
-    /** translation — erkin javob (matn maydoni). */
+    /**
+     * translation — söz plitkalari (veb `TranslationInput` bilan bir xil), xohlagan klaviaturada yozadi.
+     *
+     * ESKI XATO: faqat erkin matn edi, köp maşqda esa bitta javob qabul qilinadi —
+     * boşqaça aytilgan töğri tarjima «xato» deb baholanardi.
+     */
     private fun buildTranslation(e: Exercise) {
         b.exQuestion.text = e.source ?: e.question ?: e.instructionUz
-        b.transField.setText("")
         b.transGiveUp.visibility = if (graded) View.GONE else View.VISIBLE
         b.transCard.visibility = View.VISIBLE
+        showTranslationInput(e, typing = false)
+    }
+
+    private fun showTranslationInput(e: Exercise, typing: Boolean) {
+        val vocab = runCatching { container().content.bundle(e.level).vocab }.getOrElse { emptyList() }
+        val bank = translationBank(e, vocab)
+        transTyping = typing || bank.isEmpty()
+        b.transField.setText("")
+        orderChosen.clear()
+        bankTokens = bank
+        fillOrderBank(bank)
+        updateOrderUi()
+        b.orderListen.visibility = View.GONE
+        b.orderCard.visibility = if (transTyping) View.GONE else View.VISIBLE
+        b.transLayout.visibility = if (transTyping) View.VISIBLE else View.GONE
+        b.transMode.visibility = if (bank.isEmpty()) View.GONE else View.VISIBLE
+        b.transMode.setText(if (transTyping) R.string.ex_translation_tiles else R.string.ex_translation_type)
     }
 
     /* ------------------- 2026-11-08: yangi turlar (veb bilan bir xil) ------------------- */
@@ -902,6 +953,8 @@ class ExerciseFragment : Fragment() {
     private fun buildShortAnswer(e: Exercise) {
         b.exQuestion.text = e.question ?: e.instructionUz
         b.transField.setText("")
+        b.transLayout.visibility = View.VISIBLE
+        b.transMode.visibility = View.GONE
         b.transGiveUp.visibility = if (graded) View.GONE else View.VISIBLE
         b.transCard.visibility = View.VISIBLE
     }
@@ -914,8 +967,8 @@ class ExerciseFragment : Fragment() {
         Kinds.TRUE_FALSE_NOTGIVEN -> tfAnswer
         Kinds.MATCHING -> if (matches.isEmpty()) null else LinkedHashMap(matches)
         Kinds.GAP_FILL -> gapFields.map { it.text?.toString()?.trim() ?: "" }
-        Kinds.WORD_ORDER -> orderChosen.mapNotNull { bankTokens.getOrNull(it) }.joinToString(" ")
-        Kinds.TRANSLATION -> b.transField.text?.toString()?.trim()
+        Kinds.WORD_ORDER -> chosenTokens()
+        Kinds.TRANSLATION -> if (transTyping) b.transField.text?.toString()?.trim() else chosenTokens()
         Kinds.MULTI_SELECT -> msChosen.toList()
         Kinds.DROPDOWN_CLOZE -> dcChoices.map { it ?: "" }
         Kinds.SEQUENCE -> orderChosen.mapNotNull { bankTokens.getOrNull(it) }
@@ -927,13 +980,15 @@ class ExerciseFragment : Fragment() {
         else -> null
     }
 
+    private fun chosenTokens(): String = orderChosen.mapNotNull { bankTokens.getOrNull(it) }.joinToString(" ")
+
     private fun answerEmpty(e: Exercise): Boolean = when (e.kind) {
         Kinds.MULTIPLE_CHOICE -> chosenOption < 0
         Kinds.TRUE_FALSE_NOTGIVEN -> tfAnswer == null
         Kinds.MATCHING -> matches.isEmpty()
         Kinds.GAP_FILL -> gapFields.all { (it.text?.toString() ?: "").isBlank() }
         Kinds.WORD_ORDER -> orderChosen.isEmpty()
-        Kinds.TRANSLATION -> (b.transField.text?.toString() ?: "").isBlank()
+        Kinds.TRANSLATION -> if (transTyping) b.transField.text.isNullOrBlank() else orderChosen.isEmpty()
         Kinds.MULTI_SELECT -> msChosen.isEmpty()
         Kinds.DROPDOWN_CLOZE -> dcChoices.any { it.isNullOrEmpty() }
         Kinds.SEQUENCE -> orderChosen.size < (e.items?.size ?: 0)
@@ -1056,6 +1111,7 @@ class ExerciseFragment : Fragment() {
         nextStyle(R.drawable.bg_btn_primary, requireContext().getColor(R.color.white))
         b.resultCard.visibility = View.VISIBLE
         b.transGiveUp.visibility = View.GONE
+        b.transMode.visibility = View.GONE
         showNextButton()
     }
 
@@ -1394,6 +1450,9 @@ class ExerciseFragment : Fragment() {
         super.onDestroyView()
         clips?.release()
         clips = null
+        tts?.shutdown()
+        tts = null
+        ttsReady = false
         _b = null
     }
 

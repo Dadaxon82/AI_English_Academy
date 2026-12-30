@@ -249,9 +249,40 @@ def test_kinds():
     home()
 
 
+def tap_node(ok):
+    x1, y1, x2, y2 = map(int, re.findall(r'\d+', next(n['bounds'] for n in nodes() if ok(n))))
+    adb('shell', 'input', 'tap', str((x1 + x2) // 2), str((y1 + y2) // 2))
+    time.sleep(1)
+
+
+def letter_question():
+    """Harf darsi: yozuv oxirigaça tinglanmasa ham tanlangan javob tekşiriladi."""
+    a = json.loads((RES.parents[1] / 'assets/content/letters.json').read_text())['lessons'][0]
+    tap_node(lambda n: n['resource-id'].endswith(':id/hudLevel'))
+    tap(a['titleUz'], scroll=True, timeout=60)
+    for _ in a['book']:
+        tap(S['letters_next'], scroll=True)
+    items = [s['item'] for s in a['practice'][:2]]
+    for q, item in enumerate(items):
+        find(item['promptUz'])
+        if item.get('audioId'):
+            tap(S['letters_listen'])
+        find(S['letters_pick_first'], scroll=True)
+        logshot(f'harf-{q}-savol')
+        key = next(o['text'] for o in item['options'] if o['id'] == item['answerId'])
+        tap_node(lambda n: n['class'].endswith('RadioButton') and n['text'] == key)
+        tap(S['ex_check'], scroll=True)
+        find(S['ex_correct'])
+        logshot(f'harf-{q}-natija')
+        tap(S['letters_next'], scroll=True)
+    alive('harf darsi')
+    back()
+
+
 def walk_new():
     logshot('0-yol')
     lesson()
+    letter_question()
     tabs('1')
     tap(S['nav_practice'], last=True)
     rows(['quick_dash_start', 'errlog_title', 'conv_title', 'pron_title', 'dlg_dash_title', 'skill_speaking', 'skill_listening',

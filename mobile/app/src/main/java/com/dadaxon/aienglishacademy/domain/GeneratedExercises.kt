@@ -112,6 +112,26 @@ fun vocabMatchExercise(vs: List<VocabularyItem>): Exercise =
         pairs = vs.map { Pair2(left = it.word, right = it.translationUz) },
     )
 
+private fun meanings(uz: String): List<String> =
+    uz.lowercase().replace(Regex("\\([^)]*\\)"), "").split(',', ';', '/').map { it.trim() }.filter { it.isNotEmpty() }
+
+/** Ma’nosi ustma-ust tuşgan tarjimalar bitta savolda variant bölmaydi: ikkalasi ham töğri (veb `translationsOverlap`). */
+fun translationsOverlap(a: String, b: String): Boolean = meanings(a).toSet().let { x -> meanings(b).any { it in x } }
+
+/**
+ * Tarjima plitkalari (veb `helpers.ts::translationBank`): birinçi qabul qilinadigan javob sözlari
+ * va şu daraja luğatidan 3 tagaça çalğituvçi söz.
+ */
+fun translationBank(e: Exercise, vocab: List<VocabularyItem>): List<String> {
+    val words = wordsOf(e.accepted?.firstOrNull() ?: "")
+    if (words.isEmpty()) return emptyList()
+    val inAnswer = words.map { it.lowercase() }.toSet()
+    val extra = vocab.map { if (e.sourceLang == "uz") it.word else it.translationUz }
+        .filter { ' ' !in it && it.lowercase() !in inAnswer }
+        .distinct()
+    return seededShuffle(words + seededShuffle(extra, e.id).take(3), "${e.id}:bank")
+}
+
 /* ------------------------------ bo'lim darslari ------------------------------ */
 
 fun grammarExampleExercise(topic: GrammarTopic, i: Int): Exercise? {
@@ -155,9 +175,13 @@ private fun wordOrder(id: String, sentence: String, level: String, skill: String
     )
 }
 
+/** Imzo, sarlavha («Phone: …») va telefon raqami gap emas: tartibi bitta bölmaydi (veb bilan bir xil). */
+private fun isTileSentence(s: String): Boolean =
+    s.last() in ".!?" && !Regex("^\\S+( \\S+)?:").containsMatchIn(s) && !Regex("\\d \\d").containsMatchIn(s)
+
 fun writingSentenceExercise(task: WritingTask, i: Int): Exercise? {
-    val s = shortSentences(task.modelAnswerEn ?: "").getOrNull(i) ?: return null
-    return wordOrder("$LESSON_WRITING_PREFIX${task.id}-$i", s, task.level, Skills.WRITING, "Gapni töğri tartibda tuzing", "Namuna javobdan: “$s”")
+    val s = shortSentences(task.modelAnswerEn ?: "").getOrNull(i)?.takeIf(::isTileSentence) ?: return null
+    return wordOrder("$LESSON_WRITING_PREFIX${task.id}-$i", s, task.level, Skills.WRITING, "Gapni tinglang va sözlardan tuzing", "Namuna javobdan: “$s”")
 }
 
 fun speakingSentences(task: SpeakingTask): List<String> =
@@ -202,7 +226,7 @@ fun remixExercise(ex: Exercise, lastGiven: String = ""): Exercise? {
                 if (g.isNotEmpty() && right.none { bare(it) == bare(g) }) pool.add(g)
                 for (w in bank + answers) {
                     if (pool.size >= 3) break
-                    if (pool.none { low(it) == low(w) }) pool.add(w)
+                    if ((pool + right).none { bare(it) == bare(w) }) pool.add(w)
                 }
                 seeded(pool, "$id:$i").toList()
             }
@@ -213,25 +237,18 @@ fun remixExercise(ex: Exercise, lastGiven: String = ""): Exercise? {
                 text = ex.text, choices = choices, answers = answers,
             )
         }
-        Kinds.DROPDOWN_CLOZE ->
+        Kinds.DROPDOWN_CLOZE -> {
+            val answers = ex.answers ?: emptyList()
+            val extra = (ex.choices ?: emptyList()).flatten().distinct().filter { it !in answers }
             Exercise(
-                id = id, kind = Kinds.GAP_FILL, instructionUz = "Endi variantlarsiz — böşliqlarni özingiz yozing.",
+                id = id, kind = Kinds.GAP_FILL, instructionUz = "Endi röyxatsiz — sözlarni böşliqlarga özingiz joylang.",
                 level = ex.level, skill = ex.skill, explanationUz = ex.explanationUz, difficulty = ex.difficulty, tags = tags,
-                text = ex.text, answers = ex.answers,
-            )
-        Kinds.MULTIPLE_CHOICE -> {
-            val answer = ex.options?.getOrNull(ex.answerIndex) ?: ""
-            val n = wordsOf(answer).size
-            if ((ex.question ?: "").isBlank() || n == 0 || n > 3 || ex.passageExcerpt != null) return null
-            Exercise(
-                id = id, kind = Kinds.SHORT_ANSWER, instructionUz = "Variantlarsiz — javobni eslab yozing.",
-                level = ex.level, skill = ex.skill, explanationUz = ex.explanationUz, difficulty = ex.difficulty, tags = tags,
-                question = ex.question, accepted = listOf(answer), maxWords = maxOf(3, n),
-                // Matnga tayangan savol manbasini yo'qotmasin (`ExerciseFragment.showSource`).
-                passageId = ex.passageId,
+                text = ex.text, answers = ex.answers, wordBank = seeded(answers + extra, id).toList(),
             )
         }
         Kinds.TRANSLATION -> {
+            // Özbekça gapda söz tartibi erkin: bitta tartib talab qilinmaydi.
+            if (ex.sourceLang == "en") return null
             val answer = wordsOf(ex.accepted?.firstOrNull() ?: "")
             if (answer.size < 2 || answer.size > 12) return null
             var bank: List<String> = seeded(answer, id)

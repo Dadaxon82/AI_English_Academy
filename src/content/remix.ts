@@ -4,11 +4,11 @@
  *
  *  - gap-fill        → dropdown-cloze (to'g'ri javob + o'quvchining xato javobi
  *                      + bankdagi chalg'ituvchi) — tanib olish;
- *  - dropdown-cloze  → gap-fill (variantsiz, yozib) — eslab yozish;
- *  - multiple-choice → short-answer (javob 1–3 so'z bo'lsa) — eslab yozish;
+ *  - dropdown-cloze  → gap-fill (so'zlar banki bilan) — o'zi joylaydi;
  *  - translation     → word-order (javob so'zlaridan gap tuzish).
  *
- * Boshqa turlar uchun `null` (o'yin asl mashqni beradi).
+ * Boshqa turlar uchun `null`. Bitta tanlov ham shunday: variantlarsiz savolga
+ * köpinça bir neça töğri javob böladi («She ___ to school»).
  *
  * SOF funksiya — faqat `types.ts`ga bog'liq (content/index ham ishlatadi:
  * `findExercise('remix-<id>')` id'dan tiklaydi).
@@ -59,7 +59,7 @@ export function remixExercise(ex: Exercise, lastGiven = ''): Exercise | null {
         if (g && ![ans, ...(ex.acceptAlternatives?.[i] ?? [])].some((a) => bare(a) === bare(g))) pool.push(g)
         for (const w of [...bank, ...ex.answers]) {
           if (pool.length >= 3) break
-          if (!pool.some((p) => low(p) === low(w))) pool.push(w)
+          if (![...pool, ...(ex.acceptAlternatives?.[i] ?? [])].some((p) => bare(p) === bare(w))) pool.push(w)
         }
         return seeded(pool, `${id}:${i}`)
       })
@@ -74,32 +74,21 @@ export function remixExercise(ex: Exercise, lastGiven = ''): Exercise | null {
         explanationUz: ex.explanationUz,
       }
     }
-    case 'dropdown-cloze':
+    case 'dropdown-cloze': {
+      const extra = [...new Set(ex.choices.flat())].filter((c) => !ex.answers.includes(c))
       return {
         ...base,
         kind: 'gap-fill',
-        instructionUz: 'Endi variantlarsiz — böşliqlarni özingiz yozing.',
+        instructionUz: 'Endi röyxatsiz — sözlarni böşliqlarga özingiz joylang.',
         text: ex.text,
         answers: ex.answers,
-        explanationUz: ex.explanationUz,
-      }
-    case 'multiple-choice': {
-      const answer = ex.options[ex.answerIndex] ?? ''
-      const n = wordsOf(answer).length
-      if (!ex.question.trim() || n === 0 || n > 3 || ex.passageExcerpt) return null
-      return {
-        ...base,
-        kind: 'short-answer',
-        instructionUz: 'Variantlarsiz — javobni eslab yozing.',
-        question: ex.question,
-        accepted: [answer],
-        maxWords: Math.max(3, n),
-        // Matnga tayangan savol manbasini yo'qotmasin (`components/QuestionSource.tsx`).
-        ...(ex.passageId ? { passageId: ex.passageId } : {}),
+        wordBank: seeded([...ex.answers, ...extra], id),
         explanationUz: ex.explanationUz,
       }
     }
     case 'translation': {
+      // Özbekça gapda söz tartibi erkin: bitta tartib talab qilinmaydi.
+      if (ex.sourceLang === 'en') return null
       const answer = wordsOf(ex.accepted[0] ?? '')
       if (answer.length < 2 || answer.length > 12) return null
       let bank = seeded(answer, id)

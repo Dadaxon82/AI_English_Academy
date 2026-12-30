@@ -3,8 +3,7 @@
  *
  * Fayl avval to'liq yuklanadi (`fetch` → service worker keshi → oflayn ham
  * ishlaydi), keyin o'ynaladi. Yuklanmagan yozuv jim qolmaydi: holati `error`
- * bo'ladi, sahifa buni aytadi va savolni baholamaydi. `onHeard` faqat yozuv
- * OXIRIGACHA eshitilganda chaqiriladi.
+ * bo'ladi, sahifa buni aytadi va savolni baholamaydi.
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { findLetterAudio } from '../content/a0/letters'
@@ -48,7 +47,7 @@ export interface Clips {
   failed: boolean
 }
 
-export function useClips(onHeard?: (id: string) => void): Clips {
+export function useClips(): Clips {
   const [cur, setCur] = useState<{ id: string; status: ClipStatus } | null>(null)
   const [slow, setSlowState] = useState(false)
   const audio = useRef<HTMLAudioElement | null>(null)
@@ -75,10 +74,7 @@ export function useClips(onHeard?: (id: string) => void): Clips {
         if (mine !== turn.current) return
         const el = new Audio(url)
         el.playbackRate = rate
-        el.onended = () => {
-          set('idle')
-          if (mine === turn.current) onHeard?.(id)
-        }
+        el.onended = () => set('idle')
         el.onerror = () => set('error')
         audio.current = el
         await el.play()
@@ -87,7 +83,7 @@ export function useClips(onHeard?: (id: string) => void): Clips {
         set('error')
       }
     },
-    [onHeard],
+    [],
   )
 
   const toggle = (id: string) => {

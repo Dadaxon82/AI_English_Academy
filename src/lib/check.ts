@@ -52,7 +52,38 @@ export function looseEquals(a: string, b: string): boolean {
   // Defis va bo'sh joy bir xil: "part-time" = "part time".
   const [expected, given] = [a, b].map((s) => norm(s.replace(/-/g, ' '))) as [string, string]
   if (expected === given || expected.replace(/'/g, '') === given.replace(/'/g, '')) return true
-  return readings(fullForm(given)).includes(fullForm(expected))
+  if (readings(fullForm(given)).includes(fullForm(expected))) return true
+  const moved = movedForms(expected)
+  return moved.length > 0 && readings(fullForm(given)).some((g) => moved.some((m) => fullForm(m) === g))
+}
+
+const DAY = '(?:mon|tues|wednes|thurs|fri|satur|sun)days?'
+const PERIOD = `(?:day|night|morning|afternoon|evening|week|weekend|month|year|spring|summer|autumn|winter|${DAY})`
+/** Gap boşida ham, oxirida ham tura oladigan payt. */
+const TIME = new RegExp(
+  `^(?:yesterday|today|tomorrow|tonight|now|(?:yesterday|tomorrow) (?:morning|afternoon|evening)|(?:every|last|next|this) ${PERIOD}|` +
+    `on ${DAY}(?: (?:morning|afternoon|evening))?|in (?:the )?(?:morning|afternoon|evening|spring|summer|autumn|winter)|(?:in|by) \\d{4})$`,
+)
+/** Ergaş gap. «when did …» ergaş gap emas, söroq. */
+const CLAUSE = /^(?:if|because|although|before|after|while|when) (?!(?:do|does|did|is|are|was|were|will|would|can|could|have|has|had)\b)(?:\S+ )+\S+$/
+const STARTS_WITH_SUBJECT = /^(?:i|you|he|she|it|we|they|there|the|a|an|this|that|my|your|his|her|our|their)\b/
+const QUESTION = /^(?:do|does|did|is|are|was|were|will|would|can|could|should|have|has|had|what|where|when|who|whose|why|how|which)\b/
+
+/**
+ * Payt yoki ergaş gap joyi almaşgan şakllar: «Yesterday I was at home» = «I was at home yesterday»,
+ * «If it rains, we will stay» = «We will stay if it rains». Söroq gaplarga tegmaydi.
+ */
+function movedForms(text: string): string[] {
+  const w = text.split(' ')
+  const out: string[] = []
+  for (let k = 1; k < w.length; k++) {
+    const [a, b] = [w.slice(0, k).join(' '), w.slice(k).join(' ')]
+    for (const [part, main] of [[a, b], [b, a]] as const) {
+      if (QUESTION.test(main) || !main.includes(' ')) continue
+      if (TIME.test(part) || (CLAUSE.test(part) && STARTS_WITH_SUBJECT.test(main))) out.push(`${b} ${a}`)
+    }
+  }
+  return out
 }
 
 /** Yordamchi have/had/be dan keyin keladigan sifatdosh ("I've been", "you'd told"). */
@@ -422,7 +453,7 @@ function checkWordOrder(exercise: Extract<Exercise, { kind: 'word-order' }>, ans
   const given = toList(answer).flatMap((a) => a.split(/\s+/)).filter((t) => t.length > 0)
   const correctSeq = given.join(' ')
   const expectedSeq = exercise.answer.join(' ')
-  const correct = norm(correctSeq) === norm(expectedSeq)
+  const correct = norm(correctSeq) === norm(expectedSeq) || movedForms(norm(expectedSeq)).includes(norm(correctSeq))
 
   let why = exercise.explanationUz
   if (!correct) {
@@ -441,9 +472,15 @@ function checkWordOrder(exercise: Extract<Exercise, { kind: 'word-order' }>, ans
   return { correct, given: correctSeq, expected: expectedSeq, whyUz: why, partial: correct ? 1 : 0 }
 }
 
+/** Özbekça gapda söz tartibi erkin: sözlar bir xil va kesim oxirida bölsa, ma’no şu. */
+function sameUzWords(a: string, b: string): boolean {
+  const [x, y] = [norm(a).split(' '), norm(b).split(' ')]
+  return x.at(-1) === y.at(-1) && x.sort().join(' ') === y.sort().join(' ')
+}
+
 function checkTranslation(exercise: Extract<Exercise, { kind: 'translation' }>, answer: unknown): CheckResult {
   const given = toList(answer)[0] ?? ''
-  const correct = exercise.accepted.some((a) => looseEquals(a, given))
+  const correct = exercise.accepted.some((a) => looseEquals(a, given) || (exercise.sourceLang === 'en' && sameUzWords(a, given)))
   return {
     correct,
     given,
