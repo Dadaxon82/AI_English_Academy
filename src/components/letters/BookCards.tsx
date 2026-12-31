@@ -55,7 +55,7 @@ function WordCard({ card, clips }: { card: Extract<BookCard, { kind: 'word' }>; 
       <p className="text-lg font-semibold">{card.textUz}</p>
       <div className="flex flex-wrap gap-2">
         <ClipButton clips={clips} id={card.wordAudioId} label={card.wordEn} />
-        <ClipButton clips={clips} id={card.soundAudioId} label={`Tovuş ${ipaOf(card.soundAudioId)}`} />
+        {card.soundAudioId && <ClipButton clips={clips} id={card.soundAudioId} label={`Tovuş ${ipaOf(card.soundAudioId)}`} />}
         <ClipButton clips={clips} id={card.nameAudioId} label={`Harf nomi ${ipaOf(card.nameAudioId)}`} />
       </div>
       <Note>{card.noteUz}</Note>
@@ -66,17 +66,23 @@ function WordCard({ card, clips }: { card: Extract<BookCard, { kind: 'word' }>; 
 export default function BookCardView({ card, lesson, clips }: { card: BookCard; lesson: LetterLesson; clips: Clips }) {
   return (
     <section className="grid gap-4">
-      <h2 className="text-xl sm:text-2xl font-extrabold leading-tight">{card.kind === 'letter' ? `${card.titleUz} harfi` : card.titleUz}</h2>
+      <h2 className="text-xl sm:text-2xl font-extrabold leading-tight">{card.titleUz}</h2>
       {card.kind === 'goal' && <GoalCard card={card} lesson={lesson} clips={clips} />}
       {card.kind === 'letter' && (
         <>
-          <p lang="en" className="justify-self-start flex items-baseline gap-6 rounded-3xl border-2 bg-[var(--panel-2)] px-8 py-4 text-8xl font-semibold text-navy-700 dark:text-navy-200">
-            <span>{lesson.upper}</span>
-            <span>{lesson.lower}</span>
-          </p>
+          <div className="flex flex-wrap gap-2">
+            {card.letters.map((x) => (
+              <p key={x.upper} lang="en" className={`flex items-baseline rounded-3xl border-2 bg-[var(--panel-2)] font-semibold text-navy-700 dark:text-navy-200 ${card.letters.length > 1 ? 'gap-1.5 px-3 py-2 text-4xl sm:text-5xl' : 'gap-6 px-8 py-4 text-8xl'}`}>
+                <span>{x.upper}</span>
+                <span>{x.lower}</span>
+              </p>
+            ))}
+          </div>
           <p className="text-lg font-semibold">{card.textUz}</p>
-          <div>
-            <ClipButton clips={clips} id={card.audioId} label="Harf nomi" />
+          <div className="flex flex-wrap gap-2">
+            {card.letters.map((x) => (
+              <ClipButton key={x.upper} clips={clips} id={x.audioId} label={card.letters.length > 1 ? `${x.upper} nomi` : 'Harf nomi'} />
+            ))}
           </div>
           <Note>{card.noteUz}</Note>
         </>
@@ -94,7 +100,7 @@ export default function BookCardView({ card, lesson, clips }: { card: BookCard; 
           <Note>{card.mistakeUz}</Note>
         </>
       )}
-      {card.kind !== 'summary' && <ClipControls clips={clips} ids={[card.kind === 'word' ? card.wordAudioId : card.audioId]} />}
+      {card.kind !== 'summary' && <ClipControls clips={clips} ids={card.kind === 'word' ? [card.wordAudioId] : card.kind === 'letter' ? card.letters.map((x) => x.audioId) : [card.audioId]} />}
     </section>
   )
 }
@@ -106,7 +112,7 @@ export function BookPeek({ lesson, clips }: { lesson: LetterLesson; clips: Clips
       <summary className="cursor-pointer font-bold">Darslikni qayta oçiş</summary>
       <div className="mt-4 grid gap-8">
         {lesson.book.map((c) => (
-          <BookCardView key={c.kind} card={c} lesson={lesson} clips={clips} />
+          <BookCardView key={c.titleUz} card={c} lesson={lesson} clips={clips} />
         ))}
       </div>
     </details>

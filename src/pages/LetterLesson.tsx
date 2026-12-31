@@ -58,7 +58,7 @@ const bonusNote = (o: EventOutcome): string | null => (o.bonus ? `${BONUS[o.bonu
 interface Ask {
   item: LetterItem
   mode: EventMode
-  canvas?: boolean
+  canvas?: string
 }
 
 export default function LetterLesson() {
@@ -206,7 +206,7 @@ function Player({ lesson }: { lesson: Lesson }) {
                 onNext={next}
                 onSkip={skip}
               >
-                {ask.canvas && <LetterCanvas letter={lesson.lower} />}
+                {ask.canvas && <LetterCanvas letter={ask.canvas} />}
               </Question>
               {ask.mode !== 'test' && ask.mode !== 'review' && <BookPeek lesson={lesson} clips={clips} />}
             </>

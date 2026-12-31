@@ -65,6 +65,9 @@ private val LETTER_ART = mapOf(
     "insect" to R.drawable.ic_letter_insect,
     "octopus" to R.drawable.ic_letter_octopus,
     "umbrella" to R.drawable.ic_letter_umbrella,
+    "bus" to R.drawable.ic_letter_bus,
+    "cat" to R.drawable.ic_letter_cat,
+    "dog" to R.drawable.ic_letter_dog,
 )
 
 /**
@@ -77,7 +80,7 @@ private val LETTER_ART = mapOf(
  */
 class LetterLessonFragment : Fragment() {
 
-    data class Ask(val item: LetterItem, val mode: String, val canvas: Boolean = false)
+    data class Ask(val item: LetterItem, val mode: String, val canvas: String? = null)
 
     /** Berilgan javobning ekrandagi natijasi. [reveal] — to'g'ri variant va izoh ko'rsatiladimi. */
     data class Outcome(val ask: Ask, val optionId: String, val correct: Boolean, val xp: Int, val note: String?, val reveal: Boolean)
@@ -155,7 +158,7 @@ class LetterLessonFragment : Fragment() {
         s.review.firstOrNull()?.let { return Ask(it, EventMode.REVIEW) }
         run.recovery?.let { i -> lesson.recovery.getOrNull(i) }?.let { return Ask(it, EventMode.RECOVERY) }
         val step = practiceStep(run)
-        if (step?.item != null) return Ask(step.item, step.mode ?: EventMode.PRACTICE, step.canvas == true)
+        if (step?.item != null) return Ask(step.item, step.mode ?: EventMode.PRACTICE, step.canvas)
         return if (run.part == LetterPart.TEST) states().getOrNull(run.step)?.let { Ask(it.next, EventMode.TEST) } else null
     }
 
@@ -414,7 +417,7 @@ class LetterLessonFragment : Fragment() {
 
     private fun addBookCard(host: ViewGroup, card: LetterBookCard, first: Boolean) {
         val ctx = host.context
-        host.addView(heading(if (card.kind == "letter") getString(R.string.letters_card_letter, card.titleUz) else card.titleUz, first))
+        host.addView(heading(card.titleUz, first))
         when (card.kind) {
             "goal" -> {
                 host.addView(Rows.body(ctx, card.textUz.orEmpty()))
@@ -434,16 +437,18 @@ class LetterLessonFragment : Fragment() {
                 )
             }
             "letter" -> {
+                val shapes = card.letters.orEmpty()
+                val many = shapes.size > 1
                 host.addView(
                     TextView(ctx).apply {
-                        text = english("${lesson.upper}  ${lesson.lower}")
-                        textSize = 88f
+                        text = english(shapes.joinToString("\n") { "${it.upper}  ${it.lower}" })
+                        textSize = if (many) 48f else 88f
                         includeFontPadding = false
                         setTextColor(Rows.themeColor(ctx, com.google.android.material.R.attr.colorPrimary))
                     },
                 )
                 host.addView(Rows.body(ctx, card.textUz.orEmpty()).apply { setTypeface(typeface, Typeface.BOLD) })
-                host.addView(clipButton(card.audioId.orEmpty(), getString(R.string.letters_name)))
+                for (x in shapes) host.addView(clipButton(x.audioId, if (many) getString(R.string.letters_name_of, x.upper) else getString(R.string.letters_name)))
                 host.addView(Rows.body(ctx, card.noteUz.orEmpty()))
             }
             "word" -> addWordCard(host, card)
@@ -454,7 +459,8 @@ class LetterLessonFragment : Fragment() {
                 host.addView(Rows.body(ctx, card.mistakeUz.orEmpty()))
             }
         }
-        (card.audioId ?: card.wordAudioId)?.let { addClipControls(host, listOf(it)) }
+        val ids = card.letters?.map { it.audioId } ?: listOfNotNull(card.audioId ?: card.wordAudioId)
+        if (ids.isNotEmpty()) addClipControls(host, ids)
     }
 
     private fun addWordCard(host: ViewGroup, card: LetterBookCard) {
@@ -484,7 +490,7 @@ class LetterLessonFragment : Fragment() {
         )
         host.addView(Rows.body(ctx, card.textUz.orEmpty()).apply { setTypeface(typeface, Typeface.BOLD) })
         host.addView(clipButton(wordId, english(card.wordEn.orEmpty())))
-        host.addView(clipButton(card.soundAudioId.orEmpty(), getString(R.string.letters_sound, letters.ipaOf(card.soundAudioId))))
+        card.soundAudioId?.let { host.addView(clipButton(it, getString(R.string.letters_sound, letters.ipaOf(it)))) }
         host.addView(clipButton(card.nameAudioId.orEmpty(), getString(R.string.letters_name) + " " + letters.ipaOf(card.nameAudioId)))
         host.addView(Rows.body(ctx, card.noteUz.orEmpty()))
     }
@@ -533,7 +539,7 @@ class LetterLessonFragment : Fragment() {
                 },
             )
         }
-        if (ask.canvas) addCanvas(host)
+        ask.canvas?.let { addCanvas(host, it) }
         if (item.audioId != null) addQuestionAudio(host, item.audioId, ask.mode, outcome)
 
         val options = LetterLessonLogic.optionsInOrder(item, run)
@@ -637,9 +643,9 @@ class LetterLessonFragment : Fragment() {
         focus = card
     }
 
-    private fun addCanvas(host: ViewGroup) {
+    private fun addCanvas(host: ViewGroup, letter: String) {
         val ctx = host.context
-        val pad = LetterCanvasView(ctx, lesson.lower)
+        val pad = LetterCanvasView(ctx, letter)
         host.addView(
             panel(ctx) {
                 it.addView(pad.apply {

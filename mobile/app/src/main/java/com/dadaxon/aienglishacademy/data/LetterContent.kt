@@ -53,6 +53,8 @@ data class LetterClip(val audioId: String, val labelUz: String)
 /** Yengilroq misol: xatodan keyin ko'rsatiladi. */
 data class LetterExample(val textUz: String, val clips: List<LetterClip>)
 
+data class LetterShape(val upper: String, val lower: String, val audioId: String)
+
 /** Darslik kartasi; [kind]: `goal` | `letter` | `word` | `summary`. */
 data class LetterBookCard(
     val kind: String,
@@ -60,6 +62,7 @@ data class LetterBookCard(
     val textUz: String?,
     val noteUz: String?,
     val audioId: String?,
+    val letters: List<LetterShape>?,
     val phraseEn: String?,
     val phraseUz: String?,
     val wordAudioId: String?,
@@ -77,7 +80,8 @@ data class LetterPracticeStep(
     val kind: String,
     val mode: String?,
     val item: LetterItem?,
-    val canvas: Boolean?,
+    /** Barmoq bilan yoziladigan harf. */
+    val canvas: String?,
     val id: String?,
     val titleUz: String?,
     val textUz: String?,

@@ -23,20 +23,21 @@ Tekshirilmagan narsa «o'tdi» deyilmaydi.
 | 6 | ha | qo'shimcha mashqdagi «I rest tomorrow» o'rniga «See you tomorrow!» | inson tekshiruvi kerak |
 | 7 | ha | xato topilmadi | inson tekshiruvi kerak |
 
-## A0.1 Alifbo: A, E, I, O, U
+## A0.1 Alifbo
 
 | Dars | Savol | Matn va kalit (AI o'qib chiqdi) | Holat |
 |---|---|---|---|
 | `a0-p1-letter-a` | o'zgarmadi | ha | inson tekshiruvi kerak |
 | `a0-p1-letter-e`, `-i`, `-o`, `-u` | har birida 6 mashq, 12 test savoli, 4 tiklanish savoli | ha | inson tekshiruvi kerak |
+| `a0-p1-set-bcd` | 7 mashq, 12 test savoli, 4 tiklanish savoli | ha | inson tekshiruvi kerak |
 
-**Ovoz.** 62 yozuv, hammasi sintezlangan: Kokoro-82M, `af_bella` ovozi. Har yozuvni alohida nutq tanuvchi model eshitib,
+**Ovoz.** 74 yozuv, hammasi sintezlangan: Kokoro-82M, `af_bella` ovozi. Har yozuvni alohida nutq tanuvchi model eshitib,
 kutilgan fonemalar bilan solishtirgan (`scripts/letter_audio.py`, «Harf audiosi» ishi logi). Shu tekshiruvda birinchi
 to'plam rad etildi: yakka unlilar oldida begona undosh bor edi. Endi harf nomi ibora ichidan, yakka tovush tekshirilgan
 so'zdan kesib olinadi (/ɪ/ «six» so'zidan).
 
 **Inson eshitishi kerak bo'lgan yozuvlar:** yakka tovushlar `a0-p1-09` /æ/, `-10` /p/, `-19` /ɛ/, `-20` /ɪ/, `-21` /ɑ/,
-`-22` /ʌ/ (model bunday qisqa bo'lakni baholay olmaydi) va `-07` hat, `-44` no, `-46` on, `-55` up, `-59` bus, `-60` cup
+`-22` /ʌ/ (model bunday qisqa bo'lakni baholay olmaydi) `-68` desk, `-70` city va `-07` hat, `-44` no, `-46` on, `-55` up, `-59` bus, `-60` cup
 (model unlini biroz boshqacha eshitdi).
 
 ## Barcha darajalar

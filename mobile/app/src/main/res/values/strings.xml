@@ -539,7 +539,7 @@
     <string name="letters_clip_paused">davom ettiriş</string>
     <string name="letters_clip_error">qayta uriniş</string>
     <string name="letters_clip_failed">Yozuv oçilmadi. Tugmani qayta bosing. Bu yurak va natijaga ta’sir qilmaydi.</string>
-    <string name="letters_card_letter">%1$s harfi</string>
+    <string name="letters_name_of">%1$s nomi</string>
     <string name="letters_goals">Dars maqsadi</string>
     <string name="letters_minutes">Davomiyligi: %1$s.</string>
     <string name="letters_picture">%1$s. Bosib, %2$s sözini tinglang</string>

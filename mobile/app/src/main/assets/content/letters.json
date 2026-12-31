@@ -77,10 +77,16 @@
     },
     {
      "kind": "letter",
-     "titleUz": "A a",
+     "titleUz": "A a harfi",
      "textUz": "Bu bir harfning katta va kiçik şakllari. Harfning nomi /eɪ/.",
      "noteUz": "/eɪ/ — xalqaro fonetik belgi. U «keyin» sözidagi «ey»ga yaqin, lekin aniq talaffuzni audiodan örganing. Qölda yozganda kiçik harf köpinça ɑ körinişida böladi.",
-     "audioId": "a0-p1-01"
+     "letters": [
+      {
+       "upper": "A",
+       "lower": "a",
+       "audioId": "a0-p1-01"
+      }
+     ]
     },
     {
      "kind": "word",
@@ -162,7 +168,7 @@
     {
      "kind": "item",
      "mode": "practice",
-     "canvas": true,
+     "canvas": "a",
      "item": {
       "id": "a0-ex-p1-w3",
       "skill": "case",
@@ -731,10 +737,16 @@
     },
     {
      "kind": "letter",
-     "titleUz": "E e",
+     "titleUz": "E e harfi",
      "textUz": "Bu bir harfning katta va kiçik şakllari. Harfning nomi /iː/.",
      "noteUz": "/iː/ — xalqaro fonetik belgi, ikki nuqta tovuş çözilişini bildiradi. U özbekça «i»ga yaqin, lekin çöziqroq. Aniq talaffuzni audiodan örganing.",
-     "audioId": "a0-p1-03"
+     "letters": [
+      {
+       "upper": "E",
+       "lower": "e",
+       "audioId": "a0-p1-03"
+      }
+     ]
     },
     {
      "kind": "word",
@@ -842,7 +854,7 @@
       "hintUz": "Şaklini eslang: kattasida uçta yotiq çiziq bor, kiçigi yumaloq va ortasida bitta yotiq çiziq bor.",
       "whyUz": "Tanlaganingiz — kiçik e. Uning katta şakli — E."
      },
-     "canvas": true
+     "canvas": "e"
     },
     {
      "kind": "listen",
@@ -1385,10 +1397,16 @@
     },
     {
      "kind": "letter",
-     "titleUz": "I i",
+     "titleUz": "I i harfi",
      "textUz": "Bu bir harfning katta va kiçik şakllari. Harfning nomi /aɪ/.",
      "noteUz": "/aɪ/ — xalqaro fonetik belgi. U «may» sözidagi «ay»ga yaqin. «Men» degan I sözi ham xuddi şunday aytiladi va doim katta harf bilan yoziladi.",
-     "audioId": "a0-p1-16"
+     "letters": [
+      {
+       "upper": "I",
+       "lower": "i",
+       "audioId": "a0-p1-16"
+      }
+     ]
     },
     {
      "kind": "word",
@@ -1496,7 +1514,7 @@
       "hintUz": "Şaklini eslang: kattasi bitta tik çiziq, kiçigi kalta va ustida nuqtasi bor, pastida ilmoği yöq.",
       "whyUz": "Tanlaganingiz — kiçik i. Uning katta şakli — I."
      },
-     "canvas": true
+     "canvas": "i"
     },
     {
      "kind": "listen",
@@ -2039,10 +2057,16 @@
     },
     {
      "kind": "letter",
-     "titleUz": "O o",
+     "titleUz": "O o harfi",
      "textUz": "Bu bir harfning katta va kiçik şakllari. Harfning nomi /oʊ/.",
      "noteUz": "/oʊ/ — xalqaro fonetik belgi. Lablar yumaloqlaşib, tovuş oxirida «u» tomonga siljiydi. Özbekçada aynan şunday tovuş yöq, şuning uçun audiodan örganing.",
-     "audioId": "a0-p1-17"
+     "letters": [
+      {
+       "upper": "O",
+       "lower": "o",
+       "audioId": "a0-p1-17"
+      }
+     ]
     },
     {
      "kind": "word",
@@ -2150,7 +2174,7 @@
       "hintUz": "Şaklini eslang: kattasi ham, kiçigi ham yopiq halqa, içida va yonida çiziq yöq.",
       "whyUz": "Tanlaganingiz — kiçik o. Uning katta şakli — O."
      },
-     "canvas": true
+     "canvas": "o"
     },
     {
      "kind": "listen",
@@ -2693,10 +2717,16 @@
     },
     {
      "kind": "letter",
-     "titleUz": "U u",
+     "titleUz": "U u harfi",
      "textUz": "Bu bir harfning katta va kiçik şakllari. Harfning nomi /juː/.",
      "noteUz": "/juː/ — xalqaro fonetik belgi. U «yurt» sözidagi «yu»ga yaqin, lekin çöziqroq. «Siz» degan you sözi ham xuddi şunday eşitiladi.",
-     "audioId": "a0-p1-18"
+     "letters": [
+      {
+       "upper": "U",
+       "lower": "u",
+       "audioId": "a0-p1-18"
+      }
+     ]
     },
     {
      "kind": "word",
@@ -2804,7 +2834,7 @@
       "hintUz": "Şaklini eslang: tepasi oçiq, pasti yumaloq. Pasti ötkir bölsa, u boşqa harf.",
       "whyUz": "Tanlaganingiz — kiçik u. Uning katta şakli — U."
      },
-     "canvas": true
+     "canvas": "u"
     },
     {
      "kind": "listen",
@@ -3266,6 +3296,731 @@
      "answerId": "o1",
      "hintUz": "Harf nomini tinglang: /juː/. Endi uni sözdagi u bilan soliştiring.",
      "whyUz": "Music (musiqa) sözida u harfi öz nomidek eşitiladi: /juː/. Umbrella (soyabon) sözida esa /ʌ/."
+    }
+   ],
+   "sourceUz": "Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Kokoro-82M). Til mutaxassisi körigi: kutilmoqda."
+  },
+  {
+   "id": "a0-p1-set-bcd",
+   "level": "A0",
+   "moduleUz": "A0.1 Alifbo",
+   "titleUz": "B, C, D harflari",
+   "headingUz": "6-dars",
+   "upper": "BCD",
+   "lower": "bcd",
+   "minutesUz": "8–10 daqiqa",
+   "goalsUz": {
+    "case": "b va d ni almaştirmay taniy olaman.",
+    "name": "Telefonda B, C va D nomlarini ajrata olaman.",
+    "sound": "Eşitgan sözim qaysi harf bilan boşlanişini topa olaman.",
+    "contrast": "c harfi «k» yoki «s»dek eşitilişini ajrata olaman."
+   },
+   "skillsUz": {
+    "case": "Katta va kiçik şakl",
+    "name": "Harf nomi",
+    "sound": "Söz boşidagi harf",
+    "contrast": "c ning ikki tovuşi"
+   },
+   "examples": {
+    "case": {
+     "textUz": "b ning halqasi tik çiziqning öng tomonida, d niki çap tomonida.",
+     "clips": []
+    },
+    "name": {
+     "textUz": "Uç nomni ketma-ket tinglang: farqi birinçi tovuşda.",
+     "clips": [
+      {
+       "audioId": "a0-p1-02",
+       "labelUz": "B"
+      },
+      {
+       "audioId": "a0-p1-63",
+       "labelUz": "C"
+      },
+      {
+       "audioId": "a0-p1-64",
+       "labelUz": "D"
+      }
+     ]
+    },
+    "sound": {
+     "textUz": "Uç sözni tinglang va boşidagi tovuşni soliştiring.",
+     "clips": [
+      {
+       "audioId": "a0-p1-59",
+       "labelUz": "bus"
+      },
+      {
+       "audioId": "a0-p1-65",
+       "labelUz": "cat"
+      },
+      {
+       "audioId": "a0-p1-66",
+       "labelUz": "dog"
+      }
+     ]
+    },
+    "contrast": {
+     "textUz": "Cat sözida c «k»dek, city sözida «s»dek eşitiladi.",
+     "clips": [
+      {
+       "audioId": "a0-p1-65",
+       "labelUz": "cat"
+      },
+      {
+       "audioId": "a0-p1-70",
+       "labelUz": "city"
+      }
+     ]
+    }
+   },
+   "book": [
+    {
+     "kind": "goal",
+     "titleUz": "Bu harflar qayerda kerak böladi?",
+     "textUz": "Dilnoza mehmonxonaga qönğiroq qildi. Telefonda B, C va D nomlari öxşaş eşitiladi, şuning uçun u ismining birinçi harfini söz bilan aniqlaştirdi:",
+     "audioId": "a0-p1-74",
+     "phraseEn": "D, as in dog.",
+     "phraseUz": "D, dog sözidagi D."
+    },
+    {
+     "kind": "letter",
+     "titleUz": "B, C, D harflari",
+     "textUz": "Harf nomlari: B /biː/, C /siː/, D /diː/.",
+     "noteUz": "Uçala nomning oxiri bir xil: çöziq /iː/. Farqi birinçi tovuşda, şuning uçun uni aniq ayting.",
+     "letters": [
+      {
+       "upper": "B",
+       "lower": "b",
+       "audioId": "a0-p1-02"
+      },
+      {
+       "upper": "C",
+       "lower": "c",
+       "audioId": "a0-p1-63"
+      },
+      {
+       "upper": "D",
+       "lower": "d",
+       "audioId": "a0-p1-64"
+      }
+     ]
+    },
+    {
+     "kind": "word",
+     "titleUz": "bus — avtobus",
+     "textUz": "Bus sözi b harfi bilan boşlanadi.",
+     "noteUz": "Özbekça «b» bilan deyarli bir xil. Söz oxirida ham «p»ga aylanmaydi, jarangli qoladi.",
+     "wordAudioId": "a0-p1-59",
+     "nameAudioId": "a0-p1-02",
+     "wordEn": "bus",
+     "wordUz": "avtobus",
+     "imageAltUz": "Sariq avtobus rasmi"
+    },
+    {
+     "kind": "word",
+     "titleUz": "cat — muşuk",
+     "textUz": "Cat sözi c harfi bilan boşlanadi.",
+     "noteUz": "Cat sözida c harfi «k»dek eşitiladi. Undan keyin e, i yoki y kelsa, «s»dek eşitiladi: city (şahar).",
+     "wordAudioId": "a0-p1-65",
+     "nameAudioId": "a0-p1-63",
+     "wordEn": "cat",
+     "wordUz": "muşuk",
+     "imageAltUz": "Muşuk rasmi"
+    },
+    {
+     "kind": "word",
+     "titleUz": "dog — it",
+     "textUz": "Dog sözi d harfi bilan boşlanadi.",
+     "noteUz": "Özbekça «d»ga yaqin, lekin til uçi tişga emas, tiş ortidagi milkka tegadi.",
+     "wordAudioId": "a0-p1-66",
+     "nameAudioId": "a0-p1-64",
+     "wordEn": "dog",
+     "wordUz": "it",
+     "imageAltUz": "It rasmi"
+    },
+    {
+     "kind": "summary",
+     "titleUz": "Esda tuting",
+     "mistakeUz": "Köp uçraydigan xato: b va d ni almaştiriş. b ning halqasi öngda, d niki çapda.",
+     "pointsUz": [
+      "B /biː/, C /siː/, D /diː/: farqi birinçi tovuşda.",
+      "c odatda «k»dek eşitiladi: cat, cup.",
+      "c dan keyin e, i yoki y kelsa, «s»dek: ice, city."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "item",
+     "mode": "sample",
+     "item": {
+      "id": "a0-ex-p1-bcd-w1",
+      "skill": "case",
+      "promptUz": "Katta B ga mos kiçik harfni tanlang.",
+      "options": [
+       {
+        "id": "o1",
+        "text": "d"
+       },
+       {
+        "id": "o2",
+        "text": "b"
+       },
+       {
+        "id": "o3",
+        "text": "p"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Şaklini eslang: b ning halqasi öngda, d niki çapda, c esa oçiq yoy.",
+      "whyUz": "B va b — bir harfning katta va kiçik şakllari."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-bcd-w2",
+      "skill": "name",
+      "promptUz": "Tinglang va eşitgan harfingizni tanlang.",
+      "audioId": "a0-p1-63",
+      "options": [
+       {
+        "id": "o1",
+        "text": "B"
+       },
+       {
+        "id": "o2",
+        "text": "C"
+       },
+       {
+        "id": "o3",
+        "text": "D"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Yana bir marta tinglang. Uç nomning oxiri bir xil, farqi faqat birinçi tovuşda.",
+      "whyUz": "Bu harfning nomi — /siː/. Yozilişi: C c."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-bcd-w3",
+      "skill": "case",
+      "promptUz": "Harflar orasidan kiçik d ni tanlang.",
+      "options": [
+       {
+        "id": "o1",
+        "text": "b"
+       },
+       {
+        "id": "o2",
+        "text": "p"
+       },
+       {
+        "id": "o3",
+        "text": "d"
+       },
+       {
+        "id": "o4",
+        "text": "c"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Şaklini eslang: b ning halqasi öngda, d niki çapda, c esa oçiq yoy.",
+      "whyUz": "Tanlaganingiz — kiçik d. Uning katta şakli — D."
+     },
+     "canvas": "d"
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-bcd-w4",
+      "skill": "sound",
+      "promptUz": "Sözni tinglang. U qaysi harf bilan boşlanadi?",
+      "audioId": "a0-p1-68",
+      "options": [
+       {
+        "id": "o1",
+        "text": "B"
+       },
+       {
+        "id": "o2",
+        "text": "C"
+       },
+       {
+        "id": "o3",
+        "text": "D"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Sözni yana tinglang va faqat birinçi tovuşiga e’tibor bering. Keyin uni bus, cat va dog bilan soliştiring.",
+      "whyUz": "Desk (parta, iş stoli) sözi d harfi bilan boşlanadi, xuddi dog (it) kabi."
+     }
+    },
+    {
+     "kind": "listen",
+     "id": "two-sounds",
+     "titleUz": "Bitta harf, ikki xil tovuş",
+     "textUz": "Ikki sözni tinglang. Ikkalasi ham c bilan boşlanadi, lekin birinçisi «k»dek, ikkinçisi «s»dek eşitiladi.",
+     "audioIds": [
+      "a0-p1-65",
+      "a0-p1-70"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-bcd-w5",
+      "skill": "contrast",
+      "promptUz": "Sözni tinglang. Undagi c harfi qanday eşitiladi?",
+      "audioId": "a0-p1-70",
+      "options": [
+       {
+        "id": "o1",
+        "text": "«k»dek"
+       },
+       {
+        "id": "o2",
+        "text": "«s»dek"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "c dan keyingi harfga qarang: e, i yoki y bölsa, u boşqaça eşitiladi.",
+      "whyUz": "City (şahar) sözida c «s»dek eşitiladi, çunki undan keyin i kelgan. Cat (muşuk) sözida esa «k»dek."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-bcd-w6",
+      "skill": "sound",
+      "promptUz": "Sözni tinglang. U qaysi harf bilan boşlanadi?",
+      "audioId": "a0-p1-29",
+      "options": [
+       {
+        "id": "o1",
+        "text": "D"
+       },
+       {
+        "id": "o2",
+        "text": "B"
+       },
+       {
+        "id": "o3",
+        "text": "C"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Sözni yana tinglang va faqat birinçi tovuşiga e’tibor bering. Keyin uni bus, cat va dog bilan soliştiring.",
+      "whyUz": "Bed (karavot) sözi b harfi bilan boşlanadi, xuddi bus (avtobus) kabi."
+     }
+    },
+    {
+     "kind": "recall",
+     "id": "say-aloud",
+     "titleUz": "Eslab ayting",
+     "textUz": "Ekranga qaramasdan uç harf nomini ovoz çiqarib ayting. Söng namunani tinglab, birinçi tovuşlarni soliştiring.",
+     "audioIds": [
+      "a0-p1-02",
+      "a0-p1-63",
+      "a0-p1-64"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-bcd-w7",
+      "skill": "name",
+      "promptUz": "Telefondagi odam sözni harflab aytyapti. Birinçi harf qaysi?",
+      "audioId": "a0-p1-73",
+      "options": [
+       {
+        "id": "o1",
+        "text": "D"
+       },
+       {
+        "id": "o2",
+        "text": "C"
+       },
+       {
+        "id": "o3",
+        "text": "B"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Yana bir marta tinglang. Uç nomning oxiri bir xil, farqi faqat birinçi tovuşda.",
+      "whyUz": "«B, as in bus» — «B, bus sözidagi B». Öxşaş harflarni telefonda şunday aniqlaştiriş odat."
+     }
+    }
+   ],
+   "test": [
+    {
+     "skill": "case",
+     "items": [
+      {
+       "id": "a0-ex-p1-bcd-t1",
+       "skill": "case",
+       "promptUz": "Katta D ning kiçik şaklini toping.",
+       "options": [
+        {
+         "id": "o1",
+         "text": "b"
+        },
+        {
+         "id": "o2",
+         "text": "d"
+        },
+        {
+         "id": "o3",
+         "text": "p"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Şaklini eslang: b ning halqasi öngda, d niki çapda, c esa oçiq yoy.",
+       "whyUz": "D va d — bir harfning katta va kiçik şakllari."
+      },
+      {
+       "id": "a0-ex-p1-bcd-t1b",
+       "skill": "case",
+       "promptUz": "Kiçik b ning katta şaklini toping.",
+       "options": [
+        {
+         "id": "o1",
+         "text": "D"
+        },
+        {
+         "id": "o2",
+         "text": "P"
+        },
+        {
+         "id": "o3",
+         "text": "B"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Şaklini eslang: b ning halqasi öngda, d niki çapda, c esa oçiq yoy.",
+       "whyUz": "B va b — bir harfning katta va kiçik şakllari."
+      },
+      {
+       "id": "a0-ex-p1-bcd-t1c",
+       "skill": "case",
+       "promptUz": "Qaysi juftlikda bitta harfning ikki şakli bor?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "D d"
+        },
+        {
+         "id": "o2",
+         "text": "B d"
+        },
+        {
+         "id": "o3",
+         "text": "D b"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Şaklini eslang: b ning halqasi öngda, d niki çapda, c esa oçiq yoy.",
+       "whyUz": "D va d — bir harfning katta va kiçik şakllari."
+      }
+     ]
+    },
+    {
+     "skill": "name",
+     "items": [
+      {
+       "id": "a0-ex-p1-bcd-t2",
+       "skill": "name",
+       "promptUz": "Qaysi harfni eşitdingiz?",
+       "audioId": "a0-p1-64",
+       "options": [
+        {
+         "id": "o1",
+         "text": "C"
+        },
+        {
+         "id": "o2",
+         "text": "B"
+        },
+        {
+         "id": "o3",
+         "text": "D"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Yana bir marta tinglang. Uç nomning oxiri bir xil, farqi faqat birinçi tovuşda.",
+       "whyUz": "Bu harfning nomi — /diː/. Yozilişi: D d."
+      },
+      {
+       "id": "a0-ex-p1-bcd-t2b",
+       "skill": "name",
+       "promptUz": "Uç yozuvni tinglang. Qaysi birida C harfining nomi aytiladi?",
+       "options": [
+        {
+         "id": "o1",
+         "audioId": "a0-p1-02"
+        },
+        {
+         "id": "o2",
+         "audioId": "a0-p1-63"
+        },
+        {
+         "id": "o3",
+         "audioId": "a0-p1-64"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Yana bir marta tinglang. Uç nomning oxiri bir xil, farqi faqat birinçi tovuşda.",
+       "whyUz": "Bu harfning nomi — /siː/. Yozilişi: C c."
+      },
+      {
+       "id": "a0-ex-p1-bcd-t2c",
+       "skill": "name",
+       "promptUz": "Tinglang va harfni tanlang.",
+       "audioId": "a0-p1-02",
+       "options": [
+        {
+         "id": "o1",
+         "text": "B"
+        },
+        {
+         "id": "o2",
+         "text": "D"
+        },
+        {
+         "id": "o3",
+         "text": "C"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Yana bir marta tinglang. Uç nomning oxiri bir xil, farqi faqat birinçi tovuşda.",
+       "whyUz": "Bu harfning nomi — /biː/. Yozilişi: B b."
+      }
+     ]
+    },
+    {
+     "skill": "sound",
+     "items": [
+      {
+       "id": "a0-ex-p1-bcd-t3",
+       "skill": "sound",
+       "promptUz": "Sözni tinglang. U qaysi harf bilan boşlanadi?",
+       "audioId": "a0-p1-50",
+       "options": [
+        {
+         "id": "o1",
+         "text": "D"
+        },
+        {
+         "id": "o2",
+         "text": "C"
+        },
+        {
+         "id": "o3",
+         "text": "B"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Sözni yana tinglang va faqat birinçi tovuşiga e’tibor bering. Keyin uni bus, cat va dog bilan soliştiring.",
+       "whyUz": "Clock (devor soati) sözi c harfi bilan boşlanadi, xuddi cat (muşuk) kabi."
+      },
+      {
+       "id": "a0-ex-p1-bcd-t3b",
+       "skill": "sound",
+       "promptUz": "Sözni tinglang. U qaysi harf bilan boşlanadi?",
+       "audioId": "a0-p1-67",
+       "options": [
+        {
+         "id": "o1",
+         "text": "C"
+        },
+        {
+         "id": "o2",
+         "text": "D"
+        },
+        {
+         "id": "o3",
+         "text": "B"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Sözni yana tinglang va faqat birinçi tovuşiga e’tibor bering. Keyin uni bus, cat va dog bilan soliştiring.",
+       "whyUz": "Door (eşik) sözi d harfi bilan boşlanadi, xuddi dog (it) kabi."
+      },
+      {
+       "id": "a0-ex-p1-bcd-t3c",
+       "skill": "sound",
+       "promptUz": "Sözni tinglang. U qaysi harf bilan boşlanadi?",
+       "audioId": "a0-p1-13",
+       "options": [
+        {
+         "id": "o1",
+         "text": "B"
+        },
+        {
+         "id": "o2",
+         "text": "D"
+        },
+        {
+         "id": "o3",
+         "text": "C"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Sözni yana tinglang va faqat birinçi tovuşiga e’tibor bering. Keyin uni bus, cat va dog bilan soliştiring.",
+       "whyUz": "Bag (sumka) sözi b harfi bilan boşlanadi, xuddi bus (avtobus) kabi."
+      }
+     ]
+    },
+    {
+     "skill": "contrast",
+     "items": [
+      {
+       "id": "a0-ex-p1-bcd-t4",
+       "skill": "contrast",
+       "promptUz": "Qaysi sözda c harfi «s»dek eşitiladi?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "cat",
+         "audioId": "a0-p1-65"
+        },
+        {
+         "id": "o2",
+         "text": "city",
+         "audioId": "a0-p1-70"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "c dan keyingi harfga qarang: e, i yoki y bölsa, u boşqaça eşitiladi.",
+       "whyUz": "City (şahar) sözida c «s»dek eşitiladi, çunki undan keyin i kelgan. Cat (muşuk) sözida esa «k»dek."
+      },
+      {
+       "id": "a0-ex-p1-bcd-t4b",
+       "skill": "contrast",
+       "promptUz": "Qaysi sözda c harfi «s»dek eşitiladi?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "rice",
+         "audioId": "a0-p1-71"
+        },
+        {
+         "id": "o2",
+         "text": "cake",
+         "audioId": "a0-p1-08"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "c dan keyingi harfga qarang: e, i yoki y bölsa, u boşqaça eşitiladi.",
+       "whyUz": "Rice (guruç) sözida c «s»dek eşitiladi, çunki undan keyin e kelgan. Cake (tort) sözida esa «k»dek."
+      },
+      {
+       "id": "a0-ex-p1-bcd-t4c",
+       "skill": "contrast",
+       "promptUz": "Qaysi sözda c harfi «s»dek eşitiladi?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "cup",
+         "audioId": "a0-p1-60"
+        },
+        {
+         "id": "o2",
+         "text": "ice",
+         "audioId": "a0-p1-72"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "c dan keyingi harfga qarang: e, i yoki y bölsa, u boşqaça eşitiladi.",
+       "whyUz": "Ice (muz) sözida c «s»dek eşitiladi, çunki undan keyin e kelgan. Cup (piyola) sözida esa «k»dek."
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "id": "a0-ex-p1-bcd-r1",
+     "skill": "case",
+     "promptUz": "Katta B ning kiçik şaklini tanlang.",
+     "options": [
+      {
+       "id": "o1",
+       "text": "d"
+      },
+      {
+       "id": "o2",
+       "text": "b"
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Şaklini eslang: b ning halqasi öngda, d niki çapda, c esa oçiq yoy.",
+     "whyUz": "B va b — bir harfning katta va kiçik şakllari."
+    },
+    {
+     "id": "a0-ex-p1-bcd-r2",
+     "skill": "name",
+     "promptUz": "Harf nomini tinglang va harfni tanlang.",
+     "audioId": "a0-p1-64",
+     "options": [
+      {
+       "id": "o1",
+       "text": "D"
+      },
+      {
+       "id": "o2",
+       "text": "B"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Yana bir marta tinglang. Uç nomning oxiri bir xil, farqi faqat birinçi tovuşda.",
+     "whyUz": "Bu harfning nomi — /diː/. Yozilişi: D d."
+    },
+    {
+     "id": "a0-ex-p1-bcd-r3",
+     "skill": "sound",
+     "promptUz": "Sözni tinglang. U qaysi harf bilan boşlanadi?",
+     "audioId": "a0-p1-69",
+     "options": [
+      {
+       "id": "o1",
+       "text": "B"
+      },
+      {
+       "id": "o2",
+       "text": "D"
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Sözni yana tinglang va faqat birinçi tovuşiga e’tibor bering. Keyin uni bus, cat va dog bilan soliştiring.",
+     "whyUz": "Day (kun) sözi d harfi bilan boşlanadi, xuddi dog (it) kabi."
+    },
+    {
+     "id": "a0-ex-p1-bcd-r4",
+     "skill": "contrast",
+     "promptUz": "Sözni tinglang. Undagi c harfi qanday eşitiladi?",
+     "audioId": "a0-p1-72",
+     "options": [
+      {
+       "id": "o1",
+       "text": "«s»dek"
+      },
+      {
+       "id": "o2",
+       "text": "«k»dek"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "c dan keyingi harfga qarang: e, i yoki y bölsa, u boşqaça eşitiladi.",
+     "whyUz": "Ice (muz) sözida c «s»dek eşitiladi, çunki undan keyin e kelgan. Cat (muşuk) sözida esa «k»dek."
     }
    ],
    "sourceUz": "Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Kokoro-82M). Til mutaxassisi körigi: kutilmoqda."
@@ -4132,6 +4887,174 @@
    "kind": "phrase",
    "transcript": "U, as in umbrella.",
    "ipa": "juː æz ɪn ʌmˈbrɛlə",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-63",
+   "src": "audio/a0-p1-63-k.wav",
+   "kind": "letter-name",
+   "transcript": "C",
+   "ipa": "siː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-64",
+   "src": "audio/a0-p1-64-k.wav",
+   "kind": "letter-name",
+   "transcript": "D",
+   "ipa": "diː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-65",
+   "src": "audio/a0-p1-65-k.wav",
+   "kind": "word",
+   "transcript": "cat",
+   "ipa": "kæt",
+   "wordId": "cat",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-66",
+   "src": "audio/a0-p1-66-k.wav",
+   "kind": "word",
+   "transcript": "dog",
+   "ipa": "dɔɡ",
+   "wordId": "dog",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-67",
+   "src": "audio/a0-p1-67-k.wav",
+   "kind": "word",
+   "transcript": "door",
+   "ipa": "dɔr",
+   "wordId": "door",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-68",
+   "src": "audio/a0-p1-68-k.wav",
+   "kind": "word",
+   "transcript": "desk",
+   "ipa": "dɛsk",
+   "wordId": "desk",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-69",
+   "src": "audio/a0-p1-69-k.wav",
+   "kind": "word",
+   "transcript": "day",
+   "ipa": "deɪ",
+   "wordId": "day",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-70",
+   "src": "audio/a0-p1-70-k.wav",
+   "kind": "word",
+   "transcript": "city",
+   "ipa": "ˈsɪti",
+   "wordId": "city",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-71",
+   "src": "audio/a0-p1-71-k.wav",
+   "kind": "word",
+   "transcript": "rice",
+   "ipa": "raɪs",
+   "wordId": "rice",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-72",
+   "src": "audio/a0-p1-72-k.wav",
+   "kind": "word",
+   "transcript": "ice",
+   "ipa": "aɪs",
+   "wordId": "ice",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-73",
+   "src": "audio/a0-p1-73-k.wav",
+   "kind": "phrase",
+   "transcript": "B, as in bus.",
+   "ipa": "biː æz ɪn bʌs",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-74",
+   "src": "audio/a0-p1-74-k.wav",
+   "kind": "phrase",
+   "transcript": "D, as in dog.",
+   "ipa": "diː æz ɪn dɔɡ",
    "wordId": null,
    "accent": "en-US",
    "voice": "synthetic",

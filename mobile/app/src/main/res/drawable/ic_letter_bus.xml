@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Eksport yaratgan: src/content/a0/letters/art.ts -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <path
+        android:fillColor="#FACC15"
+        android:pathData="M22,24L98,24C105,24 110,29 110,36L110,84C110,88 107,90 104,90L16,90C13,90 10,88 10,84L10,36C10,29 15,24 22,24Z" />
+    <path
+        android:fillColor="#BFDBFE"
+        android:pathData="M20,36L40,36L40,56L20,56ZM46,36L66,36L66,56L46,56ZM72,36L104,36L104,62L88,62L72,56Z" />
+    <path
+        android:pathData="M10,70L110,70"
+        android:strokeColor="#B45309"
+        android:strokeWidth="4"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#1F2937"
+        android:pathData="M34,78C41,78 46,83 46,90C46,97 41,102 34,102C27,102 22,97 22,90C22,83 27,78 34,78ZM86,78C93,78 98,83 98,90C98,97 93,102 86,102C79,102 74,97 74,90C74,83 79,78 86,78Z" />
+    <path
+        android:fillColor="#CBD5E1"
+        android:pathData="M34,85C37,85 39,87 39,90C39,93 37,95 34,95C31,95 29,93 29,90C29,87 31,85 34,85ZM86,85C89,85 91,87 91,90C91,93 89,95 86,95C83,95 81,93 81,90C81,87 83,85 86,85Z" />
+</vector>
