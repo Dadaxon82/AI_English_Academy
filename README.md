@@ -1138,4 +1138,4 @@ bajariladi.
 
 ## 7. Litsenziya va kontent
 
-Audio fayllar Windows SAPI (`Microsoft Zira`) ovozi bilan generatsiya qilingan; manifestda litsenziya maydoni bo'sh — tashqi audio qo'shsangiz shu maydonga kiriting.
+Audio fayllar Windows SAPI (`Microsoft Zira`) ovozi bilan generatsiya qilingan; manifestda litsenziya maydoni bo'sh — tashqi audio qo'shsangiz shu maydonga kiriting. Harf darslari audiosi (`a0-p1-*-k.wav`) — Kokoro-82M (Apache 2.0), uni «Harf audiosi» GitHub işi yaratadi (`scripts/letter_audio.py`).

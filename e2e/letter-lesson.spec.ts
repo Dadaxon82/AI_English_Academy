@@ -9,7 +9,7 @@ import { expectClean, expectNoHorizontalScroll, waitPersist, watchErrors } from 
  */
 const letterA = LETTER_LESSONS[0]!
 const URL = `alphabet/${letterA.id}`
-const items = allLetterItems(letterA)
+const items = LETTER_LESSONS.flatMap(allLetterItems)
 
 const lesson = (page: Page) => page.locator('.aea-lesson')
 const go = (page: Page) => lesson(page).getByRole('button', { name: /^(Davom etiş|Tuşundim)$/ })
@@ -28,16 +28,16 @@ async function answer(page: Page, correct = true): Promise<void> {
   await lesson(page).getByRole('button', { name: 'Tekşiriş' }).click()
 }
 
-async function readBook(page: Page): Promise<void> {
-  for (const card of letterA.book) {
+async function readBook(page: Page, l = letterA): Promise<void> {
+  for (const card of l.book) {
     await expect(lesson(page).getByRole('heading', { level: 2 })).toContainText(card.titleUz)
     await go(page).click()
   }
 }
 
 /** Mashq daftarini to'g'ri javoblar bilan o'tish. */
-async function doPractice(page: Page): Promise<void> {
-  for (const step of letterA.practice) {
+async function doPractice(page: Page, l = letterA): Promise<void> {
+  for (const step of l.practice) {
     if (step.kind === 'item') await answer(page)
     await go(page).click()
   }
@@ -77,6 +77,23 @@ test('harf darsi: boşidan yakungaça, töğri javoblar bilan', async ({ page })
   await expect(page.getByRole('heading', { name: 'Dars yakunlandi' })).toBeVisible()
   await expectClean(page, errors)
 })
+
+for (const l of LETTER_LESSONS.slice(1)) {
+  test(`harf darsi: ${l.titleUz} boşidan yakungaça`, async ({ page }) => {
+    const errors = watchErrors(page)
+    await page.goto(`alphabet/${l.id}`)
+    await readBook(page, l)
+    await doPractice(page, l)
+    for (const t of l.test) {
+      await expect(lesson(page).getByRole('heading', { level: 2 })).toHaveText(t.items[0]!.promptUz)
+      await answer(page)
+      await go(page).click()
+    }
+    await expect(page.getByRole('heading', { name: 'Dars yakunlandi' })).toBeVisible()
+    await expect(page.getByText('Mustaqil bajarildi')).toHaveCount(4)
+    await expectClean(page, errors)
+  })
+}
 
 test('harf darsi: testdagi xato birinçi natija bölib qoladi, boşqa savol könikmani yopadi', async ({ page }) => {
   const errors = watchErrors(page)

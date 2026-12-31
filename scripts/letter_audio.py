@@ -27,7 +27,7 @@ SPEEDS = (0.8, 0.9, 1.0)
 SOUND_WORDS = {
     'æ': ('ˈæpᵊl', 'ˈæktəɹ', 'ˈækʃən', 'ˈædəm'),
     'ɛ': ('ˈɛɡ', 'ˈɛɡzɪt', 'ˈɛdɪt', 'ˈɛkO'),
-    'ɪ': ('ˈɪt', 'ˈɪts', 'ˈɪʧ', 'ˈɪf', 'ˈɪʃu', 'ˈɪz', 'ˈɪɡlu'),
+    'ɪ': ('sˈɪks',),  # söz boşidagi «it» /eːt/ bölib eşitildi, «six» esa aniq
     'ɑ': ('ˈɑktəpəs', 'ˈɑpɹə', 'ˈɑpʃən', 'ˈɑktəɡɑn'),
     'ʌ': ('ˈʌp', 'ˈʌpəɹ', 'ˈʌɡli', 'ˈʌðəɹ'),
     'p': ('ˈʌp', 'mˈæp', 'kˈʌp', 'tˈɑp', 'stˈɑp'),
@@ -97,6 +97,21 @@ def until_drop(x, db):
     top = int(level[:20].argmax())
     low = next((i for i in range(top, len(level)) if level[i] < level[top] - db), len(level))
     return x[:low * RATE // 100]
+
+
+def vowel_part(x, db=12):
+    """Jarangsiz undoşlar orasidagi unli (six): 1 kHz dan past quvvat böyiça ajratiladi."""
+    import numpy as np
+
+    spec = np.fft.rfft(x)
+    spec[1000 * len(x) // RATE:] = 0
+    level = loudness(np.fft.irfft(spec, len(x)))
+    first = last = int(level.argmax())
+    while first > 0 and level[first - 1] > level.max() - db:
+        first -= 1
+    while last + 1 < len(level) and level[last + 1] > level.max() - db:
+        last += 1
+    return x[first * RATE // 100:(last + 1) * RATE // 100]
 
 
 def last_release(x):
@@ -198,7 +213,7 @@ def main(registry):
                     logp, got = listen(whole)
                     bad = score(logp, ear_tokens(word.translate(FROM_KOKORO), vocab))
                     body = whole[int(RATE * 0.06):-int(RATE * 0.12)]
-                    x = until_drop(body, 12) if vowel else last_release(body)
+                    x = last_release(body) if not vowel else until_drop(body, 12) if word[0] == 'ˈ' else vowel_part(body)
                     if len(x) < RATE * 0.07:
                         continue
                     tries.append((bad, f'{word} dan {speed}', got, x))

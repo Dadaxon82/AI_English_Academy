@@ -5,6 +5,7 @@ import { letterE, letterI, letterO, letterU } from './vowels'
 import type { LetterItem, LetterLesson } from './types'
 
 export { LETTER_AUDIO, findLetterAudio } from './audio'
+export { LETTER_ART } from './art'
 export * from './types'
 
 export const LETTER_LESSONS: readonly LetterLesson[] = [letterA, letterE, letterI, letterO, letterU]

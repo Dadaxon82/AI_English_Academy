@@ -58,6 +58,15 @@ import com.google.android.material.chip.Chip
 import com.google.android.material.progressindicator.LinearProgressIndicator
 import java.util.Locale
 
+/** Dars so'zlarining rasmlari: fayllarni `scripts/export-content-mobile.mjs` yasaydi. */
+private val LETTER_ART = mapOf(
+    "apple" to R.drawable.ic_letter_apple,
+    "egg" to R.drawable.ic_letter_egg,
+    "insect" to R.drawable.ic_letter_insect,
+    "octopus" to R.drawable.ic_letter_octopus,
+    "umbrella" to R.drawable.ic_letter_umbrella,
+)
+
 /**
  * Harf darsi: elektron darslik → mashq daftari → mavzu testi → natija.
  *
@@ -455,7 +464,7 @@ class LetterLessonFragment : Fragment() {
             row(ctx).apply {
                 addView(
                     ImageButton(ctx).apply {
-                        setImageResource(R.drawable.ic_letter_apple)
+                        setImageResource(LETTER_ART[card.wordEn] ?: R.drawable.ic_letter_apple)
                         background = AppCompatResources.getDrawable(ctx, R.drawable.bg_stat)
                         foreground = Rows.ripple(ctx)
                         contentDescription = getString(R.string.letters_picture, card.imageAltUz, card.wordEn)
