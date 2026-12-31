@@ -153,6 +153,7 @@ export const grammar: GrammarTopic = {
         'I am twenty years old',
         "I'm twenty years old",
         'I am 20 years old',
+        "I'm 20 years old",
       ],
     },
     {

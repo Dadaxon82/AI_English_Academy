@@ -58,6 +58,36 @@ export function makeParity() {
   for (const e of DLG.allDialogueExercises()) add(e)
   return out
 }
+import { checkAnswer } from ${JSON.stringify(path.join(ROOT, 'src', 'lib', 'check.ts').replace(/\\/g, '/'))}
+/** Tekshiruvchi namunalari: haqiqiy savolga to'g'ri, «iflos» yozilgan, chala va xato javob — Kotlin ham aynan shu natijani berishi shart. */
+export function makeCheckParity() {
+  const messy = (s) => '  ' + s.toUpperCase().replace(/'/g, '’').replace(/ /g, '  ') + '!'
+  const rows = []
+  for (const l of C.LOADED_LEVELS) {
+    const byKind = {}
+    for (const e of C.allExercises(l)) (byKind[e.kind] ??= []).push(e)
+    for (const list of Object.values(byKind)) for (const e of list.slice(0, 8)) for (const answer of answersFor(e, messy)) {
+      rows.push({ id: e.id, answer, ...checkAnswer(e, answer) })
+    }
+  }
+  return rows
+}
+function answersFor(e, messy) {
+  const half = (list) => list.map((x, i) => (i % 2 ? 'xxx' : x))
+  switch (e.kind) {
+    case 'multiple-choice': return [...e.options.map((_, i) => i), '', String(e.answerIndex)]
+    case 'true-false-notgiven': return ['true', 'false', 'notgiven', '']
+    case 'multi-select': return [e.answerIndexes, e.answerIndexes.slice(1), e.options.map((_, i) => i), []]
+    case 'gap-fill': return [e.answers, e.answers.map(messy), half(e.answers), e.answers.map(() => ''), ...(e.acceptAlternatives?.[0] ?? []).map((a) => [a, ...e.answers.slice(1)])]
+    case 'dropdown-cloze': return [e.answers, half(e.answers), e.choices.map((c) => c[0]), []]
+    case 'sequence': return [e.items, [...e.items].reverse(), e.items.slice(1)]
+    case 'word-order': return [e.answer, e.answer.join(' ').toLowerCase(), [...e.answer].reverse(), e.answer.slice(1), [...e.answer, 'extra']]
+    case 'translation': case 'short-answer': return [...e.accepted, messy(e.accepted[0]), e.accepted[0].split(' ').reverse().join(' '), '']
+    case 'matching': return [Object.fromEntries(e.pairs.map((p) => [p.left, p.right])), Object.fromEntries(e.pairs.map((p) => [p.left, e.pairs[0].right])), {}]
+    case 'categorize': return [Object.fromEntries(e.sortItems.map((x) => [x.text, x.category])), Object.fromEntries(e.sortItems.map((x) => [x.text, 0])), {}]
+    default: return []
+  }
+}
 // A2 … alohida chunk'larda (dinamik import) — avval hammasi yuklanadi.
 export async function makePayload() {
   await loadLevels()
@@ -142,6 +172,9 @@ async function main() {
   const parity = nodeRequire(path.join(TMP, 'bundle.cjs')).makeParity()
   writeFileSync(path.join(testRes, 'generated-parity.json'), JSON.stringify(parity), 'utf8')
   console.log(`paritet: ${parity.exercises.length} mashq, ${parity.lessons.length} dars`)
+  const checks = nodeRequire(path.join(TMP, 'bundle.cjs')).makeCheckParity()
+  writeFileSync(path.join(testRes, 'check-parity.json'), JSON.stringify(checks), 'utf8')
+  console.log(`tekshiruvchi: ${checks.length} javob`)
   writeFileSync(path.join(testRes, 'letter-parity.json'), JSON.stringify(nodeRequire(path.join(TMP, 'bundle.cjs')).makeLetterParity()), 'utf8')
 
   rmSync(TMP, { recursive: true, force: true })

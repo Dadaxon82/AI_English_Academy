@@ -6226,7 +6226,8 @@
       "friend",
       "name"
      ],
-     "caseSensitive": false
+     "caseSensitive": false,
+     "passageId": "a1-r1-text-01"
     },
     {
      "id": "a1-ex-r1-07",
@@ -6428,7 +6429,8 @@
       "tall",
       "red"
      ],
-     "caseSensitive": false
+     "caseSensitive": false,
+     "passageId": "a1-r2-text-01"
     },
     {
      "id": "a1-ex-r2-07",
@@ -6483,7 +6485,8 @@
       "Her mother, Malika, is a teacher."
      ],
      "explanationUz": "Matn avval Dilnoza haqida, keyin onasi, otasi va oxirida buvisi haqida gapiradi.",
-     "difficulty": 2
+     "difficulty": 2,
+     "passageId": "a1-r2-text-01"
     },
     {
      "level": "A1",
@@ -6652,7 +6655,8 @@
       "half",
       "homework"
      ],
-     "caseSensitive": false
+     "caseSensitive": false,
+     "passageId": "a1-r3-text-01"
     },
     {
      "id": "a1-ex-r3-07",
@@ -6705,7 +6709,8 @@
       "She has breakfast with her family."
      ],
      "explanationUz": "Kun tartibi: uyğoniş → nonuşta → maktab → uy vazifasi → uyqu.",
-     "difficulty": 2
+     "difficulty": 2,
+     "passageId": "a1-r3-text-01"
     },
     {
      "level": "A1",
@@ -6873,7 +6878,8 @@
       "under",
       "on"
      ],
-     "caseSensitive": false
+     "caseSensitive": false,
+     "passageId": "a1-r-text-04"
     },
     {
      "id": "a1-ex-r4-07",
@@ -6907,7 +6913,8 @@
        "left": "clean",
        "right": "toza"
       }
-     ]
+     ],
+     "passageId": "a1-r-text-04"
     },
     {
      "level": "A1",
@@ -6928,7 +6935,8 @@
       "There are five rooms in my flat."
      ],
      "explanationUz": "Matn uydan boşlanadi, xonalar soni, sevimli xona va oxirida keçki payt mehmonxona haqida.",
-     "difficulty": 2
+     "difficulty": 2,
+     "passageId": "a1-r-text-04"
     },
     {
      "level": "A1",
@@ -7098,7 +7106,8 @@
       "cooking",
       "some"
      ],
-     "caseSensitive": false
+     "caseSensitive": false,
+     "passageId": "a1-r-text-05"
     },
     {
      "id": "a1-ex-r5-07",
@@ -7132,7 +7141,8 @@
        "left": "salad",
        "right": "salat"
       }
-     ]
+     ],
+     "passageId": "a1-r-text-05"
     },
     {
      "level": "A1",
@@ -7153,7 +7163,8 @@
       "They buy rice, meat and eggs."
      ],
      "explanationUz": "Bozor → xarid → sutga dökonga boriş → keçki ovqat.",
-     "difficulty": 2
+     "difficulty": 2,
+     "passageId": "a1-r-text-05"
     },
     {
      "level": "A1",
@@ -7322,7 +7333,8 @@
       "swim",
       "is"
      ],
-     "caseSensitive": false
+     "caseSensitive": false,
+     "passageId": "a1-r-text-06"
     },
     {
      "id": "a1-ex-r6-07",
@@ -7356,7 +7368,8 @@
        "left": "free time",
        "right": "böş vaqt"
       }
-     ]
+     ],
+     "passageId": "a1-r-text-06"
     },
     {
      "level": "A1",
@@ -7524,7 +7537,8 @@
       "were",
       "left"
      ],
-     "caseSensitive": false
+     "caseSensitive": false,
+     "passageId": "a1-r-text-07"
     },
     {
      "id": "a1-ex-r7-07",
@@ -7558,7 +7572,8 @@
        "left": "museum",
        "right": "muzey"
       }
-     ]
+     ],
+     "passageId": "a1-r-text-07"
     },
     {
      "level": "A1",
@@ -7710,7 +7725,8 @@
       "name",
       "eleven"
      ],
-     "caseSensitive": false
+     "caseSensitive": false,
+     "passageId": "a1-l1-audio-01"
     },
     {
      "id": "a1-ex-l1-04",
@@ -7904,7 +7920,8 @@
       "tall",
       "black"
      ],
-     "caseSensitive": false
+     "caseSensitive": false,
+     "passageId": "a1-l2-audio-01"
     },
     {
      "id": "a1-ex-l2-04",
@@ -8094,7 +8111,8 @@
       "six",
       "fast"
      ],
-     "caseSensitive": false
+     "caseSensitive": false,
+     "passageId": "a1-l3-audio-01"
     },
     {
      "id": "a1-ex-l3-04",
@@ -8364,7 +8382,8 @@
       "under",
       "homework"
      ],
-     "caseSensitive": false
+     "caseSensitive": false,
+     "passageId": "a1-l-audio-04"
     }
    ]
   },
@@ -8572,7 +8591,8 @@
       "banana",
       "rice"
      ],
-     "caseSensitive": false
+     "caseSensitive": false,
+     "passageId": "a1-l-audio-05"
     }
    ]
   },
@@ -8775,7 +8795,8 @@
       "guitar",
       "ride"
      ],
-     "caseSensitive": false
+     "caseSensitive": false,
+     "passageId": "a1-l-audio-06"
     }
    ]
   },
@@ -8983,7 +9004,8 @@
       "was",
       "window"
      ],
-     "caseSensitive": false
+     "caseSensitive": false,
+     "passageId": "a1-l-audio-07"
     }
    ]
   }

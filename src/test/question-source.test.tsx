@@ -53,6 +53,14 @@ describe('Savol manbasi', () => {
     }
   })
 
+  it('öqiş va tinglaş savoli dars taşqarisida ham manbasiz qolmaydi', () => {
+    for (const e of LOADED_LEVELS.flatMap((l) => allExercises(l)).filter((x) => x.skill === 'reading' || x.skill === 'listening'))
+      expect(Boolean(e.passageId || ('passageExcerpt' in e && e.passageExcerpt)), e.id).toBe(true)
+    question('a0-ex-r1-06') // «My first ___ is Malika»
+    act(() => toggle().click())
+    expect(region('Savol matni')?.textContent).toContain('My first name is Malika.')
+  })
+
   it('A1 kun testi: matn tugma bilan oçiladi, uçta javob bor', () => {
     question('a1-ex-t2-04')
     // Topşiriqlarning bir qismi «matnni eslab» deydi: matn özi oçilib turmaydi.

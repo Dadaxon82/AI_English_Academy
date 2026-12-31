@@ -175,7 +175,7 @@ export const reading: ReadingPassage = {
   paragraphs: [
     'Hello! My first name is Malika. My surname is Rahimova.',
     'I am a student. My teacher is Mr Karimov.',
-    'My e-mail is malika.r@mail.uz. Nice to meet you!',
+    'My e-mail is malika@example.com. Nice to meet you!',
   ],
   glossary: [
     { word: 'card', uz: 'karta, kartoçka' },
@@ -318,7 +318,7 @@ export const listening: ListeningTask = {
       ...L,
       id: 'a0-ex-l1-02',
       kind: 'gap-fill',
-      instructionUz: 'Familiyani harflab yozing.',
+      instructionUz: 'Erkak familiyasini harflab aytadi. Uni bitta söz qilib yozing.',
       explanationUz: 'U-S-M-O-N-O-V — Usmonov.',
       difficulty: 1,
       tags: ['spelling'],
