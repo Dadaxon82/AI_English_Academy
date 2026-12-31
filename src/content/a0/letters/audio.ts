@@ -14,7 +14,7 @@ const VOICE = {
   accent: 'en-US',
   voice: 'synthetic',
   voiceLabelUz: 'Sintezlangan ovoz',
-  source: 'Kokoro-82M (hexgrad), ovoz: af_heart. scripts/letter_audio.py, 2026-12-31',
+  source: 'Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31',
   rights: 'Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda',
   offlineUz: 'Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi',
 } as const
