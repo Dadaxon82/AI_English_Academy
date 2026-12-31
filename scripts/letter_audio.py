@@ -23,10 +23,21 @@ ROOT = Path(__file__).resolve().parents[1]
 RATE = 24000
 VOICE = 'af_bella'  # 62 yozuvda af_heart bilan soliştirildi: fonema farqi 0.87, af_heart niki 0.97
 SPEEDS = (0.8, 0.9, 1.0)
+# Yakka tovuş şu sözlardan kesiladi (Kokoro belgilarida)
+SOUND_WORDS = {
+    'æ': ('ˈæpᵊl', 'ˈæktəɹ', 'ˈækʃən', 'ˈædəm'),
+    'ɛ': ('ˈɛɡ', 'ˈɛɡzɪt', 'ˈɛdɪt', 'ˈɛkO'),
+    'ɪ': ('ˈɪt', 'ˈɪɡlu', 'ˈɪtᵊli', 'ˈɪdiəm'),
+    'ɑ': ('ˈɑktəpəs', 'ˈɑpɹə', 'ˈɑpʃən', 'ˈɑktəɡɑn'),
+    'ʌ': ('ˈʌp', 'ˈʌpəɹ', 'ˈʌɡli', 'ˈʌðəɹ'),
+    'p': ('ˈʌp', 'mˈæp', 'kˈʌp', 'tˈɑp', 'stˈɑp'),
+}
 HOP = 600  # pred_dur dagi bitta qadam, 24 kHz da
 VOWELS = 'AIOQWYiuæɑɔəɚɛɜɪʊʌᵊ'
 # Reyestr IPA si -> Kokoro belgilari (amerikança): diftonglar bitta katta harf, uzunlik belgisi yöq
 TO_KOKORO = (('eɪ', 'A'), ('aɪ', 'I'), ('oʊ', 'O'), ('aʊ', 'W'), ('ɔɪ', 'Y'), ('tʃ', 'ʧ'), ('dʒ', 'ʤ'), ('ɚ', 'əɹ'), ('əl', 'ᵊl'), ('ː', ''), ('r', 'ɹ'))
+
+FROM_KOKORO = str.maketrans({'A': 'eɪ', 'O': 'oʊ', 'ᵊ': 'ə', 'i': 'iː', 'u': 'uː'})
 
 
 def to_kokoro(ipa, kind):
@@ -38,8 +49,6 @@ def to_kokoro(ipa, kind):
             w = 'ˈ' + w
         # Kokoroda urğu böğin emas, unli oldida turadi
         words.append(re.sub(rf'([ˈˌ])([^{VOWELS}]*)([{VOWELS}])', r'\2\1\3', w))
-    if kind == 'sound' and not re.search(f'[{VOWELS}]', words[0]):
-        return words[0].replace('ˈ', '') + 'ə'  # yakka undoş: /p/ -> «pə»
     if kind == 'phrase':
         words[0] += ','  # «A, as in apple.»
     return ' '.join(words) + '.'
@@ -83,9 +92,9 @@ def loudness(x):
 
 
 def until_drop(x, db):
-    """Eng baland joydan keyin ovoz `db` ga pasayguniça: keyingi undoşning yopiq qismi kesiladi."""
+    """Unlining eng baland joyidan keyin ovoz `db` ga pasayguniça: keyingi undoş kesiladi."""
     level = loudness(x)
-    top = int(level.argmax())
+    top = int(level[:20].argmax())
     low = next((i for i in range(top, len(level)) if level[i] < level[top] - db), len(level))
     return x[:low * RATE // 100]
 
@@ -98,6 +107,19 @@ def last_release(x):
         start += 1
     closed = start + int(level[start:-4].argmin())
     return x[closed * RATE // 100:]
+
+
+def stretch(x, seconds):
+    """Qisqa unlini balandligini özgartirmay çöziş (ffmpeg atempo), köpi bilan ikki barobar."""
+    import subprocess
+    import numpy as np
+
+    tempo = max(0.5, len(x) / RATE / seconds)
+    if tempo >= 1:
+        return x
+    raw = ['-f', 'f32le', '-ar', str(RATE), '-ac', '1']
+    done = subprocess.run(['ffmpeg', '-v', 'error', *raw, '-i', '-', '-af', f'atempo={tempo}', *raw, '-'], input=x.astype('<f4').tobytes(), capture_output=True, check=True)
+    return np.frombuffer(done.stdout, '<f4').astype(float)
 
 
 def main(registry):
@@ -152,20 +174,7 @@ def main(registry):
 
     def variants(a, ps, want):
         """(usul, yozuv, tekşiriladigan yozuv, unda kutilgan fonemalar)."""
-        for speed in (0.6, 0.7, 0.8) if a['kind'] == 'sound' else SPEEDS:
-            if a['kind'] == 'sound':
-                # Yakka qisqa tovuşni tanuvçi model ham baholay olmaydi: böğin tekşiriladi, tovuş undan kesiladi
-                sound = ps.strip('.').replace('ə', '')
-                vowel = 'ˈ' in sound
-                for part in ('t', 'd', 'k') if vowel else ('ˈʌ', 'mˈæ', 'kˈʌ', 'tˈɑ'):
-                    word = sound + part if vowel else part + sound
-                    x, at, start = last_of_three(word, speed)
-                    whole = finish(x[at(start):])
-                    cut = until_drop(whole[int(RATE * 0.06):], 18) if vowel else last_release(whole[:-int(RATE * 0.12)])
-                    if vowel and len(cut) < RATE * 0.12:
-                        continue  # eşitib ulguriş uçun juda qisqa
-                    yield f'{word} dan {speed}', finish(cut), whole, ear_tokens(word, vocab)
-                continue
+        for speed in SPEEDS:
             x = finish(say(ps, speed)[0])
             yield f'yakka {speed}', x, x, want
             if a['kind'] == 'phrase':
@@ -178,8 +187,34 @@ def main(registry):
                 cut = until_drop(x[:at(len(ps) - 1) + 3 * HOP], 25)
                 yield f'iboradan {speed}', finish(cut), finish(x), want + ear_tokens('æzɪnæpəl', vocab)
 
+    def sound(a):
+        """Yakka qisqa tovuşni tanuvçi model ham baholay olmaydi: haqiqiy söz tekşiriladi, tovuş undan kesiladi."""
+        vowel = a['ipa'] != 'p'
+        tries = []
+        for word in SOUND_WORDS[a['ipa']]:
+            for speed in SPEEDS:
+                for whole in (say(f'{word}.', speed)[0], (lambda t: t[0][t[1](t[2]):])(last_of_three(word, speed))):
+                    whole = finish(whole)
+                    logp, got = listen(whole)
+                    bad = score(logp, ear_tokens(word.translate(FROM_KOKORO), vocab))
+                    body = whole[int(RATE * 0.06):-int(RATE * 0.12)]
+                    x = until_drop(body, 12) if vowel else last_release(body)
+                    if len(x) < RATE * 0.07:
+                        continue
+                    tries.append((bad, f'{word} dan {speed}', got, x))
+        tries.sort(key=lambda t: t[0])
+        for t in tries[1:4]:
+            print('  keyingi:', f'{t[0]:.2f}', t[1], t[2])
+        far, how, got, x = tries[0]
+        return far, how, got, finish(stretch(x, 0.22) if vowel else x)
+
     wants = {a['id']: ear_tokens(a['ipa'], vocab) for a in todo}
     for a in todo:
+        if a['kind'] == 'sound':
+            bad, how, got, x = sound(a)
+            sf.write(ROOT / 'public' / a['src'], x, RATE, subtype='PCM_16')
+            print(f"ESHITILDI {bad:5.2f} {a['id']} /{a['ipa']}/ söz eşitildi: {got} ({how}, {len(x) / RATE:.2f}s)", flush=True)
+            continue
         ps = to_kokoro(a['ipa'], a['kind'])
         unknown = [c for c in ps if c not in model.vocab]
         if unknown:
@@ -194,7 +229,7 @@ def main(registry):
 
 
 def test():
-    cases = {('eɪ', 'letter-name'): 'ˈA.', ('ˈæpəl', 'word'): 'ˈæpᵊl.', ('ˈteɪbəl', 'word'): 'tˈAbᵊl.', ('p', 'sound'): 'pə', ('ʌmˈbrɛlə', 'word'): 'ʌmbɹˈɛlə.',
+    cases = {('eɪ', 'letter-name'): 'ˈA.', ('ˈæpəl', 'word'): 'ˈæpᵊl.', ('ˈteɪbəl', 'word'): 'tˈAbᵊl.', ('ʌmˈbrɛlə', 'word'): 'ʌmbɹˈɛlə.',
              ('juː', 'letter-name'): 'jˈu.', ('ˈæktɚ', 'word'): 'ˈæktəɹ.', ('kəmˈpjuːtɚ', 'word'): 'kəmpjˈutəɹ.', ('eɪ æz ɪn ˈæpəl', 'phrase'): 'ˈA, æz ɪn ˈæpᵊl.'}
     for (ipa, kind), want in cases.items():
         assert to_kokoro(ipa, kind) == want, (ipa, to_kokoro(ipa, kind), want)
