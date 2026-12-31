@@ -92,6 +92,20 @@ export const LETTER_AUDIO: readonly LetterAudio[] = [
   audio(60, 'word', 'cup', 'kʌp', 'cup'),
   audio(61, 'word', 'computer', 'kəmˈpjuːtɚ', 'computer'),
   audio(62, 'phrase', 'U, as in umbrella.', 'juː æz ɪn ʌmˈbrɛlə'),
+  // B, C, D darsi
+  audio(63, 'letter-name', 'C', 'siː'),
+  audio(64, 'letter-name', 'D', 'diː'),
+  audio(65, 'word', 'cat', 'kæt', 'cat'),
+  audio(66, 'word', 'dog', 'dɔɡ', 'dog'),
+  audio(67, 'word', 'door', 'dɔr', 'door'),
+  audio(68, 'word', 'desk', 'dɛsk', 'desk'),
+  audio(69, 'word', 'day', 'deɪ', 'day'),
+  audio(70, 'word', 'city', 'ˈsɪti', 'city'),
+  audio(71, 'word', 'rice', 'raɪs', 'rice'),
+  audio(72, 'word', 'face', 'feɪs', 'face'),
+  audio(73, 'phrase', 'B, as in bus.', 'biː æz ɪn bʌs'),
+  audio(74, 'phrase', 'C, as in cat.', 'siː æz ɪn kæt'),
+  audio(75, 'phrase', 'D, as in dog.', 'diː æz ɪn dɔɡ'),
 ]
 
 const BY_ID = new Map(LETTER_AUDIO.map((a) => [a.id, a]))

@@ -1,6 +1,7 @@
 /** Harf darslari ro'yxati. Yangi harf qo'shilsa faqat shu yerga yoziladi. */
 import { findLetterAudio } from './audio'
 import { letterA } from './letter-a'
+import { setBcd } from './consonants'
 import { letterE, letterI, letterO, letterU } from './vowels'
 import type { LetterItem, LetterLesson } from './types'
 
@@ -8,7 +9,7 @@ export { LETTER_AUDIO, findLetterAudio } from './audio'
 export { LETTER_ART } from './art'
 export * from './types'
 
-export const LETTER_LESSONS: readonly LetterLesson[] = [letterA, letterE, letterI, letterO, letterU]
+export const LETTER_LESSONS: readonly LetterLesson[] = [letterA, letterE, letterI, letterO, letterU, setBcd]
 
 /** Shu dars savollarining ID boshi — boshqa mashqlardan ajratish uchun. */
 export const LETTER_ITEM_PREFIX = 'a0-ex-p1-'
@@ -34,7 +35,7 @@ export function ipaOf(audioId: string | undefined): string {
 /** Darsda ishlatiladigan hamma yozuvlar (oldindan yuklash va eksport uchun). */
 export function lessonAudioIds(l: LetterLesson): string[] {
   const items = allLetterItems(l).flatMap((i) => [i.audioId, ...i.options.map((o) => o.audioId)])
-  const book = l.book.flatMap((c) => (c.kind === 'word' ? [c.wordAudioId, c.soundAudioId, c.nameAudioId] : c.kind === 'summary' ? [] : [c.audioId]))
+  const book = l.book.flatMap((c) => (c.kind === 'word' ? [c.wordAudioId, c.soundAudioId, c.nameAudioId] : c.kind === 'letter' ? c.letters.map((x) => x.audioId) : c.kind === 'goal' ? [c.audioId] : []))
   const steps = l.practice.flatMap((s) => (s.kind === 'item' ? [] : s.audioIds))
   const examples = Object.values(l.examples).flatMap((e) => e.clips.map((c) => c.audioId))
   return [...new Set([...book, ...steps, ...items, ...examples].filter((id): id is string => id !== undefined))]
