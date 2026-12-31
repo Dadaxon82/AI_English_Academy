@@ -4,7 +4,7 @@
  * uchun sahifa qayta ochilganda holat o'zi tiklanadi. Android jufti:
  * `domain/LetterLessonLogic.kt`.
  */
-import { LETTER_SKILLS, allLetterItems, findLetterItem, ipaOf, type LetterItem, type LetterLesson, type LetterOption, type LetterSkill } from '../content/a0/letters'
+import { LETTER_LESSONS, LETTER_SKILLS, allLetterItems, findLetterItem, ipaOf, type LetterItem, type LetterLesson, type LetterOption, type LetterSkill } from '../content/a0/letters'
 import { eventId, eventOf, eventsOf, letterDoneKey, letterSrsKey, type Completes, type EventMode, type LearningEvent } from './learningEvents'
 import { isDue, type SrsState } from './srs'
 import type { AttemptRecord, LetterRun } from './types'
@@ -160,6 +160,11 @@ export function dueSkills(
 
 export function letterDone(passedTests: Readonly<Record<string, number>>, lessonId: string): boolean {
   return passedTests[letterDoneKey(lessonId)] !== undefined
+}
+
+/** Alifboda navbatdagi dars: birinchi yakunlanmagani, hammasi tugagan bo'lsa birinchisi. */
+export function nextLetterLesson(passedTests: Readonly<Record<string, number>>): LetterLesson {
+  return LETTER_LESSONS.find((l) => !letterDone(passedTests, l.id)) ?? LETTER_LESSONS[0]!
 }
 
 export interface AnswerInput {

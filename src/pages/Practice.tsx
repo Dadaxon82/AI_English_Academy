@@ -5,9 +5,9 @@ import { Hero, Ic } from '../components/Art'
 import { type IcName } from '../lib/art'
 import { CHUNKY, CHUNKY_ALT } from '../components/chunky'
 import { findExercise } from '../content'
-import { LETTER_LESSONS } from '../content/a0/letters'
 import { useAuthActions } from '../lib/authContext'
 import { isGuestAllowedPath } from '../lib/guest'
+import { nextLetterLesson } from '../lib/letterLesson'
 import { unresolvedMistakes } from '../lib/mistakes'
 import { useStore } from '../lib/storeContext'
 
@@ -26,7 +26,7 @@ const SKILLS: Tool[] = [
   { to: '/pronunciation', label: 'Talaffuz', note: 'Tovuşlarni ajratiş', ic: 'ear' },
 ]
 const TALK: Tool[] = [
-  { to: `/alphabet/${LETTER_LESSONS[0]?.id ?? ''}`, label: 'Alifbo', note: 'Harf nomi va tovuşi', ic: 'abc' },
+  { to: '/alphabet', label: 'Alifbo', note: 'Harf nomi va tovuşi', ic: 'abc' },
   { to: '/dialogues', label: 'Suhbatlar', note: 'Kafe, dökon, köça', ic: 'chat' },
   { to: '/conversation', label: 'Suhbatdoş', note: 'Yozişib gaplaşiş', ic: 'chat' },
   { to: '/shorts', label: 'Video şortlar', note: 'Qisqa sahna va savol', ic: 'star' },
@@ -71,7 +71,7 @@ export default function Practice() {
       <h2 className="title text-lg">Könikma böyiça</h2>
       {grid(SKILLS)}
       <h2 className="title text-lg">Özim tanlayman</h2>
-      {grid(TALK)}
+      {grid(TALK.map((t) => (t.to === '/alphabet' ? { ...t, to: `/alphabet/${nextLetterLesson(data.path.passedTests).id}` } : t)))}
     </div>
   )
 }

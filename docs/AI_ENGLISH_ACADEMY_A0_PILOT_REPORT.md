@@ -148,6 +148,9 @@ kalit 0), XP miqdori, yurak qoidasi, kunlar va bo'limlar tartibi, 2D va 3D xarit
 
 ## 8. Audio ro'yxati
 
+> **2026-12-31 dan eskirgan.** Bu yozuvlar Kokoro-82M (Apache 2.0) bilan qayta yaratildi, fayllar `a0-p1-NN-k.wav`.
+> Hozirgi holat: `docs/QUALITY_GATE.md`, «A0.1 Alifbo».
+
 15 ta yozuv, jami 394 KB. Hammasi **sintezlangan ovoz**: Windows'dagi «Microsoft Zira Desktop» (en-US), dasturda ham shunday yozilgan.
 Veb (`public/audio`) va Android (`assets/audio`) fayllari baytma-bayt bir xil. Android'da internetsiz ishlaydi, vebda bir marta
 eshitilgandan keyin keshdan ishlaydi. Transkript, manba, huquq va qayerda ishlatilishi: [a0-pilot-audio.csv](audit/a0-pilot-audio.csv).

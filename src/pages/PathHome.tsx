@@ -5,8 +5,7 @@ import { Ic } from '../components/Art'
 import { Bar } from '../components/Rail'
 import Hud from '../components/Hud'
 import PathMap from '../components/path/PathMap'
-import { LETTER_LESSONS } from '../content/a0/letters'
-import { letterDone } from '../lib/letterLesson'
+import { letterDone, nextLetterLesson } from '../lib/letterLesson'
 import { buildPathLayout, focalNode } from '../lib/pathMap'
 import { currentSectionInfo, pathLevel } from '../lib/sections'
 import { useStore } from '../lib/storeContext'
@@ -25,7 +24,7 @@ export default function PathHome() {
   const unit = layout.units.find((u) => u.dayId === (seen ?? focus?.dayId)) ?? layout.units[0]
   const section = currentSectionInfo(data)?.section
   const part = section?.days.some((d) => d.id === unit?.dayId) ? section.part : unit && unit.dayNumber > 4 ? 2 : 1
-  const letter = LETTER_LESSONS[0]
+  const letter = nextLetterLesson(data.path.passedTests)
 
   return (
     <div className="relative -mx-3 sm:mx-auto w-auto sm:w-full sm:max-w-[42.5rem] sm:rounded-3xl overflow-clip">
@@ -56,7 +55,7 @@ export default function PathHome() {
         focus={focus}
         grown={level === 'B1' || level === 'B2' || level === 'C1'}
         alphabet={
-          level === 'A0' && letter
+          level === 'A0'
             ? { label: letter.titleUz, done: letterDone(data.path.passedTests, letter.id), onOpen: () => nav(`/alphabet/${letter.id}`) }
             : undefined
         }

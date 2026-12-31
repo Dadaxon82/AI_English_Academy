@@ -652,13 +652,2629 @@
      "whyUz": "Name sözida a harfi öz nomidek eşitiladi: /eɪ/. Apple sözida esa /æ/."
     }
    ],
-   "sourceUz": "Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Microsoft Zira). Til mutaxassisi körigi: kutilmoqda."
+   "sourceUz": "Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Kokoro-82M). Til mutaxassisi körigi: kutilmoqda."
+  },
+  {
+   "id": "a0-p1-letter-e",
+   "level": "A0",
+   "moduleUz": "A0.1 Alifbo",
+   "titleUz": "E e harfi",
+   "headingUz": "2-dars",
+   "upper": "E",
+   "lower": "e",
+   "minutesUz": "7–9 daqiqa",
+   "goalsUz": {
+    "case": "Katta E va kiçik e ni taniy olaman.",
+    "name": "Harf nomini eşitib, uni I va A dan ajrata olaman.",
+    "sound": "Egg sözi qaysi tovuş bilan boşlanişini topa olaman.",
+    "contrast": "e harfi ikki xil eşitilişini farqlay olaman."
+   },
+   "skillsUz": {
+    "case": "Katta va kiçik şakl",
+    "name": "Harf nomi",
+    "sound": "Söz boşidagi tovuş",
+    "contrast": "Ikki xil eşitiliş"
+   },
+   "examples": {
+    "case": {
+     "textUz": "Katta E da bitta tik va uçta yotiq çiziq bor. Kiçik e yumaloq, ortasida bitta yotiq çiziği bor.",
+     "clips": []
+    },
+    "name": {
+     "textUz": "Ikki harf nomini soliştiring.",
+     "clips": [
+      {
+       "audioId": "a0-p1-03",
+       "labelUz": "E"
+      },
+      {
+       "audioId": "a0-p1-16",
+       "labelUz": "I"
+      }
+     ]
+    },
+    "sound": {
+     "textUz": "Avval tovuşning özini, keyin şu tovuş bilan boşlanadigan sözni tinglang.",
+     "clips": [
+      {
+       "audioId": "a0-p1-19",
+       "labelUz": "/ɛ/"
+      },
+      {
+       "audioId": "a0-p1-23",
+       "labelUz": "egg"
+      }
+     ]
+    },
+    "contrast": {
+     "textUz": "Harf nomini va he sözini ketma-ket tinglang: /iː/ ikkalasida ham bor.",
+     "clips": [
+      {
+       "audioId": "a0-p1-03",
+       "labelUz": "/iː/"
+      },
+      {
+       "audioId": "a0-p1-24",
+       "labelUz": "he"
+      }
+     ]
+    }
+   },
+   "book": [
+    {
+     "kind": "goal",
+     "titleUz": "Bu harf qayerda kerak böladi?",
+     "textUz": "Elyor poliklinikada röyxatdan ötyapti. Hamşira ismini harflab aytişini söradi. Elyor birinçi harfni şunday aytdi:",
+     "audioId": "a0-p1-32",
+     "phraseEn": "E, as in egg.",
+     "phraseUz": "E, egg sözidagi E."
+    },
+    {
+     "kind": "letter",
+     "titleUz": "E e",
+     "textUz": "Bu bir harfning katta va kiçik şakllari. Harfning nomi /iː/.",
+     "noteUz": "/iː/ — xalqaro fonetik belgi, ikki nuqta tovuş çözilişini bildiradi. U özbekça «i»ga yaqin, lekin çöziqroq. Aniq talaffuzni audiodan örganing.",
+     "audioId": "a0-p1-03"
+    },
+    {
+     "kind": "word",
+     "titleUz": "egg — tuxum",
+     "textUz": "Egg sözi /ɛ/ tovuşi bilan boşlanadi.",
+     "noteUz": "/ɛ/ «ekin» sözidagi «e»ga yaqin, lekin oğiz sal kengroq oçiladi. Harf nomi bilan söz boşidagi tovuş har xil: ikkalasini alohida tinglab köring.",
+     "wordAudioId": "a0-p1-23",
+     "soundAudioId": "a0-p1-19",
+     "nameAudioId": "a0-p1-03",
+     "wordEn": "egg",
+     "wordUz": "tuxum",
+     "imageAltUz": "Tuxum rasmi"
+    },
+    {
+     "kind": "summary",
+     "titleUz": "Esda tuting",
+     "mistakeUz": "Köp uçraydigan xato: ismni harflab aytganda bu harfni özbekça «e» deb aytiş. Tinglovçi uni A deb tuşunişi mumkin. Inglizça harf nomi — /iː/.",
+     "pointsUz": [
+      "E va e — bitta harf.",
+      "Harf nomi: /iː/.",
+      "Egg sözining boşida: /ɛ/."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "item",
+     "mode": "sample",
+     "item": {
+      "id": "a0-ex-p1-e-w1",
+      "skill": "case",
+      "promptUz": "Katta E ga mos kiçik harfni tanlang.",
+      "options": [
+       {
+        "id": "o1",
+        "text": "a"
+       },
+       {
+        "id": "o2",
+        "text": "e"
+       },
+       {
+        "id": "o3",
+        "text": "c"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Şaklini eslang: kattasida uçta yotiq çiziq bor, kiçigi yumaloq va ortasida bitta yotiq çiziq bor.",
+      "whyUz": "E va e — bir harfning katta va kiçik şakllari."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-e-w2",
+      "skill": "name",
+      "promptUz": "Tinglang va eşitgan harfingizni tanlang.",
+      "audioId": "a0-p1-03",
+      "options": [
+       {
+        "id": "o1",
+        "text": "E"
+       },
+       {
+        "id": "o2",
+        "text": "I"
+       },
+       {
+        "id": "o3",
+        "text": "A"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Yana bir marta tinglang, keyin variantlarni içingizda inglizça aytib soliştiring.",
+      "whyUz": "Bu harfning nomi — /iː/. Yozilişi: E e."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-e-w3",
+      "skill": "case",
+      "promptUz": "Harflar orasidan kiçik e ni tanlang.",
+      "options": [
+       {
+        "id": "o1",
+        "text": "c"
+       },
+       {
+        "id": "o2",
+        "text": "o"
+       },
+       {
+        "id": "o3",
+        "text": "e"
+       },
+       {
+        "id": "o4",
+        "text": "a"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Şaklini eslang: kattasida uçta yotiq çiziq bor, kiçigi yumaloq va ortasida bitta yotiq çiziq bor.",
+      "whyUz": "Tanlaganingiz — kiçik e. Uning katta şakli — E."
+     },
+     "canvas": true
+    },
+    {
+     "kind": "listen",
+     "id": "two-sounds",
+     "titleUz": "Bitta harf, ikki xil tovuş",
+     "textUz": "Ikki sözni tinglang. Ikkalasida ham e bor, lekin u har xil eşitiladi. Söng tovuşlarni alohida soliştiring.",
+     "audioIds": [
+      "a0-p1-23",
+      "a0-p1-24",
+      "a0-p1-19",
+      "a0-p1-03"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-e-w4",
+      "skill": "contrast",
+      "promptUz": "Sözni tinglang. Undagi e harfi qaysi tovuşni beradi?",
+      "audioId": "a0-p1-24",
+      "options": [
+       {
+        "id": "o1",
+        "audioId": "a0-p1-19"
+       },
+       {
+        "id": "o2",
+        "audioId": "a0-p1-03"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Harf nomini tinglang: /iː/. Endi uni sözdagi e bilan soliştiring.",
+      "whyUz": "He (u, erkak kişi) sözida e harfi öz nomidek eşitiladi: /iː/. Egg (tuxum) sözida esa /ɛ/."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-e-w5",
+      "skill": "sound",
+      "promptUz": "Sözni tinglang. U qaysi tovuş bilan boşlanadi?",
+      "audioId": "a0-p1-25",
+      "options": [
+       {
+        "id": "o1",
+        "audioId": "a0-p1-16"
+       },
+       {
+        "id": "o2",
+        "audioId": "a0-p1-03"
+       },
+       {
+        "id": "o3",
+        "audioId": "a0-p1-19"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Avval sözning özini, keyin har bir tovuşni alohida tinglang. Söz boşi bilan soliştiring.",
+      "whyUz": "Elbow (tirsak) sözi /ɛ/ bilan boşlanadi."
+     }
+    },
+    {
+     "kind": "recall",
+     "id": "say-aloud",
+     "titleUz": "Eslab ayting",
+     "textUz": "Ekranga qaramasdan ovoz çiqarib ayting: harf nomi, keyin «egg». Söng namunani tinglab, özingiznikini soliştiring.",
+     "audioIds": [
+      "a0-p1-03",
+      "a0-p1-23"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-e-w6",
+      "skill": "name",
+      "promptUz": "Telefondagi odam sözni harflab aytyapti. Birinçi harf qaysi?",
+      "audioId": "a0-p1-32",
+      "options": [
+       {
+        "id": "o1",
+        "text": "I"
+       },
+       {
+        "id": "o2",
+        "text": "E"
+       },
+       {
+        "id": "o3",
+        "text": "A"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Yana bir marta tinglang, keyin variantlarni içingizda inglizça aytib soliştiring.",
+      "whyUz": "«E, as in egg» — «E, egg sözidagi E». Telefonda harfni şunday aniqlaştiriş odat."
+     }
+    }
+   ],
+   "test": [
+    {
+     "skill": "case",
+     "items": [
+      {
+       "id": "a0-ex-p1-e-t1",
+       "skill": "case",
+       "promptUz": "Katta E ning kiçik şaklini toping.",
+       "options": [
+        {
+         "id": "o1",
+         "text": "a"
+        },
+        {
+         "id": "o2",
+         "text": "e"
+        },
+        {
+         "id": "o3",
+         "text": "c"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Şaklini eslang: kattasida uçta yotiq çiziq bor, kiçigi yumaloq va ortasida bitta yotiq çiziq bor.",
+       "whyUz": "E va e — bir harfning katta va kiçik şakllari."
+      },
+      {
+       "id": "a0-ex-p1-e-t1b",
+       "skill": "case",
+       "promptUz": "Kiçik e ning katta şaklini toping.",
+       "options": [
+        {
+         "id": "o1",
+         "text": "F"
+        },
+        {
+         "id": "o2",
+         "text": "A"
+        },
+        {
+         "id": "o3",
+         "text": "E"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Şaklini eslang: kattasida uçta yotiq çiziq bor, kiçigi yumaloq va ortasida bitta yotiq çiziq bor.",
+       "whyUz": "E va e — bir harfning katta va kiçik şakllari."
+      },
+      {
+       "id": "a0-ex-p1-e-t1c",
+       "skill": "case",
+       "promptUz": "Qaysi juftlikda bitta harfning ikki şakli bor?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "E e"
+        },
+        {
+         "id": "o2",
+         "text": "E a"
+        },
+        {
+         "id": "o3",
+         "text": "F e"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Şaklini eslang: kattasida uçta yotiq çiziq bor, kiçigi yumaloq va ortasida bitta yotiq çiziq bor.",
+       "whyUz": "E va e — bir harfning katta va kiçik şakllari."
+      }
+     ]
+    },
+    {
+     "skill": "name",
+     "items": [
+      {
+       "id": "a0-ex-p1-e-t2",
+       "skill": "name",
+       "promptUz": "Qaysi harfni eşitdingiz?",
+       "audioId": "a0-p1-03",
+       "options": [
+        {
+         "id": "o1",
+         "text": "I"
+        },
+        {
+         "id": "o2",
+         "text": "A"
+        },
+        {
+         "id": "o3",
+         "text": "E"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Yana bir marta tinglang, keyin variantlarni içingizda inglizça aytib soliştiring.",
+       "whyUz": "Bu harfning nomi — /iː/. Yozilişi: E e."
+      },
+      {
+       "id": "a0-ex-p1-e-t2b",
+       "skill": "name",
+       "promptUz": "Uç yozuvni tinglang. Qaysi birida E harfining nomi aytiladi?",
+       "options": [
+        {
+         "id": "o1",
+         "audioId": "a0-p1-16"
+        },
+        {
+         "id": "o2",
+         "audioId": "a0-p1-03"
+        },
+        {
+         "id": "o3",
+         "audioId": "a0-p1-01"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Yana bir marta tinglang, keyin variantlarni içingizda inglizça aytib soliştiring.",
+       "whyUz": "Bu harfning nomi — /iː/. Yozilişi: E e."
+      },
+      {
+       "id": "a0-ex-p1-e-t2c",
+       "skill": "name",
+       "promptUz": "Tinglang va harfni tanlang.",
+       "audioId": "a0-p1-03",
+       "options": [
+        {
+         "id": "o1",
+         "text": "A"
+        },
+        {
+         "id": "o2",
+         "text": "E"
+        },
+        {
+         "id": "o3",
+         "text": "I"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Yana bir marta tinglang, keyin variantlarni içingizda inglizça aytib soliştiring.",
+       "whyUz": "Bu harfning nomi — /iː/. Yozilişi: E e."
+      }
+     ]
+    },
+    {
+     "skill": "sound",
+     "items": [
+      {
+       "id": "a0-ex-p1-e-t3",
+       "skill": "sound",
+       "promptUz": "Söz qaysi tovuş bilan boşlanadi?",
+       "audioId": "a0-p1-23",
+       "options": [
+        {
+         "id": "o1",
+         "audioId": "a0-p1-19"
+        },
+        {
+         "id": "o2",
+         "audioId": "a0-p1-03"
+        },
+        {
+         "id": "o3",
+         "audioId": "a0-p1-16"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Avval sözning özini, keyin har bir tovuşni alohida tinglang. Söz boşi bilan soliştiring.",
+       "whyUz": "Egg (tuxum) sözi /ɛ/ bilan boşlanadi. /iː/ — harfning nomi."
+      },
+      {
+       "id": "a0-ex-p1-e-t3b",
+       "skill": "sound",
+       "promptUz": "Sözni tinglang. Birinçi tovuş qaysi?",
+       "audioId": "a0-p1-26",
+       "options": [
+        {
+         "id": "o1",
+         "audioId": "a0-p1-03"
+        },
+        {
+         "id": "o2",
+         "audioId": "a0-p1-16"
+        },
+        {
+         "id": "o3",
+         "audioId": "a0-p1-19"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Avval sözning özini, keyin har bir tovuşni alohida tinglang. Söz boşi bilan soliştiring.",
+       "whyUz": "Exit (çiqiş) sözi /ɛ/ bilan boşlanadi."
+      },
+      {
+       "id": "a0-ex-p1-e-t3c",
+       "skill": "sound",
+       "promptUz": "Sözni tinglang. Birinçi tovuş qaysi?",
+       "audioId": "a0-p1-27",
+       "options": [
+        {
+         "id": "o1",
+         "audioId": "a0-p1-16"
+        },
+        {
+         "id": "o2",
+         "audioId": "a0-p1-19"
+        },
+        {
+         "id": "o3",
+         "audioId": "a0-p1-03"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Avval sözning özini, keyin har bir tovuşni alohida tinglang. Söz boşi bilan soliştiring.",
+       "whyUz": "Elephant (fil) sözi /ɛ/ bilan boşlanadi."
+      }
+     ]
+    },
+    {
+     "skill": "contrast",
+     "items": [
+      {
+       "id": "a0-ex-p1-e-t4",
+       "skill": "contrast",
+       "promptUz": "Qaysi sözda e harfi öz nomidek eşitiladi?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "egg",
+         "audioId": "a0-p1-23"
+        },
+        {
+         "id": "o2",
+         "text": "he",
+         "audioId": "a0-p1-24"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Harf nomini tinglang: /iː/. Endi uni sözdagi e bilan soliştiring.",
+       "whyUz": "He (u, erkak kişi) sözida e harfi öz nomidek eşitiladi: /iː/. Egg (tuxum) sözida esa /ɛ/."
+      },
+      {
+       "id": "a0-ex-p1-e-t4b",
+       "skill": "contrast",
+       "promptUz": "Qaysi sözda e harfi öz nomidek eşitiladi?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "me",
+         "audioId": "a0-p1-28"
+        },
+        {
+         "id": "o2",
+         "text": "bed",
+         "audioId": "a0-p1-29"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Harf nomini tinglang: /iː/. Endi uni sözdagi e bilan soliştiring.",
+       "whyUz": "Me (meni, menga) sözida e harfi öz nomidek eşitiladi: /iː/. Bed (karavot) sözida esa /ɛ/."
+      },
+      {
+       "id": "a0-ex-p1-e-t4c",
+       "skill": "contrast",
+       "promptUz": "Qaysi sözda e harfi öz nomidek eşitiladi?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "pen",
+         "audioId": "a0-p1-31"
+        },
+        {
+         "id": "o2",
+         "text": "we",
+         "audioId": "a0-p1-30"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Harf nomini tinglang: /iː/. Endi uni sözdagi e bilan soliştiring.",
+       "whyUz": "We (biz) sözida e harfi öz nomidek eşitiladi: /iː/. Pen (ruçka) sözida esa /ɛ/."
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "id": "a0-ex-p1-e-r1",
+     "skill": "case",
+     "promptUz": "Katta E ning kiçik şaklini tanlang.",
+     "options": [
+      {
+       "id": "o1",
+       "text": "e"
+      },
+      {
+       "id": "o2",
+       "text": "a"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Şaklini eslang: kattasida uçta yotiq çiziq bor, kiçigi yumaloq va ortasida bitta yotiq çiziq bor.",
+     "whyUz": "E va e — bir harfning katta va kiçik şakllari."
+    },
+    {
+     "id": "a0-ex-p1-e-r2",
+     "skill": "name",
+     "promptUz": "Harf nomini tinglang va harfni tanlang.",
+     "audioId": "a0-p1-03",
+     "options": [
+      {
+       "id": "o1",
+       "text": "I"
+      },
+      {
+       "id": "o2",
+       "text": "E"
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Yana bir marta tinglang, keyin variantlarni içingizda inglizça aytib soliştiring.",
+     "whyUz": "Bu harfning nomi — /iː/. Yozilişi: E e."
+    },
+    {
+     "id": "a0-ex-p1-e-r3",
+     "skill": "sound",
+     "promptUz": "Sözni tinglang. U qaysi tovuş bilan boşlanadi?",
+     "audioId": "a0-p1-23",
+     "options": [
+      {
+       "id": "o1",
+       "audioId": "a0-p1-19"
+      },
+      {
+       "id": "o2",
+       "audioId": "a0-p1-16"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Avval sözning özini, keyin har bir tovuşni alohida tinglang. Söz boşi bilan soliştiring.",
+     "whyUz": "Egg (tuxum) sözi /ɛ/ bilan boşlanadi."
+    },
+    {
+     "id": "a0-ex-p1-e-r4",
+     "skill": "contrast",
+     "promptUz": "Sözni tinglang. Undagi e harfi qaysi tovuşni beradi?",
+     "audioId": "a0-p1-24",
+     "options": [
+      {
+       "id": "o1",
+       "audioId": "a0-p1-03"
+      },
+      {
+       "id": "o2",
+       "audioId": "a0-p1-19"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Harf nomini tinglang: /iː/. Endi uni sözdagi e bilan soliştiring.",
+     "whyUz": "He (u, erkak kişi) sözida e harfi öz nomidek eşitiladi: /iː/. Egg (tuxum) sözida esa /ɛ/."
+    }
+   ],
+   "sourceUz": "Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Kokoro-82M). Til mutaxassisi körigi: kutilmoqda."
+  },
+  {
+   "id": "a0-p1-letter-i",
+   "level": "A0",
+   "moduleUz": "A0.1 Alifbo",
+   "titleUz": "I i harfi",
+   "headingUz": "3-dars",
+   "upper": "I",
+   "lower": "i",
+   "minutesUz": "7–9 daqiqa",
+   "goalsUz": {
+    "case": "Katta I va kiçik i ni taniy olaman.",
+    "name": "Harf nomini eşitib, uni E va A dan ajrata olaman.",
+    "sound": "Insect sözi qaysi tovuş bilan boşlanişini topa olaman.",
+    "contrast": "i harfi ikki xil eşitilişini farqlay olaman."
+   },
+   "skillsUz": {
+    "case": "Katta va kiçik şakl",
+    "name": "Harf nomi",
+    "sound": "Söz boşidagi tovuş",
+    "contrast": "Ikki xil eşitiliş"
+   },
+   "examples": {
+    "case": {
+     "textUz": "Katta I — bitta tik çiziq, ustida nuqta yöq. Kiçik i — kalta tik çiziq, ustida nuqtasi bor.",
+     "clips": []
+    },
+    "name": {
+     "textUz": "Ikki harf nomini soliştiring.",
+     "clips": [
+      {
+       "audioId": "a0-p1-16",
+       "labelUz": "I"
+      },
+      {
+       "audioId": "a0-p1-03",
+       "labelUz": "E"
+      }
+     ]
+    },
+    "sound": {
+     "textUz": "Avval tovuşning özini, keyin şu tovuş bilan boşlanadigan sözni tinglang.",
+     "clips": [
+      {
+       "audioId": "a0-p1-20",
+       "labelUz": "/ɪ/"
+      },
+      {
+       "audioId": "a0-p1-33",
+       "labelUz": "insect"
+      }
+     ]
+    },
+    "contrast": {
+     "textUz": "Harf nomini va five sözini ketma-ket tinglang: /aɪ/ ikkalasida ham bor.",
+     "clips": [
+      {
+       "audioId": "a0-p1-16",
+       "labelUz": "/aɪ/"
+      },
+      {
+       "audioId": "a0-p1-34",
+       "labelUz": "five"
+      }
+     ]
+    }
+   },
+   "book": [
+    {
+     "kind": "goal",
+     "titleUz": "Bu harf qayerda kerak böladi?",
+     "textUz": "Iroda onlayn kurs operatoriga elektron poçtasini telefonda aytyapti. Birinçi harfni aniqlaştirib dedi:",
+     "audioId": "a0-p1-42",
+     "phraseEn": "I, as in insect.",
+     "phraseUz": "I, insect sözidagi I."
+    },
+    {
+     "kind": "letter",
+     "titleUz": "I i",
+     "textUz": "Bu bir harfning katta va kiçik şakllari. Harfning nomi /aɪ/.",
+     "noteUz": "/aɪ/ — xalqaro fonetik belgi. U «may» sözidagi «ay»ga yaqin. «Men» degan I sözi ham xuddi şunday aytiladi va doim katta harf bilan yoziladi.",
+     "audioId": "a0-p1-16"
+    },
+    {
+     "kind": "word",
+     "titleUz": "insect — haşarot",
+     "textUz": "Insect sözi /ɪ/ tovuşi bilan boşlanadi.",
+     "noteUz": "/ɪ/ «bir» sözidagi «i»ga yaqin: qisqa va boş aytiladi. Harf nomi bilan söz boşidagi tovuş har xil: ikkalasini alohida tinglab köring.",
+     "wordAudioId": "a0-p1-33",
+     "soundAudioId": "a0-p1-20",
+     "nameAudioId": "a0-p1-16",
+     "wordEn": "insect",
+     "wordUz": "haşarot",
+     "imageAltUz": "Xonqizi rasmi"
+    },
+    {
+     "kind": "summary",
+     "titleUz": "Esda tuting",
+     "mistakeUz": "Köp uçraydigan xato: bu harfni özbekça «i» deb aytiş. Inglizçada /iː/ — E harfining nomi, tinglovçi E deb yozib qöyadi. Bu harfning nomi — /aɪ/.",
+     "pointsUz": [
+      "I va i — bitta harf.",
+      "Harf nomi: /aɪ/.",
+      "Insect sözining boşida: /ɪ/."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "item",
+     "mode": "sample",
+     "item": {
+      "id": "a0-ex-p1-i-w1",
+      "skill": "case",
+      "promptUz": "Katta I ga mos kiçik harfni tanlang.",
+      "options": [
+       {
+        "id": "o1",
+        "text": "j"
+       },
+       {
+        "id": "o2",
+        "text": "i"
+       },
+       {
+        "id": "o3",
+        "text": "t"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Şaklini eslang: kattasi bitta tik çiziq, kiçigi kalta va ustida nuqtasi bor, pastida ilmoği yöq.",
+      "whyUz": "I va i — bir harfning katta va kiçik şakllari."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-i-w2",
+      "skill": "name",
+      "promptUz": "Tinglang va eşitgan harfingizni tanlang.",
+      "audioId": "a0-p1-16",
+      "options": [
+       {
+        "id": "o1",
+        "text": "I"
+       },
+       {
+        "id": "o2",
+        "text": "E"
+       },
+       {
+        "id": "o3",
+        "text": "A"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Yana bir marta tinglang, keyin variantlarni içingizda inglizça aytib soliştiring.",
+      "whyUz": "Bu harfning nomi — /aɪ/. Yozilişi: I i."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-i-w3",
+      "skill": "case",
+      "promptUz": "Harflar orasidan kiçik i ni tanlang.",
+      "options": [
+       {
+        "id": "o1",
+        "text": "t"
+       },
+       {
+        "id": "o2",
+        "text": "r"
+       },
+       {
+        "id": "o3",
+        "text": "i"
+       },
+       {
+        "id": "o4",
+        "text": "j"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Şaklini eslang: kattasi bitta tik çiziq, kiçigi kalta va ustida nuqtasi bor, pastida ilmoği yöq.",
+      "whyUz": "Tanlaganingiz — kiçik i. Uning katta şakli — I."
+     },
+     "canvas": true
+    },
+    {
+     "kind": "listen",
+     "id": "two-sounds",
+     "titleUz": "Bitta harf, ikki xil tovuş",
+     "textUz": "Ikki sözni tinglang. Ikkalasida ham i bor, lekin u har xil eşitiladi. Söng tovuşlarni alohida soliştiring.",
+     "audioIds": [
+      "a0-p1-33",
+      "a0-p1-34",
+      "a0-p1-20",
+      "a0-p1-16"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-i-w4",
+      "skill": "contrast",
+      "promptUz": "Sözni tinglang. Undagi i harfi qaysi tovuşni beradi?",
+      "audioId": "a0-p1-34",
+      "options": [
+       {
+        "id": "o1",
+        "audioId": "a0-p1-20"
+       },
+       {
+        "id": "o2",
+        "audioId": "a0-p1-16"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Harf nomini tinglang: /aɪ/. Endi uni sözdagi i bilan soliştiring.",
+      "whyUz": "Five (beş) sözida i harfi öz nomidek eşitiladi: /aɪ/. Insect (haşarot) sözida esa /ɪ/."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-i-w5",
+      "skill": "sound",
+      "promptUz": "Sözni tinglang. U qaysi tovuş bilan boşlanadi?",
+      "audioId": "a0-p1-35",
+      "options": [
+       {
+        "id": "o1",
+        "audioId": "a0-p1-17"
+       },
+       {
+        "id": "o2",
+        "audioId": "a0-p1-16"
+       },
+       {
+        "id": "o3",
+        "audioId": "a0-p1-20"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Avval sözning özini, keyin har bir tovuşni alohida tinglang. Söz boşi bilan soliştiring.",
+      "whyUz": "Internet (internet) sözi /ɪ/ bilan boşlanadi."
+     }
+    },
+    {
+     "kind": "recall",
+     "id": "say-aloud",
+     "titleUz": "Eslab ayting",
+     "textUz": "Ekranga qaramasdan ovoz çiqarib ayting: harf nomi, keyin «insect». Söng namunani tinglab, özingiznikini soliştiring.",
+     "audioIds": [
+      "a0-p1-16",
+      "a0-p1-33"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-i-w6",
+      "skill": "name",
+      "promptUz": "Telefondagi odam sözni harflab aytyapti. Birinçi harf qaysi?",
+      "audioId": "a0-p1-42",
+      "options": [
+       {
+        "id": "o1",
+        "text": "E"
+       },
+       {
+        "id": "o2",
+        "text": "I"
+       },
+       {
+        "id": "o3",
+        "text": "A"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Yana bir marta tinglang, keyin variantlarni içingizda inglizça aytib soliştiring.",
+      "whyUz": "«I, as in insect» — «I, insect sözidagi I». Telefonda harfni şunday aniqlaştiriş odat."
+     }
+    }
+   ],
+   "test": [
+    {
+     "skill": "case",
+     "items": [
+      {
+       "id": "a0-ex-p1-i-t1",
+       "skill": "case",
+       "promptUz": "Katta I ning kiçik şaklini toping.",
+       "options": [
+        {
+         "id": "o1",
+         "text": "j"
+        },
+        {
+         "id": "o2",
+         "text": "i"
+        },
+        {
+         "id": "o3",
+         "text": "t"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Şaklini eslang: kattasi bitta tik çiziq, kiçigi kalta va ustida nuqtasi bor, pastida ilmoği yöq.",
+       "whyUz": "I va i — bir harfning katta va kiçik şakllari."
+      },
+      {
+       "id": "a0-ex-p1-i-t1b",
+       "skill": "case",
+       "promptUz": "Kiçik i ning katta şaklini toping.",
+       "options": [
+        {
+         "id": "o1",
+         "text": "T"
+        },
+        {
+         "id": "o2",
+         "text": "J"
+        },
+        {
+         "id": "o3",
+         "text": "I"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Şaklini eslang: kattasi bitta tik çiziq, kiçigi kalta va ustida nuqtasi bor, pastida ilmoği yöq.",
+       "whyUz": "I va i — bir harfning katta va kiçik şakllari."
+      },
+      {
+       "id": "a0-ex-p1-i-t1c",
+       "skill": "case",
+       "promptUz": "Qaysi juftlikda bitta harfning ikki şakli bor?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "I i"
+        },
+        {
+         "id": "o2",
+         "text": "I j"
+        },
+        {
+         "id": "o3",
+         "text": "T i"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Şaklini eslang: kattasi bitta tik çiziq, kiçigi kalta va ustida nuqtasi bor, pastida ilmoği yöq.",
+       "whyUz": "I va i — bir harfning katta va kiçik şakllari."
+      }
+     ]
+    },
+    {
+     "skill": "name",
+     "items": [
+      {
+       "id": "a0-ex-p1-i-t2",
+       "skill": "name",
+       "promptUz": "Qaysi harfni eşitdingiz?",
+       "audioId": "a0-p1-16",
+       "options": [
+        {
+         "id": "o1",
+         "text": "E"
+        },
+        {
+         "id": "o2",
+         "text": "A"
+        },
+        {
+         "id": "o3",
+         "text": "I"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Yana bir marta tinglang, keyin variantlarni içingizda inglizça aytib soliştiring.",
+       "whyUz": "Bu harfning nomi — /aɪ/. Yozilişi: I i."
+      },
+      {
+       "id": "a0-ex-p1-i-t2b",
+       "skill": "name",
+       "promptUz": "Uç yozuvni tinglang. Qaysi birida I harfining nomi aytiladi?",
+       "options": [
+        {
+         "id": "o1",
+         "audioId": "a0-p1-03"
+        },
+        {
+         "id": "o2",
+         "audioId": "a0-p1-16"
+        },
+        {
+         "id": "o3",
+         "audioId": "a0-p1-01"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Yana bir marta tinglang, keyin variantlarni içingizda inglizça aytib soliştiring.",
+       "whyUz": "Bu harfning nomi — /aɪ/. Yozilişi: I i."
+      },
+      {
+       "id": "a0-ex-p1-i-t2c",
+       "skill": "name",
+       "promptUz": "Tinglang va harfni tanlang.",
+       "audioId": "a0-p1-16",
+       "options": [
+        {
+         "id": "o1",
+         "text": "A"
+        },
+        {
+         "id": "o2",
+         "text": "I"
+        },
+        {
+         "id": "o3",
+         "text": "E"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Yana bir marta tinglang, keyin variantlarni içingizda inglizça aytib soliştiring.",
+       "whyUz": "Bu harfning nomi — /aɪ/. Yozilişi: I i."
+      }
+     ]
+    },
+    {
+     "skill": "sound",
+     "items": [
+      {
+       "id": "a0-ex-p1-i-t3",
+       "skill": "sound",
+       "promptUz": "Söz qaysi tovuş bilan boşlanadi?",
+       "audioId": "a0-p1-33",
+       "options": [
+        {
+         "id": "o1",
+         "audioId": "a0-p1-20"
+        },
+        {
+         "id": "o2",
+         "audioId": "a0-p1-16"
+        },
+        {
+         "id": "o3",
+         "audioId": "a0-p1-17"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Avval sözning özini, keyin har bir tovuşni alohida tinglang. Söz boşi bilan soliştiring.",
+       "whyUz": "Insect (haşarot) sözi /ɪ/ bilan boşlanadi. /aɪ/ — harfning nomi."
+      },
+      {
+       "id": "a0-ex-p1-i-t3b",
+       "skill": "sound",
+       "promptUz": "Sözni tinglang. Birinçi tovuş qaysi?",
+       "audioId": "a0-p1-36",
+       "options": [
+        {
+         "id": "o1",
+         "audioId": "a0-p1-16"
+        },
+        {
+         "id": "o2",
+         "audioId": "a0-p1-17"
+        },
+        {
+         "id": "o3",
+         "audioId": "a0-p1-20"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Avval sözning özini, keyin har bir tovuşni alohida tinglang. Söz boşi bilan soliştiring.",
+       "whyUz": "Ink (siyoh) sözi /ɪ/ bilan boşlanadi."
+      },
+      {
+       "id": "a0-ex-p1-i-t3c",
+       "skill": "sound",
+       "promptUz": "Sözni tinglang. Birinçi tovuş qaysi?",
+       "audioId": "a0-p1-37",
+       "options": [
+        {
+         "id": "o1",
+         "audioId": "a0-p1-17"
+        },
+        {
+         "id": "o2",
+         "audioId": "a0-p1-20"
+        },
+        {
+         "id": "o3",
+         "audioId": "a0-p1-16"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Avval sözning özini, keyin har bir tovuşni alohida tinglang. Söz boşi bilan soliştiring.",
+       "whyUz": "India (Hindiston) sözi /ɪ/ bilan boşlanadi."
+      }
+     ]
+    },
+    {
+     "skill": "contrast",
+     "items": [
+      {
+       "id": "a0-ex-p1-i-t4",
+       "skill": "contrast",
+       "promptUz": "Qaysi sözda i harfi öz nomidek eşitiladi?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "insect",
+         "audioId": "a0-p1-33"
+        },
+        {
+         "id": "o2",
+         "text": "five",
+         "audioId": "a0-p1-34"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Harf nomini tinglang: /aɪ/. Endi uni sözdagi i bilan soliştiring.",
+       "whyUz": "Five (beş) sözida i harfi öz nomidek eşitiladi: /aɪ/. Insect (haşarot) sözida esa /ɪ/."
+      },
+      {
+       "id": "a0-ex-p1-i-t4b",
+       "skill": "contrast",
+       "promptUz": "Qaysi sözda i harfi öz nomidek eşitiladi?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "nine",
+         "audioId": "a0-p1-38"
+        },
+        {
+         "id": "o2",
+         "text": "six",
+         "audioId": "a0-p1-39"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Harf nomini tinglang: /aɪ/. Endi uni sözdagi i bilan soliştiring.",
+       "whyUz": "Nine (töqqiz) sözida i harfi öz nomidek eşitiladi: /aɪ/. Six (olti) sözida esa /ɪ/."
+      },
+      {
+       "id": "a0-ex-p1-i-t4c",
+       "skill": "contrast",
+       "promptUz": "Qaysi sözda i harfi öz nomidek eşitiladi?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "milk",
+         "audioId": "a0-p1-40"
+        },
+        {
+         "id": "o2",
+         "text": "bike",
+         "audioId": "a0-p1-41"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Harf nomini tinglang: /aɪ/. Endi uni sözdagi i bilan soliştiring.",
+       "whyUz": "Bike (velosiped) sözida i harfi öz nomidek eşitiladi: /aɪ/. Milk (sut) sözida esa /ɪ/."
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "id": "a0-ex-p1-i-r1",
+     "skill": "case",
+     "promptUz": "Katta I ning kiçik şaklini tanlang.",
+     "options": [
+      {
+       "id": "o1",
+       "text": "i"
+      },
+      {
+       "id": "o2",
+       "text": "j"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Şaklini eslang: kattasi bitta tik çiziq, kiçigi kalta va ustida nuqtasi bor, pastida ilmoği yöq.",
+     "whyUz": "I va i — bir harfning katta va kiçik şakllari."
+    },
+    {
+     "id": "a0-ex-p1-i-r2",
+     "skill": "name",
+     "promptUz": "Harf nomini tinglang va harfni tanlang.",
+     "audioId": "a0-p1-16",
+     "options": [
+      {
+       "id": "o1",
+       "text": "E"
+      },
+      {
+       "id": "o2",
+       "text": "I"
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Yana bir marta tinglang, keyin variantlarni içingizda inglizça aytib soliştiring.",
+     "whyUz": "Bu harfning nomi — /aɪ/. Yozilişi: I i."
+    },
+    {
+     "id": "a0-ex-p1-i-r3",
+     "skill": "sound",
+     "promptUz": "Sözni tinglang. U qaysi tovuş bilan boşlanadi?",
+     "audioId": "a0-p1-33",
+     "options": [
+      {
+       "id": "o1",
+       "audioId": "a0-p1-20"
+      },
+      {
+       "id": "o2",
+       "audioId": "a0-p1-17"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Avval sözning özini, keyin har bir tovuşni alohida tinglang. Söz boşi bilan soliştiring.",
+     "whyUz": "Insect (haşarot) sözi /ɪ/ bilan boşlanadi."
+    },
+    {
+     "id": "a0-ex-p1-i-r4",
+     "skill": "contrast",
+     "promptUz": "Sözni tinglang. Undagi i harfi qaysi tovuşni beradi?",
+     "audioId": "a0-p1-34",
+     "options": [
+      {
+       "id": "o1",
+       "audioId": "a0-p1-16"
+      },
+      {
+       "id": "o2",
+       "audioId": "a0-p1-20"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Harf nomini tinglang: /aɪ/. Endi uni sözdagi i bilan soliştiring.",
+     "whyUz": "Five (beş) sözida i harfi öz nomidek eşitiladi: /aɪ/. Insect (haşarot) sözida esa /ɪ/."
+    }
+   ],
+   "sourceUz": "Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Kokoro-82M). Til mutaxassisi körigi: kutilmoqda."
+  },
+  {
+   "id": "a0-p1-letter-o",
+   "level": "A0",
+   "moduleUz": "A0.1 Alifbo",
+   "titleUz": "O o harfi",
+   "headingUz": "4-dars",
+   "upper": "O",
+   "lower": "o",
+   "minutesUz": "7–9 daqiqa",
+   "goalsUz": {
+    "case": "Katta O va kiçik o ni taniy olaman.",
+    "name": "Harf nomini eşitib, uni U va A dan ajrata olaman.",
+    "sound": "Octopus sözi qaysi tovuş bilan boşlanişini topa olaman.",
+    "contrast": "o harfi ikki xil eşitilişini farqlay olaman."
+   },
+   "skillsUz": {
+    "case": "Katta va kiçik şakl",
+    "name": "Harf nomi",
+    "sound": "Söz boşidagi tovuş",
+    "contrast": "Ikki xil eşitiliş"
+   },
+   "examples": {
+    "case": {
+     "textUz": "O va o ning şakli bir xil: yopiq halqa. Farqi faqat ölçamida.",
+     "clips": []
+    },
+    "name": {
+     "textUz": "Ikki harf nomini soliştiring.",
+     "clips": [
+      {
+       "audioId": "a0-p1-17",
+       "labelUz": "O"
+      },
+      {
+       "audioId": "a0-p1-18",
+       "labelUz": "U"
+      }
+     ]
+    },
+    "sound": {
+     "textUz": "Avval tovuşning özini, keyin şu tovuş bilan boşlanadigan sözni tinglang.",
+     "clips": [
+      {
+       "audioId": "a0-p1-21",
+       "labelUz": "/ɑ/"
+      },
+      {
+       "audioId": "a0-p1-43",
+       "labelUz": "octopus"
+      }
+     ]
+    },
+    "contrast": {
+     "textUz": "Harf nomini va no sözini ketma-ket tinglang: /oʊ/ ikkalasida ham bor.",
+     "clips": [
+      {
+       "audioId": "a0-p1-17",
+       "labelUz": "/oʊ/"
+      },
+      {
+       "audioId": "a0-p1-44",
+       "labelUz": "no"
+      }
+     ]
+    }
+   },
+   "book": [
+    {
+     "kind": "goal",
+     "titleUz": "Bu harf qayerda kerak böladi?",
+     "textUz": "Otabek aviakassaga qönğiroq qildi. Kassir çiptaga yoziş uçun ismini harflab söradi. Otabek birinçi harfni şunday aytdi:",
+     "audioId": "a0-p1-52",
+     "phraseEn": "O, as in octopus.",
+     "phraseUz": "O, octopus sözidagi O."
+    },
+    {
+     "kind": "letter",
+     "titleUz": "O o",
+     "textUz": "Bu bir harfning katta va kiçik şakllari. Harfning nomi /oʊ/.",
+     "noteUz": "/oʊ/ — xalqaro fonetik belgi. Lablar yumaloqlaşib, tovuş oxirida «u» tomonga siljiydi. Özbekçada aynan şunday tovuş yöq, şuning uçun audiodan örganing.",
+     "audioId": "a0-p1-17"
+    },
+    {
+     "kind": "word",
+     "titleUz": "octopus — sakkizoyoq",
+     "textUz": "Octopus sözi /ɑ/ tovuşi bilan boşlanadi.",
+     "noteUz": "/ɑ/ «ona» sözidagi «o»ga yaqin, lekin lablar yumaloqlaşmaydi. Bu amerikança talaffuz, britança talaffuzda lablar sal yumaloqlaşadi.",
+     "wordAudioId": "a0-p1-43",
+     "soundAudioId": "a0-p1-21",
+     "nameAudioId": "a0-p1-17",
+     "wordEn": "octopus",
+     "wordUz": "sakkizoyoq",
+     "imageAltUz": "Sakkizoyoq rasmi"
+    },
+    {
+     "kind": "summary",
+     "titleUz": "Esda tuting",
+     "mistakeUz": "Köp uçraydigan xato: harf nomini qisqa «o» deb aytib qöyiş. Inglizça harf nomi — /oʊ/: tovuş oxirida lablar toraya boradi.",
+     "pointsUz": [
+      "O va o — bitta harf.",
+      "Harf nomi: /oʊ/.",
+      "Octopus sözining boşida: /ɑ/."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "item",
+     "mode": "sample",
+     "item": {
+      "id": "a0-ex-p1-o-w1",
+      "skill": "case",
+      "promptUz": "Katta O ga mos kiçik harfni tanlang.",
+      "options": [
+       {
+        "id": "o1",
+        "text": "a"
+       },
+       {
+        "id": "o2",
+        "text": "o"
+       },
+       {
+        "id": "o3",
+        "text": "c"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Şaklini eslang: kattasi ham, kiçigi ham yopiq halqa, içida va yonida çiziq yöq.",
+      "whyUz": "O va o — bir harfning katta va kiçik şakllari."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-o-w2",
+      "skill": "name",
+      "promptUz": "Tinglang va eşitgan harfingizni tanlang.",
+      "audioId": "a0-p1-17",
+      "options": [
+       {
+        "id": "o1",
+        "text": "O"
+       },
+       {
+        "id": "o2",
+        "text": "U"
+       },
+       {
+        "id": "o3",
+        "text": "A"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Yana bir marta tinglang, keyin variantlarni içingizda inglizça aytib soliştiring.",
+      "whyUz": "Bu harfning nomi — /oʊ/. Yozilişi: O o."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-o-w3",
+      "skill": "case",
+      "promptUz": "Harflar orasidan kiçik o ni tanlang.",
+      "options": [
+       {
+        "id": "o1",
+        "text": "c"
+       },
+       {
+        "id": "o2",
+        "text": "e"
+       },
+       {
+        "id": "o3",
+        "text": "o"
+       },
+       {
+        "id": "o4",
+        "text": "a"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Şaklini eslang: kattasi ham, kiçigi ham yopiq halqa, içida va yonida çiziq yöq.",
+      "whyUz": "Tanlaganingiz — kiçik o. Uning katta şakli — O."
+     },
+     "canvas": true
+    },
+    {
+     "kind": "listen",
+     "id": "two-sounds",
+     "titleUz": "Bitta harf, ikki xil tovuş",
+     "textUz": "Ikki sözni tinglang. Ikkalasida ham o bor, lekin u har xil eşitiladi. Söng tovuşlarni alohida soliştiring.",
+     "audioIds": [
+      "a0-p1-43",
+      "a0-p1-44",
+      "a0-p1-21",
+      "a0-p1-17"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-o-w4",
+      "skill": "contrast",
+      "promptUz": "Sözni tinglang. Undagi o harfi qaysi tovuşni beradi?",
+      "audioId": "a0-p1-44",
+      "options": [
+       {
+        "id": "o1",
+        "audioId": "a0-p1-21"
+       },
+       {
+        "id": "o2",
+        "audioId": "a0-p1-17"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Harf nomini tinglang: /oʊ/. Endi uni sözdagi o bilan soliştiring.",
+      "whyUz": "No (yöq) sözida o harfi öz nomidek eşitiladi: /oʊ/. Octopus (sakkizoyoq) sözida esa /ɑ/."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-o-w5",
+      "skill": "sound",
+      "promptUz": "Sözni tinglang. U qaysi tovuş bilan boşlanadi?",
+      "audioId": "a0-p1-45",
+      "options": [
+       {
+        "id": "o1",
+        "audioId": "a0-p1-03"
+       },
+       {
+        "id": "o2",
+        "audioId": "a0-p1-17"
+       },
+       {
+        "id": "o3",
+        "audioId": "a0-p1-21"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Avval sözning özini, keyin har bir tovuşni alohida tinglang. Söz boşi bilan soliştiring.",
+      "whyUz": "Olive (zaytun) sözi /ɑ/ bilan boşlanadi."
+     }
+    },
+    {
+     "kind": "recall",
+     "id": "say-aloud",
+     "titleUz": "Eslab ayting",
+     "textUz": "Ekranga qaramasdan ovoz çiqarib ayting: harf nomi, keyin «octopus». Söng namunani tinglab, özingiznikini soliştiring.",
+     "audioIds": [
+      "a0-p1-17",
+      "a0-p1-43"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-o-w6",
+      "skill": "name",
+      "promptUz": "Telefondagi odam sözni harflab aytyapti. Birinçi harf qaysi?",
+      "audioId": "a0-p1-52",
+      "options": [
+       {
+        "id": "o1",
+        "text": "U"
+       },
+       {
+        "id": "o2",
+        "text": "O"
+       },
+       {
+        "id": "o3",
+        "text": "A"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Yana bir marta tinglang, keyin variantlarni içingizda inglizça aytib soliştiring.",
+      "whyUz": "«O, as in octopus» — «O, octopus sözidagi O». Telefonda harfni şunday aniqlaştiriş odat."
+     }
+    }
+   ],
+   "test": [
+    {
+     "skill": "case",
+     "items": [
+      {
+       "id": "a0-ex-p1-o-t1",
+       "skill": "case",
+       "promptUz": "Katta O ning kiçik şaklini toping.",
+       "options": [
+        {
+         "id": "o1",
+         "text": "a"
+        },
+        {
+         "id": "o2",
+         "text": "o"
+        },
+        {
+         "id": "o3",
+         "text": "c"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Şaklini eslang: kattasi ham, kiçigi ham yopiq halqa, içida va yonida çiziq yöq.",
+       "whyUz": "O va o — bir harfning katta va kiçik şakllari."
+      },
+      {
+       "id": "a0-ex-p1-o-t1b",
+       "skill": "case",
+       "promptUz": "Kiçik o ning katta şaklini toping.",
+       "options": [
+        {
+         "id": "o1",
+         "text": "C"
+        },
+        {
+         "id": "o2",
+         "text": "D"
+        },
+        {
+         "id": "o3",
+         "text": "O"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Şaklini eslang: kattasi ham, kiçigi ham yopiq halqa, içida va yonida çiziq yöq.",
+       "whyUz": "O va o — bir harfning katta va kiçik şakllari."
+      },
+      {
+       "id": "a0-ex-p1-o-t1c",
+       "skill": "case",
+       "promptUz": "Qaysi juftlikda bitta harfning ikki şakli bor?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "O o"
+        },
+        {
+         "id": "o2",
+         "text": "O a"
+        },
+        {
+         "id": "o3",
+         "text": "C o"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Şaklini eslang: kattasi ham, kiçigi ham yopiq halqa, içida va yonida çiziq yöq.",
+       "whyUz": "O va o — bir harfning katta va kiçik şakllari."
+      }
+     ]
+    },
+    {
+     "skill": "name",
+     "items": [
+      {
+       "id": "a0-ex-p1-o-t2",
+       "skill": "name",
+       "promptUz": "Qaysi harfni eşitdingiz?",
+       "audioId": "a0-p1-17",
+       "options": [
+        {
+         "id": "o1",
+         "text": "U"
+        },
+        {
+         "id": "o2",
+         "text": "A"
+        },
+        {
+         "id": "o3",
+         "text": "O"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Yana bir marta tinglang, keyin variantlarni içingizda inglizça aytib soliştiring.",
+       "whyUz": "Bu harfning nomi — /oʊ/. Yozilişi: O o."
+      },
+      {
+       "id": "a0-ex-p1-o-t2b",
+       "skill": "name",
+       "promptUz": "Uç yozuvni tinglang. Qaysi birida O harfining nomi aytiladi?",
+       "options": [
+        {
+         "id": "o1",
+         "audioId": "a0-p1-18"
+        },
+        {
+         "id": "o2",
+         "audioId": "a0-p1-17"
+        },
+        {
+         "id": "o3",
+         "audioId": "a0-p1-01"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Yana bir marta tinglang, keyin variantlarni içingizda inglizça aytib soliştiring.",
+       "whyUz": "Bu harfning nomi — /oʊ/. Yozilişi: O o."
+      },
+      {
+       "id": "a0-ex-p1-o-t2c",
+       "skill": "name",
+       "promptUz": "Tinglang va harfni tanlang.",
+       "audioId": "a0-p1-17",
+       "options": [
+        {
+         "id": "o1",
+         "text": "A"
+        },
+        {
+         "id": "o2",
+         "text": "O"
+        },
+        {
+         "id": "o3",
+         "text": "U"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Yana bir marta tinglang, keyin variantlarni içingizda inglizça aytib soliştiring.",
+       "whyUz": "Bu harfning nomi — /oʊ/. Yozilişi: O o."
+      }
+     ]
+    },
+    {
+     "skill": "sound",
+     "items": [
+      {
+       "id": "a0-ex-p1-o-t3",
+       "skill": "sound",
+       "promptUz": "Söz qaysi tovuş bilan boşlanadi?",
+       "audioId": "a0-p1-43",
+       "options": [
+        {
+         "id": "o1",
+         "audioId": "a0-p1-21"
+        },
+        {
+         "id": "o2",
+         "audioId": "a0-p1-17"
+        },
+        {
+         "id": "o3",
+         "audioId": "a0-p1-03"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Avval sözning özini, keyin har bir tovuşni alohida tinglang. Söz boşi bilan soliştiring.",
+       "whyUz": "Octopus (sakkizoyoq) sözi /ɑ/ bilan boşlanadi. /oʊ/ — harfning nomi."
+      },
+      {
+       "id": "a0-ex-p1-o-t3b",
+       "skill": "sound",
+       "promptUz": "Sözni tinglang. Birinçi tovuş qaysi?",
+       "audioId": "a0-p1-46",
+       "options": [
+        {
+         "id": "o1",
+         "audioId": "a0-p1-17"
+        },
+        {
+         "id": "o2",
+         "audioId": "a0-p1-03"
+        },
+        {
+         "id": "o3",
+         "audioId": "a0-p1-21"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Avval sözning özini, keyin har bir tovuşni alohida tinglang. Söz boşi bilan soliştiring.",
+       "whyUz": "On (ustida) sözi /ɑ/ bilan boşlanadi."
+      },
+      {
+       "id": "a0-ex-p1-o-t3c",
+       "skill": "sound",
+       "promptUz": "Sözni tinglang. Birinçi tovuş qaysi?",
+       "audioId": "a0-p1-47",
+       "options": [
+        {
+         "id": "o1",
+         "audioId": "a0-p1-03"
+        },
+        {
+         "id": "o2",
+         "audioId": "a0-p1-21"
+        },
+        {
+         "id": "o3",
+         "audioId": "a0-p1-17"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Avval sözning özini, keyin har bir tovuşni alohida tinglang. Söz boşi bilan soliştiring.",
+       "whyUz": "Opera (opera) sözi /ɑ/ bilan boşlanadi."
+      }
+     ]
+    },
+    {
+     "skill": "contrast",
+     "items": [
+      {
+       "id": "a0-ex-p1-o-t4",
+       "skill": "contrast",
+       "promptUz": "Qaysi sözda o harfi öz nomidek eşitiladi?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "octopus",
+         "audioId": "a0-p1-43"
+        },
+        {
+         "id": "o2",
+         "text": "no",
+         "audioId": "a0-p1-44"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Harf nomini tinglang: /oʊ/. Endi uni sözdagi o bilan soliştiring.",
+       "whyUz": "No (yöq) sözida o harfi öz nomidek eşitiladi: /oʊ/. Octopus (sakkizoyoq) sözida esa /ɑ/."
+      },
+      {
+       "id": "a0-ex-p1-o-t4b",
+       "skill": "contrast",
+       "promptUz": "Qaysi sözda o harfi öz nomidek eşitiladi?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "home",
+         "audioId": "a0-p1-48"
+        },
+        {
+         "id": "o2",
+         "text": "box",
+         "audioId": "a0-p1-49"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Harf nomini tinglang: /oʊ/. Endi uni sözdagi o bilan soliştiring.",
+       "whyUz": "Home (uy) sözida o harfi öz nomidek eşitiladi: /oʊ/. Box (quti) sözida esa /ɑ/."
+      },
+      {
+       "id": "a0-ex-p1-o-t4c",
+       "skill": "contrast",
+       "promptUz": "Qaysi sözda o harfi öz nomidek eşitiladi?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "clock",
+         "audioId": "a0-p1-50"
+        },
+        {
+         "id": "o2",
+         "text": "phone",
+         "audioId": "a0-p1-51"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Harf nomini tinglang: /oʊ/. Endi uni sözdagi o bilan soliştiring.",
+       "whyUz": "Phone (telefon) sözida o harfi öz nomidek eşitiladi: /oʊ/. Clock (devor soati) sözida esa /ɑ/."
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "id": "a0-ex-p1-o-r1",
+     "skill": "case",
+     "promptUz": "Katta O ning kiçik şaklini tanlang.",
+     "options": [
+      {
+       "id": "o1",
+       "text": "o"
+      },
+      {
+       "id": "o2",
+       "text": "a"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Şaklini eslang: kattasi ham, kiçigi ham yopiq halqa, içida va yonida çiziq yöq.",
+     "whyUz": "O va o — bir harfning katta va kiçik şakllari."
+    },
+    {
+     "id": "a0-ex-p1-o-r2",
+     "skill": "name",
+     "promptUz": "Harf nomini tinglang va harfni tanlang.",
+     "audioId": "a0-p1-17",
+     "options": [
+      {
+       "id": "o1",
+       "text": "U"
+      },
+      {
+       "id": "o2",
+       "text": "O"
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Yana bir marta tinglang, keyin variantlarni içingizda inglizça aytib soliştiring.",
+     "whyUz": "Bu harfning nomi — /oʊ/. Yozilişi: O o."
+    },
+    {
+     "id": "a0-ex-p1-o-r3",
+     "skill": "sound",
+     "promptUz": "Sözni tinglang. U qaysi tovuş bilan boşlanadi?",
+     "audioId": "a0-p1-43",
+     "options": [
+      {
+       "id": "o1",
+       "audioId": "a0-p1-21"
+      },
+      {
+       "id": "o2",
+       "audioId": "a0-p1-03"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Avval sözning özini, keyin har bir tovuşni alohida tinglang. Söz boşi bilan soliştiring.",
+     "whyUz": "Octopus (sakkizoyoq) sözi /ɑ/ bilan boşlanadi."
+    },
+    {
+     "id": "a0-ex-p1-o-r4",
+     "skill": "contrast",
+     "promptUz": "Sözni tinglang. Undagi o harfi qaysi tovuşni beradi?",
+     "audioId": "a0-p1-44",
+     "options": [
+      {
+       "id": "o1",
+       "audioId": "a0-p1-17"
+      },
+      {
+       "id": "o2",
+       "audioId": "a0-p1-21"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Harf nomini tinglang: /oʊ/. Endi uni sözdagi o bilan soliştiring.",
+     "whyUz": "No (yöq) sözida o harfi öz nomidek eşitiladi: /oʊ/. Octopus (sakkizoyoq) sözida esa /ɑ/."
+    }
+   ],
+   "sourceUz": "Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Kokoro-82M). Til mutaxassisi körigi: kutilmoqda."
+  },
+  {
+   "id": "a0-p1-letter-u",
+   "level": "A0",
+   "moduleUz": "A0.1 Alifbo",
+   "titleUz": "U u harfi",
+   "headingUz": "5-dars",
+   "upper": "U",
+   "lower": "u",
+   "minutesUz": "7–9 daqiqa",
+   "goalsUz": {
+    "case": "Katta U va kiçik u ni taniy olaman.",
+    "name": "Harf nomini eşitib, uni O va B dan ajrata olaman.",
+    "sound": "Umbrella sözi qaysi tovuş bilan boşlanişini topa olaman.",
+    "contrast": "u harfi ikki xil eşitilişini farqlay olaman."
+   },
+   "skillsUz": {
+    "case": "Katta va kiçik şakl",
+    "name": "Harf nomi",
+    "sound": "Söz boşidagi tovuş",
+    "contrast": "Ikki xil eşitiliş"
+   },
+   "examples": {
+    "case": {
+     "textUz": "U va u ning ikkalasi ham tepasi oçiq idişga öxşaydi. Kiçigining öng tomonida kalta tik çiziği bor.",
+     "clips": []
+    },
+    "name": {
+     "textUz": "Ikki harf nomini soliştiring.",
+     "clips": [
+      {
+       "audioId": "a0-p1-18",
+       "labelUz": "U"
+      },
+      {
+       "audioId": "a0-p1-17",
+       "labelUz": "O"
+      }
+     ]
+    },
+    "sound": {
+     "textUz": "Avval tovuşning özini, keyin şu tovuş bilan boşlanadigan sözni tinglang.",
+     "clips": [
+      {
+       "audioId": "a0-p1-22",
+       "labelUz": "/ʌ/"
+      },
+      {
+       "audioId": "a0-p1-53",
+       "labelUz": "umbrella"
+      }
+     ]
+    },
+    "contrast": {
+     "textUz": "Harf nomini va music sözini ketma-ket tinglang: /juː/ ikkalasida ham bor.",
+     "clips": [
+      {
+       "audioId": "a0-p1-18",
+       "labelUz": "/juː/"
+      },
+      {
+       "audioId": "a0-p1-54",
+       "labelUz": "music"
+      }
+     ]
+    }
+   },
+   "book": [
+    {
+     "kind": "goal",
+     "titleUz": "Bu harf qayerda kerak böladi?",
+     "textUz": "Umida taksi çaqiryapti. Haydovçi ismini yozib oliş uçun harflab aytişini söradi. Umida birinçi harfni şunday aytdi:",
+     "audioId": "a0-p1-62",
+     "phraseEn": "U, as in umbrella.",
+     "phraseUz": "U, umbrella sözidagi U."
+    },
+    {
+     "kind": "letter",
+     "titleUz": "U u",
+     "textUz": "Bu bir harfning katta va kiçik şakllari. Harfning nomi /juː/.",
+     "noteUz": "/juː/ — xalqaro fonetik belgi. U «yurt» sözidagi «yu»ga yaqin, lekin çöziqroq. «Siz» degan you sözi ham xuddi şunday eşitiladi.",
+     "audioId": "a0-p1-18"
+    },
+    {
+     "kind": "word",
+     "titleUz": "umbrella — soyabon",
+     "textUz": "Umbrella sözi /ʌ/ tovuşi bilan boşlanadi.",
+     "noteUz": "/ʌ/ — qisqa va boş tovuş: oğiz yarim oçiq, lablar tinç. Özbekçada aynan şunday tovuş yöq. «Umbrella»ni «u» bilan boşlamang, avval tinglab köring.",
+     "wordAudioId": "a0-p1-53",
+     "soundAudioId": "a0-p1-22",
+     "nameAudioId": "a0-p1-18",
+     "wordEn": "umbrella",
+     "wordUz": "soyabon",
+     "imageAltUz": "Soyabon rasmi"
+    },
+    {
+     "kind": "summary",
+     "titleUz": "Esda tuting",
+     "mistakeUz": "Köp uçraydigan xato: bu harfni özbekça «u» deb aytiş. Inglizça harf nomi «y» tovuşi bilan boşlanadi: /juː/.",
+     "pointsUz": [
+      "U va u — bitta harf.",
+      "Harf nomi: /juː/.",
+      "Umbrella sözining boşida: /ʌ/."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "item",
+     "mode": "sample",
+     "item": {
+      "id": "a0-ex-p1-u-w1",
+      "skill": "case",
+      "promptUz": "Katta U ga mos kiçik harfni tanlang.",
+      "options": [
+       {
+        "id": "o1",
+        "text": "n"
+       },
+       {
+        "id": "o2",
+        "text": "u"
+       },
+       {
+        "id": "o3",
+        "text": "v"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Şaklini eslang: tepasi oçiq, pasti yumaloq. Pasti ötkir bölsa, u boşqa harf.",
+      "whyUz": "U va u — bir harfning katta va kiçik şakllari."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-u-w2",
+      "skill": "name",
+      "promptUz": "Tinglang va eşitgan harfingizni tanlang.",
+      "audioId": "a0-p1-18",
+      "options": [
+       {
+        "id": "o1",
+        "text": "U"
+       },
+       {
+        "id": "o2",
+        "text": "O"
+       },
+       {
+        "id": "o3",
+        "text": "B"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Yana bir marta tinglang, keyin variantlarni içingizda inglizça aytib soliştiring.",
+      "whyUz": "Bu harfning nomi — /juː/. Yozilişi: U u."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-u-w3",
+      "skill": "case",
+      "promptUz": "Harflar orasidan kiçik u ni tanlang.",
+      "options": [
+       {
+        "id": "o1",
+        "text": "v"
+       },
+       {
+        "id": "o2",
+        "text": "y"
+       },
+       {
+        "id": "o3",
+        "text": "u"
+       },
+       {
+        "id": "o4",
+        "text": "n"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Şaklini eslang: tepasi oçiq, pasti yumaloq. Pasti ötkir bölsa, u boşqa harf.",
+      "whyUz": "Tanlaganingiz — kiçik u. Uning katta şakli — U."
+     },
+     "canvas": true
+    },
+    {
+     "kind": "listen",
+     "id": "two-sounds",
+     "titleUz": "Bitta harf, ikki xil tovuş",
+     "textUz": "Ikki sözni tinglang. Ikkalasida ham u bor, lekin u har xil eşitiladi. Söng tovuşlarni alohida soliştiring.",
+     "audioIds": [
+      "a0-p1-53",
+      "a0-p1-54",
+      "a0-p1-22",
+      "a0-p1-18"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-u-w4",
+      "skill": "contrast",
+      "promptUz": "Sözni tinglang. Undagi u harfi qaysi tovuşni beradi?",
+      "audioId": "a0-p1-54",
+      "options": [
+       {
+        "id": "o1",
+        "audioId": "a0-p1-22"
+       },
+       {
+        "id": "o2",
+        "audioId": "a0-p1-18"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Harf nomini tinglang: /juː/. Endi uni sözdagi u bilan soliştiring.",
+      "whyUz": "Music (musiqa) sözida u harfi öz nomidek eşitiladi: /juː/. Umbrella (soyabon) sözida esa /ʌ/."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-u-w5",
+      "skill": "sound",
+      "promptUz": "Sözni tinglang. U qaysi tovuş bilan boşlanadi?",
+      "audioId": "a0-p1-55",
+      "options": [
+       {
+        "id": "o1",
+        "audioId": "a0-p1-16"
+       },
+       {
+        "id": "o2",
+        "audioId": "a0-p1-18"
+       },
+       {
+        "id": "o3",
+        "audioId": "a0-p1-22"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Avval sözning özini, keyin har bir tovuşni alohida tinglang. Söz boşi bilan soliştiring.",
+      "whyUz": "Up (yuqoriga) sözi /ʌ/ bilan boşlanadi."
+     }
+    },
+    {
+     "kind": "recall",
+     "id": "say-aloud",
+     "titleUz": "Eslab ayting",
+     "textUz": "Ekranga qaramasdan ovoz çiqarib ayting: harf nomi, keyin «umbrella». Söng namunani tinglab, özingiznikini soliştiring.",
+     "audioIds": [
+      "a0-p1-18",
+      "a0-p1-53"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-u-w6",
+      "skill": "name",
+      "promptUz": "Telefondagi odam sözni harflab aytyapti. Birinçi harf qaysi?",
+      "audioId": "a0-p1-62",
+      "options": [
+       {
+        "id": "o1",
+        "text": "O"
+       },
+       {
+        "id": "o2",
+        "text": "U"
+       },
+       {
+        "id": "o3",
+        "text": "B"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Yana bir marta tinglang, keyin variantlarni içingizda inglizça aytib soliştiring.",
+      "whyUz": "«U, as in umbrella» — «U, umbrella sözidagi U». Telefonda harfni şunday aniqlaştiriş odat."
+     }
+    }
+   ],
+   "test": [
+    {
+     "skill": "case",
+     "items": [
+      {
+       "id": "a0-ex-p1-u-t1",
+       "skill": "case",
+       "promptUz": "Katta U ning kiçik şaklini toping.",
+       "options": [
+        {
+         "id": "o1",
+         "text": "n"
+        },
+        {
+         "id": "o2",
+         "text": "u"
+        },
+        {
+         "id": "o3",
+         "text": "v"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Şaklini eslang: tepasi oçiq, pasti yumaloq. Pasti ötkir bölsa, u boşqa harf.",
+       "whyUz": "U va u — bir harfning katta va kiçik şakllari."
+      },
+      {
+       "id": "a0-ex-p1-u-t1b",
+       "skill": "case",
+       "promptUz": "Kiçik u ning katta şaklini toping.",
+       "options": [
+        {
+         "id": "o1",
+         "text": "V"
+        },
+        {
+         "id": "o2",
+         "text": "N"
+        },
+        {
+         "id": "o3",
+         "text": "U"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Şaklini eslang: tepasi oçiq, pasti yumaloq. Pasti ötkir bölsa, u boşqa harf.",
+       "whyUz": "U va u — bir harfning katta va kiçik şakllari."
+      },
+      {
+       "id": "a0-ex-p1-u-t1c",
+       "skill": "case",
+       "promptUz": "Qaysi juftlikda bitta harfning ikki şakli bor?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "U u"
+        },
+        {
+         "id": "o2",
+         "text": "U n"
+        },
+        {
+         "id": "o3",
+         "text": "V u"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Şaklini eslang: tepasi oçiq, pasti yumaloq. Pasti ötkir bölsa, u boşqa harf.",
+       "whyUz": "U va u — bir harfning katta va kiçik şakllari."
+      }
+     ]
+    },
+    {
+     "skill": "name",
+     "items": [
+      {
+       "id": "a0-ex-p1-u-t2",
+       "skill": "name",
+       "promptUz": "Qaysi harfni eşitdingiz?",
+       "audioId": "a0-p1-18",
+       "options": [
+        {
+         "id": "o1",
+         "text": "O"
+        },
+        {
+         "id": "o2",
+         "text": "B"
+        },
+        {
+         "id": "o3",
+         "text": "U"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Yana bir marta tinglang, keyin variantlarni içingizda inglizça aytib soliştiring.",
+       "whyUz": "Bu harfning nomi — /juː/. Yozilişi: U u."
+      },
+      {
+       "id": "a0-ex-p1-u-t2b",
+       "skill": "name",
+       "promptUz": "Uç yozuvni tinglang. Qaysi birida U harfining nomi aytiladi?",
+       "options": [
+        {
+         "id": "o1",
+         "audioId": "a0-p1-17"
+        },
+        {
+         "id": "o2",
+         "audioId": "a0-p1-18"
+        },
+        {
+         "id": "o3",
+         "audioId": "a0-p1-02"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Yana bir marta tinglang, keyin variantlarni içingizda inglizça aytib soliştiring.",
+       "whyUz": "Bu harfning nomi — /juː/. Yozilişi: U u."
+      },
+      {
+       "id": "a0-ex-p1-u-t2c",
+       "skill": "name",
+       "promptUz": "Tinglang va harfni tanlang.",
+       "audioId": "a0-p1-18",
+       "options": [
+        {
+         "id": "o1",
+         "text": "B"
+        },
+        {
+         "id": "o2",
+         "text": "U"
+        },
+        {
+         "id": "o3",
+         "text": "O"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Yana bir marta tinglang, keyin variantlarni içingizda inglizça aytib soliştiring.",
+       "whyUz": "Bu harfning nomi — /juː/. Yozilişi: U u."
+      }
+     ]
+    },
+    {
+     "skill": "sound",
+     "items": [
+      {
+       "id": "a0-ex-p1-u-t3",
+       "skill": "sound",
+       "promptUz": "Söz qaysi tovuş bilan boşlanadi?",
+       "audioId": "a0-p1-53",
+       "options": [
+        {
+         "id": "o1",
+         "audioId": "a0-p1-22"
+        },
+        {
+         "id": "o2",
+         "audioId": "a0-p1-18"
+        },
+        {
+         "id": "o3",
+         "audioId": "a0-p1-16"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Avval sözning özini, keyin har bir tovuşni alohida tinglang. Söz boşi bilan soliştiring.",
+       "whyUz": "Umbrella (soyabon) sözi /ʌ/ bilan boşlanadi. /juː/ — harfning nomi."
+      },
+      {
+       "id": "a0-ex-p1-u-t3b",
+       "skill": "sound",
+       "promptUz": "Sözni tinglang. Birinçi tovuş qaysi?",
+       "audioId": "a0-p1-56",
+       "options": [
+        {
+         "id": "o1",
+         "audioId": "a0-p1-18"
+        },
+        {
+         "id": "o2",
+         "audioId": "a0-p1-16"
+        },
+        {
+         "id": "o3",
+         "audioId": "a0-p1-22"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Avval sözning özini, keyin har bir tovuşni alohida tinglang. Söz boşi bilan soliştiring.",
+       "whyUz": "Under (tagida) sözi /ʌ/ bilan boşlanadi."
+      },
+      {
+       "id": "a0-ex-p1-u-t3c",
+       "skill": "sound",
+       "promptUz": "Sözni tinglang. Birinçi tovuş qaysi?",
+       "audioId": "a0-p1-57",
+       "options": [
+        {
+         "id": "o1",
+         "audioId": "a0-p1-16"
+        },
+        {
+         "id": "o2",
+         "audioId": "a0-p1-22"
+        },
+        {
+         "id": "o3",
+         "audioId": "a0-p1-18"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Avval sözning özini, keyin har bir tovuşni alohida tinglang. Söz boşi bilan soliştiring.",
+       "whyUz": "Uncle (amaki, toğa) sözi /ʌ/ bilan boşlanadi."
+      }
+     ]
+    },
+    {
+     "skill": "contrast",
+     "items": [
+      {
+       "id": "a0-ex-p1-u-t4",
+       "skill": "contrast",
+       "promptUz": "Qaysi sözda u harfi öz nomidek eşitiladi?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "umbrella",
+         "audioId": "a0-p1-53"
+        },
+        {
+         "id": "o2",
+         "text": "music",
+         "audioId": "a0-p1-54"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Harf nomini tinglang: /juː/. Endi uni sözdagi u bilan soliştiring.",
+       "whyUz": "Music (musiqa) sözida u harfi öz nomidek eşitiladi: /juː/. Umbrella (soyabon) sözida esa /ʌ/."
+      },
+      {
+       "id": "a0-ex-p1-u-t4b",
+       "skill": "contrast",
+       "promptUz": "Qaysi sözda u harfi öz nomidek eşitiladi?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "menu",
+         "audioId": "a0-p1-58"
+        },
+        {
+         "id": "o2",
+         "text": "bus",
+         "audioId": "a0-p1-59"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Harf nomini tinglang: /juː/. Endi uni sözdagi u bilan soliştiring.",
+       "whyUz": "Menu (taomnoma) sözida u harfi öz nomidek eşitiladi: /juː/. Bus (avtobus) sözida esa /ʌ/."
+      },
+      {
+       "id": "a0-ex-p1-u-t4c",
+       "skill": "contrast",
+       "promptUz": "Qaysi sözda u harfi öz nomidek eşitiladi?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "cup",
+         "audioId": "a0-p1-60"
+        },
+        {
+         "id": "o2",
+         "text": "computer",
+         "audioId": "a0-p1-61"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Harf nomini tinglang: /juː/. Endi uni sözdagi u bilan soliştiring.",
+       "whyUz": "Computer (kompyuter) sözida u harfi öz nomidek eşitiladi: /juː/. Cup (piyola) sözida esa /ʌ/."
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "id": "a0-ex-p1-u-r1",
+     "skill": "case",
+     "promptUz": "Katta U ning kiçik şaklini tanlang.",
+     "options": [
+      {
+       "id": "o1",
+       "text": "u"
+      },
+      {
+       "id": "o2",
+       "text": "n"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Şaklini eslang: tepasi oçiq, pasti yumaloq. Pasti ötkir bölsa, u boşqa harf.",
+     "whyUz": "U va u — bir harfning katta va kiçik şakllari."
+    },
+    {
+     "id": "a0-ex-p1-u-r2",
+     "skill": "name",
+     "promptUz": "Harf nomini tinglang va harfni tanlang.",
+     "audioId": "a0-p1-18",
+     "options": [
+      {
+       "id": "o1",
+       "text": "O"
+      },
+      {
+       "id": "o2",
+       "text": "U"
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Yana bir marta tinglang, keyin variantlarni içingizda inglizça aytib soliştiring.",
+     "whyUz": "Bu harfning nomi — /juː/. Yozilişi: U u."
+    },
+    {
+     "id": "a0-ex-p1-u-r3",
+     "skill": "sound",
+     "promptUz": "Sözni tinglang. U qaysi tovuş bilan boşlanadi?",
+     "audioId": "a0-p1-53",
+     "options": [
+      {
+       "id": "o1",
+       "audioId": "a0-p1-22"
+      },
+      {
+       "id": "o2",
+       "audioId": "a0-p1-16"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Avval sözning özini, keyin har bir tovuşni alohida tinglang. Söz boşi bilan soliştiring.",
+     "whyUz": "Umbrella (soyabon) sözi /ʌ/ bilan boşlanadi."
+    },
+    {
+     "id": "a0-ex-p1-u-r4",
+     "skill": "contrast",
+     "promptUz": "Sözni tinglang. Undagi u harfi qaysi tovuşni beradi?",
+     "audioId": "a0-p1-54",
+     "options": [
+      {
+       "id": "o1",
+       "audioId": "a0-p1-18"
+      },
+      {
+       "id": "o2",
+       "audioId": "a0-p1-22"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Harf nomini tinglang: /juː/. Endi uni sözdagi u bilan soliştiring.",
+     "whyUz": "Music (musiqa) sözida u harfi öz nomidek eşitiladi: /juː/. Umbrella (soyabon) sözida esa /ʌ/."
+    }
+   ],
+   "sourceUz": "Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Kokoro-82M). Til mutaxassisi körigi: kutilmoqda."
   }
  ],
  "audio": [
   {
    "id": "a0-p1-01",
-   "src": "audio/a0-p1-01.wav",
+   "src": "audio/a0-p1-01-k.wav",
    "kind": "letter-name",
    "transcript": "A",
    "ipa": "eɪ",
@@ -666,13 +3282,13 @@
    "accent": "en-US",
    "voice": "synthetic",
    "voiceLabelUz": "Sintezlangan ovoz",
-   "source": "Windows SAPI, Microsoft Zira Desktop. scripts/build-letter-audio.mjs, 2026-12-26",
-   "rights": "Loyiha uçun yaratilgan. Tarqatiş huquqi va inson ovoziga almaştiriş: loyiha egasining qarori kutilmoqda",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
    "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
   },
   {
    "id": "a0-p1-02",
-   "src": "audio/a0-p1-02.wav",
+   "src": "audio/a0-p1-02-k.wav",
    "kind": "letter-name",
    "transcript": "B",
    "ipa": "biː",
@@ -680,13 +3296,13 @@
    "accent": "en-US",
    "voice": "synthetic",
    "voiceLabelUz": "Sintezlangan ovoz",
-   "source": "Windows SAPI, Microsoft Zira Desktop. scripts/build-letter-audio.mjs, 2026-12-26",
-   "rights": "Loyiha uçun yaratilgan. Tarqatiş huquqi va inson ovoziga almaştiriş: loyiha egasining qarori kutilmoqda",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
    "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
   },
   {
    "id": "a0-p1-03",
-   "src": "audio/a0-p1-03.wav",
+   "src": "audio/a0-p1-03-k.wav",
    "kind": "letter-name",
    "transcript": "E",
    "ipa": "iː",
@@ -694,13 +3310,13 @@
    "accent": "en-US",
    "voice": "synthetic",
    "voiceLabelUz": "Sintezlangan ovoz",
-   "source": "Windows SAPI, Microsoft Zira Desktop. scripts/build-letter-audio.mjs, 2026-12-26",
-   "rights": "Loyiha uçun yaratilgan. Tarqatiş huquqi va inson ovoziga almaştiriş: loyiha egasining qarori kutilmoqda",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
    "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
   },
   {
    "id": "a0-p1-04",
-   "src": "audio/a0-p1-04.wav",
+   "src": "audio/a0-p1-04-k.wav",
    "kind": "word",
    "transcript": "apple",
    "ipa": "ˈæpəl",
@@ -708,13 +3324,13 @@
    "accent": "en-US",
    "voice": "synthetic",
    "voiceLabelUz": "Sintezlangan ovoz",
-   "source": "Windows SAPI, Microsoft Zira Desktop. scripts/build-letter-audio.mjs, 2026-12-26",
-   "rights": "Loyiha uçun yaratilgan. Tarqatiş huquqi va inson ovoziga almaştiriş: loyiha egasining qarori kutilmoqda",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
    "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
   },
   {
    "id": "a0-p1-05",
-   "src": "audio/a0-p1-05.wav",
+   "src": "audio/a0-p1-05-k.wav",
    "kind": "word",
    "transcript": "name",
    "ipa": "neɪm",
@@ -722,13 +3338,13 @@
    "accent": "en-US",
    "voice": "synthetic",
    "voiceLabelUz": "Sintezlangan ovoz",
-   "source": "Windows SAPI, Microsoft Zira Desktop. scripts/build-letter-audio.mjs, 2026-12-26",
-   "rights": "Loyiha uçun yaratilgan. Tarqatiş huquqi va inson ovoziga almaştiriş: loyiha egasining qarori kutilmoqda",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
    "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
   },
   {
    "id": "a0-p1-06",
-   "src": "audio/a0-p1-06.wav",
+   "src": "audio/a0-p1-06-k.wav",
    "kind": "word",
    "transcript": "ant",
    "ipa": "ænt",
@@ -736,13 +3352,13 @@
    "accent": "en-US",
    "voice": "synthetic",
    "voiceLabelUz": "Sintezlangan ovoz",
-   "source": "Windows SAPI, Microsoft Zira Desktop. scripts/build-letter-audio.mjs, 2026-12-26",
-   "rights": "Loyiha uçun yaratilgan. Tarqatiş huquqi va inson ovoziga almaştiriş: loyiha egasining qarori kutilmoqda",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
    "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
   },
   {
    "id": "a0-p1-07",
-   "src": "audio/a0-p1-07.wav",
+   "src": "audio/a0-p1-07-k.wav",
    "kind": "word",
    "transcript": "hat",
    "ipa": "hæt",
@@ -750,13 +3366,13 @@
    "accent": "en-US",
    "voice": "synthetic",
    "voiceLabelUz": "Sintezlangan ovoz",
-   "source": "Windows SAPI, Microsoft Zira Desktop. scripts/build-letter-audio.mjs, 2026-12-26",
-   "rights": "Loyiha uçun yaratilgan. Tarqatiş huquqi va inson ovoziga almaştiriş: loyiha egasining qarori kutilmoqda",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
    "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
   },
   {
    "id": "a0-p1-08",
-   "src": "audio/a0-p1-08.wav",
+   "src": "audio/a0-p1-08-k.wav",
    "kind": "word",
    "transcript": "cake",
    "ipa": "keɪk",
@@ -764,13 +3380,13 @@
    "accent": "en-US",
    "voice": "synthetic",
    "voiceLabelUz": "Sintezlangan ovoz",
-   "source": "Windows SAPI, Microsoft Zira Desktop. scripts/build-letter-audio.mjs, 2026-12-26",
-   "rights": "Loyiha uçun yaratilgan. Tarqatiş huquqi va inson ovoziga almaştiriş: loyiha egasining qarori kutilmoqda",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
    "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
   },
   {
    "id": "a0-p1-09",
-   "src": "audio/a0-p1-09.wav",
+   "src": "audio/a0-p1-09-k.wav",
    "kind": "sound",
    "transcript": "æ",
    "ipa": "æ",
@@ -778,13 +3394,13 @@
    "accent": "en-US",
    "voice": "synthetic",
    "voiceLabelUz": "Sintezlangan ovoz",
-   "source": "Windows SAPI, Microsoft Zira Desktop. scripts/build-letter-audio.mjs, 2026-12-26",
-   "rights": "Loyiha uçun yaratilgan. Tarqatiş huquqi va inson ovoziga almaştiriş: loyiha egasining qarori kutilmoqda",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
    "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
   },
   {
    "id": "a0-p1-10",
-   "src": "audio/a0-p1-10.wav",
+   "src": "audio/a0-p1-10-k.wav",
    "kind": "sound",
    "transcript": "p",
    "ipa": "p",
@@ -792,13 +3408,13 @@
    "accent": "en-US",
    "voice": "synthetic",
    "voiceLabelUz": "Sintezlangan ovoz",
-   "source": "Windows SAPI, Microsoft Zira Desktop. scripts/build-letter-audio.mjs, 2026-12-26",
-   "rights": "Loyiha uçun yaratilgan. Tarqatiş huquqi va inson ovoziga almaştiriş: loyiha egasining qarori kutilmoqda",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
    "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
   },
   {
    "id": "a0-p1-11",
-   "src": "audio/a0-p1-11.wav",
+   "src": "audio/a0-p1-11-k.wav",
    "kind": "phrase",
    "transcript": "A, as in apple.",
    "ipa": "eɪ æz ɪn ˈæpəl",
@@ -806,13 +3422,13 @@
    "accent": "en-US",
    "voice": "synthetic",
    "voiceLabelUz": "Sintezlangan ovoz",
-   "source": "Windows SAPI, Microsoft Zira Desktop. scripts/build-letter-audio.mjs, 2026-12-26",
-   "rights": "Loyiha uçun yaratilgan. Tarqatiş huquqi va inson ovoziga almaştiriş: loyiha egasining qarori kutilmoqda",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
    "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
   },
   {
    "id": "a0-p1-12",
-   "src": "audio/a0-p1-12.wav",
+   "src": "audio/a0-p1-12-k.wav",
    "kind": "word",
    "transcript": "animal",
    "ipa": "ˈænɪməl",
@@ -820,13 +3436,13 @@
    "accent": "en-US",
    "voice": "synthetic",
    "voiceLabelUz": "Sintezlangan ovoz",
-   "source": "Windows SAPI, Microsoft Zira Desktop. scripts/build-letter-audio.mjs, 2026-12-26",
-   "rights": "Loyiha uçun yaratilgan. Tarqatiş huquqi va inson ovoziga almaştiriş: loyiha egasining qarori kutilmoqda",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
    "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
   },
   {
    "id": "a0-p1-13",
-   "src": "audio/a0-p1-13.wav",
+   "src": "audio/a0-p1-13-k.wav",
    "kind": "word",
    "transcript": "bag",
    "ipa": "bæɡ",
@@ -834,13 +3450,13 @@
    "accent": "en-US",
    "voice": "synthetic",
    "voiceLabelUz": "Sintezlangan ovoz",
-   "source": "Windows SAPI, Microsoft Zira Desktop. scripts/build-letter-audio.mjs, 2026-12-26",
-   "rights": "Loyiha uçun yaratilgan. Tarqatiş huquqi va inson ovoziga almaştiriş: loyiha egasining qarori kutilmoqda",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
    "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
   },
   {
    "id": "a0-p1-14",
-   "src": "audio/a0-p1-14.wav",
+   "src": "audio/a0-p1-14-k.wav",
    "kind": "word",
    "transcript": "table",
    "ipa": "ˈteɪbəl",
@@ -848,13 +3464,13 @@
    "accent": "en-US",
    "voice": "synthetic",
    "voiceLabelUz": "Sintezlangan ovoz",
-   "source": "Windows SAPI, Microsoft Zira Desktop. scripts/build-letter-audio.mjs, 2026-12-26",
-   "rights": "Loyiha uçun yaratilgan. Tarqatiş huquqi va inson ovoziga almaştiriş: loyiha egasining qarori kutilmoqda",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
    "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
   },
   {
    "id": "a0-p1-15",
-   "src": "audio/a0-p1-15.wav",
+   "src": "audio/a0-p1-15-k.wav",
    "kind": "word",
    "transcript": "actor",
    "ipa": "ˈæktɚ",
@@ -862,8 +3478,666 @@
    "accent": "en-US",
    "voice": "synthetic",
    "voiceLabelUz": "Sintezlangan ovoz",
-   "source": "Windows SAPI, Microsoft Zira Desktop. scripts/build-letter-audio.mjs, 2026-12-26",
-   "rights": "Loyiha uçun yaratilgan. Tarqatiş huquqi va inson ovoziga almaştiriş: loyiha egasining qarori kutilmoqda",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-16",
+   "src": "audio/a0-p1-16-k.wav",
+   "kind": "letter-name",
+   "transcript": "I",
+   "ipa": "aɪ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-17",
+   "src": "audio/a0-p1-17-k.wav",
+   "kind": "letter-name",
+   "transcript": "O",
+   "ipa": "oʊ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-18",
+   "src": "audio/a0-p1-18-k.wav",
+   "kind": "letter-name",
+   "transcript": "U",
+   "ipa": "juː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-19",
+   "src": "audio/a0-p1-19-k.wav",
+   "kind": "sound",
+   "transcript": "ɛ",
+   "ipa": "ɛ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-20",
+   "src": "audio/a0-p1-20-k.wav",
+   "kind": "sound",
+   "transcript": "ɪ",
+   "ipa": "ɪ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-21",
+   "src": "audio/a0-p1-21-k.wav",
+   "kind": "sound",
+   "transcript": "ɑ",
+   "ipa": "ɑ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-22",
+   "src": "audio/a0-p1-22-k.wav",
+   "kind": "sound",
+   "transcript": "ʌ",
+   "ipa": "ʌ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-23",
+   "src": "audio/a0-p1-23-k.wav",
+   "kind": "word",
+   "transcript": "egg",
+   "ipa": "ɛɡ",
+   "wordId": "egg",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-24",
+   "src": "audio/a0-p1-24-k.wav",
+   "kind": "word",
+   "transcript": "he",
+   "ipa": "hiː",
+   "wordId": "he",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-25",
+   "src": "audio/a0-p1-25-k.wav",
+   "kind": "word",
+   "transcript": "elbow",
+   "ipa": "ˈɛlboʊ",
+   "wordId": "elbow",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-26",
+   "src": "audio/a0-p1-26-k.wav",
+   "kind": "word",
+   "transcript": "exit",
+   "ipa": "ˈɛɡzɪt",
+   "wordId": "exit",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-27",
+   "src": "audio/a0-p1-27-k.wav",
+   "kind": "word",
+   "transcript": "elephant",
+   "ipa": "ˈɛləfənt",
+   "wordId": "elephant",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-28",
+   "src": "audio/a0-p1-28-k.wav",
+   "kind": "word",
+   "transcript": "me",
+   "ipa": "miː",
+   "wordId": "me",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-29",
+   "src": "audio/a0-p1-29-k.wav",
+   "kind": "word",
+   "transcript": "bed",
+   "ipa": "bɛd",
+   "wordId": "bed",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-30",
+   "src": "audio/a0-p1-30-k.wav",
+   "kind": "word",
+   "transcript": "we",
+   "ipa": "wiː",
+   "wordId": "we",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-31",
+   "src": "audio/a0-p1-31-k.wav",
+   "kind": "word",
+   "transcript": "pen",
+   "ipa": "pɛn",
+   "wordId": "pen",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-32",
+   "src": "audio/a0-p1-32-k.wav",
+   "kind": "phrase",
+   "transcript": "E, as in egg.",
+   "ipa": "iː æz ɪn ɛɡ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-33",
+   "src": "audio/a0-p1-33-k.wav",
+   "kind": "word",
+   "transcript": "insect",
+   "ipa": "ˈɪnsɛkt",
+   "wordId": "insect",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-34",
+   "src": "audio/a0-p1-34-k.wav",
+   "kind": "word",
+   "transcript": "five",
+   "ipa": "faɪv",
+   "wordId": "five",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-35",
+   "src": "audio/a0-p1-35-k.wav",
+   "kind": "word",
+   "transcript": "internet",
+   "ipa": "ˈɪntɚnɛt",
+   "wordId": "internet",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-36",
+   "src": "audio/a0-p1-36-k.wav",
+   "kind": "word",
+   "transcript": "ink",
+   "ipa": "ɪŋk",
+   "wordId": "ink",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-37",
+   "src": "audio/a0-p1-37-k.wav",
+   "kind": "word",
+   "transcript": "India",
+   "ipa": "ˈɪndiə",
+   "wordId": "India",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-38",
+   "src": "audio/a0-p1-38-k.wav",
+   "kind": "word",
+   "transcript": "nine",
+   "ipa": "naɪn",
+   "wordId": "nine",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-39",
+   "src": "audio/a0-p1-39-k.wav",
+   "kind": "word",
+   "transcript": "six",
+   "ipa": "sɪks",
+   "wordId": "six",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-40",
+   "src": "audio/a0-p1-40-k.wav",
+   "kind": "word",
+   "transcript": "milk",
+   "ipa": "mɪlk",
+   "wordId": "milk",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-41",
+   "src": "audio/a0-p1-41-k.wav",
+   "kind": "word",
+   "transcript": "bike",
+   "ipa": "baɪk",
+   "wordId": "bike",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-42",
+   "src": "audio/a0-p1-42-k.wav",
+   "kind": "phrase",
+   "transcript": "I, as in insect.",
+   "ipa": "aɪ æz ɪn ˈɪnsɛkt",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-43",
+   "src": "audio/a0-p1-43-k.wav",
+   "kind": "word",
+   "transcript": "octopus",
+   "ipa": "ˈɑktəpəs",
+   "wordId": "octopus",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-44",
+   "src": "audio/a0-p1-44-k.wav",
+   "kind": "word",
+   "transcript": "no",
+   "ipa": "noʊ",
+   "wordId": "no",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-45",
+   "src": "audio/a0-p1-45-k.wav",
+   "kind": "word",
+   "transcript": "olive",
+   "ipa": "ˈɑlɪv",
+   "wordId": "olive",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-46",
+   "src": "audio/a0-p1-46-k.wav",
+   "kind": "word",
+   "transcript": "on",
+   "ipa": "ɑn",
+   "wordId": "on",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-47",
+   "src": "audio/a0-p1-47-k.wav",
+   "kind": "word",
+   "transcript": "opera",
+   "ipa": "ˈɑprə",
+   "wordId": "opera",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-48",
+   "src": "audio/a0-p1-48-k.wav",
+   "kind": "word",
+   "transcript": "home",
+   "ipa": "hoʊm",
+   "wordId": "home",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-49",
+   "src": "audio/a0-p1-49-k.wav",
+   "kind": "word",
+   "transcript": "box",
+   "ipa": "bɑks",
+   "wordId": "box",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-50",
+   "src": "audio/a0-p1-50-k.wav",
+   "kind": "word",
+   "transcript": "clock",
+   "ipa": "klɑk",
+   "wordId": "clock",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-51",
+   "src": "audio/a0-p1-51-k.wav",
+   "kind": "word",
+   "transcript": "phone",
+   "ipa": "foʊn",
+   "wordId": "phone",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-52",
+   "src": "audio/a0-p1-52-k.wav",
+   "kind": "phrase",
+   "transcript": "O, as in octopus.",
+   "ipa": "oʊ æz ɪn ˈɑktəpəs",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-53",
+   "src": "audio/a0-p1-53-k.wav",
+   "kind": "word",
+   "transcript": "umbrella",
+   "ipa": "ʌmˈbrɛlə",
+   "wordId": "umbrella",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-54",
+   "src": "audio/a0-p1-54-k.wav",
+   "kind": "word",
+   "transcript": "music",
+   "ipa": "ˈmjuːzɪk",
+   "wordId": "music",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-55",
+   "src": "audio/a0-p1-55-k.wav",
+   "kind": "word",
+   "transcript": "up",
+   "ipa": "ʌp",
+   "wordId": "up",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-56",
+   "src": "audio/a0-p1-56-k.wav",
+   "kind": "word",
+   "transcript": "under",
+   "ipa": "ˈʌndɚ",
+   "wordId": "under",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-57",
+   "src": "audio/a0-p1-57-k.wav",
+   "kind": "word",
+   "transcript": "uncle",
+   "ipa": "ˈʌŋkəl",
+   "wordId": "uncle",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-58",
+   "src": "audio/a0-p1-58-k.wav",
+   "kind": "word",
+   "transcript": "menu",
+   "ipa": "ˈmɛnjuː",
+   "wordId": "menu",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-59",
+   "src": "audio/a0-p1-59-k.wav",
+   "kind": "word",
+   "transcript": "bus",
+   "ipa": "bʌs",
+   "wordId": "bus",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-60",
+   "src": "audio/a0-p1-60-k.wav",
+   "kind": "word",
+   "transcript": "cup",
+   "ipa": "kʌp",
+   "wordId": "cup",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-61",
+   "src": "audio/a0-p1-61-k.wav",
+   "kind": "word",
+   "transcript": "computer",
+   "ipa": "kəmˈpjuːtɚ",
+   "wordId": "computer",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-62",
+   "src": "audio/a0-p1-62-k.wav",
+   "kind": "phrase",
+   "transcript": "U, as in umbrella.",
+   "ipa": "juː æz ɪn ʌmˈbrɛlə",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
    "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
   }
  ]

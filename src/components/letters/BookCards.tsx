@@ -1,8 +1,8 @@
 /** Elektron darslik kartalari: maqsad, harf, so'z va qisqa xulosa. */
 import { LETTER_SKILLS, ipaOf, type BookCard, type LetterLesson } from '../../content/a0/letters'
 import type { Clips } from '../../lib/clipPlayer'
-import AppleArt from './AppleArt'
 import { ClipButton, ClipControls } from './ClipButton'
+import LetterArt from './LetterArt'
 
 const Note = ({ children }: { children: string }) => <p className="rounded-2xl border-2 bg-[var(--panel-2)] p-3.5 text-sm">{children}</p>
 
@@ -40,7 +40,7 @@ function WordCard({ card, clips }: { card: Extract<BookCard, { kind: 'word' }>; 
           aria-label={`${card.imageAltUz}. Bosib, ${card.wordEn} sözini tinglang`}
           className={`rounded-3xl border-2 border-b-4 p-3 hover:bg-[var(--panel-2)] ${playing ? 'border-navy-400' : ''}`}
         >
-          <AppleArt className="size-28 sm:size-36" />
+          <LetterArt word={card.wordEn} className="size-28 sm:size-36" />
         </button>
         <div className="grid gap-1">
           <p className="text-3xl font-extrabold" lang="en">
@@ -55,8 +55,8 @@ function WordCard({ card, clips }: { card: Extract<BookCard, { kind: 'word' }>; 
       <p className="text-lg font-semibold">{card.textUz}</p>
       <div className="flex flex-wrap gap-2">
         <ClipButton clips={clips} id={card.wordAudioId} label={card.wordEn} />
-        <ClipButton clips={clips} id={card.soundAudioId} label="Tovuş /æ/" />
-        <ClipButton clips={clips} id={card.nameAudioId} label="Harf nomi /eɪ/" />
+        <ClipButton clips={clips} id={card.soundAudioId} label={`Tovuş ${ipaOf(card.soundAudioId)}`} />
+        <ClipButton clips={clips} id={card.nameAudioId} label={`Harf nomi ${ipaOf(card.nameAudioId)}`} />
       </div>
       <Note>{card.noteUz}</Note>
     </>

@@ -31,6 +31,7 @@ export const dialogues = DLG.DIALOGUES
 
 import { lettersContent, makeLetterParity } from ${JSON.stringify(path.join(ROOT, 'src', 'test', 'letterParity.ts').replace(/\\/g, '/'))}
 /** Harf darslari (A0 alifbo) va ularning umumiy qoidalari uchun sinov holatlari. */
+export { LETTER_ART as letterArt } from ${JSON.stringify(path.join(ROOT, 'src', 'content', 'a0', 'letters', 'art.ts').replace(/\\/g, '/'))}
 export { lettersContent, makeLetterParity }
 
 /** Mobil paritet testi uchun: veb yasagan mashqlar (Kotlin xuddi shuni yasashi shart). */
@@ -165,6 +166,19 @@ async function main() {
 
   // Harf darslari: dars va audio reyestri — bitta manba (veb `content/a0/letters`).
   writeFileSync(path.join(OUT, 'content', 'letters.json'), JSON.stringify(nodeRequire(path.join(TMP, 'bundle.cjs')).lettersContent, null, 1), 'utf8')
+
+  // Dars so'zlarining rasmlari: bitta manba (veb `content/a0/letters/art.ts`).
+  for (const [word, paths] of Object.entries(nodeRequire(path.join(TMP, 'bundle.cjs')).letterArt)) {
+    const body = paths.map((p) => {
+      const attrs = [p.fill && `android:fillColor="${p.fill}"`, `android:pathData="${p.d}"`, p.stroke && `android:strokeColor="${p.stroke}"`, p.stroke && `android:strokeWidth="${p.width}"`, p.stroke && 'android:strokeLineCap="round"']
+      return `    <path\n        ${attrs.filter(Boolean).join('\n        ')} />\n`
+    })
+    writeFileSync(
+      path.join(ROOT, 'mobile', 'app', 'src', 'main', 'res', 'drawable', `ic_letter_${word}.xml`),
+      `<?xml version="1.0" encoding="utf-8"?>\n<!-- Eksport yaratgan: src/content/a0/letters/art.ts -->\n<vector xmlns:android="http://schemas.android.com/apk/res/android"\n    android:width="120dp"\n    android:height="120dp"\n    android:viewportWidth="120"\n    android:viewportHeight="120">\n${body.join('')}</vector>\n`,
+      'utf8',
+    )
+  }
 
   // Mobil paritet fixture (faqat testlar uchun — APK'ga kirmaydi).
   const testRes = path.join(ROOT, 'mobile', 'app', 'src', 'test', 'resources')
