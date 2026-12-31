@@ -74,6 +74,32 @@ def finish(x):
     return np.concatenate([np.zeros(int(RATE * 0.06)), x, np.zeros(int(RATE * 0.12))])
 
 
+def loudness(x):
+    """Har 10 ms uçun balandlik, dB."""
+    import numpy as np
+
+    n = RATE // 100
+    return np.array([20 * np.log10(np.sqrt(np.mean(x[i:i + n] ** 2)) + 1e-6) for i in range(0, len(x) - n, n)])
+
+
+def until_drop(x, db):
+    """Eng baland joydan keyin ovoz `db` ga pasayguniça: keyingi undoşning yopiq qismi kesiladi."""
+    level = loudness(x)
+    top = int(level.argmax())
+    low = next((i for i in range(top, len(level)) if level[i] < level[top] - db), len(level))
+    return x[:low * RATE // 100]
+
+
+def last_release(x):
+    """Söz oxiridagi portlovçi undoş (up, map): unlidan keyingi jimlikdan söng qolgan qism."""
+    level = loudness(x)
+    start = int(level.argmax())
+    while level[start] > level.max() - 15:
+        start += 1
+    closed = start + int(level[start:-4].argmin())
+    return x[closed * RATE // 100:]
+
+
 def main(registry):
     todo = [a for a in json.loads(Path(registry).read_text()) if not (ROOT / 'public' / a['src']).exists()]
     if not todo:
@@ -126,13 +152,19 @@ def main(registry):
 
     def variants(a, ps, want):
         """(usul, yozuv, tekşiriladigan yozuv, unda kutilgan fonemalar)."""
-        for speed in SPEEDS:
+        for speed in (0.6, 0.7, 0.8) if a['kind'] == 'sound' else SPEEDS:
             if a['kind'] == 'sound':
                 # Yakka qisqa tovuşni tanuvçi model ham baholay olmaydi: böğin tekşiriladi, tovuş undan kesiladi
                 sound = ps.strip('.').replace('ə', '')
-                for tail in ('t', 'd', 'k') if 'ˈ' in sound else ('ˈɪt', 'ˈɛt', 'ˈæt'):
-                    x, at, start = last_of_three(sound + tail, speed)
-                    yield f'{sound}{tail} dan {speed}', finish(x[at(start):at(start + len(sound))]), finish(x[at(start):]), want + ear_tokens(tail, vocab)
+                vowel = 'ˈ' in sound
+                for part in ('t', 'd', 'k') if vowel else ('ˈʌ', 'mˈæ', 'kˈʌ', 'tˈɑ'):
+                    word = sound + part if vowel else part + sound
+                    x, at, start = last_of_three(word, speed)
+                    whole = finish(x[at(start):])
+                    cut = until_drop(whole[int(RATE * 0.06):], 18) if vowel else last_release(whole[:-int(RATE * 0.12)])
+                    if vowel and len(cut) < RATE * 0.12:
+                        continue  # eşitib ulguriş uçun juda qisqa
+                    yield f'{word} dan {speed}', finish(cut), whole, ear_tokens(word, vocab)
                 continue
             x = finish(say(ps, speed)[0])
             yield f'yakka {speed}', x, x, want
@@ -143,8 +175,8 @@ def main(registry):
             yield f'uçlik {speed}', x, x, want
             if a['kind'] == 'letter-name':
                 x, at = say(f'{ps[:-1]}, æz ɪn ˈæpᵊl.', speed)
-                x = finish(x[:at(len(ps) - 1)])
-                yield f'iboradan {speed}', x, x, want
+                cut = until_drop(x[:at(len(ps) - 1) + 3 * HOP], 25)
+                yield f'iboradan {speed}', finish(cut), finish(x), want + ear_tokens('æzɪnæpəl', vocab)
 
     wants = {a['id']: ear_tokens(a['ipa'], vocab) for a in todo}
     for a in todo:
