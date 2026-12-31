@@ -9,14 +9,13 @@
  * Savol ID si, variant ID si va kalit özgarmaydi: natijalar şu ID lar bilan saqlanadi.
  */
 import type { LetterItem, LetterLesson, LetterSkill } from './types'
-import { au, sound, text, word, type Opt, type W } from './vowels'
+import { au, cap, sound, text, word, type Opt, type W } from './vowels'
 
 interface Consonant {
   upper: string
   lower: string
   nameIpa: string
   nameN: number
-  phraseN: number
   /** Kartadagi rasmli söz. */
   word: W
   noteUz: string
@@ -28,7 +27,6 @@ const B: Consonant = {
   lower: 'b',
   nameIpa: 'biː',
   nameN: 2,
-  phraseN: 73,
   word: { en: 'bus', n: 59, uz: 'avtobus' },
   noteUz: 'Özbekça «b» bilan deyarli bir xil. Söz oxirida ham «p»ga aylanmaydi, jarangli qoladi.',
   imageAltUz: 'Sariq avtobus rasmi',
@@ -38,7 +36,6 @@ const C: Consonant = {
   lower: 'c',
   nameIpa: 'siː',
   nameN: 63,
-  phraseN: 74,
   word: { en: 'cat', n: 65, uz: 'muşuk' },
   noteUz: 'Cat sözida c harfi «k»dek eşitiladi. Undan keyin e, i yoki y kelsa, «s»dek eşitiladi: city (şahar).',
   imageAltUz: 'Muşuk rasmi',
@@ -48,7 +45,6 @@ const D: Consonant = {
   lower: 'd',
   nameIpa: 'diː',
   nameN: 64,
-  phraseN: 75,
   word: { en: 'dog', n: 66, uz: 'it' },
   noteUz: 'Özbekça «d»ga yaqin, lekin til uçi tişga emas, tiş ortidagi milkka tegadi.',
   imageAltUz: 'It rasmi',
@@ -56,7 +52,7 @@ const D: Consonant = {
 
 const LETTERS = [B, C, D]
 const HARD: W[] = [C.word, { en: 'cake', n: 8, uz: 'tort' }, { en: 'cup', n: 60, uz: 'piyola' }]
-const SOFT: W[] = [{ en: 'city', n: 70, uz: 'şahar' }, { en: 'rice', n: 71, uz: 'guruç' }, { en: 'face', n: 72, uz: 'yuz' }]
+const SOFT: W[] = [{ en: 'city', n: 70, uz: 'şahar' }, { en: 'rice', n: 71, uz: 'guruç' }, { en: 'ice', n: 72, uz: 'muz' }]
 
 const HINT: Record<LetterSkill, string> = {
   case: 'Şaklini eslang: b ning halqasi öngda, d niki çapda, c esa oçiq yoy.',
@@ -67,8 +63,8 @@ const HINT: Record<LetterSkill, string> = {
 
 const whyCase = (x: Consonant) => `${x.upper} va ${x.lower} — bir harfning katta va kiçik şakllari.`
 const whyName = (x: Consonant) => `Bu harfning nomi — /${x.nameIpa}/. Yozilişi: ${x.upper} ${x.lower}.`
-const whyStart = (x: Consonant, w: W) => `${w.en} (${w.uz}) sözi ${x.lower} harfi bilan boşlanadi, xuddi ${x.word.en} (${x.word.uz}) kabi.`
-const whyPair = (soft: W, hard: W) => `${soft.en} (${soft.uz}) sözida c «s»dek eşitiladi, çunki undan keyin ${/c([eiy])/.exec(soft.en)![1]} kelgan. ${hard.en} (${hard.uz}) sözida esa «k»dek.`
+const whyStart = (x: Consonant, w: W) => `${cap(w.en)} (${w.uz}) sözi ${x.lower} harfi bilan boşlanadi, xuddi ${x.word.en} (${x.word.uz}) kabi.`
+const whyPair = (soft: W, hard: W) => `${cap(soft.en)} (${soft.uz}) sözida c «s»dek eşitiladi, çunki undan keyin ${/c([eiy])/.exec(soft.en)![1]} kelgan. ${cap(hard.en)} (${hard.uz}) sözida esa «k»dek.`
 
 const item = (no: string, skill: LetterSkill, promptUz: string, options: Opt[], key: number, whyUz: string, audio?: number): LetterItem => ({
   id: `a0-ex-p1-bcd-${no}`,
@@ -107,14 +103,14 @@ export const setBcd: LetterLesson = {
     case: { textUz: 'b ning halqasi tik çiziqning öng tomonida, d niki çap tomonida.', clips: [] },
     name: { textUz: 'Uç nomni ketma-ket tinglang: farqi birinçi tovuşda.', clips: LETTERS.map((x) => ({ audioId: au(x.nameN), labelUz: x.upper })) },
     sound: { textUz: 'Uç sözni tinglang va boşidagi tovuşni soliştiring.', clips: LETTERS.map((x) => ({ audioId: au(x.word.n), labelUz: x.word.en })) },
-    contrast: { textUz: 'cat sözida c «k»dek, city sözida «s»dek eşitiladi.', clips: [C.word, SOFT[0]!].map((w) => ({ audioId: au(w.n), labelUz: w.en })) },
+    contrast: { textUz: 'Cat sözida c «k»dek, city sözida «s»dek eşitiladi.', clips: [C.word, SOFT[0]!].map((w) => ({ audioId: au(w.n), labelUz: w.en })) },
   },
   book: [
     {
       kind: 'goal',
       titleUz: 'Bu harflar qayerda kerak böladi?',
       textUz: 'Dilnoza mehmonxonaga qönğiroq qildi. Telefonda B, C va D nomlari öxşaş eşitiladi, şuning uçun u ismining birinçi harfini söz bilan aniqlaştirdi:',
-      audioId: au(D.phraseN),
+      audioId: au(74),
       phraseEn: 'D, as in dog.',
       phraseUz: 'D, dog sözidagi D.',
     },
@@ -128,7 +124,7 @@ export const setBcd: LetterLesson = {
     ...LETTERS.map((x) => ({
       kind: 'word' as const,
       titleUz: `${x.word.en} — ${x.word.uz}`,
-      textUz: `${x.word.en} sözi ${x.lower} harfi bilan boşlanadi.`,
+      textUz: `${cap(x.word.en)} sözi ${x.lower} harfi bilan boşlanadi.`,
       noteUz: x.noteUz,
       wordAudioId: au(x.word.n),
       nameAudioId: au(x.nameN),
@@ -140,7 +136,7 @@ export const setBcd: LetterLesson = {
       kind: 'summary',
       titleUz: 'Esda tuting',
       mistakeUz: 'Köp uçraydigan xato: b va d ni almaştiriş. b ning halqasi öngda, d niki çapda.',
-      pointsUz: ['B /biː/, C /siː/, D /diː/: farqi birinçi tovuşda.', 'c odatda «k»dek eşitiladi: cat, cup.', 'c dan keyin e, i yoki y kelsa, «s»dek: face, city.'],
+      pointsUz: ['B /biː/, C /siː/, D /diː/: farqi birinçi tovuşda.', 'c odatda «k»dek eşitiladi: cat, cup.', 'c dan keyin e, i yoki y kelsa, «s»dek: ice, city.'],
     },
   ],
   practice: [
@@ -158,7 +154,7 @@ export const setBcd: LetterLesson = {
     practice(item('w5', 'contrast', WHICH_SOUND, text('«k»dek', '«s»dek'), 2, whyPair(SOFT[0]!, HARD[0]!), SOFT[0]!.n)),
     practice(item('w6', 'sound', WHICH_START, text('D', 'B', 'C'), 2, whyStart(B, { en: 'bed', n: 29, uz: 'karavot' }), 29)),
     { kind: 'recall', id: 'say-aloud', titleUz: 'Eslab ayting', textUz: 'Ekranga qaramasdan uç harf nomini ovoz çiqarib ayting. Söng namunani tinglab, birinçi tovuşlarni soliştiring.', audioIds: NAMES.map(au) },
-    practice(item('w7', 'name', 'Telefondagi odam sözni harflab aytyapti. Birinçi harf qaysi?', text('D', 'C', 'B'), 3, '«B, as in bus» — «B, bus sözidagi B». Öxşaş harflarni telefonda şunday aniqlaştiriş odat.', B.phraseN)),
+    practice(item('w7', 'name', 'Telefondagi odam sözni harflab aytyapti. Birinçi harf qaysi?', text('D', 'C', 'B'), 3, '«B, as in bus» — «B, bus sözidagi B». Öxşaş harflarni telefonda şunday aniqlaştiriş odat.', 73)),
   ],
   test: [
     {
