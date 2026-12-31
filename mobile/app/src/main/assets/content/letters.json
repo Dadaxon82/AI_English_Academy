@@ -6308,14 +6308,14 @@
     },
     {
      "kind": "word",
-     "titleUz": "queen — qirolicha",
+     "titleUz": "queen — qiroliça",
      "textUz": "Queen sözi q harfi bilan boşlanadi.",
      "noteUz": "Özbekça «q»dek çuqur aytilmaydi. Deyarli doim qu bölib yoziladi va «ku» emas, «kw»dek eşitiladi.",
      "wordAudioId": "a0-p1-123",
      "nameAudioId": "a0-p1-120",
      "wordEn": "queen",
-     "wordUz": "qirolicha",
-     "imageAltUz": "Tojli qirolicha rasmi"
+     "wordUz": "qiroliça",
+     "imageAltUz": "Tojli qiroliça rasmi"
     },
     {
      "kind": "word",
@@ -6519,7 +6519,7 @@
       ],
       "answerId": "o2",
       "hintUz": "Sözni yana tinglang va birinçi tovuşiga e’tibor bering. Keyin uni queen, rain, sun sözlari bilan soliştiring.",
-      "whyUz": "Question (savol) sözi q harfi bilan boşlanadi, xuddi queen (qirolicha) kabi."
+      "whyUz": "Question (savol) sözi q harfi bilan boşlanadi, xuddi queen (qiroliça) kabi."
      }
     },
     {
@@ -6776,7 +6776,7 @@
        ],
        "answerId": "o1",
        "hintUz": "Sözni yana tinglang va birinçi tovuşiga e’tibor bering. Keyin uni queen, rain, sun sözlari bilan soliştiring.",
-       "whyUz": "Quiet (tinç) sözi q harfi bilan boşlanadi, xuddi queen (qirolicha) kabi."
+       "whyUz": "Quiet (tinç) sözi q harfi bilan boşlanadi, xuddi queen (qiroliça) kabi."
       }
      ]
     },

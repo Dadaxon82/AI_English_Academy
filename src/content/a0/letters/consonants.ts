@@ -323,7 +323,7 @@ export const setMnp = consonantLesson({
 export const setQrs = consonantLesson({
   no: 10,
   letters: [
-    { upper: 'Q', lower: 'q', nameIpa: 'kjuː', word: w('queen', 'qirolicha'), noteUz: 'Özbekça «q»dek çuqur aytilmaydi. Deyarli doim qu bölib yoziladi va «ku» emas, «kw»dek eşitiladi.', imageAltUz: 'Tojli qirolicha rasmi', lows: ['p', 'g'], ups: ['O', 'G'], more: [w('question', 'savol'), w('quiet', 'tinç')] },
+    { upper: 'Q', lower: 'q', nameIpa: 'kjuː', word: w('queen', 'qiroliça'), noteUz: 'Özbekça «q»dek çuqur aytilmaydi. Deyarli doim qu bölib yoziladi va «ku» emas, «kw»dek eşitiladi.', imageAltUz: 'Tojli qiroliça rasmi', lows: ['p', 'g'], ups: ['O', 'G'], more: [w('question', 'savol'), w('quiet', 'tinç')] },
     { upper: 'R', lower: 'r', nameIpa: 'ɑr', word: w('rain', 'yomğir'), noteUz: 'Til titramaydi va tanglayga tegmaydi. Özbekça «r»dan farqi şunda.', imageAltUz: 'Bulut va yomğir rasmi', lows: ['n', 't'], ups: ['P', 'B'], more: [w('room', 'xona')] },
     { upper: 'S', lower: 's', nameIpa: 'ɛs', word: w('sun', 'quyoş'), noteUz: 'Söz boşida özbekça «s»dek eşitiladi.', imageAltUz: 'Quyoş rasmi', lows: ['z', 'c'], ups: ['Z', 'C'], more: [w('six', 'olti'), w('sister', 'opa yoki singil')] },
   ],
