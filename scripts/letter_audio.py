@@ -22,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 RATE = 24000
 VOICE = 'af_bella'  # 62 yozuvda af_heart bilan soliştirildi: fonema farqi 0.87, af_heart niki 0.97
-SPEEDS = (0.8, 0.9, 1.0)
+SPEEDS = (0.8, 0.9, 1.0, 1.1)
 # Yakka tovuş şu sözlardan kesiladi (Kokoro belgilarida)
 SOUND_WORDS = {
     'æ': ('ˈæpᵊl', 'ˈæktəɹ', 'ˈækʃən', 'ˈædəm'),
@@ -197,6 +197,12 @@ def main(registry):
             x, at, start = last_of_three(ps[:-1], speed)
             x = finish(x[at(start):])
             yield f'uçlik {speed}', x, x, want
+            if a['kind'] == 'word':
+                # Söz boşidagi kuçsiz f, v, p yakka aytilganda yöqolib qoladi: qisqa gapning pauzadan keyingi qismi
+                for lead in ('ɪt ɪz, ', 'ðɪs ɪz ə nˈu wˈɜɹd, '):
+                    x, at = say(lead + ps, speed)
+                    x = finish(x[at(len(lead) - 1):])
+                    yield f'gapdan {speed}', x, x, want
             if a['kind'] == 'letter-name':
                 x, at = say(f'{ps[:-1]}, æz ɪn ˈæpᵊl.', speed)
                 cut = until_drop(x[:at(len(ps) - 1) + 3 * HOP], 25)
