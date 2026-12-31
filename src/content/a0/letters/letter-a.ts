@@ -108,10 +108,10 @@ export const letterA: LetterLesson = {
     },
     {
       kind: 'letter',
-      titleUz: 'A a',
+      titleUz: 'A a harfi',
       textUz: 'Bu bir harfning katta va kiçik şakllari. Harfning nomi /eɪ/.',
       noteUz: '/eɪ/ — xalqaro fonetik belgi. U «keyin» sözidagi «ey»ga yaqin, lekin aniq talaffuzni audiodan örganing. Qölda yozganda kiçik harf köpinça ɑ körinişida böladi.',
-      audioId: A_NAME,
+      letters: [{ upper: 'A', lower: 'a', audioId: A_NAME }],
     },
     {
       kind: 'word',
@@ -146,7 +146,7 @@ export const letterA: LetterLesson = {
     {
       kind: 'item',
       mode: 'practice',
-      canvas: true,
+      canvas: 'a',
       item: item('w3', 'case', 'Harflar orasidan kiçik a ni tanlang.', text('o', 'd', 'a', 'e'), 3, HINT_CASE, 'Tanlaganingiz — kiçik a. Uning katta şakli — A.'),
     },
     {

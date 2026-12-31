@@ -4,7 +4,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { LETTER_ART, LETTER_AUDIO, LETTER_ITEM_PREFIX, LETTER_LESSONS, LETTER_SKILLS, allLetterItems, findLetterAudio, findLetterItem, ipaOf, lessonAudioIds, type LetterItem } from '../content/a0/letters'
+import { LETTER_ART, LETTER_AUDIO, LETTER_ITEM_PREFIX, LETTER_LESSONS, LETTER_SKILLS, allLetterItems, findLetterAudio, findLetterItem, ipaOf, lessonAudioIds, type LetterItem, type LetterLesson } from '../content/a0/letters'
 import { findExercise } from '../content'
 import { eventOf, letterDoneKey } from '../lib/learningEvents'
 import { answerRecord, completesTask, dueSkills, firstWrongOption, letterDone, letterQuestion, newAttemptId, newRun, nextLetterLesson, nextPosition, optionLabel, optionsInOrder, practiceStepFor, practiceSummary, reshuffle, skillStates } from '../lib/letterLesson'
@@ -18,6 +18,9 @@ const seeded = (seed: number) => () => {
   return seed / 2147483647
 }
 const T0 = Date.now()
+/** Sözning tekşiriladigan harfi: birinçisi, x da oxirgisi. */
+const letterIn = (l: LetterLesson, word: string) => (l.lower.includes('x') && word.endsWith('x') ? 'x' : word[0]!)
+const lettersOf = (l: LetterLesson) => l.book.flatMap((c) => (c.kind === 'letter' ? c.letters : []))
 
 /** Javob berish: hodisa reducerga ketadi, dars holati yangilanadi. */
 function answer(data: AppData, run: LetterRun, item: LetterItem, correct: boolean, mode: 'practice' | 'test' | 'review' = 'test', helped = false): { data: AppData; run: LetterRun } {
@@ -69,14 +72,14 @@ describe.each(LETTER_LESSONS.map((l) => [l.titleUz, l] as const))('kontent: %s',
   })
 
   it('savol matni javobni oshkor qilmaydi', () => {
-    const nameIpa = ipaOf((lesson.book.find((c) => c.kind === 'letter') as { audioId: string }).audioId)
+    const names = lettersOf(lesson).map((x) => ipaOf(x.audioId))
     for (const i of items) {
       const key = i.options.find((o) => o.id === i.answerId)!
-      if (key.audioId && !key.text) expect(i.promptUz + i.hintUz.replace(nameIpa, ''), i.id).not.toContain(findLetterAudio(key.audioId)!.ipa)
+      if (key.audioId && !key.text) expect(names.reduce((t, n) => t.replace(n, ''), i.promptUz + i.hintUz), i.id).not.toContain(findLetterAudio(key.audioId)!.ipa)
     }
     for (const t of lesson.test)
       for (const i of t.items) {
-        if (i.audioId) expect(i.promptUz, i.id).not.toContain(findLetterAudio(i.audioId)!.transcript)
+        if (i.audioId) expect(i.promptUz.split(/[^\p{L}\p{N}]+/u), i.id).not.toContain(findLetterAudio(i.audioId)!.transcript)
         const key = i.options.find((o) => o.id === i.answerId)!.text
         if (key) expect(`${lesson.moduleUz} ${lesson.headingUz} ${i.promptUz}`.split(/[^\p{L}\p{N}]+/u), i.id).not.toContain(key)
       }
@@ -85,7 +88,7 @@ describe.each(LETTER_LESSONS.map((l) => [l.titleUz, l] as const))('kontent: %s',
   it('audio reyestri to‘liq: fayl, transkript, IPA, manba, huquq; nomi neytral', () => {
     expect(new Set(LETTER_AUDIO.map((a) => a.id)).size).toBe(LETTER_AUDIO.length)
     for (const a of LETTER_AUDIO) {
-      expect(a.src).toMatch(/^audio\/a0-p1-\d\d-k\.wav$/)
+      expect(a.src).toMatch(/^audio\/a0-p1-\d{2,3}-k\.wav$/)
       expect(existsSync(`public/${a.src}`), a.src).toBe(true)
       expect(readFileSync(`public/${a.src}`).subarray(0, 4).toString(), a.src).toBe('RIFF')
       for (const v of [a.transcript, a.ipa, a.source, a.rights, a.voiceLabelUz, a.offlineUz]) expect(v.length, a.id).toBeGreaterThan(0)
@@ -100,7 +103,8 @@ describe.each(LETTER_LESSONS.map((l) => [l.titleUz, l] as const))('kontent: %s',
   })
 
   it('audio savolida variant yozuvi savolga mos: harf nomi, so‘z boshi va qo‘sh tovush IPA bilan tekshiriladi', () => {
-    const name = ipaOf((lesson.book.find((c) => c.kind === 'letter') as { audioId: string }).audioId).slice(1, -1)
+    if (lettersOf(lesson).length > 1) return
+    const name = ipaOf(lettersOf(lesson)[0]!.audioId).slice(1, -1)
     const short = ipaOf((lesson.book.find((c) => c.kind === 'word') as { soundAudioId: string }).soundAudioId).slice(1, -1)
     const ipa = (id?: string) => findLetterAudio(id)!.ipa.replace('ˈ', '')
     for (const i of items) {
@@ -113,6 +117,37 @@ describe.each(LETTER_LESSONS.map((l) => [l.titleUz, l] as const))('kontent: %s',
       if (i.skill === 'contrast' && !i.audioId)
         for (const o of i.options) expect(ipa(o.audioId).includes(name), `${i.id}/${o.text}`).toBe(o === key)
     }
+  })
+})
+
+describe.each(LETTER_LESSONS.filter((l) => l.upper.length > 1).map((l) => [l.titleUz, l] as const))('undoş harflar: %s', (_, lesson) => {
+  it('har harfning öz kartasi bor; harf nomi va söz boşi savollarining kaliti yozuvga mos', () => {
+    const letters = lettersOf(lesson)
+    expect(letters.map((x) => x.upper).join('')).toBe(lesson.upper)
+    expect(letters.map((x) => x.lower).join('')).toBe(lesson.lower)
+    expect(lesson.book.flatMap((c) => (c.kind === 'word' ? [letterIn(lesson, c.wordEn)] : [])).join('')).toBe(lesson.lower)
+    for (const i of allLetterItems(lesson)) {
+      const key = i.options.find((o) => o.id === i.answerId)!
+      const said = findLetterAudio(i.audioId)?.transcript
+      // Harf nomi: «C» yoki «C, as in cat.»; söz boşi: «clock» -> C
+      if (said && (i.skill === 'name' || i.skill === 'sound')) expect(key.text, i.id).toBe((i.skill === 'name' ? said[0]! : letterIn(lesson, said)).toUpperCase())
+    }
+  })
+
+  it('ikki xil eşitiliş: kalit yozuvning IPA siga mos', () => {
+    // [maxsus tovuş, oddiy tovuş]: qaysi yozuv qaysi javobga tegişli ekani imlodan emas, IPA dan tekşiriladi
+    const RULES: Record<string, [RegExp, RegExp]> = { bcd: [/s/, /k/], fgh: [/dʒ/, /ɡ/], jkl: [/^n/, /k/], mnp: [/f/, /p/], qrs: [/z/, /s/], tvw: [/^w/, /^v/], xyz: [/aɪ$/, /^j/] }
+    const [special, plain] = RULES[lesson.lower]!
+    const ipa = (id?: string) => findLetterAudio(id)!.ipa.replaceAll('ˈ', '')
+    const labels = new Set<string>()
+    for (const i of allLetterItems(lesson).filter((x) => x.skill === 'contrast')) {
+      const key = i.options.find((o) => o.id === i.answerId)!
+      if (i.audioId) {
+        expect(ipa(i.audioId), i.id).toMatch(special)
+        labels.add(key.text!)
+      } else for (const o of i.options) expect(ipa(o.audioId), `${i.id}/${o.id}`).toMatch(o === key ? special : plain)
+    }
+    expect(labels.size).toBe(1)
   })
 })
 

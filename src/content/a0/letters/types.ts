@@ -60,12 +60,12 @@ export interface LetterItem {
 
 export type BookCard =
   | { kind: 'goal'; titleUz: string; textUz: string; audioId: string; phraseEn: string; phraseUz: string }
-  | { kind: 'letter'; titleUz: string; textUz: string; noteUz: string; audioId: string }
-  | { kind: 'word'; titleUz: string; textUz: string; noteUz: string; wordAudioId: string; soundAudioId: string; nameAudioId: string; wordEn: string; wordUz: string; imageAltUz: string }
+  | { kind: 'letter'; titleUz: string; textUz: string; noteUz: string; letters: { upper: string; lower: string; audioId: string }[] }
+  | { kind: 'word'; titleUz: string; textUz: string; noteUz: string; wordAudioId: string; /** Yakka tovuş yozuvi: undoşlarda yöq, ular sözda eşitiladi. */ soundAudioId?: string; nameAudioId: string; wordEn: string; wordUz: string; imageAltUz: string }
   | { kind: 'summary'; titleUz: string; mistakeUz: string; pointsUz: string[] }
 
 export type PracticeStep =
-  | { kind: 'item'; mode: 'sample' | 'practice'; item: LetterItem; canvas?: boolean }
+  | { kind: 'item'; mode: 'sample' | 'practice'; item: LetterItem; /** Barmoq bilan yoziladigan harf. */ canvas?: string }
   | { kind: 'listen'; id: string; titleUz: string; textUz: string; audioIds: string[] }
   | { kind: 'recall'; id: string; titleUz: string; textUz: string; audioIds: string[] }
 
@@ -77,6 +77,7 @@ export interface LetterLesson {
   titleUz: string
   /** Dars ichidagi sarlavha. Harf yozilmaydi: «A ning kichik shakli» savolining javobi tepada turib qolardi. */
   headingUz: string
+  /** Röyxatdagi belgi: «A» va «a», uç harfli darsda «BCD» va «bcd». */
   upper: string
   lower: string
   minutesUz: string

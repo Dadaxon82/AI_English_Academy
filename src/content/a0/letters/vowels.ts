@@ -12,7 +12,7 @@
 import type { LetterItem, LetterLesson, LetterOption, LetterSkill } from './types'
 
 /** Reyestr raqami → audio ID. */
-const au = (n: number) => `a0-p1-${String(n).padStart(2, '0')}`
+export const au = (n: number) => `a0-p1-${String(n).padStart(2, '0')}`
 
 const A_NAME = 1
 const B_NAME = 2
@@ -22,7 +22,7 @@ const O_NAME = 17
 const U_NAME = 18
 
 /** So'z: yozuvi, audiosi, tarjimasi. */
-interface W {
+export interface W {
   en: string
   n: number
   uz: string
@@ -59,11 +59,11 @@ interface VowelSpec {
   short: [W, W]
 }
 
-type Opt = Omit<LetterOption, 'id'>
-const text = (...t: string[]): Opt[] => t.map((x) => ({ text: x }))
-const sound = (...n: number[]): Opt[] => n.map((x) => ({ audioId: au(x) }))
-const word = (...w: W[]): Opt[] => w.map((x) => ({ text: x.en, audioId: au(x.n) }))
-const cap = (s: string) => s[0]!.toUpperCase() + s.slice(1)
+export type Opt = Omit<LetterOption, 'id'>
+export const text = (...t: string[]): Opt[] => t.map((x) => ({ text: x }))
+export const sound = (...n: number[]): Opt[] => n.map((x) => ({ audioId: au(x) }))
+export const word = (...w: W[]): Opt[] => w.map((x) => ({ text: x.en, audioId: au(x.n) }))
+export const cap = (s: string) => s[0]!.toUpperCase() + s.slice(1)
 
 function vowelLesson(v: VowelSpec): LetterLesson {
   const { upper: U, lower: l } = v
@@ -95,7 +95,7 @@ function vowelLesson(v: VowelSpec): LetterLesson {
     hintUz: hint[skill],
     whyUz,
   })
-  const practice = (i: LetterItem, canvas?: boolean) => ({ kind: 'item' as const, mode: 'practice' as const, item: i, ...(canvas ? { canvas } : {}) })
+  const practice = (i: LetterItem, canvas?: string) => ({ kind: 'item' as const, mode: 'practice' as const, item: i, ...(canvas ? { canvas } : {}) })
   const ownName = `Qaysi sözda ${l} harfi öz nomidek eşitiladi?`
 
   return {
@@ -122,7 +122,7 @@ function vowelLesson(v: VowelSpec): LetterLesson {
     },
     book: [
       { kind: 'goal', titleUz: 'Bu harf qayerda kerak böladi?', textUz: v.goalUz, audioId: au(v.phraseN), phraseEn: `${U}, as in ${first.en}.`, phraseUz: `${U}, ${first.en} sözidagi ${U}.` },
-      { kind: 'letter', titleUz: `${U} ${l}`, textUz: `Bu bir harfning katta va kiçik şakllari. Harfning nomi ${name}.`, noteUz: v.nameNoteUz, audioId: au(v.nameN) },
+      { kind: 'letter', titleUz: `${U} ${l} harfi`, textUz: `Bu bir harfning katta va kiçik şakllari. Harfning nomi ${name}.`, noteUz: v.nameNoteUz, letters: [{ upper: U, lower: l, audioId: au(v.nameN) }] },
       {
         kind: 'word',
         titleUz: `${first.en} — ${first.uz}`,
@@ -140,7 +140,7 @@ function vowelLesson(v: VowelSpec): LetterLesson {
     practice: [
       { kind: 'item', mode: 'sample', item: item('w1', 'case', `Katta ${U} ga mos kiçik harfni tanlang.`, text(x1, l, x2), 2, whyCase) },
       practice(item('w2', 'name', 'Tinglang va eşitgan harfingizni tanlang.', text(U, r1.letter, r2.letter), 1, whyName, v.nameN)),
-      practice(item('w3', 'case', `Harflar orasidan kiçik ${l} ni tanlang.`, text(x2, x3, l, x1), 3, `Tanlaganingiz — kiçik ${l}. Uning katta şakli — ${U}.`), true),
+      practice(item('w3', 'case', `Harflar orasidan kiçik ${l} ni tanlang.`, text(x2, x3, l, x1), 3, `Tanlaganingiz — kiçik ${l}. Uning katta şakli — ${U}.`), l),
       {
         kind: 'listen',
         id: 'two-sounds',

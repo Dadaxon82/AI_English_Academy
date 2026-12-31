@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Eksport yaratgan: src/content/a0/letters/art.ts -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M34,70C18,70 8,60 10,48C12,37 22,31 32,33C36,18 50,10 66,14C78,17 86,26 87,37C100,36 110,44 110,54C110,64 102,70 90,70Z" />
+    <path
+        android:pathData="M34,82L28,96M56,82L50,96M78,82L72,96M46,98L41,110M68,98L63,110M90,98L85,110"
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="6"
+        android:strokeLineCap="round" />
+</vector>

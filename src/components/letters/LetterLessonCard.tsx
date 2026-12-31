@@ -15,8 +15,8 @@ function Row({ lesson }: { lesson: LetterLesson }) {
   const action = due > 0 ? 'Takrorlaş' : run && run.part !== 'result' ? 'Davom ettiriş' : done || run ? 'Natijani köriş' : 'Boşlaş'
   return (
     <li className="flex flex-wrap items-center gap-3 rounded-2xl border-2 p-3 sm:p-4">
-      <span lang="en" aria-hidden className="grid place-items-center size-14 rounded-2xl bg-navy-50 text-2xl font-extrabold text-navy-700 dark:bg-navy-900/40 dark:text-navy-200">
-        {lesson.upper} {lesson.lower}
+      <span lang="en" aria-hidden className={`grid place-items-center size-14 rounded-2xl bg-navy-50 font-extrabold text-navy-700 dark:bg-navy-900/40 dark:text-navy-200 ${lesson.upper.length > 1 ? 'text-lg' : 'text-2xl'}`}>
+        {lesson.upper.length > 1 ? lesson.upper : `${lesson.upper} ${lesson.lower}`}
       </span>
       <div className="min-w-0 flex-1 grid gap-1">
         <h3 className="font-extrabold">{lesson.titleUz}</h3>
