@@ -27,7 +27,7 @@ SPEEDS = (0.8, 0.9, 1.0)
 SOUND_WORDS = {
     'æ': ('ˈæpᵊl', 'ˈæktəɹ', 'ˈækʃən', 'ˈædəm'),
     'ɛ': ('ˈɛɡ', 'ˈɛɡzɪt', 'ˈɛdɪt', 'ˈɛkO'),
-    'ɪ': ('ˈɪt', 'ˈɪɡlu', 'ˈɪtᵊli', 'ˈɪdiəm'),
+    'ɪ': ('ˈɪt', 'ˈɪts', 'ˈɪʧ', 'ˈɪf', 'ˈɪʃu', 'ˈɪz', 'ˈɪɡlu'),
     'ɑ': ('ˈɑktəpəs', 'ˈɑpɹə', 'ˈɑpʃən', 'ˈɑktəɡɑn'),
     'ʌ': ('ˈʌp', 'ˈʌpəɹ', 'ˈʌɡli', 'ˈʌðəɹ'),
     'p': ('ˈʌp', 'mˈæp', 'kˈʌp', 'tˈɑp', 'stˈɑp'),
@@ -37,7 +37,7 @@ VOWELS = 'AIOQWYiuæɑɔəɚɛɜɪʊʌᵊ'
 # Reyestr IPA si -> Kokoro belgilari (amerikança): diftonglar bitta katta harf, uzunlik belgisi yöq
 TO_KOKORO = (('eɪ', 'A'), ('aɪ', 'I'), ('oʊ', 'O'), ('aʊ', 'W'), ('ɔɪ', 'Y'), ('tʃ', 'ʧ'), ('dʒ', 'ʤ'), ('ɚ', 'əɹ'), ('əl', 'ᵊl'), ('ː', ''), ('r', 'ɹ'))
 
-FROM_KOKORO = str.maketrans({'A': 'eɪ', 'O': 'oʊ', 'ᵊ': 'ə', 'i': 'iː', 'u': 'uː'})
+FROM_KOKORO = str.maketrans({'A': 'eɪ', 'O': 'oʊ', 'ᵊ': 'ə', 'ʧ': 'tʃ', 'i': 'iː', 'u': 'uː'})
 
 
 def to_kokoro(ipa, kind):
