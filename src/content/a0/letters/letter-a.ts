@@ -219,5 +219,5 @@ export const letterA: LetterLesson = {
     item('r3', 'sound', 'Sözni tinglang. U qaysi tovuş bilan boşlanadi?', sound(SOUND_AE, SOUND_P), 1, HINT_SOUND, 'Apple sözi /æ/ bilan boşlanadi.', APPLE),
     item('r4', 'contrast', 'Sözni tinglang. Undagi a harfi qaysi tovuşni beradi?', sound(A_NAME, SOUND_AE), 1, HINT_CONTRAST, WHY_CONTRAST, NAME),
   ],
-  sourceUz: 'Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Microsoft Zira). Til mutaxassisi körigi: kutilmoqda.',
+  sourceUz: 'Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Kokoro-82M). Til mutaxassisi körigi: kutilmoqda.',
 }

@@ -1,12 +1,13 @@
 /** Harf darslari ro'yxati. Yangi harf qo'shilsa faqat shu yerga yoziladi. */
 import { findLetterAudio } from './audio'
 import { letterA } from './letter-a'
+import { letterE, letterI, letterO, letterU } from './vowels'
 import type { LetterItem, LetterLesson } from './types'
 
 export { LETTER_AUDIO, findLetterAudio } from './audio'
 export * from './types'
 
-export const LETTER_LESSONS: readonly LetterLesson[] = [letterA]
+export const LETTER_LESSONS: readonly LetterLesson[] = [letterA, letterE, letterI, letterO, letterU]
 
 /** Shu dars savollarining ID boshi — boshqa mashqlardan ajratish uchun. */
 export const LETTER_ITEM_PREFIX = 'a0-ex-p1-'
