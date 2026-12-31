@@ -51,7 +51,7 @@ def ear_tokens(ipa, vocab):
     ipa = re.sub(r'[ˈˌ\s.,]', '', ipa).replace('r', 'ɹ').replace('ɑ', 'ɑː').replace('g', 'ɡ')
     out = []
     while ipa:
-        n = next((n for n in (3, 2, 1) if ipa[:n] in vocab), None)
+        n = next((n for n in (3, 2, 1) if ipa[:n] in vocab and ipa[n:n + 1] != 'ː'), None)
         if n is None:
             raise SystemExit(f'XATO: tanuvçi model bilmaydigan belgi: {ipa}')
         out.append(ipa[:n])
@@ -114,8 +114,17 @@ def main(registry):
         loss = torch.nn.functional.ctc_loss(logp[:, None], ids, (len(logp),), (len(tokens),), blank=blank, reduction='sum')
         return (loss.item() + logp.max(-1).values.sum().item()) / len(tokens)
 
-    def speak(ps, voice, speed):
-        """(usul, yozuv): yakka aytilgani va uç marta takrorning oxirgisi."""
+    def speak(ps, voice, speed, kind):
+        """(usul, yozuv): yakka aytilgani, uç marta takrorning oxirgisi, yakka tovuş böğindan kesilgani."""
+        if kind == 'sound':
+            sound = ps.strip('.').replace('ə', '')  # «ˈæ» yoki «p»
+            word = sound + ('t' if 'ˈ' in sound else 'ˈɪt')
+            text = f'{word}, {word}, {word}.'
+            start = 2 * len(word) + 4
+            with torch.no_grad():
+                out = model(text, packs[voice][len(text) - 1], speed, return_output=True)
+            at, end = (int(out.pred_dur[:n + 1].sum()) * HOP for n in (start, start + len(sound)))
+            yield 'böğin', finish(out.audio.numpy()[at:end])
         for how, text, start in (('yakka', ps, 0), ('uçlik', f'{ps[:-1]}, {ps[:-1]}, {ps}', 2 * len(ps) + 2)):
             if how == 'uçlik' and ',' in ps:
                 continue  # ibora özi yetarliça uzun
@@ -124,22 +133,27 @@ def main(registry):
             at = int(out.pred_dur[:start + 1].sum()) * HOP if start else 0
             yield how, finish(out.audio.numpy()[at:])
 
+    wants = {a['id']: ear_tokens(a['ipa'], vocab) for a in todo}
     results = {v: [] for v in VOICES}
     for a in todo:
         ps = to_kokoro(a['ipa'], a['kind'])
         unknown = [c for c in ps if c not in model.vocab]
         if unknown:
             raise SystemExit(f"XATO: {a['id']}: Kokoro bilmaydigan belgi {unknown}")
-        want = ear_tokens(a['ipa'], vocab)
+        want = wants[a['id']]
+        vowel = len(want) == 1 and want[0] in SHORT_VOWELS
         for voice in VOICES:
             tries = []
             for speed in SPEEDS:
-                for how, x in speak(ps, voice, speed):
+                for how, x in speak(ps, voice, speed, a['kind']):
                     logp, got = listen(x)
-                    tries.append((score(logp, want), f'{how} {speed}', got, x, logp))
+                    bad = score(logp, want)
+                    if vowel:  # yakka unli: qöşni unlilardan ajralişi muhim
+                        bad += max(0, bad - min(score(logp, [v]) for v in SHORT_VOWELS if v != want[0]))
+                    tries.append((bad, f'{how} {speed}', got, x, logp))
             bad, how, got, x, logp = min(tries, key=lambda t: t[0])
             rank = ''
-            if want[0] in SHORT_VOWELS and len(want) == 1:
+            if vowel:
                 rank = ' | unlilar: ' + ' '.join(f'{v}={score(logp, [v]):.1f}' for v in SHORT_VOWELS)
             results[voice].append((bad, x))
             print(f"ESHITILDI {voice} {bad:5.2f} {a['id']} {a['transcript']} /{a['ipa']}/ eşitildi: {got} ({how}, {len(x) / RATE:.2f}s){rank}", flush=True)
@@ -156,7 +170,7 @@ def test():
              ('juː', 'letter-name'): 'jˈu.', ('ˈæktɚ', 'word'): 'ˈæktəɹ.', ('kəmˈpjuːtɚ', 'word'): 'kəmpjˈutəɹ.', ('eɪ æz ɪn ˈæpəl', 'phrase'): 'ˈA, æz ɪn ˈæpᵊl.'}
     for (ipa, kind), want in cases.items():
         assert to_kokoro(ipa, kind) == want, (ipa, to_kokoro(ipa, kind), want)
-    assert ear_tokens('ʌmˈbrɛlə', {*'ʌmbɹɛlə'}) == [*'ʌmbɹɛlə'] and ear_tokens('ˈɑn', {'ɑː', 'n'}) == ['ɑː', 'n']
+    assert ear_tokens('ʌmˈbrɛlə', {*'ʌmbɹɛlə'}) == [*'ʌmbɹɛlə'] and ear_tokens('ˈɑn', {'ɑː', 'n'}) == ['ɑː', 'n'] and ear_tokens('juː', {'ju', 'j', 'uː'}) == ['j', 'uː']
 
 
 if __name__ == '__main__':
