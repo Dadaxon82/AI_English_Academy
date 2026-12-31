@@ -1,7 +1,7 @@
 /** Harf darslari ro'yxati. Yangi harf qo'shilsa faqat shu yerga yoziladi. */
 import { findLetterAudio } from './audio'
 import { letterA } from './letter-a'
-import { setBcd } from './consonants'
+import { setBcd, setFgh, setJkl, setMnp, setQrs, setTvw, setXyz } from './consonants'
 import { letterE, letterI, letterO, letterU } from './vowels'
 import type { LetterItem, LetterLesson } from './types'
 
@@ -9,7 +9,7 @@ export { LETTER_AUDIO, findLetterAudio } from './audio'
 export { LETTER_ART } from './art'
 export * from './types'
 
-export const LETTER_LESSONS: readonly LetterLesson[] = [letterA, letterE, letterI, letterO, letterU, setBcd]
+export const LETTER_LESSONS: readonly LetterLesson[] = [letterA, letterE, letterI, letterO, letterU, setBcd, setFgh, setJkl, setMnp, setQrs, setTvw, setXyz]
 
 /** Shu dars savollarining ID boshi — boshqa mashqlardan ajratish uchun. */
 export const LETTER_ITEM_PREFIX = 'a0-ex-p1-'
