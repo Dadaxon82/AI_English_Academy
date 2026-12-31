@@ -88,7 +88,7 @@ darslariga bog'lanmagan. Shuning uchun har darajaga vositachilik va muloqot dars
 | **A0.1 Alifbo** | `a0-p1-letter-a` | **Tayyorlandi (sinov darsi)**, tasdiq kutilmoqda |
 | | `a0-p1-letter-e`, `-i`, `-o`, `-u` (unlilar: har biriga alohida dars, chunki ular bir nechta tovush beradi) | **Tayyorlandi** (2026-12-31), til mutaxassisi körigi kutilmoqda |
 | | `a0-p1-set-bcd`, `-fgh`, `-jkl`, `-mnp`, `-qrs`, `-tvw`, `-xyz` (undoshlar uchtadan) | **Tayyorlandi** (2026-12-31), til mutaxassisi körigi kutilmoqda |
-| | `a0-p1-mix-1`, `-2`, `-3` (aralash tartibda takror) va `a0-p1-final` (26 harfning hammasi) | Yangi |
+| | `a0-p1-mix-1`, `-2`, `-3` (aralash tartibda takror) va `a0-p1-final` (26 harfning hammasi) | **Tayyorlandi** (2026-12-31), til mutaxassisi körigi kutilmoqda |
 | **A0.2 Tovushlar** | `a0-p2-short-vowels` (*cat, pen, sit, dog, sun*), `a0-p2-blend` (bo'lish va birlashtirish), `a0-p2-sh-ch`, `a0-p2-th` (*thin / this*), `a0-p2-final` | Yangi |
 | **A0.3 Birinchi muloqot** (boshlang'ich 7 kunlik modul) | `a0-day-01` … `a0-day-07` | Mavjud. Qayta ishlanadi: kalit o'rni, 7 ta matnsiz hukm, 7 ta audio |
 | | `a0-p3-mediate-price` (narxni boshqa kishiga aytib berish), `a0-p3-final` (eshitish, o'qish, yozma va og'zaki yakun) | Yangi |

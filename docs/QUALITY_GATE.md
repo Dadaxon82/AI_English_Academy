@@ -30,8 +30,14 @@ Tekshirilmagan narsa «o'tdi» deyilmaydi.
 | `a0-p1-letter-a` | o'zgarmadi | ha | inson tekshiruvi kerak |
 | `a0-p1-letter-e`, `-i`, `-o`, `-u` | har birida 6 mashq, 12 test savoli, 4 tiklanish savoli | ha | inson tekshiruvi kerak |
 | `a0-p1-set-bcd`, `-fgh`, `-jkl`, `-mnp`, `-qrs`, `-tvw`, `-xyz` | har birida 7 mashq, 12 test savoli, 4 tiklanish savoli | ha | inson tekshiruvi kerak |
+| `a0-p1-mix-1`, `-2`, `-3` | har birida 7 mashq, 12 test savoli, 4 tiklanish savoli | ha | inson tekshiruvi kerak |
+| `a0-p1-final` | 27 mashq (26 harfning har biriga bittadan va bitta harflab aytilgan ism), 12 test savoli, 4 tiklanish savoli | ha | inson tekshiruvi kerak |
 
-**Ovoz.** 161 yozuv, hammasi sintezlangan: Kokoro-82M, `af_bella` ovozi. Har yozuvni alohida nutq tanuvchi model eshitib,
+Yakuniy testda dars to'rt ko'nikma isbotlanganda yakunlanadi. 26 harfning natijasi mashq hisobida ko'rinadi («27 tadan
+nechtasi birinchi urinishda»), lekin dars yakunlanishiga shart qilib qo'yilmagan.
+
+**Ovoz.** 184 yozuv: 161 tasi model bilan yaratilgan, 23 tasi (harflab aytilgan so'z va ismlar) shu yozuvlardagi harf
+nomlaridan ulangan. Hammasi sintezlangan: Kokoro-82M, `af_bella` ovozi. Har yozuvni alohida nutq tanuvchi model eshitib,
 kutilgan fonemalar bilan solishtirgan (`scripts/letter_audio.py`, «Harf audiosi» ishi logi). Shu tekshiruvda birinchi
 to'plam rad etildi: yakka unlilar oldida begona undosh bor edi. Endi harf nomi ibora ichidan, yakka tovush tekshirilgan
 so'zdan kesib olinadi (/ɪ/ «six» so'zidan), kuchsiz f, v, p bilan boshlanadigan so'zlar esa qisqa gapdan.

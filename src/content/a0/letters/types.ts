@@ -17,7 +17,7 @@ export interface LetterExample {
 export const LETTER_SKILLS = ['case', 'name', 'sound', 'contrast'] as const
 export type LetterSkill = (typeof LETTER_SKILLS)[number]
 
-export type LetterAudioKind = 'letter-name' | 'sound' | 'word' | 'phrase'
+export type LetterAudioKind = 'letter-name' | 'sound' | 'word' | 'phrase' | 'spelling'
 
 /** Audio reyestri yozuvi. Fayl nomi javobni oshkor qilmaydi. */
 export interface LetterAudio {

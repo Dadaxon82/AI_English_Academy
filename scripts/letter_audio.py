@@ -137,8 +137,29 @@ def stretch(x, seconds):
     return np.frombuffer(done.stdout, '<f4').astype(float)
 
 
+def spell(a, names):
+    """«A, L, I»: tekşirilgan harf nomlari orasiga 0,25 s jimlik qöyib ulanadi, model kerak emas."""
+    import numpy as np
+    import soundfile as sf
+
+    gap = np.zeros(int(RATE * 0.07))  # har yozuv çetida yana 0,18 s jimlik bor
+    parts = [y for l in a['transcript'].split(', ') for y in (sf.read(ROOT / 'public' / names[l])[0], gap)]
+    sf.write(ROOT / 'public' / a['src'], np.concatenate(parts[:-1]), RATE, subtype='PCM_16')
+
+
 def main(registry):
-    todo = [a for a in json.loads(Path(registry).read_text()) if not (ROOT / 'public' / a['src']).exists()]
+    everything = json.loads(Path(registry).read_text())
+    missing = [a for a in everything if not (ROOT / 'public' / a['src']).exists()]
+    todo = [a for a in missing if a['kind'] != 'spelling']
+    make(todo)
+    names = {a['transcript']: a['src'] for a in everything if a['kind'] == 'letter-name'}
+    for a in missing:
+        if a['kind'] == 'spelling':
+            spell(a, names)
+            print('Ulandi:', a['id'], a['transcript'])
+
+
+def make(todo):
     if not todo:
         return print('Hamma yozuv bor.')
 

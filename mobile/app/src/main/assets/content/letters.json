@@ -4751,6 +4751,757 @@
    "sourceUz": "Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Kokoro-82M). Til mutaxassisi körigi: kutilmoqda."
   },
   {
+   "id": "a0-p1-mix-1",
+   "level": "A0",
+   "moduleUz": "A0.1 Alifbo",
+   "titleUz": "1-takror: ilk 11 harf",
+   "headingUz": "1-takror",
+   "upper": "A–H",
+   "lower": "a–h",
+   "minutesUz": "8–10 daqiqa",
+   "goalsUz": {
+    "case": "Unlilar va B–H harflarining katta-kiçik şaklini topa olaman.",
+    "name": "Harflarni aralaş tartibda nomidan taniy olaman.",
+    "sound": "Eşitgan sözim qaysi harf bilan boşlanişini topa olaman.",
+    "contrast": "Harflab aytilgan ism yoki sözni topa olaman."
+   },
+   "skillsUz": {
+    "case": "Katta va kiçik şakl",
+    "name": "Harf nomi",
+    "sound": "Sözdagi harf",
+    "contrast": "Harflab aytilgan söz"
+   },
+   "examples": {
+    "case": {
+     "textUz": "b ning halqasi tik çiziqning öng tomonida, d niki çap tomonida.",
+     "clips": []
+    },
+    "name": {
+     "textUz": "Nomlarni ketma-ket tinglang va soliştiring.",
+     "clips": [
+      {
+       "audioId": "a0-p1-01",
+       "labelUz": "A"
+      },
+      {
+       "audioId": "a0-p1-03",
+       "labelUz": "E"
+      },
+      {
+       "audioId": "a0-p1-16",
+       "labelUz": "I"
+      }
+     ]
+    },
+    "sound": {
+     "textUz": "Sözlarni tinglang va birinçi harfini soliştiring.",
+     "clips": [
+      {
+       "audioId": "a0-p1-04",
+       "labelUz": "apple"
+      },
+      {
+       "audioId": "a0-p1-23",
+       "labelUz": "egg"
+      },
+      {
+       "audioId": "a0-p1-33",
+       "labelUz": "insect"
+      }
+     ]
+    },
+    "contrast": {
+     "textUz": "Tinglang: bag sözi harflab aytiladi. Har harf alohida, orada qisqa tanaffus bor.",
+     "clips": [
+      {
+       "audioId": "a0-p1-164",
+       "labelUz": "B, A, G"
+      }
+     ]
+    }
+   },
+   "book": [
+    {
+     "kind": "goal",
+     "titleUz": "Bugun nima qilasiz?",
+     "textUz": "Habib bankka qönğiroq qildi. Xodim ismini harflab aytişni söradi. Siz ham bugun harflab aytilgan sözlarni topasiz:",
+     "audioId": "a0-p1-168",
+     "phraseEn": "H, A, B, I, B",
+     "phraseUz": "Habib ismi harflab aytildi."
+    },
+    {
+     "kind": "letter",
+     "titleUz": "A, E va I nomlari",
+     "textUz": "A /eɪ/, E /iː/, I /aɪ/.",
+     "noteUz": "Inglizça E nomi özbekça «i»ga öxşaydi, I nomi esa «ay»ga. Harflab aytganda eng köp şu uçtasi çalkaşadi.",
+     "letters": [
+      {
+       "upper": "A",
+       "lower": "a",
+       "audioId": "a0-p1-01"
+      },
+      {
+       "upper": "E",
+       "lower": "e",
+       "audioId": "a0-p1-03"
+      },
+      {
+       "upper": "I",
+       "lower": "i",
+       "audioId": "a0-p1-16"
+      }
+     ]
+    },
+    {
+     "kind": "letter",
+     "titleUz": "B, D va G nomlari",
+     "textUz": "B /biː/, D /diː/, G /dʒiː/.",
+     "noteUz": "Uçalasi /iː/ bilan tugaydi. Farqi faqat birinçi tovuşda.",
+     "letters": [
+      {
+       "upper": "B",
+       "lower": "b",
+       "audioId": "a0-p1-02"
+      },
+      {
+       "upper": "D",
+       "lower": "d",
+       "audioId": "a0-p1-64"
+      },
+      {
+       "upper": "G",
+       "lower": "g",
+       "audioId": "a0-p1-76"
+      }
+     ]
+    },
+    {
+     "kind": "summary",
+     "titleUz": "Esda tuting",
+     "mistakeUz": "Köp uçraydigan xato: E ni eşitib, i deb yoziş. E nomi — /iː/, I nomi — /aɪ/.",
+     "pointsUz": [
+      "A /eɪ/, E /iː/, I /aɪ/.",
+      "Harflab aytilganda har harfni eşitgan zahoti yozib boring.",
+      "Bitta harf sözni özgartiradi: bag (sumka), big (katta)."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "item",
+     "mode": "sample",
+     "item": {
+      "id": "a0-ex-p1-mix1-w1",
+      "skill": "case",
+      "promptUz": "Katta A ning kiçik şaklini toping.",
+      "options": [
+       {
+        "id": "o1",
+        "text": "o"
+       },
+       {
+        "id": "o2",
+        "text": "a"
+       },
+       {
+        "id": "o3",
+        "text": "e"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Harfning halqasi, dumi va balandligiga qarang: ular qaysi tomonda?",
+      "whyUz": "A va a — bir harfning katta va kiçik şakllari."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-mix1-w2",
+      "skill": "name",
+      "promptUz": "Qaysi harfni eşitdingiz?",
+      "audioId": "a0-p1-03",
+      "options": [
+       {
+        "id": "o1",
+        "text": "A"
+       },
+       {
+        "id": "o2",
+        "text": "E"
+       },
+       {
+        "id": "o3",
+        "text": "I"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Yana bir marta tinglang. Nomning boşi va oxirini alohida eşitib köring.",
+      "whyUz": "Bu E harfining nomi. Yozilişi: E e."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-mix1-w3",
+      "skill": "case",
+      "promptUz": "Harflar orasidan kiçik g ni tanlang.",
+      "options": [
+       {
+        "id": "o1",
+        "text": "b"
+       },
+       {
+        "id": "o2",
+        "text": "d"
+       },
+       {
+        "id": "o3",
+        "text": "g"
+       },
+       {
+        "id": "o4",
+        "text": "h"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Harfning halqasi, dumi va balandligiga qarang: ular qaysi tomonda?",
+      "whyUz": "G va g — bir harfning katta va kiçik şakllari."
+     },
+     "canvas": "g"
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-mix1-w4",
+      "skill": "sound",
+      "promptUz": "Sözni tinglang. U qaysi harf bilan boşlanadi?",
+      "audioId": "a0-p1-27",
+      "options": [
+       {
+        "id": "o1",
+        "text": "I"
+       },
+       {
+        "id": "o2",
+        "text": "E"
+       },
+       {
+        "id": "o3",
+        "text": "A"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Sözni yana tinglang va özingiz sekin takrorlang. Birinçi tovuşda töxtang.",
+      "whyUz": "Elephant (fil) sözi e harfi bilan boşlanadi."
+     }
+    },
+    {
+     "kind": "listen",
+     "id": "spelled-pair",
+     "titleUz": "Bitta harf — boşqa söz",
+     "textUz": "Ikki sözni tinglang: bag (sumka) va big (katta). Harflab aytganda farqi faqat örtadagi harfda.",
+     "audioIds": [
+      "a0-p1-164",
+      "a0-p1-165"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-mix1-w5",
+      "skill": "contrast",
+      "promptUz": "Söz harflab aytildi. Qaysi söz?",
+      "audioId": "a0-p1-163",
+      "options": [
+       {
+        "id": "o1",
+        "text": "bad"
+       },
+       {
+        "id": "o2",
+        "text": "bed"
+       },
+       {
+        "id": "o3",
+        "text": "dad"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Yana tinglang va har harfni qoğozga yozib boring. Keyin yozganingizni variantlar bilan soliştiring.",
+      "whyUz": "Harflar: B, E, D. Demak, bed (karavot)."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-mix1-w6",
+      "skill": "sound",
+      "promptUz": "Sözni tinglang. U qaysi harf bilan boşlanadi?",
+      "audioId": "a0-p1-82",
+      "options": [
+       {
+        "id": "o1",
+        "text": "D"
+       },
+       {
+        "id": "o2",
+        "text": "G"
+       },
+       {
+        "id": "o3",
+        "text": "B"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Sözni yana tinglang va özingiz sekin takrorlang. Birinçi tovuşda töxtang.",
+      "whyUz": "Garden (boğ) sözi g harfi bilan boşlanadi."
+     }
+    },
+    {
+     "kind": "recall",
+     "id": "say-aloud",
+     "titleUz": "Eslab ayting",
+     "textUz": "Ekranga qaramasdan A, E, I nomlarini ovoz çiqarib ayting. Söng namunani tinglab soliştiring.",
+     "audioIds": [
+      "a0-p1-01",
+      "a0-p1-03",
+      "a0-p1-16"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-mix1-w7",
+      "skill": "name",
+      "promptUz": "Telefondagi odam harfni söz bilan aniqlaştirdi. Qaysi harf?",
+      "audioId": "a0-p1-73",
+      "options": [
+       {
+        "id": "o1",
+        "text": "D"
+       },
+       {
+        "id": "o2",
+        "text": "G"
+       },
+       {
+        "id": "o3",
+        "text": "B"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Yana bir marta tinglang. Nomning boşi va oxirini alohida eşitib köring.",
+      "whyUz": "«B, as in bus» — «B, bus (avtobus) sözidagi B»."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-mix1-w8",
+      "skill": "contrast",
+      "promptUz": "Söz harflab aytildi. Qaysi söz?",
+      "audioId": "a0-p1-164",
+      "options": [
+       {
+        "id": "o1",
+        "text": "big"
+       },
+       {
+        "id": "o2",
+        "text": "bag"
+       },
+       {
+        "id": "o3",
+        "text": "bug"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Yana tinglang va har harfni qoğozga yozib boring. Keyin yozganingizni variantlar bilan soliştiring.",
+      "whyUz": "Harflar: B, A, G. Demak, bag (sumka)."
+     }
+    }
+   ],
+   "test": [
+    {
+     "skill": "case",
+     "items": [
+      {
+       "id": "a0-ex-p1-mix1-t1",
+       "skill": "case",
+       "promptUz": "Katta B ning kiçik şaklini toping.",
+       "options": [
+        {
+         "id": "o1",
+         "text": "d"
+        },
+        {
+         "id": "o2",
+         "text": "b"
+        },
+        {
+         "id": "o3",
+         "text": "h"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Harfning halqasi, dumi va balandligiga qarang: ular qaysi tomonda?",
+       "whyUz": "B va b — bir harfning katta va kiçik şakllari."
+      },
+      {
+       "id": "a0-ex-p1-mix1-t1b",
+       "skill": "case",
+       "promptUz": "Kiçik e ning katta şaklini toping.",
+       "options": [
+        {
+         "id": "o1",
+         "text": "F"
+        },
+        {
+         "id": "o2",
+         "text": "E"
+        },
+        {
+         "id": "o3",
+         "text": "G"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Harfning halqasi, dumi va balandligiga qarang: ular qaysi tomonda?",
+       "whyUz": "E va e — bir harfning katta va kiçik şakllari."
+      },
+      {
+       "id": "a0-ex-p1-mix1-t1c",
+       "skill": "case",
+       "promptUz": "Qaysi juftlikda bitta harfning ikki şakli bor?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "D b"
+        },
+        {
+         "id": "o2",
+         "text": "D d"
+        },
+        {
+         "id": "o3",
+         "text": "B d"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Harfning halqasi, dumi va balandligiga qarang: ular qaysi tomonda?",
+       "whyUz": "D va d — bir harfning katta va kiçik şakllari."
+      }
+     ]
+    },
+    {
+     "skill": "name",
+     "items": [
+      {
+       "id": "a0-ex-p1-mix1-t2",
+       "skill": "name",
+       "promptUz": "Qaysi harfni eşitdingiz?",
+       "audioId": "a0-p1-01",
+       "options": [
+        {
+         "id": "o1",
+         "text": "I"
+        },
+        {
+         "id": "o2",
+         "text": "A"
+        },
+        {
+         "id": "o3",
+         "text": "E"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Yana bir marta tinglang. Nomning boşi va oxirini alohida eşitib köring.",
+       "whyUz": "Bu A harfining nomi. Yozilişi: A a."
+      },
+      {
+       "id": "a0-ex-p1-mix1-t2b",
+       "skill": "name",
+       "promptUz": "Uç yozuvni tinglang. Qaysi birida G harfining nomi aytiladi?",
+       "options": [
+        {
+         "id": "o1",
+         "audioId": "a0-p1-02"
+        },
+        {
+         "id": "o2",
+         "audioId": "a0-p1-64"
+        },
+        {
+         "id": "o3",
+         "audioId": "a0-p1-76"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Yana bir marta tinglang. Nomning boşi va oxirini alohida eşitib köring.",
+       "whyUz": "Bu G harfining nomi. Yozilişi: G g."
+      },
+      {
+       "id": "a0-ex-p1-mix1-t2c",
+       "skill": "name",
+       "promptUz": "Qaysi harfni eşitdingiz?",
+       "audioId": "a0-p1-64",
+       "options": [
+        {
+         "id": "o1",
+         "text": "B"
+        },
+        {
+         "id": "o2",
+         "text": "D"
+        },
+        {
+         "id": "o3",
+         "text": "G"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Yana bir marta tinglang. Nomning boşi va oxirini alohida eşitib köring.",
+       "whyUz": "Bu D harfining nomi. Yozilişi: D d."
+      }
+     ]
+    },
+    {
+     "skill": "sound",
+     "items": [
+      {
+       "id": "a0-ex-p1-mix1-t3",
+       "skill": "sound",
+       "promptUz": "Sözni tinglang. U qaysi harf bilan boşlanadi?",
+       "audioId": "a0-p1-12",
+       "options": [
+        {
+         "id": "o1",
+         "text": "A"
+        },
+        {
+         "id": "o2",
+         "text": "O"
+        },
+        {
+         "id": "o3",
+         "text": "E"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Sözni yana tinglang va özingiz sekin takrorlang. Birinçi tovuşda töxtang.",
+       "whyUz": "Animal (hayvon) sözi a harfi bilan boşlanadi."
+      },
+      {
+       "id": "a0-ex-p1-mix1-t3b",
+       "skill": "sound",
+       "promptUz": "Sözni tinglang. U qaysi harf bilan boşlanadi?",
+       "audioId": "a0-p1-79",
+       "options": [
+        {
+         "id": "o1",
+         "text": "H"
+        },
+        {
+         "id": "o2",
+         "text": "F"
+        },
+        {
+         "id": "o3",
+         "text": "B"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Sözni yana tinglang va özingiz sekin takrorlang. Birinçi tovuşda töxtang.",
+       "whyUz": "Family (oila) sözi f harfi bilan boşlanadi."
+      },
+      {
+       "id": "a0-ex-p1-mix1-t3c",
+       "skill": "sound",
+       "promptUz": "Sözni tinglang. U qaysi harf bilan boşlanadi?",
+       "audioId": "a0-p1-33",
+       "options": [
+        {
+         "id": "o1",
+         "text": "I"
+        },
+        {
+         "id": "o2",
+         "text": "E"
+        },
+        {
+         "id": "o3",
+         "text": "A"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Sözni yana tinglang va özingiz sekin takrorlang. Birinçi tovuşda töxtang.",
+       "whyUz": "Insect (haşarot) sözi i harfi bilan boşlanadi."
+      }
+     ]
+    },
+    {
+     "skill": "contrast",
+     "items": [
+      {
+       "id": "a0-ex-p1-mix1-t4",
+       "skill": "contrast",
+       "promptUz": "Mijoz ismini harflab aytdi. Qaysi ism?",
+       "audioId": "a0-p1-167",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Abida"
+        },
+        {
+         "id": "o2",
+         "text": "Adiba"
+        },
+        {
+         "id": "o3",
+         "text": "Habiba"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Yana tinglang va har harfni qoğozga yozib boring. Keyin yozganingizni variantlar bilan soliştiring.",
+       "whyUz": "Harflar: A, D, I, B, A. Demak, Adiba."
+      },
+      {
+       "id": "a0-ex-p1-mix1-t4b",
+       "skill": "contrast",
+       "promptUz": "Söz harflab aytildi. Qaysi söz?",
+       "audioId": "a0-p1-165",
+       "options": [
+        {
+         "id": "o1",
+         "text": "bag"
+        },
+        {
+         "id": "o2",
+         "text": "bug"
+        },
+        {
+         "id": "o3",
+         "text": "big"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Yana tinglang va har harfni qoğozga yozib boring. Keyin yozganingizni variantlar bilan soliştiring.",
+       "whyUz": "Harflar: B, I, G. Demak, big (katta)."
+      },
+      {
+       "id": "a0-ex-p1-mix1-t4c",
+       "skill": "contrast",
+       "promptUz": "Söz harflab aytildi. Qaysi söz?",
+       "audioId": "a0-p1-166",
+       "options": [
+        {
+         "id": "o1",
+         "text": "bad"
+        },
+        {
+         "id": "o2",
+         "text": "dad"
+        },
+        {
+         "id": "o3",
+         "text": "bed"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Yana tinglang va har harfni qoğozga yozib boring. Keyin yozganingizni variantlar bilan soliştiring.",
+       "whyUz": "Harflar: D, A, D. Demak, dad (dada)."
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "id": "a0-ex-p1-mix1-r1",
+     "skill": "case",
+     "promptUz": "Katta H ning kiçik şaklini toping.",
+     "options": [
+      {
+       "id": "o1",
+       "text": "b"
+      },
+      {
+       "id": "o2",
+       "text": "h"
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Harfning halqasi, dumi va balandligiga qarang: ular qaysi tomonda?",
+     "whyUz": "H va h — bir harfning katta va kiçik şakllari."
+    },
+    {
+     "id": "a0-ex-p1-mix1-r2",
+     "skill": "name",
+     "promptUz": "Qaysi harfni eşitdingiz?",
+     "audioId": "a0-p1-77",
+     "options": [
+      {
+       "id": "o1",
+       "text": "A"
+      },
+      {
+       "id": "o2",
+       "text": "H"
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Yana bir marta tinglang. Nomning boşi va oxirini alohida eşitib köring.",
+     "whyUz": "Bu H harfining nomi. Yozilişi: H h."
+    },
+    {
+     "id": "a0-ex-p1-mix1-r3",
+     "skill": "sound",
+     "promptUz": "Sözni tinglang. U qaysi harf bilan boşlanadi?",
+     "audioId": "a0-p1-84",
+     "options": [
+      {
+       "id": "o1",
+       "text": "H"
+      },
+      {
+       "id": "o2",
+       "text": "F"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Sözni yana tinglang va özingiz sekin takrorlang. Birinçi tovuşda töxtang.",
+     "whyUz": "Hand (qöl) sözi h harfi bilan boşlanadi."
+    },
+    {
+     "id": "a0-ex-p1-mix1-r4",
+     "skill": "contrast",
+     "promptUz": "Mijoz ismini harflab aytdi. Qaysi ism?",
+     "audioId": "a0-p1-168",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Habiba"
+      },
+      {
+       "id": "o2",
+       "text": "Habib"
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Yana tinglang va har harfni qoğozga yozib boring. Keyin yozganingizni variantlar bilan soliştiring.",
+     "whyUz": "Harflar: H, A, B, I, B. Demak, Habib."
+    }
+   ],
+   "sourceUz": "Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Kokoro-82M). Til mutaxassisi körigi: kutilmoqda."
+  },
+  {
    "id": "a0-p1-set-jkl",
    "level": "A0",
    "moduleUz": "A0.1 Alifbo",
@@ -6196,6 +6947,757 @@
      "answerId": "o1",
      "hintUz": "p dan keyin h bor-yöqligiga qarang.",
      "whyUz": "Elephant (fil) sözida ph birga «f»dek eşitiladi. Pen (ruçka) sözida h yöq, p oddiy eşitiladi."
+    }
+   ],
+   "sourceUz": "Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Kokoro-82M). Til mutaxassisi körigi: kutilmoqda."
+  },
+  {
+   "id": "a0-p1-mix-2",
+   "level": "A0",
+   "moduleUz": "A0.1 Alifbo",
+   "titleUz": "2-takror: A dan P gaça",
+   "headingUz": "2-takror",
+   "upper": "A–P",
+   "lower": "a–p",
+   "minutesUz": "8–10 daqiqa",
+   "goalsUz": {
+    "case": "A dan P gaça harflarning katta-kiçik şaklini topa olaman.",
+    "name": "Harflarni aralaş tartibda nomidan taniy olaman.",
+    "sound": "Eşitgan sözim qaysi harf bilan boşlanişini topa olaman.",
+    "contrast": "Harflab aytilgan ism yoki sözni topa olaman."
+   },
+   "skillsUz": {
+    "case": "Katta va kiçik şakl",
+    "name": "Harf nomi",
+    "sound": "Sözdagi harf",
+    "contrast": "Harflab aytilgan söz"
+   },
+   "examples": {
+    "case": {
+     "textUz": "m da ikkita yoy bor, n da bitta. p ning çiziği pastga tuşadi, b niki yuqoriga çiqadi.",
+     "clips": []
+    },
+    "name": {
+     "textUz": "Nomlarni ketma-ket tinglang va soliştiring.",
+     "clips": [
+      {
+       "audioId": "a0-p1-91",
+       "labelUz": "J"
+      },
+      {
+       "audioId": "a0-p1-76",
+       "labelUz": "G"
+      },
+      {
+       "audioId": "a0-p1-92",
+       "labelUz": "K"
+      }
+     ]
+    },
+    "sound": {
+     "textUz": "Sözlarni tinglang va birinçi harfini soliştiring.",
+     "clips": [
+      {
+       "audioId": "a0-p1-94",
+       "labelUz": "juice"
+      },
+      {
+       "audioId": "a0-p1-97",
+       "labelUz": "key"
+      },
+      {
+       "audioId": "a0-p1-99",
+       "labelUz": "lemon"
+      }
+     ]
+    },
+    "contrast": {
+     "textUz": "Tinglang: Olim sözi harflab aytiladi. Har harf alohida, orada qisqa tanaffus bor.",
+     "clips": [
+      {
+       "audioId": "a0-p1-170",
+       "labelUz": "O, L, I, M"
+      }
+     ]
+    }
+   },
+   "book": [
+    {
+     "kind": "goal",
+     "titleUz": "Bugun nima qilasiz?",
+     "textUz": "Alim şifokor qabuliga yozilyapti. Qabulxonada Olim deb yozib qöyişmasin deb, u ismini harflab aytdi:",
+     "audioId": "a0-p1-174",
+     "phraseEn": "A, L, I, M",
+     "phraseUz": "Alim ismi harflab aytildi."
+    },
+    {
+     "kind": "letter",
+     "titleUz": "J, G va K nomlari",
+     "textUz": "J /dʒeɪ/, G /dʒiː/, K /keɪ/.",
+     "noteUz": "J va G bir xil boşlanadi, J va K bir xil tugaydi. Şuning uçun J ni boşidan oxirigaça eşitiş kerak.",
+     "letters": [
+      {
+       "upper": "J",
+       "lower": "j",
+       "audioId": "a0-p1-91"
+      },
+      {
+       "upper": "G",
+       "lower": "g",
+       "audioId": "a0-p1-76"
+      },
+      {
+       "upper": "K",
+       "lower": "k",
+       "audioId": "a0-p1-92"
+      }
+     ]
+    },
+    {
+     "kind": "letter",
+     "titleUz": "L, M va N nomlari",
+     "textUz": "L /ɛl/, M /ɛm/, N /ɛn/.",
+     "noteUz": "Uçalasi bir xil boşlanadi. Farqi oxirgi tovuşda: M da lab yopiladi.",
+     "letters": [
+      {
+       "upper": "L",
+       "lower": "l",
+       "audioId": "a0-p1-93"
+      },
+      {
+       "upper": "M",
+       "lower": "m",
+       "audioId": "a0-p1-108"
+      },
+      {
+       "upper": "N",
+       "lower": "n",
+       "audioId": "a0-p1-109"
+      }
+     ]
+    },
+    {
+     "kind": "summary",
+     "titleUz": "Esda tuting",
+     "mistakeUz": "Köp uçraydigan xato: G ni eşitib, J deb yoziş. G /dʒiː/ — oxiri «i», J /dʒeɪ/ — oxiri «ey».",
+     "pointsUz": [
+      "J /dʒeɪ/, G /dʒiː/, K /keɪ/.",
+      "M va N ni söz bilan aniqlaştiring: «M, as in moon».",
+      "O nomi — /oʊ/, A nomi — /eɪ/: Olim va Alim şu bilan farq qiladi."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "item",
+     "mode": "sample",
+     "item": {
+      "id": "a0-ex-p1-mix2-w1",
+      "skill": "case",
+      "promptUz": "Katta M ning kiçik şaklini toping.",
+      "options": [
+       {
+        "id": "o1",
+        "text": "n"
+       },
+       {
+        "id": "o2",
+        "text": "m"
+       },
+       {
+        "id": "o3",
+        "text": "h"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Harfning halqasi, dumi va balandligiga qarang: ular qaysi tomonda?",
+      "whyUz": "M va m — bir harfning katta va kiçik şakllari."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-mix2-w2",
+      "skill": "name",
+      "promptUz": "Qaysi harfni eşitdingiz?",
+      "audioId": "a0-p1-91",
+      "options": [
+       {
+        "id": "o1",
+        "text": "G"
+       },
+       {
+        "id": "o2",
+        "text": "J"
+       },
+       {
+        "id": "o3",
+        "text": "K"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Yana bir marta tinglang. Nomning boşi va oxirini alohida eşitib köring.",
+      "whyUz": "Bu J harfining nomi. Yozilişi: J j."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-mix2-w3",
+      "skill": "case",
+      "promptUz": "Harflar orasidan kiçik p ni tanlang.",
+      "options": [
+       {
+        "id": "o1",
+        "text": "b"
+       },
+       {
+        "id": "o2",
+        "text": "p"
+       },
+       {
+        "id": "o3",
+        "text": "d"
+       },
+       {
+        "id": "o4",
+        "text": "g"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Harfning halqasi, dumi va balandligiga qarang: ular qaysi tomonda?",
+      "whyUz": "P va p — bir harfning katta va kiçik şakllari."
+     },
+     "canvas": "p"
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-mix2-w4",
+      "skill": "sound",
+      "promptUz": "Sözni tinglang. U qaysi harf bilan boşlanadi?",
+      "audioId": "a0-p1-98",
+      "options": [
+       {
+        "id": "o1",
+        "text": "G"
+       },
+       {
+        "id": "o2",
+        "text": "K"
+       },
+       {
+        "id": "o3",
+        "text": "P"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Sözni yana tinglang va özingiz sekin takrorlang. Birinçi tovuşda töxtang.",
+      "whyUz": "Kitchen (oşxona) sözi k harfi bilan boşlanadi."
+     }
+    },
+    {
+     "kind": "listen",
+     "id": "spelled-pair",
+     "titleUz": "Birinçi harfga e’tibor bering",
+     "textUz": "Ikki ismni tinglang: Olim va Alim. Farqi faqat birinçi harfda.",
+     "audioIds": [
+      "a0-p1-170",
+      "a0-p1-174"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-mix2-w5",
+      "skill": "contrast",
+      "promptUz": "Mijoz ismini harflab aytdi. Qaysi ism?",
+      "audioId": "a0-p1-169",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Jamila"
+       },
+       {
+        "id": "o2",
+        "text": "Kamila"
+       },
+       {
+        "id": "o3",
+        "text": "Malika"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Yana tinglang va har harfni qoğozga yozib boring. Keyin yozganingizni variantlar bilan soliştiring.",
+      "whyUz": "Harflar: K, A, M, I, L, A. Demak, Kamila."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-mix2-w6",
+      "skill": "sound",
+      "promptUz": "Sözni tinglang. U qaysi harf bilan boşlanadi?",
+      "audioId": "a0-p1-100",
+      "options": [
+       {
+        "id": "o1",
+        "text": "N"
+       },
+       {
+        "id": "o2",
+        "text": "L"
+       },
+       {
+        "id": "o3",
+        "text": "M"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Sözni yana tinglang va özingiz sekin takrorlang. Birinçi tovuşda töxtang.",
+      "whyUz": "Lamp (çiroq) sözi l harfi bilan boşlanadi."
+     }
+    },
+    {
+     "kind": "recall",
+     "id": "say-aloud",
+     "titleUz": "Eslab ayting",
+     "textUz": "Ekranga qaramasdan J, G, K nomlarini ovoz çiqarib ayting. Söng namunani tinglab soliştiring.",
+     "audioIds": [
+      "a0-p1-91",
+      "a0-p1-76",
+      "a0-p1-92"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-mix2-w7",
+      "skill": "name",
+      "promptUz": "Telefondagi odam harfni söz bilan aniqlaştirdi. Qaysi harf?",
+      "audioId": "a0-p1-118",
+      "options": [
+       {
+        "id": "o1",
+        "text": "N"
+       },
+       {
+        "id": "o2",
+        "text": "M"
+       },
+       {
+        "id": "o3",
+        "text": "L"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Yana bir marta tinglang. Nomning boşi va oxirini alohida eşitib köring.",
+      "whyUz": "«M, as in moon» — «M, moon (oy) sözidagi M»."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-mix2-w8",
+      "skill": "contrast",
+      "promptUz": "Mijoz ismini harflab aytdi. Qaysi ism?",
+      "audioId": "a0-p1-170",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Alim"
+       },
+       {
+        "id": "o2",
+        "text": "Halim"
+       },
+       {
+        "id": "o3",
+        "text": "Olim"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Yana tinglang va har harfni qoğozga yozib boring. Keyin yozganingizni variantlar bilan soliştiring.",
+      "whyUz": "Harflar: O, L, I, M. Demak, Olim."
+     }
+    }
+   ],
+   "test": [
+    {
+     "skill": "case",
+     "items": [
+      {
+       "id": "a0-ex-p1-mix2-t1",
+       "skill": "case",
+       "promptUz": "Katta L ning kiçik şaklini toping.",
+       "options": [
+        {
+         "id": "o1",
+         "text": "i"
+        },
+        {
+         "id": "o2",
+         "text": "l"
+        },
+        {
+         "id": "o3",
+         "text": "j"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Harfning halqasi, dumi va balandligiga qarang: ular qaysi tomonda?",
+       "whyUz": "L va l — bir harfning katta va kiçik şakllari."
+      },
+      {
+       "id": "a0-ex-p1-mix2-t1b",
+       "skill": "case",
+       "promptUz": "Kiçik n ning katta şaklini toping.",
+       "options": [
+        {
+         "id": "o1",
+         "text": "M"
+        },
+        {
+         "id": "o2",
+         "text": "N"
+        },
+        {
+         "id": "o3",
+         "text": "H"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Harfning halqasi, dumi va balandligiga qarang: ular qaysi tomonda?",
+       "whyUz": "N va n — bir harfning katta va kiçik şakllari."
+      },
+      {
+       "id": "a0-ex-p1-mix2-t1c",
+       "skill": "case",
+       "promptUz": "Qaysi juftlikda bitta harfning ikki şakli bor?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "P b"
+        },
+        {
+         "id": "o2",
+         "text": "P p"
+        },
+        {
+         "id": "o3",
+         "text": "B p"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Harfning halqasi, dumi va balandligiga qarang: ular qaysi tomonda?",
+       "whyUz": "P va p — bir harfning katta va kiçik şakllari."
+      }
+     ]
+    },
+    {
+     "skill": "name",
+     "items": [
+      {
+       "id": "a0-ex-p1-mix2-t2",
+       "skill": "name",
+       "promptUz": "Qaysi harfni eşitdingiz?",
+       "audioId": "a0-p1-76",
+       "options": [
+        {
+         "id": "o1",
+         "text": "J"
+        },
+        {
+         "id": "o2",
+         "text": "G"
+        },
+        {
+         "id": "o3",
+         "text": "P"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Yana bir marta tinglang. Nomning boşi va oxirini alohida eşitib köring.",
+       "whyUz": "Bu G harfining nomi. Yozilişi: G g."
+      },
+      {
+       "id": "a0-ex-p1-mix2-t2b",
+       "skill": "name",
+       "promptUz": "Uç yozuvni tinglang. Qaysi birida N harfining nomi aytiladi?",
+       "options": [
+        {
+         "id": "o1",
+         "audioId": "a0-p1-108"
+        },
+        {
+         "id": "o2",
+         "audioId": "a0-p1-109"
+        },
+        {
+         "id": "o3",
+         "audioId": "a0-p1-93"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Yana bir marta tinglang. Nomning boşi va oxirini alohida eşitib köring.",
+       "whyUz": "Bu N harfining nomi. Yozilişi: N n."
+      },
+      {
+       "id": "a0-ex-p1-mix2-t2c",
+       "skill": "name",
+       "promptUz": "Qaysi harfni eşitdingiz?",
+       "audioId": "a0-p1-110",
+       "options": [
+        {
+         "id": "o1",
+         "text": "B"
+        },
+        {
+         "id": "o2",
+         "text": "P"
+        },
+        {
+         "id": "o3",
+         "text": "D"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Yana bir marta tinglang. Nomning boşi va oxirini alohida eşitib köring.",
+       "whyUz": "Bu P harfining nomi. Yozilişi: P p."
+      }
+     ]
+    },
+    {
+     "skill": "sound",
+     "items": [
+      {
+       "id": "a0-ex-p1-mix2-t3",
+       "skill": "sound",
+       "promptUz": "Sözni tinglang. U qaysi harf bilan boşlanadi?",
+       "audioId": "a0-p1-38",
+       "options": [
+        {
+         "id": "o1",
+         "text": "M"
+        },
+        {
+         "id": "o2",
+         "text": "N"
+        },
+        {
+         "id": "o3",
+         "text": "L"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Sözni yana tinglang va özingiz sekin takrorlang. Birinçi tovuşda töxtang.",
+       "whyUz": "Nine (töqqiz) sözi n harfi bilan boşlanadi."
+      },
+      {
+       "id": "a0-ex-p1-mix2-t3b",
+       "skill": "sound",
+       "promptUz": "Sözni tinglang. U qaysi harf bilan boşlanadi?",
+       "audioId": "a0-p1-95",
+       "options": [
+        {
+         "id": "o1",
+         "text": "J"
+        },
+        {
+         "id": "o2",
+         "text": "K"
+        },
+        {
+         "id": "o3",
+         "text": "P"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Sözni yana tinglang va özingiz sekin takrorlang. Birinçi tovuşda töxtang.",
+       "whyUz": "Job (iş) sözi j harfi bilan boşlanadi."
+      },
+      {
+       "id": "a0-ex-p1-mix2-t3c",
+       "skill": "sound",
+       "promptUz": "Sözni tinglang. U qaysi harf bilan boşlanadi?",
+       "audioId": "a0-p1-112",
+       "options": [
+        {
+         "id": "o1",
+         "text": "N"
+        },
+        {
+         "id": "o2",
+         "text": "M"
+        },
+        {
+         "id": "o3",
+         "text": "P"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Sözni yana tinglang va özingiz sekin takrorlang. Birinçi tovuşda töxtang.",
+       "whyUz": "Mother (ona) sözi m harfi bilan boşlanadi."
+      }
+     ]
+    },
+    {
+     "skill": "contrast",
+     "items": [
+      {
+       "id": "a0-ex-p1-mix2-t4",
+       "skill": "contrast",
+       "promptUz": "Mijoz ismini harflab aytdi. Qaysi ism?",
+       "audioId": "a0-p1-171",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Kamol"
+        },
+        {
+         "id": "o2",
+         "text": "Komil"
+        },
+        {
+         "id": "o3",
+         "text": "Jamil"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Yana tinglang va har harfni qoğozga yozib boring. Keyin yozganingizni variantlar bilan soliştiring.",
+       "whyUz": "Harflar: K, O, M, I, L. Demak, Komil."
+      },
+      {
+       "id": "a0-ex-p1-mix2-t4b",
+       "skill": "contrast",
+       "promptUz": "Mijoz ismini harflab aytdi. Qaysi ism?",
+       "audioId": "a0-p1-172",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Jamol"
+        },
+        {
+         "id": "o2",
+         "text": "Kamol"
+        },
+        {
+         "id": "o3",
+         "text": "Jamil"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Yana tinglang va har harfni qoğozga yozib boring. Keyin yozganingizni variantlar bilan soliştiring.",
+       "whyUz": "Harflar: J, A, M, O, L. Demak, Jamol."
+      },
+      {
+       "id": "a0-ex-p1-mix2-t4c",
+       "skill": "contrast",
+       "promptUz": "Mijoz ismini harflab aytdi. Qaysi ism?",
+       "audioId": "a0-p1-173",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Kamila"
+        },
+        {
+         "id": "o2",
+         "text": "Jamila"
+        },
+        {
+         "id": "o3",
+         "text": "Malika"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Yana tinglang va har harfni qoğozga yozib boring. Keyin yozganingizni variantlar bilan soliştiring.",
+       "whyUz": "Harflar: M, A, L, I, K, A. Demak, Malika."
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "id": "a0-ex-p1-mix2-r1",
+     "skill": "case",
+     "promptUz": "Katta K ning kiçik şaklini toping.",
+     "options": [
+      {
+       "id": "o1",
+       "text": "h"
+      },
+      {
+       "id": "o2",
+       "text": "k"
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Harfning halqasi, dumi va balandligiga qarang: ular qaysi tomonda?",
+     "whyUz": "K va k — bir harfning katta va kiçik şakllari."
+    },
+    {
+     "id": "a0-ex-p1-mix2-r2",
+     "skill": "name",
+     "promptUz": "Qaysi harfni eşitdingiz?",
+     "audioId": "a0-p1-92",
+     "options": [
+      {
+       "id": "o1",
+       "text": "J"
+      },
+      {
+       "id": "o2",
+       "text": "K"
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Yana bir marta tinglang. Nomning boşi va oxirini alohida eşitib köring.",
+     "whyUz": "Bu K harfining nomi. Yozilişi: K k."
+    },
+    {
+     "id": "a0-ex-p1-mix2-r3",
+     "skill": "sound",
+     "promptUz": "Sözni tinglang. U qaysi harf bilan boşlanadi?",
+     "audioId": "a0-p1-116",
+     "options": [
+      {
+       "id": "o1",
+       "text": "B"
+      },
+      {
+       "id": "o2",
+       "text": "P"
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Sözni yana tinglang va özingiz sekin takrorlang. Birinçi tovuşda töxtang.",
+     "whyUz": "Paper (qoğoz) sözi p harfi bilan boşlanadi."
+    },
+    {
+     "id": "a0-ex-p1-mix2-r4",
+     "skill": "contrast",
+     "promptUz": "Mijoz ismini harflab aytdi. Qaysi ism?",
+     "audioId": "a0-p1-174",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Olim"
+      },
+      {
+       "id": "o2",
+       "text": "Alim"
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Yana tinglang va har harfni qoğozga yozib boring. Keyin yozganingizni variantlar bilan soliştiring.",
+     "whyUz": "Harflar: A, L, I, M. Demak, Alim."
     }
    ],
    "sourceUz": "Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Kokoro-82M). Til mutaxassisi körigi: kutilmoqda."
@@ -8365,6 +9867,2050 @@
      "answerId": "o1",
      "hintUz": "y ning joyiga qarang: u söz boşidami yoki qisqa sözning oxiridami?",
      "whyUz": "Fly (uçmoq) qisqa söz, y uning oxirida «ay»dek eşitiladi. Yes (ha) sözining boşida esa «y»dek."
+    }
+   ],
+   "sourceUz": "Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Kokoro-82M). Til mutaxassisi körigi: kutilmoqda."
+  },
+  {
+   "id": "a0-p1-mix-3",
+   "level": "A0",
+   "moduleUz": "A0.1 Alifbo",
+   "titleUz": "3-takror: A dan Z gaça",
+   "headingUz": "3-takror",
+   "upper": "A–Z",
+   "lower": "a–z",
+   "minutesUz": "8–10 daqiqa",
+   "goalsUz": {
+    "case": "26 harfning katta-kiçik şaklini aralaş tartibda topa olaman.",
+    "name": "Harflarni aralaş tartibda nomidan taniy olaman.",
+    "sound": "Eşitgan sözim qaysi harf bilan boşlanişini topa olaman.",
+    "contrast": "Harflab aytilgan ism yoki sözni topa olaman."
+   },
+   "skillsUz": {
+    "case": "Katta va kiçik şakl",
+    "name": "Harf nomi",
+    "sound": "Sözdagi harf",
+    "contrast": "Harflab aytilgan söz"
+   },
+   "examples": {
+    "case": {
+     "textUz": "q ning halqasi çapda, p niki öngda. v da bitta burçak pastda, w da ikkita.",
+     "clips": []
+    },
+    "name": {
+     "textUz": "Nomlarni ketma-ket tinglang va soliştiring.",
+     "clips": [
+      {
+       "audioId": "a0-p1-18",
+       "labelUz": "U"
+      },
+      {
+       "audioId": "a0-p1-120",
+       "labelUz": "Q"
+      },
+      {
+       "audioId": "a0-p1-135",
+       "labelUz": "W"
+      }
+     ]
+    },
+    "sound": {
+     "textUz": "Sözlarni tinglang va birinçi harfini soliştiring.",
+     "clips": [
+      {
+       "audioId": "a0-p1-138",
+       "labelUz": "van"
+      },
+      {
+       "audioId": "a0-p1-126",
+       "labelUz": "rain"
+      },
+      {
+       "audioId": "a0-p1-128",
+       "labelUz": "sun"
+      }
+     ]
+    },
+    "contrast": {
+     "textUz": "Tinglang: Zafar sözi harflab aytiladi. Har harf alohida, orada qisqa tanaffus bor.",
+     "clips": [
+      {
+       "audioId": "a0-p1-175",
+       "labelUz": "Z, A, F, A, R"
+      }
+     ]
+    }
+   },
+   "book": [
+    {
+     "kind": "goal",
+     "titleUz": "Bugun nima qilasiz?",
+     "textUz": "Aziza poyezdga çipta olyapti. Kassir Aziz deb yozib qöymasligi uçun u ismini oxirigaça harflab aytdi:",
+     "audioId": "a0-p1-180",
+     "phraseEn": "A, Z, I, Z, A",
+     "phraseUz": "Aziza ismi harflab aytildi."
+    },
+    {
+     "kind": "letter",
+     "titleUz": "U, Q va W nomlari",
+     "textUz": "U /juː/, Q /kjuː/, W /ˈdʌbəljuː/.",
+     "noteUz": "Uçalasi «yu» bilan tugaydi. Q da oldidan «k» eşitiladi, W esa eng uzun nom.",
+     "letters": [
+      {
+       "upper": "U",
+       "lower": "u",
+       "audioId": "a0-p1-18"
+      },
+      {
+       "upper": "Q",
+       "lower": "q",
+       "audioId": "a0-p1-120"
+      },
+      {
+       "upper": "W",
+       "lower": "w",
+       "audioId": "a0-p1-135"
+      }
+     ]
+    },
+    {
+     "kind": "letter",
+     "titleUz": "S, X va Z nomlari",
+     "textUz": "S /ɛs/, X /ɛks/, Z /ziː/.",
+     "noteUz": "S va X bir xil boşlanib, bir xil tugaydi: X da orada «k» bor. Z nomi esa /iː/ bilan tugaydi.",
+     "letters": [
+      {
+       "upper": "S",
+       "lower": "s",
+       "audioId": "a0-p1-122"
+      },
+      {
+       "upper": "X",
+       "lower": "x",
+       "audioId": "a0-p1-148"
+      },
+      {
+       "upper": "Z",
+       "lower": "z",
+       "audioId": "a0-p1-150"
+      }
+     ]
+    },
+    {
+     "kind": "summary",
+     "titleUz": "Esda tuting",
+     "mistakeUz": "Köp uçraydigan xato: Y nomini «i» deyiş. Y — /waɪ/, I — /aɪ/.",
+     "pointsUz": [
+      "Q /kjuː/, U /juː/, W /ˈdʌbəljuː/.",
+      "S /ɛs/, X /ɛks/.",
+      "Aziz va Aziza oxirgi harf bilan farq qiladi: harflab aytilganda oxirigaça tinglang."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "item",
+     "mode": "sample",
+     "item": {
+      "id": "a0-ex-p1-mix3-w1",
+      "skill": "case",
+      "promptUz": "Katta Q ning kiçik şaklini toping.",
+      "options": [
+       {
+        "id": "o1",
+        "text": "p"
+       },
+       {
+        "id": "o2",
+        "text": "q"
+       },
+       {
+        "id": "o3",
+        "text": "g"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Harfning halqasi, dumi va balandligiga qarang: ular qaysi tomonda?",
+      "whyUz": "Q va q — bir harfning katta va kiçik şakllari."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-mix3-w2",
+      "skill": "name",
+      "promptUz": "Qaysi harfni eşitdingiz?",
+      "audioId": "a0-p1-148",
+      "options": [
+       {
+        "id": "o1",
+        "text": "S"
+       },
+       {
+        "id": "o2",
+        "text": "X"
+       },
+       {
+        "id": "o3",
+        "text": "Z"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Yana bir marta tinglang. Nomning boşi va oxirini alohida eşitib köring.",
+      "whyUz": "Bu X harfining nomi. Yozilişi: X x."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-mix3-w3",
+      "skill": "case",
+      "promptUz": "Harflar orasidan kiçik z ni tanlang.",
+      "options": [
+       {
+        "id": "o1",
+        "text": "s"
+       },
+       {
+        "id": "o2",
+        "text": "x"
+       },
+       {
+        "id": "o3",
+        "text": "n"
+       },
+       {
+        "id": "o4",
+        "text": "z"
+       }
+      ],
+      "answerId": "o4",
+      "hintUz": "Harfning halqasi, dumi va balandligiga qarang: ular qaysi tomonda?",
+      "whyUz": "Z va z — bir harfning katta va kiçik şakllari."
+     },
+     "canvas": "z"
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-mix3-w4",
+      "skill": "sound",
+      "promptUz": "Sözni tinglang. U qaysi harf bilan boşlanadi?",
+      "audioId": "a0-p1-139",
+      "options": [
+       {
+        "id": "o1",
+        "text": "W"
+       },
+       {
+        "id": "o2",
+        "text": "V"
+       },
+       {
+        "id": "o3",
+        "text": "B"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Sözni yana tinglang va özingiz sekin takrorlang. Birinçi tovuşda töxtang.",
+      "whyUz": "Video (video) sözi v harfi bilan boşlanadi."
+     }
+    },
+    {
+     "kind": "listen",
+     "id": "spelled-pair",
+     "titleUz": "Oxirgi harfgaça tinglang",
+     "textUz": "Ikki yozuvni tinglang: Aziza ismi va fox (tulki) sözi. Har harf alohida aytiladi.",
+     "audioIds": [
+      "a0-p1-180",
+      "a0-p1-176"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-mix3-w5",
+      "skill": "contrast",
+      "promptUz": "Mijoz ismini harflab aytdi. Qaysi ism?",
+      "audioId": "a0-p1-175",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Jafar"
+       },
+       {
+        "id": "o2",
+        "text": "Safar"
+       },
+       {
+        "id": "o3",
+        "text": "Zafar"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Yana tinglang va har harfni qoğozga yozib boring. Keyin yozganingizni variantlar bilan soliştiring.",
+      "whyUz": "Harflar: Z, A, F, A, R. Demak, Zafar."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-mix3-w6",
+      "skill": "sound",
+      "promptUz": "Sözni tinglang. U qaysi harf bilan boşlanadi?",
+      "audioId": "a0-p1-124",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Q"
+       },
+       {
+        "id": "o2",
+        "text": "S"
+       },
+       {
+        "id": "o3",
+        "text": "R"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Sözni yana tinglang va özingiz sekin takrorlang. Birinçi tovuşda töxtang.",
+      "whyUz": "Question (savol) sözi q harfi bilan boşlanadi."
+     }
+    },
+    {
+     "kind": "recall",
+     "id": "say-aloud",
+     "titleUz": "Eslab ayting",
+     "textUz": "Ekranga qaramasdan U, Q, W nomlarini ovoz çiqarib ayting. Söng namunani tinglab soliştiring.",
+     "audioIds": [
+      "a0-p1-18",
+      "a0-p1-120",
+      "a0-p1-135"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-mix3-w7",
+      "skill": "name",
+      "promptUz": "Telefondagi odam harfni söz bilan aniqlaştirdi. Qaysi harf?",
+      "audioId": "a0-p1-162",
+      "options": [
+       {
+        "id": "o1",
+        "text": "C"
+       },
+       {
+        "id": "o2",
+        "text": "S"
+       },
+       {
+        "id": "o3",
+        "text": "Z"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Yana bir marta tinglang. Nomning boşi va oxirini alohida eşitib köring.",
+      "whyUz": "«Z, as in zebra» — «Z, zebra (zebra) sözidagi Z»."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-mix3-w8",
+      "skill": "contrast",
+      "promptUz": "Söz harflab aytildi. Qaysi söz?",
+      "audioId": "a0-p1-176",
+      "options": [
+       {
+        "id": "o1",
+        "text": "fix"
+       },
+       {
+        "id": "o2",
+        "text": "fox"
+       },
+       {
+        "id": "o3",
+        "text": "box"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Yana tinglang va har harfni qoğozga yozib boring. Keyin yozganingizni variantlar bilan soliştiring.",
+      "whyUz": "Harflar: F, O, X. Demak, fox (tulki)."
+     }
+    }
+   ],
+   "test": [
+    {
+     "skill": "case",
+     "items": [
+      {
+       "id": "a0-ex-p1-mix3-t1",
+       "skill": "case",
+       "promptUz": "Katta R ning kiçik şaklini toping.",
+       "options": [
+        {
+         "id": "o1",
+         "text": "n"
+        },
+        {
+         "id": "o2",
+         "text": "r"
+        },
+        {
+         "id": "o3",
+         "text": "t"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Harfning halqasi, dumi va balandligiga qarang: ular qaysi tomonda?",
+       "whyUz": "R va r — bir harfning katta va kiçik şakllari."
+      },
+      {
+       "id": "a0-ex-p1-mix3-t1b",
+       "skill": "case",
+       "promptUz": "Kiçik w ning katta şaklini toping.",
+       "options": [
+        {
+         "id": "o1",
+         "text": "V"
+        },
+        {
+         "id": "o2",
+         "text": "W"
+        },
+        {
+         "id": "o3",
+         "text": "M"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Harfning halqasi, dumi va balandligiga qarang: ular qaysi tomonda?",
+       "whyUz": "W va w — bir harfning katta va kiçik şakllari."
+      },
+      {
+       "id": "a0-ex-p1-mix3-t1c",
+       "skill": "case",
+       "promptUz": "Qaysi juftlikda bitta harfning ikki şakli bor?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "V y"
+        },
+        {
+         "id": "o2",
+         "text": "Y v"
+        },
+        {
+         "id": "o3",
+         "text": "Y y"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Harfning halqasi, dumi va balandligiga qarang: ular qaysi tomonda?",
+       "whyUz": "Y va y — bir harfning katta va kiçik şakllari."
+      }
+     ]
+    },
+    {
+     "skill": "name",
+     "items": [
+      {
+       "id": "a0-ex-p1-mix3-t2",
+       "skill": "name",
+       "promptUz": "Qaysi harfni eşitdingiz?",
+       "audioId": "a0-p1-122",
+       "options": [
+        {
+         "id": "o1",
+         "text": "X"
+        },
+        {
+         "id": "o2",
+         "text": "S"
+        },
+        {
+         "id": "o3",
+         "text": "F"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Yana bir marta tinglang. Nomning boşi va oxirini alohida eşitib köring.",
+       "whyUz": "Bu S harfining nomi. Yozilişi: S s."
+      },
+      {
+       "id": "a0-ex-p1-mix3-t2b",
+       "skill": "name",
+       "promptUz": "Uç yozuvni tinglang. Qaysi birida V harfining nomi aytiladi?",
+       "options": [
+        {
+         "id": "o1",
+         "audioId": "a0-p1-02"
+        },
+        {
+         "id": "o2",
+         "audioId": "a0-p1-134"
+        },
+        {
+         "id": "o3",
+         "audioId": "a0-p1-133"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Yana bir marta tinglang. Nomning boşi va oxirini alohida eşitib köring.",
+       "whyUz": "Bu V harfining nomi. Yozilişi: V v."
+      },
+      {
+       "id": "a0-ex-p1-mix3-t2c",
+       "skill": "name",
+       "promptUz": "Qaysi harfni eşitdingiz?",
+       "audioId": "a0-p1-18",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Q"
+        },
+        {
+         "id": "o2",
+         "text": "U"
+        },
+        {
+         "id": "o3",
+         "text": "W"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Yana bir marta tinglang. Nomning boşi va oxirini alohida eşitib köring.",
+       "whyUz": "Bu U harfining nomi. Yozilişi: U u."
+      }
+     ]
+    },
+    {
+     "skill": "sound",
+     "items": [
+      {
+       "id": "a0-ex-p1-mix3-t3",
+       "skill": "sound",
+       "promptUz": "Sözni tinglang. U qaysi harf bilan boşlanadi?",
+       "audioId": "a0-p1-141",
+       "options": [
+        {
+         "id": "o1",
+         "text": "V"
+        },
+        {
+         "id": "o2",
+         "text": "W"
+        },
+        {
+         "id": "o3",
+         "text": "Y"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Sözni yana tinglang va özingiz sekin takrorlang. Birinçi tovuşda töxtang.",
+       "whyUz": "Week (hafta) sözi w harfi bilan boşlanadi."
+      },
+      {
+       "id": "a0-ex-p1-mix3-t3b",
+       "skill": "sound",
+       "promptUz": "Sözni tinglang. U qaysi harf bilan boşlanadi?",
+       "audioId": "a0-p1-156",
+       "options": [
+        {
+         "id": "o1",
+         "text": "S"
+        },
+        {
+         "id": "o2",
+         "text": "Z"
+        },
+        {
+         "id": "o3",
+         "text": "R"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Sözni yana tinglang va özingiz sekin takrorlang. Birinçi tovuşda töxtang.",
+       "whyUz": "Zero (nol) sözi z harfi bilan boşlanadi."
+      },
+      {
+       "id": "a0-ex-p1-mix3-t3c",
+       "skill": "sound",
+       "promptUz": "Sözni tinglang. U qaysi harf bilan boşlanadi?",
+       "audioId": "a0-p1-157",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Y"
+        },
+        {
+         "id": "o2",
+         "text": "J"
+        },
+        {
+         "id": "o3",
+         "text": "V"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Sözni yana tinglang va özingiz sekin takrorlang. Birinçi tovuşda töxtang.",
+       "whyUz": "Yellow (sariq) sözi y harfi bilan boşlanadi."
+      }
+     ]
+    },
+    {
+     "skill": "contrast",
+     "items": [
+      {
+       "id": "a0-ex-p1-mix3-t4",
+       "skill": "contrast",
+       "promptUz": "Mijoz ismini harflab aytdi. Qaysi ism?",
+       "audioId": "a0-p1-177",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Omar"
+        },
+        {
+         "id": "o2",
+         "text": "Umar"
+        },
+        {
+         "id": "o3",
+         "text": "Anvar"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Yana tinglang va har harfni qoğozga yozib boring. Keyin yozganingizni variantlar bilan soliştiring.",
+       "whyUz": "Harflar: U, M, A, R. Demak, Umar."
+      },
+      {
+       "id": "a0-ex-p1-mix3-t4b",
+       "skill": "contrast",
+       "promptUz": "Mijoz ismini harflab aytdi. Qaysi ism?",
+       "audioId": "a0-p1-178",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Karina"
+        },
+        {
+         "id": "o2",
+         "text": "Marina"
+        },
+        {
+         "id": "o3",
+         "text": "Zarina"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Yana tinglang va har harfni qoğozga yozib boring. Keyin yozganingizni variantlar bilan soliştiring.",
+       "whyUz": "Harflar: Z, A, R, I, N, A. Demak, Zarina."
+      },
+      {
+       "id": "a0-ex-p1-mix3-t4c",
+       "skill": "contrast",
+       "promptUz": "Mijoz ismini harflab aytdi. Qaysi ism?",
+       "audioId": "a0-p1-179",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Yusuf"
+        },
+        {
+         "id": "o2",
+         "text": "Yunus"
+        },
+        {
+         "id": "o3",
+         "text": "Usmon"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Yana tinglang va har harfni qoğozga yozib boring. Keyin yozganingizni variantlar bilan soliştiring.",
+       "whyUz": "Harflar: Y, U, S, U, F. Demak, Yusuf."
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "id": "a0-ex-p1-mix3-r1",
+     "skill": "case",
+     "promptUz": "Katta T ning kiçik şaklini toping.",
+     "options": [
+      {
+       "id": "o1",
+       "text": "f"
+      },
+      {
+       "id": "o2",
+       "text": "t"
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Harfning halqasi, dumi va balandligiga qarang: ular qaysi tomonda?",
+     "whyUz": "T va t — bir harfning katta va kiçik şakllari."
+    },
+    {
+     "id": "a0-ex-p1-mix3-r2",
+     "skill": "name",
+     "promptUz": "Qaysi harfni eşitdingiz?",
+     "audioId": "a0-p1-149",
+     "options": [
+      {
+       "id": "o1",
+       "text": "I"
+      },
+      {
+       "id": "o2",
+       "text": "Y"
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Yana bir marta tinglang. Nomning boşi va oxirini alohida eşitib köring.",
+     "whyUz": "Bu Y harfining nomi. Yozilişi: Y y."
+    },
+    {
+     "id": "a0-ex-p1-mix3-r3",
+     "skill": "sound",
+     "promptUz": "Sözni tinglang. U qaysi harf bilan boşlanadi?",
+     "audioId": "a0-p1-127",
+     "options": [
+      {
+       "id": "o1",
+       "text": "R"
+      },
+      {
+       "id": "o2",
+       "text": "S"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Sözni yana tinglang va özingiz sekin takrorlang. Birinçi tovuşda töxtang.",
+     "whyUz": "Room (xona) sözi r harfi bilan boşlanadi."
+    },
+    {
+     "id": "a0-ex-p1-mix3-r4",
+     "skill": "contrast",
+     "promptUz": "Mijoz ismini harflab aytdi. Qaysi ism?",
+     "audioId": "a0-p1-180",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Aziz"
+      },
+      {
+       "id": "o2",
+       "text": "Aziza"
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Yana tinglang va har harfni qoğozga yozib boring. Keyin yozganingizni variantlar bilan soliştiring.",
+     "whyUz": "Harflar: A, Z, I, Z, A. Demak, Aziza."
+    }
+   ],
+   "sourceUz": "Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Kokoro-82M). Til mutaxassisi körigi: kutilmoqda."
+  },
+  {
+   "id": "a0-p1-final",
+   "level": "A0",
+   "moduleUz": "A0.1 Alifbo",
+   "titleUz": "Alifbo yakuniy testi: 26 harf",
+   "headingUz": "Yakuniy test",
+   "upper": "26",
+   "lower": "26",
+   "minutesUz": "12–15 daqiqa",
+   "goalsUz": {
+    "case": "Istalgan harfning katta va kiçik şaklini topa olaman.",
+    "name": "Harflarni aralaş tartibda nomidan taniy olaman.",
+    "sound": "Eşitgan sözim qaysi harf bilan boşlaniş yoki tugaşini topa olaman.",
+    "contrast": "Harflab aytilgan ism yoki sözni topa olaman."
+   },
+   "skillsUz": {
+    "case": "Katta va kiçik şakl",
+    "name": "Harf nomi",
+    "sound": "Sözdagi harf",
+    "contrast": "Harflab aytilgan söz"
+   },
+   "examples": {
+    "case": {
+     "textUz": "b va d, p va q — halqasi qaysi tomonda ekaniga qarang. l nuqtasiz, i va j nuqtali.",
+     "clips": []
+    },
+    "name": {
+     "textUz": "Nomlarni ketma-ket tinglang va soliştiring.",
+     "clips": [
+      {
+       "audioId": "a0-p1-03",
+       "labelUz": "E"
+      },
+      {
+       "audioId": "a0-p1-16",
+       "labelUz": "I"
+      },
+      {
+       "audioId": "a0-p1-01",
+       "labelUz": "A"
+      }
+     ]
+    },
+    "sound": {
+     "textUz": "Sözlarni tinglang va birinçi harfini soliştiring.",
+     "clips": [
+      {
+       "audioId": "a0-p1-31",
+       "labelUz": "pen"
+      },
+      {
+       "audioId": "a0-p1-140",
+       "labelUz": "window"
+      },
+      {
+       "audioId": "a0-p1-43",
+       "labelUz": "octopus"
+      }
+     ]
+    },
+    "contrast": {
+     "textUz": "Tinglang: Laziz sözi harflab aytiladi. Har harf alohida, orada qisqa tanaffus bor.",
+     "clips": [
+      {
+       "audioId": "a0-p1-185",
+       "labelUz": "L, A, Z, I, Z"
+      }
+     ]
+    }
+   },
+   "book": [
+    {
+     "kind": "goal",
+     "titleUz": "Bugun nima qilasiz?",
+     "textUz": "Avval 26 harfning har biriga bittadan savol, keyin törtta test savoli beriladi. Boşlaşdan oldin Laziz ismini harflab eşiting:",
+     "audioId": "a0-p1-185",
+     "phraseEn": "L, A, Z, I, Z",
+     "phraseUz": "Laziz ismi harflab aytildi."
+    },
+    {
+     "kind": "summary",
+     "titleUz": "Nomlari öxşaş harflar",
+     "mistakeUz": "Harf nomini eşitganda avval guruhini, keyin farq qiladigan tovuşini toping.",
+     "pointsUz": [
+      "A, H, J, K: nomida /eɪ/ bor.",
+      "B, C, D, E, G, P, T, V, Z: /iː/ bilan tugaydi.",
+      "F, L, M, N, S, X: /ɛ/ bilan boşlanadi.",
+      "I va Y: /aɪ/ bilan tugaydi.",
+      "Q, U, W: /uː/ bilan tugaydi.",
+      "O /oʊ/ va R /ɑr/ boşqalariga öxşamaydi."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-final-w1",
+      "skill": "name",
+      "promptUz": "Qaysi harfni eşitdingiz?",
+      "audioId": "a0-p1-03",
+      "options": [
+       {
+        "id": "o1",
+        "text": "A"
+       },
+       {
+        "id": "o2",
+        "text": "E"
+       },
+       {
+        "id": "o3",
+        "text": "I"
+       },
+       {
+        "id": "o4",
+        "text": "Y"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Yana bir marta tinglang. Nomning boşi va oxirini alohida eşitib köring.",
+      "whyUz": "Bu E harfining nomi. Yozilişi: E e."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-final-w2",
+      "skill": "case",
+      "promptUz": "Katta B ning kiçik şaklini toping.",
+      "options": [
+       {
+        "id": "o1",
+        "text": "d"
+       },
+       {
+        "id": "o2",
+        "text": "p"
+       },
+       {
+        "id": "o3",
+        "text": "b"
+       },
+       {
+        "id": "o4",
+        "text": "q"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Harfning halqasi, dumi va balandligiga qarang: ular qaysi tomonda?",
+      "whyUz": "B va b — bir harfning katta va kiçik şakllari."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-final-w3",
+      "skill": "sound",
+      "promptUz": "Sözni tinglang. U qaysi harf bilan boşlanadi?",
+      "audioId": "a0-p1-98",
+      "options": [
+       {
+        "id": "o1",
+        "text": "G"
+       },
+       {
+        "id": "o2",
+        "text": "T"
+       },
+       {
+        "id": "o3",
+        "text": "K"
+       },
+       {
+        "id": "o4",
+        "text": "H"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Sözni yana tinglang va özingiz sekin takrorlang. Birinçi tovuşda töxtang.",
+      "whyUz": "Kitchen (oşxona) sözi k harfi bilan boşlanadi."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-final-w4",
+      "skill": "name",
+      "promptUz": "Qaysi harfni eşitdingiz?",
+      "audioId": "a0-p1-76",
+      "options": [
+       {
+        "id": "o1",
+        "text": "J"
+       },
+       {
+        "id": "o2",
+        "text": "G"
+       },
+       {
+        "id": "o3",
+        "text": "D"
+       },
+       {
+        "id": "o4",
+        "text": "K"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Yana bir marta tinglang. Nomning boşi va oxirini alohida eşitib köring.",
+      "whyUz": "Bu G harfining nomi. Yozilişi: G g."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-final-w5",
+      "skill": "case",
+      "promptUz": "Katta L ning kiçik şaklini toping.",
+      "options": [
+       {
+        "id": "o1",
+        "text": "i"
+       },
+       {
+        "id": "o2",
+        "text": "j"
+       },
+       {
+        "id": "o3",
+        "text": "t"
+       },
+       {
+        "id": "o4",
+        "text": "l"
+       }
+      ],
+      "answerId": "o4",
+      "hintUz": "Harfning halqasi, dumi va balandligiga qarang: ular qaysi tomonda?",
+      "whyUz": "L va l — bir harfning katta va kiçik şakllari."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-final-w6",
+      "skill": "name",
+      "promptUz": "Qaysi harfni eşitdingiz?",
+      "audioId": "a0-p1-134",
+      "options": [
+       {
+        "id": "o1",
+        "text": "B"
+       },
+       {
+        "id": "o2",
+        "text": "P"
+       },
+       {
+        "id": "o3",
+        "text": "V"
+       },
+       {
+        "id": "o4",
+        "text": "T"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Yana bir marta tinglang. Nomning boşi va oxirini alohida eşitib köring.",
+      "whyUz": "Bu V harfining nomi. Yozilişi: V v."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-final-w7",
+      "skill": "case",
+      "promptUz": "Katta Q ning kiçik şaklini toping.",
+      "options": [
+       {
+        "id": "o1",
+        "text": "g"
+       },
+       {
+        "id": "o2",
+        "text": "q"
+       },
+       {
+        "id": "o3",
+        "text": "p"
+       },
+       {
+        "id": "o4",
+        "text": "y"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Harfning halqasi, dumi va balandligiga qarang: ular qaysi tomonda?",
+      "whyUz": "Q va q — bir harfning katta va kiçik şakllari."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-final-w8",
+      "skill": "name",
+      "promptUz": "Qaysi harfni eşitdingiz?",
+      "audioId": "a0-p1-108",
+      "options": [
+       {
+        "id": "o1",
+        "text": "N"
+       },
+       {
+        "id": "o2",
+        "text": "M"
+       },
+       {
+        "id": "o3",
+        "text": "L"
+       },
+       {
+        "id": "o4",
+        "text": "F"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Yana bir marta tinglang. Nomning boşi va oxirini alohida eşitib köring.",
+      "whyUz": "Bu M harfining nomi. Yozilişi: M m."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-final-w9",
+      "skill": "sound",
+      "promptUz": "Sözni tinglang. U qaysi harf bilan boşlanadi?",
+      "audioId": "a0-p1-141",
+      "options": [
+       {
+        "id": "o1",
+        "text": "V"
+       },
+       {
+        "id": "o2",
+        "text": "Y"
+       },
+       {
+        "id": "o3",
+        "text": "W"
+       },
+       {
+        "id": "o4",
+        "text": "R"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Sözni yana tinglang va özingiz sekin takrorlang. Birinçi tovuşda töxtang.",
+      "whyUz": "Week (hafta) sözi w harfi bilan boşlanadi."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-final-w10",
+      "skill": "name",
+      "promptUz": "Qaysi harfni eşitdingiz?",
+      "audioId": "a0-p1-16",
+      "options": [
+       {
+        "id": "o1",
+        "text": "E"
+       },
+       {
+        "id": "o2",
+        "text": "Y"
+       },
+       {
+        "id": "o3",
+        "text": "I"
+       },
+       {
+        "id": "o4",
+        "text": "A"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Yana bir marta tinglang. Nomning boşi va oxirini alohida eşitib köring.",
+      "whyUz": "Bu I harfining nomi. Yozilişi: I i."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-final-w11",
+      "skill": "case",
+      "promptUz": "Katta H ning kiçik şaklini toping.",
+      "options": [
+       {
+        "id": "o1",
+        "text": "n"
+       },
+       {
+        "id": "o2",
+        "text": "h"
+       },
+       {
+        "id": "o3",
+        "text": "k"
+       },
+       {
+        "id": "o4",
+        "text": "b"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Harfning halqasi, dumi va balandligiga qarang: ular qaysi tomonda?",
+      "whyUz": "H va h — bir harfning katta va kiçik şakllari."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-final-w12",
+      "skill": "name",
+      "promptUz": "Qaysi harfni eşitdingiz?",
+      "audioId": "a0-p1-63",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Z"
+       },
+       {
+        "id": "o2",
+        "text": "S"
+       },
+       {
+        "id": "o3",
+        "text": "C"
+       },
+       {
+        "id": "o4",
+        "text": "T"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Yana bir marta tinglang. Nomning boşi va oxirini alohida eşitib köring.",
+      "whyUz": "Bu C harfining nomi. Yozilişi: C c."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-final-w13",
+      "skill": "sound",
+      "promptUz": "Sözni tinglang. U qaysi harf bilan boşlanadi?",
+      "audioId": "a0-p1-116",
+      "options": [
+       {
+        "id": "o1",
+        "text": "B"
+       },
+       {
+        "id": "o2",
+        "text": "P"
+       },
+       {
+        "id": "o3",
+        "text": "F"
+       },
+       {
+        "id": "o4",
+        "text": "D"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Sözni yana tinglang va özingiz sekin takrorlang. Birinçi tovuşda töxtang.",
+      "whyUz": "Paper (qoğoz) sözi p harfi bilan boşlanadi."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-final-w14",
+      "skill": "name",
+      "promptUz": "Qaysi harfni eşitdingiz?",
+      "audioId": "a0-p1-122",
+      "options": [
+       {
+        "id": "o1",
+        "text": "S"
+       },
+       {
+        "id": "o2",
+        "text": "X"
+       },
+       {
+        "id": "o3",
+        "text": "F"
+       },
+       {
+        "id": "o4",
+        "text": "C"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Yana bir marta tinglang. Nomning boşi va oxirini alohida eşitib köring.",
+      "whyUz": "Bu S harfining nomi. Yozilişi: S s."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-final-w15",
+      "skill": "case",
+      "promptUz": "Katta D ning kiçik şaklini toping.",
+      "options": [
+       {
+        "id": "o1",
+        "text": "b"
+       },
+       {
+        "id": "o2",
+        "text": "q"
+       },
+       {
+        "id": "o3",
+        "text": "d"
+       },
+       {
+        "id": "o4",
+        "text": "p"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Harfning halqasi, dumi va balandligiga qarang: ular qaysi tomonda?",
+      "whyUz": "D va d — bir harfning katta va kiçik şakllari."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-final-w16",
+      "skill": "name",
+      "promptUz": "Qaysi harfni eşitdingiz?",
+      "audioId": "a0-p1-91",
+      "options": [
+       {
+        "id": "o1",
+        "text": "G"
+       },
+       {
+        "id": "o2",
+        "text": "K"
+       },
+       {
+        "id": "o3",
+        "text": "A"
+       },
+       {
+        "id": "o4",
+        "text": "J"
+       }
+      ],
+      "answerId": "o4",
+      "hintUz": "Yana bir marta tinglang. Nomning boşi va oxirini alohida eşitib köring.",
+      "whyUz": "Bu J harfining nomi. Yozilişi: J j."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-final-w17",
+      "skill": "sound",
+      "promptUz": "Sözni tinglang. U qaysi harf bilan tugaydi?",
+      "audioId": "a0-p1-49",
+      "options": [
+       {
+        "id": "o1",
+        "text": "P"
+       },
+       {
+        "id": "o2",
+        "text": "X"
+       },
+       {
+        "id": "o3",
+        "text": "T"
+       },
+       {
+        "id": "o4",
+        "text": "N"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Sözni yana tinglang va özingiz sekin takrorlang. Birinçi tovuşda töxtang.",
+      "whyUz": "Box (quti) sözi x harfi bilan tugaydi."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-final-w18",
+      "skill": "case",
+      "promptUz": "Katta R ning kiçik şaklini toping.",
+      "options": [
+       {
+        "id": "o1",
+        "text": "r"
+       },
+       {
+        "id": "o2",
+        "text": "n"
+       },
+       {
+        "id": "o3",
+        "text": "t"
+       },
+       {
+        "id": "o4",
+        "text": "f"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Harfning halqasi, dumi va balandligiga qarang: ular qaysi tomonda?",
+      "whyUz": "R va r — bir harfning katta va kiçik şakllari."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-final-w19",
+      "skill": "name",
+      "promptUz": "Qaysi harfni eşitdingiz?",
+      "audioId": "a0-p1-149",
+      "options": [
+       {
+        "id": "o1",
+        "text": "I"
+       },
+       {
+        "id": "o2",
+        "text": "W"
+       },
+       {
+        "id": "o3",
+        "text": "Y"
+       },
+       {
+        "id": "o4",
+        "text": "U"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Yana bir marta tinglang. Nomning boşi va oxirini alohida eşitib köring.",
+      "whyUz": "Bu Y harfining nomi. Yozilişi: Y y."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-final-w20",
+      "skill": "name",
+      "promptUz": "Qaysi harfni eşitdingiz?",
+      "audioId": "a0-p1-109",
+      "options": [
+       {
+        "id": "o1",
+        "text": "M"
+       },
+       {
+        "id": "o2",
+        "text": "L"
+       },
+       {
+        "id": "o3",
+        "text": "N"
+       },
+       {
+        "id": "o4",
+        "text": "S"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Yana bir marta tinglang. Nomning boşi va oxirini alohida eşitib köring.",
+      "whyUz": "Bu N harfining nomi. Yozilişi: N n."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-final-w21",
+      "skill": "sound",
+      "promptUz": "Sözni tinglang. U qaysi harf bilan boşlanadi?",
+      "audioId": "a0-p1-45",
+      "options": [
+       {
+        "id": "o1",
+        "text": "E"
+       },
+       {
+        "id": "o2",
+        "text": "O"
+       },
+       {
+        "id": "o3",
+        "text": "I"
+       },
+       {
+        "id": "o4",
+        "text": "L"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Sözni yana tinglang va özingiz sekin takrorlang. Birinçi tovuşda töxtang.",
+      "whyUz": "Olive (zaytun) sözi o harfi bilan boşlanadi."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-final-w22",
+      "skill": "case",
+      "promptUz": "Katta T ning kiçik şaklini toping.",
+      "options": [
+       {
+        "id": "o1",
+        "text": "f"
+       },
+       {
+        "id": "o2",
+        "text": "l"
+       },
+       {
+        "id": "o3",
+        "text": "i"
+       },
+       {
+        "id": "o4",
+        "text": "t"
+       }
+      ],
+      "answerId": "o4",
+      "hintUz": "Harfning halqasi, dumi va balandligiga qarang: ular qaysi tomonda?",
+      "whyUz": "T va t — bir harfning katta va kiçik şakllari."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-final-w23",
+      "skill": "name",
+      "promptUz": "Qaysi harfni eşitdingiz?",
+      "audioId": "a0-p1-18",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Q"
+       },
+       {
+        "id": "o2",
+        "text": "U"
+       },
+       {
+        "id": "o3",
+        "text": "W"
+       },
+       {
+        "id": "o4",
+        "text": "O"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Yana bir marta tinglang. Nomning boşi va oxirini alohida eşitib köring.",
+      "whyUz": "Bu U harfining nomi. Yozilişi: U u."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-final-w24",
+      "skill": "name",
+      "promptUz": "Qaysi harfni eşitdingiz?",
+      "audioId": "a0-p1-150",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Z"
+       },
+       {
+        "id": "o2",
+        "text": "C"
+       },
+       {
+        "id": "o3",
+        "text": "V"
+       },
+       {
+        "id": "o4",
+        "text": "X"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Yana bir marta tinglang. Nomning boşi va oxirini alohida eşitib köring.",
+      "whyUz": "Bu Z harfining nomi. Yozilişi: Z z."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-final-w25",
+      "skill": "case",
+      "promptUz": "Katta F ning kiçik şaklini toping.",
+      "options": [
+       {
+        "id": "o1",
+        "text": "t"
+       },
+       {
+        "id": "o2",
+        "text": "f"
+       },
+       {
+        "id": "o3",
+        "text": "j"
+       },
+       {
+        "id": "o4",
+        "text": "l"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Harfning halqasi, dumi va balandligiga qarang: ular qaysi tomonda?",
+      "whyUz": "F va f — bir harfning katta va kiçik şakllari."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-final-w26",
+      "skill": "name",
+      "promptUz": "Qaysi harfni eşitdingiz?",
+      "audioId": "a0-p1-01",
+      "options": [
+       {
+        "id": "o1",
+        "text": "H"
+       },
+       {
+        "id": "o2",
+        "text": "E"
+       },
+       {
+        "id": "o3",
+        "text": "A"
+       },
+       {
+        "id": "o4",
+        "text": "I"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Yana bir marta tinglang. Nomning boşi va oxirini alohida eşitib köring.",
+      "whyUz": "Bu A harfining nomi. Yozilişi: A a."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p1-final-w27",
+      "skill": "contrast",
+      "promptUz": "Mijoz ismini harflab aytdi. Qaysi ism?",
+      "audioId": "a0-p1-184",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Dilfuza"
+       },
+       {
+        "id": "o2",
+        "text": "Dilnoza"
+       },
+       {
+        "id": "o3",
+        "text": "Dildora"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Yana tinglang va har harfni qoğozga yozib boring. Keyin yozganingizni variantlar bilan soliştiring.",
+      "whyUz": "Harflar: D, I, L, N, O, Z, A. Demak, Dilnoza."
+     }
+    }
+   ],
+   "test": [
+    {
+     "skill": "case",
+     "items": [
+      {
+       "id": "a0-ex-p1-final-t1",
+       "skill": "case",
+       "promptUz": "Katta G ning kiçik şaklini toping.",
+       "options": [
+        {
+         "id": "o1",
+         "text": "q"
+        },
+        {
+         "id": "o2",
+         "text": "g"
+        },
+        {
+         "id": "o3",
+         "text": "y"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Harfning halqasi, dumi va balandligiga qarang: ular qaysi tomonda?",
+       "whyUz": "G va g — bir harfning katta va kiçik şakllari."
+      },
+      {
+       "id": "a0-ex-p1-final-t1b",
+       "skill": "case",
+       "promptUz": "Kiçik i ning katta şaklini toping.",
+       "options": [
+        {
+         "id": "o1",
+         "text": "L"
+        },
+        {
+         "id": "o2",
+         "text": "I"
+        },
+        {
+         "id": "o3",
+         "text": "J"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Harfning halqasi, dumi va balandligiga qarang: ular qaysi tomonda?",
+       "whyUz": "I va i — bir harfning katta va kiçik şakllari."
+      },
+      {
+       "id": "a0-ex-p1-final-t1c",
+       "skill": "case",
+       "promptUz": "Qaysi juftlikda bitta harfning ikki şakli bor?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "N m"
+        },
+        {
+         "id": "o2",
+         "text": "M m"
+        },
+        {
+         "id": "o3",
+         "text": "N h"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Harfning halqasi, dumi va balandligiga qarang: ular qaysi tomonda?",
+       "whyUz": "M va m — bir harfning katta va kiçik şakllari."
+      }
+     ]
+    },
+    {
+     "skill": "name",
+     "items": [
+      {
+       "id": "a0-ex-p1-final-t2",
+       "skill": "name",
+       "promptUz": "Qaysi harfni eşitdingiz?",
+       "audioId": "a0-p1-135",
+       "options": [
+        {
+         "id": "o1",
+         "text": "U"
+        },
+        {
+         "id": "o2",
+         "text": "W"
+        },
+        {
+         "id": "o3",
+         "text": "Q"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Yana bir marta tinglang. Nomning boşi va oxirini alohida eşitib köring.",
+       "whyUz": "Bu W harfining nomi. Yozilişi: W w."
+      },
+      {
+       "id": "a0-ex-p1-final-t2b",
+       "skill": "name",
+       "promptUz": "Uç yozuvni tinglang. Qaysi birida E harfining nomi aytiladi?",
+       "options": [
+        {
+         "id": "o1",
+         "audioId": "a0-p1-01"
+        },
+        {
+         "id": "o2",
+         "audioId": "a0-p1-03"
+        },
+        {
+         "id": "o3",
+         "audioId": "a0-p1-16"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Yana bir marta tinglang. Nomning boşi va oxirini alohida eşitib köring.",
+       "whyUz": "Bu E harfining nomi. Yozilişi: E e."
+      },
+      {
+       "id": "a0-ex-p1-final-t2c",
+       "skill": "name",
+       "promptUz": "Qaysi harfni eşitdingiz?",
+       "audioId": "a0-p1-77",
+       "options": [
+        {
+         "id": "o1",
+         "text": "A"
+        },
+        {
+         "id": "o2",
+         "text": "H"
+        },
+        {
+         "id": "o3",
+         "text": "K"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Yana bir marta tinglang. Nomning boşi va oxirini alohida eşitib köring.",
+       "whyUz": "Bu H harfining nomi. Yozilişi: H h."
+      }
+     ]
+    },
+    {
+     "skill": "sound",
+     "items": [
+      {
+       "id": "a0-ex-p1-final-t3",
+       "skill": "sound",
+       "promptUz": "Sözni tinglang. U qaysi harf bilan boşlanadi?",
+       "audioId": "a0-p1-129",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Z"
+        },
+        {
+         "id": "o2",
+         "text": "S"
+        },
+        {
+         "id": "o3",
+         "text": "F"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Sözni yana tinglang va özingiz sekin takrorlang. Birinçi tovuşda töxtang.",
+       "whyUz": "Sister (opa yoki singil) sözi s harfi bilan boşlanadi."
+      },
+      {
+       "id": "a0-ex-p1-final-t3b",
+       "skill": "sound",
+       "promptUz": "Sözni tinglang. U qaysi harf bilan boşlanadi?",
+       "audioId": "a0-p1-43",
+       "options": [
+        {
+         "id": "o1",
+         "text": "A"
+        },
+        {
+         "id": "o2",
+         "text": "O"
+        },
+        {
+         "id": "o3",
+         "text": "E"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Sözni yana tinglang va özingiz sekin takrorlang. Birinçi tovuşda töxtang.",
+       "whyUz": "Octopus (sakkizoyoq) sözi o harfi bilan boşlanadi."
+      },
+      {
+       "id": "a0-ex-p1-final-t3c",
+       "skill": "sound",
+       "promptUz": "Sözni tinglang. U qaysi harf bilan boşlanadi?",
+       "audioId": "a0-p1-14",
+       "options": [
+        {
+         "id": "o1",
+         "text": "D"
+        },
+        {
+         "id": "o2",
+         "text": "T"
+        },
+        {
+         "id": "o3",
+         "text": "P"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Sözni yana tinglang va özingiz sekin takrorlang. Birinçi tovuşda töxtang.",
+       "whyUz": "Table (stol) sözi t harfi bilan boşlanadi."
+      }
+     ]
+    },
+    {
+     "skill": "contrast",
+     "items": [
+      {
+       "id": "a0-ex-p1-final-t4",
+       "skill": "contrast",
+       "promptUz": "Mijoz ismini harflab aytdi. Qaysi ism?",
+       "audioId": "a0-p1-181",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Nigina"
+        },
+        {
+         "id": "o2",
+         "text": "Nigora"
+        },
+        {
+         "id": "o3",
+         "text": "Nodira"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Yana tinglang va har harfni qoğozga yozib boring. Keyin yozganingizni variantlar bilan soliştiring.",
+       "whyUz": "Harflar: N, I, G, O, R, A. Demak, Nigora."
+      },
+      {
+       "id": "a0-ex-p1-final-t4b",
+       "skill": "contrast",
+       "promptUz": "Mijoz ismini harflab aytdi. Qaysi ism?",
+       "audioId": "a0-p1-182",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Babur"
+        },
+        {
+         "id": "o2",
+         "text": "Botir"
+        },
+        {
+         "id": "o3",
+         "text": "Bobur"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Yana tinglang va har harfni qoğozga yozib boring. Keyin yozganingizni variantlar bilan soliştiring.",
+       "whyUz": "Harflar: B, O, B, U, R. Demak, Bobur."
+      },
+      {
+       "id": "a0-ex-p1-final-t4c",
+       "skill": "contrast",
+       "promptUz": "Mijoz ismini harflab aytdi. Qaysi ism?",
+       "audioId": "a0-p1-183",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Rustam"
+        },
+        {
+         "id": "o2",
+         "text": "Rasul"
+        },
+        {
+         "id": "o3",
+         "text": "Rahim"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Yana tinglang va har harfni qoğozga yozib boring. Keyin yozganingizni variantlar bilan soliştiring.",
+       "whyUz": "Harflar: R, U, S, T, A, M. Demak, Rustam."
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "id": "a0-ex-p1-final-r1",
+     "skill": "case",
+     "promptUz": "Katta A ning kiçik şaklini toping.",
+     "options": [
+      {
+       "id": "o1",
+       "text": "o"
+      },
+      {
+       "id": "o2",
+       "text": "a"
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Harfning halqasi, dumi va balandligiga qarang: ular qaysi tomonda?",
+     "whyUz": "A va a — bir harfning katta va kiçik şakllari."
+    },
+    {
+     "id": "a0-ex-p1-final-r2",
+     "skill": "name",
+     "promptUz": "Qaysi harfni eşitdingiz?",
+     "audioId": "a0-p1-92",
+     "options": [
+      {
+       "id": "o1",
+       "text": "J"
+      },
+      {
+       "id": "o2",
+       "text": "K"
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Yana bir marta tinglang. Nomning boşi va oxirini alohida eşitib köring.",
+     "whyUz": "Bu K harfining nomi. Yozilişi: K k."
+    },
+    {
+     "id": "a0-ex-p1-final-r3",
+     "skill": "sound",
+     "promptUz": "Sözni tinglang. U qaysi harf bilan boşlanadi?",
+     "audioId": "a0-p1-78",
+     "options": [
+      {
+       "id": "o1",
+       "text": "V"
+      },
+      {
+       "id": "o2",
+       "text": "F"
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Sözni yana tinglang va özingiz sekin takrorlang. Birinçi tovuşda töxtang.",
+     "whyUz": "Fish (baliq) sözi f harfi bilan boşlanadi."
+    },
+    {
+     "id": "a0-ex-p1-final-r4",
+     "skill": "contrast",
+     "promptUz": "Mijoz ismini harflab aytdi. Qaysi ism?",
+     "audioId": "a0-p1-185",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Aziz"
+      },
+      {
+       "id": "o2",
+       "text": "Laziz"
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Yana tinglang va har harfni qoğozga yozib boring. Keyin yozganingizni variantlar bilan soliştiring.",
+     "whyUz": "Harflar: L, A, Z, I, Z. Demak, Laziz."
     }
    ],
    "sourceUz": "Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Kokoro-82M). Til mutaxassisi körigi: kutilmoqda."
@@ -10617,6 +14163,328 @@
    "kind": "phrase",
    "transcript": "Z, as in zebra.",
    "ipa": "ziː æz ɪn ˈziːbrə",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-163",
+   "src": "audio/a0-p1-163-k.wav",
+   "kind": "spelling",
+   "transcript": "B, E, D",
+   "ipa": "biː iː diː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-164",
+   "src": "audio/a0-p1-164-k.wav",
+   "kind": "spelling",
+   "transcript": "B, A, G",
+   "ipa": "biː eɪ dʒiː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-165",
+   "src": "audio/a0-p1-165-k.wav",
+   "kind": "spelling",
+   "transcript": "B, I, G",
+   "ipa": "biː aɪ dʒiː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-166",
+   "src": "audio/a0-p1-166-k.wav",
+   "kind": "spelling",
+   "transcript": "D, A, D",
+   "ipa": "diː eɪ diː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-167",
+   "src": "audio/a0-p1-167-k.wav",
+   "kind": "spelling",
+   "transcript": "A, D, I, B, A",
+   "ipa": "eɪ diː aɪ biː eɪ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-168",
+   "src": "audio/a0-p1-168-k.wav",
+   "kind": "spelling",
+   "transcript": "H, A, B, I, B",
+   "ipa": "eɪtʃ eɪ biː aɪ biː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-169",
+   "src": "audio/a0-p1-169-k.wav",
+   "kind": "spelling",
+   "transcript": "K, A, M, I, L, A",
+   "ipa": "keɪ eɪ ɛm aɪ ɛl eɪ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-170",
+   "src": "audio/a0-p1-170-k.wav",
+   "kind": "spelling",
+   "transcript": "O, L, I, M",
+   "ipa": "oʊ ɛl aɪ ɛm",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-171",
+   "src": "audio/a0-p1-171-k.wav",
+   "kind": "spelling",
+   "transcript": "K, O, M, I, L",
+   "ipa": "keɪ oʊ ɛm aɪ ɛl",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-172",
+   "src": "audio/a0-p1-172-k.wav",
+   "kind": "spelling",
+   "transcript": "J, A, M, O, L",
+   "ipa": "dʒeɪ eɪ ɛm oʊ ɛl",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-173",
+   "src": "audio/a0-p1-173-k.wav",
+   "kind": "spelling",
+   "transcript": "M, A, L, I, K, A",
+   "ipa": "ɛm eɪ ɛl aɪ keɪ eɪ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-174",
+   "src": "audio/a0-p1-174-k.wav",
+   "kind": "spelling",
+   "transcript": "A, L, I, M",
+   "ipa": "eɪ ɛl aɪ ɛm",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-175",
+   "src": "audio/a0-p1-175-k.wav",
+   "kind": "spelling",
+   "transcript": "Z, A, F, A, R",
+   "ipa": "ziː eɪ ɛf eɪ ɑr",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-176",
+   "src": "audio/a0-p1-176-k.wav",
+   "kind": "spelling",
+   "transcript": "F, O, X",
+   "ipa": "ɛf oʊ ɛks",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-177",
+   "src": "audio/a0-p1-177-k.wav",
+   "kind": "spelling",
+   "transcript": "U, M, A, R",
+   "ipa": "juː ɛm eɪ ɑr",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-178",
+   "src": "audio/a0-p1-178-k.wav",
+   "kind": "spelling",
+   "transcript": "Z, A, R, I, N, A",
+   "ipa": "ziː eɪ ɑr aɪ ɛn eɪ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-179",
+   "src": "audio/a0-p1-179-k.wav",
+   "kind": "spelling",
+   "transcript": "Y, U, S, U, F",
+   "ipa": "waɪ juː ɛs juː ɛf",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-180",
+   "src": "audio/a0-p1-180-k.wav",
+   "kind": "spelling",
+   "transcript": "A, Z, I, Z, A",
+   "ipa": "eɪ ziː aɪ ziː eɪ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-181",
+   "src": "audio/a0-p1-181-k.wav",
+   "kind": "spelling",
+   "transcript": "N, I, G, O, R, A",
+   "ipa": "ɛn aɪ dʒiː oʊ ɑr eɪ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-182",
+   "src": "audio/a0-p1-182-k.wav",
+   "kind": "spelling",
+   "transcript": "B, O, B, U, R",
+   "ipa": "biː oʊ biː juː ɑr",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-183",
+   "src": "audio/a0-p1-183-k.wav",
+   "kind": "spelling",
+   "transcript": "R, U, S, T, A, M",
+   "ipa": "ɑr juː ɛs tiː eɪ ɛm",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-184",
+   "src": "audio/a0-p1-184-k.wav",
+   "kind": "spelling",
+   "transcript": "D, I, L, N, O, Z, A",
+   "ipa": "diː aɪ ɛl ɛn oʊ ziː eɪ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-185",
+   "src": "audio/a0-p1-185-k.wav",
+   "kind": "spelling",
+   "transcript": "L, A, Z, I, Z",
+   "ipa": "ɛl eɪ ziː aɪ ziː",
    "wordId": null,
    "accent": "en-US",
    "voice": "synthetic",
