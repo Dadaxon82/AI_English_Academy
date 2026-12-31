@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Eksport yaratgan: src/content/a0/letters/art.ts -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <path
+        android:fillColor="#92400E"
+        android:pathData="M52,70L68,70L72,112L48,112Z" />
+    <path
+        android:fillColor="#16A34A"
+        android:pathData="M12,56a24,24 0 1,0 48,0a24,24 0 1,0 -48,0Z" />
+    <path
+        android:fillColor="#16A34A"
+        android:pathData="M60,56a24,24 0 1,0 48,0a24,24 0 1,0 -48,0Z" />
+    <path
+        android:fillColor="#22C55E"
+        android:pathData="M32,36a28,28 0 1,0 56,0a28,28 0 1,0 -56,0Z" />
+    <path
+        android:fillColor="#22C55E"
+        android:pathData="M38,62a22,22 0 1,0 44,0a22,22 0 1,0 -44,0Z" />
+</vector>

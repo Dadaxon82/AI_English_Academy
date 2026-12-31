@@ -2,7 +2,7 @@
 
 Sana: 2026-12-26. Tarmoq: `a0-c1-electronic-textbook-v3`, boshlang'ich commit `4650f48`.
 Hujjat holati: **tasdiq va til mutaxassisi ekspertizasi kutilmoqda.** Bu yerda «Yangi» deb yozilgan darslardan faqat
-oltitasi (`a0-p1-letter-a`, `-e`, `-i`, `-o`, `-u`, `a0-p1-set-bcd`) tayyorlangan, qolganlari taklif.
+12 tasi (`a0-p1-letter-…` 5 ta, `a0-p1-set-…` 7 ta) tayyorlangan, qolganlari taklif.
 
 ## 1. Hujjatni qanday o'qish kerak
 
@@ -87,8 +87,7 @@ darslariga bog'lanmagan. Shuning uchun har darajaga vositachilik va muloqot dars
 |---|---|---|
 | **A0.1 Alifbo** | `a0-p1-letter-a` | **Tayyorlandi (sinov darsi)**, tasdiq kutilmoqda |
 | | `a0-p1-letter-e`, `-i`, `-o`, `-u` (unlilar: har biriga alohida dars, chunki ular bir nechta tovush beradi) | **Tayyorlandi** (2026-12-31), til mutaxassisi körigi kutilmoqda |
-| | `a0-p1-set-bcd` (undoshlar uchtadan) | **Tayyorlandi** (2026-12-31), til mutaxassisi körigi kutilmoqda |
-| | `a0-p1-set-fgh`, `-jkl`, `-mnp`, `-qrs`, `-tvw`, `-xyz` | Yangi |
+| | `a0-p1-set-bcd`, `-fgh`, `-jkl`, `-mnp`, `-qrs`, `-tvw`, `-xyz` (undoshlar uchtadan) | **Tayyorlandi** (2026-12-31), til mutaxassisi körigi kutilmoqda |
 | | `a0-p1-mix-1`, `-2`, `-3` (aralash tartibda takror) va `a0-p1-final` (26 harfning hammasi) | Yangi |
 | **A0.2 Tovushlar** | `a0-p2-short-vowels` (*cat, pen, sit, dog, sun*), `a0-p2-blend` (bo'lish va birlashtirish), `a0-p2-sh-ch`, `a0-p2-th` (*thin / this*), `a0-p2-final` | Yangi |
 | **A0.3 Birinchi muloqot** (boshlang'ich 7 kunlik modul) | `a0-day-01` … `a0-day-07` | Mavjud. Qayta ishlanadi: kalit o'rni, 7 ta matnsiz hukm, 7 ta audio |
