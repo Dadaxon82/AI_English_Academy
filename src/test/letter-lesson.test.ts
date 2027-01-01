@@ -103,7 +103,7 @@ describe.each(LETTER_LESSONS.map((l) => [l.titleUz, l] as const))('kontent: %s',
   })
 
   it('audio savolida variant yozuvi savolga mos: harf nomi, so‘z boshi va qo‘sh tovush IPA bilan tekshiriladi', () => {
-    if (lettersOf(lesson).length > 1) return
+    if (!lesson.id.startsWith('a0-p1-letter-')) return
     const name = ipaOf(lettersOf(lesson)[0]!.audioId).slice(1, -1)
     const short = ipaOf((lesson.book.find((c) => c.kind === 'word') as { soundAudioId: string }).soundAudioId).slice(1, -1)
     const ipa = (id?: string) => findLetterAudio(id)!.ipa.replace('ˈ', '')
@@ -120,7 +120,7 @@ describe.each(LETTER_LESSONS.map((l) => [l.titleUz, l] as const))('kontent: %s',
   })
 })
 
-describe.each(LETTER_LESSONS.filter((l) => l.upper.length > 1).map((l) => [l.titleUz, l] as const))('undoş harflar: %s', (_, lesson) => {
+describe.each(LETTER_LESSONS.filter((l) => l.id.startsWith('a0-p1-set-')).map((l) => [l.titleUz, l] as const))('undoş harflar: %s', (_, lesson) => {
   it('har harfning öz kartasi bor; harf nomi va söz boşi savollarining kaliti yozuvga mos', () => {
     const letters = lettersOf(lesson)
     expect(letters.map((x) => x.upper).join('')).toBe(lesson.upper)
@@ -149,6 +149,38 @@ describe.each(LETTER_LESSONS.filter((l) => l.upper.length > 1).map((l) => [l.tit
     }
     expect(labels.size).toBe(1)
   })
+})
+
+const REVIEWS = LETTER_LESSONS.filter((l) => /^a0-p1-(mix-\d|final)$/.test(l.id))
+
+describe.each(REVIEWS.map((l) => [l.titleUz, l] as const))('aralaş takror: %s', (_, lesson) => {
+  it('kalit yozuvning özidan çiqadi, eşitib ajratib bölmaydigan variant yöq', () => {
+    // Bitta tovuşni beradigan harflar bir savolda uçraşmaydi: söz boşidagi /k/ ham C, ham K böla oladi
+    const SAME = ['CK', 'CS', 'KQ', 'CQ', 'GJ', 'XS']
+    for (const i of allLetterItems(lesson)) {
+      const key = i.options.find((o) => o.id === i.answerId)!
+      const said = findLetterAudio(i.audioId)?.transcript
+      if (i.skill === 'contrast') expect(key.text!.toUpperCase().split('').join(', '), i.id).toBe(said)
+      if (i.skill === 'name' && said) expect(key.text, i.id).toBe(said[0])
+      if (i.skill === 'name' && !said) expect(i.promptUz, i.id).toContain(` ${findLetterAudio(key.audioId)!.transcript} harfining`)
+      if (i.skill === 'sound') {
+        expect(key.text, i.id).toBe((i.promptUz.includes('tugaydi') ? said!.at(-1)! : said![0]!).toUpperCase())
+        const shown = i.options.map((o) => o.text).join('')
+        for (const s of SAME) expect(shown.includes(s[0]!) && shown.includes(s[1]!), `${i.id}: ${s}`).toBe(false)
+      }
+    }
+  })
+
+  it('faqat ötilgan harflar qatnaşadi', () => {
+    const before = LETTER_LESSONS.slice(0, LETTER_LESSONS.indexOf(lesson)).filter((l) => !REVIEWS.includes(l))
+    const known = new Set(before.map((l) => l.upper).join(''))
+    for (const i of allLetterItems(lesson)) for (const o of i.options) for (const c of (o.text ?? findLetterAudio(o.audioId)!.transcript).toUpperCase().replace(/ /g, '')) expect(known.has(c), `${i.id}: ${c}`).toBe(true)
+  })
+})
+
+it('yakuniy testning mashq qismi 26 harfning har birini bir martadan söraydi', () => {
+  const asked = LETTER_LESSONS.at(-1)!.practice.flatMap((s) => (s.kind === 'item' && s.item.skill !== 'contrast' ? [s.item.options.find((o) => o.id === s.item.answerId)!.text!.toUpperCase()] : []))
+  expect([...asked].sort().join('')).toBe('ABCDEFGHIJKLMNOPQRSTUVWXYZ')
 })
 
 describe('urinish va variantlar tartibi', () => {

@@ -15,7 +15,7 @@ import type { LetterItem, LetterLesson, LetterSkill } from './types'
 import { cap, text, type Opt } from './vowels'
 
 /** Yozuv transkript böyiça topiladi: raqam qölda yozilmaydi. */
-function clip(transcript: string): string {
+export function clip(transcript: string): string {
   const found = LETTER_AUDIO.find((a) => a.transcript === transcript)
   if (!found) throw new Error(`Yozuv reyestrda yöq: ${transcript}`)
   return found.id
