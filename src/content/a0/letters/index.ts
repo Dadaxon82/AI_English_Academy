@@ -3,6 +3,7 @@ import { findLetterAudio } from './audio'
 import { letterA } from './letter-a'
 import { setBcd, setFgh, setJkl, setMnp, setQrs, setTvw, setXyz } from './consonants'
 import { alphabetFinal, mix1, mix2, mix3 } from './mixes'
+import { blend, shCh, shortVowels, soundsFinal, th } from './sounds'
 import { letterE, letterI, letterO, letterU } from './vowels'
 import type { LetterItem, LetterLesson } from './types'
 
@@ -10,10 +11,10 @@ export { LETTER_AUDIO, findLetterAudio } from './audio'
 export { LETTER_ART } from './art'
 export * from './types'
 
-export const LETTER_LESSONS: readonly LetterLesson[] = [letterA, letterE, letterI, letterO, letterU, setBcd, setFgh, mix1, setJkl, setMnp, mix2, setQrs, setTvw, setXyz, mix3, alphabetFinal]
+export const LETTER_LESSONS: readonly LetterLesson[] = [letterA, letterE, letterI, letterO, letterU, setBcd, setFgh, mix1, setJkl, setMnp, mix2, setQrs, setTvw, setXyz, mix3, alphabetFinal, shortVowels, blend, shCh, th, soundsFinal]
 
 /** Shu dars savollarining ID boshi — boshqa mashqlardan ajratish uchun. */
-export const LETTER_ITEM_PREFIX = 'a0-ex-p1-'
+export const LETTER_ITEM_PREFIX = 'a0-ex-p'
 
 export function findLetterLesson(id: string | undefined): LetterLesson | undefined {
   return LETTER_LESSONS.find((l) => l.id === id)
@@ -36,7 +37,7 @@ export function ipaOf(audioId: string | undefined): string {
 /** Darsda ishlatiladigan hamma yozuvlar (oldindan yuklash va eksport uchun). */
 export function lessonAudioIds(l: LetterLesson): string[] {
   const items = allLetterItems(l).flatMap((i) => [i.audioId, ...i.options.map((o) => o.audioId)])
-  const book = l.book.flatMap((c) => (c.kind === 'word' ? [c.wordAudioId, c.soundAudioId, c.nameAudioId] : c.kind === 'letter' ? c.letters.map((x) => x.audioId) : c.kind === 'goal' ? [c.audioId] : []))
+  const book = l.book.flatMap((c) => (c.kind === 'word' ? [c.wordAudioId, c.soundAudioId, c.nameAudioId] : c.kind === 'letter' ? c.letters.map((x) => x.audioId) : c.kind === 'sounds' ? c.rows.map((r) => r.audioId) : c.kind === 'goal' ? [c.audioId] : []))
   const steps = l.practice.flatMap((s) => (s.kind === 'item' ? [] : s.audioIds))
   const examples = Object.values(l.examples).flatMap((e) => e.clips.map((c) => c.audioId))
   return [...new Set([...book, ...steps, ...items, ...examples].filter((id): id is string => id !== undefined))]

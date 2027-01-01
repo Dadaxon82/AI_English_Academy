@@ -36,13 +36,25 @@ Tekshirilmagan narsa «o'tdi» deyilmaydi.
 Yakuniy testda dars to'rt ko'nikma isbotlanganda yakunlanadi. 26 harfning natijasi mashq hisobida ko'rinadi («27 tadan
 nechtasi birinchi urinishda»), lekin dars yakunlanishiga shart qilib qo'yilmagan.
 
-**Ovoz.** 184 yozuv: 161 tasi model bilan yaratilgan, 23 tasi (harflab aytilgan so'z va ismlar) shu yozuvlardagi harf
+## A0.2 Tovushlar
+
+| Dars | Savol | Matn va kalit (AI o'qib chiqdi) | Holat |
+|---|---|---|---|
+| `a0-p2-short-vowels`, `-blend`, `-sh-ch`, `-th`, `-final` | har birida 7 mashq (yakuniyda 8), 12 test savoli, 4 tiklanish savoli; kalitlar yozuvning transkripsiyasi bilan avtomatik solishtirilgan | ha | inson tekshiruvi kerak |
+
+Yakuniy testda oldingi darslarda bo'lmagan 8 ta so'z bor: jam, hen, mud, fix, wet, math, shelf, chin.
+
+**Ovoz (A0.1 va A0.2).** 241 yozuv: 218 tasi model bilan yaratilgan, 23 tasi (harflab aytilgan so'z va ismlar) shu yozuvlardagi harf
 nomlaridan ulangan. Hammasi sintezlangan: Kokoro-82M, `af_bella` ovozi. Har yozuvni alohida nutq tanuvchi model eshitib,
 kutilgan fonemalar bilan solishtirgan (`scripts/letter_audio.py`, «Harf audiosi» ishi logi). Shu tekshiruvda birinchi
 to'plam rad etildi: yakka unlilar oldida begona undosh bor edi. Endi harf nomi ibora ichidan, yakka tovush tekshirilgan
 so'zdan kesib olinadi (/ɪ/ «six» so'zidan), kuchsiz f, v, p bilan boshlanadigan so'zlar esa qisqa gapdan.
 
-**Inson eshitishi kerak bo'lgan yozuvlar:** yakka tovushlar `a0-p1-09` /æ/, `-10` /p/, `-19` /ɛ/, `-20` /ɪ/, `-21` /ɑ/,
+A0.2 so'zlari uchun yana bir o'lchov qo'shildi: yozuv unlisi boshqa so'zdan (pan va pen) qancha uzoq. «nut» va «sit» shu sababli
+olib tashlandi. Tanuvchi model unlisini aniq ajrata olmagan, **birinchi navbatda inson eshitishi kerak bo'lgan** so'zlar: big, bug, hut, mud,
+shut, fix, ship, math, cash, bath, fan, fun, net, chess.
+
+**Inson eshitishi kerak bo'lgan boshqa yozuvlar:** yakka tovushlar `a0-p1-09` /æ/, `-10` /p/, `-19` /ɛ/, `-20` /ɪ/, `-21` /ɑ/,
 `-22` /ʌ/ (model bunday qisqa bo'lakni baholay olmaydi) `-68` desk, `-70` city, `-78` fish, `-117` photo, `-125` quiet, `-139` video, `-153` yes, `-156` zero va `-07` hat, `-44` no, `-46` on, `-55` up, `-59` bus, `-60` cup
 (model unlini biroz boshqacha eshitdi).
 

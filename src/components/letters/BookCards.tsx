@@ -1,7 +1,7 @@
 /** Elektron darslik kartalari: maqsad, harf, so'z va qisqa xulosa. */
-import { LETTER_SKILLS, ipaOf, type BookCard, type LetterLesson } from '../../content/a0/letters'
+import { LETTER_ART, LETTER_SKILLS, ipaOf, type BookCard, type LetterLesson } from '../../content/a0/letters'
 import type { Clips } from '../../lib/clipPlayer'
-import { ClipButton, ClipControls } from './ClipButton'
+import { ClipButton, ClipControls, ClipIconButton } from './ClipButton'
 import LetterArt from './LetterArt'
 
 const Note = ({ children }: { children: string }) => <p className="rounded-2xl border-2 bg-[var(--panel-2)] p-3.5 text-sm">{children}</p>
@@ -87,6 +87,29 @@ export default function BookCardView({ card, lesson, clips }: { card: BookCard; 
           <Note>{card.noteUz}</Note>
         </>
       )}
+      {card.kind === 'sounds' && (
+        <>
+          <p className="text-lg font-semibold">{card.textUz}</p>
+          <ul className="grid gap-2">
+            {card.rows.map((r) => (
+              <li key={r.wordEn} className="flex items-center gap-3 rounded-2xl border-2 px-3 py-2">
+                {r.wordEn in LETTER_ART && <LetterArt word={r.wordEn} className="size-12 shrink-0" />}
+                <p className="min-w-0 flex-1">
+                  <b lang="en" className="text-xl">
+                    {r.wordEn}
+                  </b>{' '}
+                  <span className="muted">— {r.wordUz}</span>
+                  <span lang="en" className="block text-sm font-semibold text-navy-700 dark:text-navy-200">
+                    {r.mark} <span className="muted">{ipaOf(r.audioId)}</span>
+                  </span>
+                </p>
+                <ClipIconButton clips={clips} id={r.audioId} label={r.wordEn} />
+              </li>
+            ))}
+          </ul>
+          <Note>{card.noteUz}</Note>
+        </>
+      )}
       {card.kind === 'word' && <WordCard card={card} clips={clips} />}
       {card.kind === 'summary' && (
         <>
@@ -100,7 +123,7 @@ export default function BookCardView({ card, lesson, clips }: { card: BookCard; 
           <Note>{card.mistakeUz}</Note>
         </>
       )}
-      {card.kind !== 'summary' && <ClipControls clips={clips} ids={card.kind === 'word' ? [card.wordAudioId] : card.kind === 'letter' ? card.letters.map((x) => x.audioId) : [card.audioId]} />}
+      {card.kind !== 'summary' && <ClipControls clips={clips} ids={card.kind === 'word' ? [card.wordAudioId] : card.kind === 'letter' ? card.letters.map((x) => x.audioId) : card.kind === 'sounds' ? card.rows.map((r) => r.audioId) : [card.audioId]} />}
     </section>
   )
 }

@@ -179,8 +179,40 @@ describe.each(REVIEWS.map((l) => [l.titleUz, l] as const))('aralaş takror: %s',
 })
 
 it('yakuniy testning mashq qismi 26 harfning har birini bir martadan söraydi', () => {
-  const asked = LETTER_LESSONS.at(-1)!.practice.flatMap((s) => (s.kind === 'item' && s.item.skill !== 'contrast' ? [s.item.options.find((o) => o.id === s.item.answerId)!.text!.toUpperCase()] : []))
+  const asked = LETTER_LESSONS.find((l) => l.id === 'a0-p1-final')!.practice.flatMap((s) => (s.kind === 'item' && s.item.skill !== 'contrast' ? [s.item.options.find((o) => o.id === s.item.answerId)!.text!.toUpperCase()] : []))
   expect([...asked].sort().join('')).toBe('ABCDEFGHIJKLMNOPQRSTUVWXYZ')
+})
+
+describe.each(LETTER_LESSONS.filter((l) => l.id.startsWith('a0-p2-')).map((l) => [l.titleUz, l] as const))('tovuşlar: %s', (_, lesson) => {
+  const ipa = (en: string) => LETTER_AUDIO.find((a) => a.wordId === en)!.ipa
+  const vowel = (en: string) => /[æɛɪɑʌ]|iː|uː|eɪ/.exec(ipa(en))![0]
+  const START: [string, RegExp][] = [['sh', /^ʃ/], ['ch', /^tʃ/], ['th', /^[θð]/], ['s', /^s/], ['t', /^t(?!ʃ)/], ['d', /^d(?!ʒ)/], ['z', /^z/], ['w', /^w/], ['v', /^v/]]
+
+  it('kalit yozuvning talaffuziga mos va yagona', () => {
+    for (const i of allLetterItems(lesson)) {
+      const key = i.options.find((o) => o.id === i.answerId)!.text
+      const said = findLetterAudio(i.audioId)?.transcript
+      const options = i.options.map((o) => o.text!)
+      if (i.skill === 'name') {
+        const spelled = /: (.+?)\. Qaysi/.exec(i.promptUz)?.[1]?.replaceAll(' – ', '') ?? /«(.+?)»/.exec(i.promptUz)![1]
+        expect(findLetterAudio(i.options.find((o) => o.id === i.answerId)!.audioId)!.transcript, i.id).toBe(spelled)
+      } else if (i.promptUz.includes('unli tovuş xuddi')) expect(options.filter((o) => vowel(o) === vowel(said!)), i.id).toEqual([key])
+      else if (i.promptUz.includes('neçta')) expect(key, i.id).toBe(`${ipa(said!).replaceAll('ː', '').length} ta`)
+      else if (i.promptUz.includes('th qanday')) expect(key!.startsWith('Jarangli'), i.id).toBe(ipa(said!).includes('ð'))
+      else if (i.promptUz.includes('(inglizça yozuvda sh)')) expect(key, i.id).toBe(/^ʃ/.test(ipa(said!)) ? 'Boşida' : /[^t]ʃ$/.test(ipa(said!)) ? 'Oxirida' : 'Bu sözda yöq')
+      else if (i.promptUz.includes('boşlanadi')) expect(START.filter(([l, re]) => options.includes(l) && re.test(ipa(said!))).map(([l]) => l), i.id).toEqual([key])
+      else if (i.promptUz.includes('tugaydi')) expect(options.filter((o) => said!.endsWith(o)), i.id).toEqual([key])
+      else if (i.promptUz.includes('Örtasida')) expect(said!.slice(1, -1), i.id).toBe(key)
+      else if (said) expect(key, i.id).toBe(said)
+    }
+  })
+})
+
+it('A0.2 yakuniy testidagi kamida beşta söz oldingi darslarda uçramaydi', () => {
+  const last = LETTER_LESSONS.at(-1)!
+  const before = new Set(LETTER_LESSONS.slice(0, -1).flatMap(lessonAudioIds))
+  const read = allLetterItems(last).filter((i) => i.skill === 'name').map((i) => i.options.find((o) => o.id === i.answerId)!.audioId!)
+  expect(read.filter((id) => !before.has(id)).length).toBeGreaterThanOrEqual(5)
 })
 
 describe('urinish va variantlar tartibi', () => {
