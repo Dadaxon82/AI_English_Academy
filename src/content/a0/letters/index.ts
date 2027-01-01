@@ -1,6 +1,7 @@
 /** Harf darslari ro'yxati. Yangi harf qo'shilsa faqat shu yerga yoziladi. */
 import { A1_M2 } from '../../a1/m2'
 import { A1_M3 } from '../../a1/m3'
+import { A1_M4 } from '../../a1/m4'
 import { findLetterAudio } from './audio'
 import { letterA } from './letter-a'
 import { setBcd, setFgh, setJkl, setMnp, setQrs, setTvw, setXyz } from './consonants'
@@ -14,7 +15,7 @@ export { LETTER_AUDIO, findLetterAudio } from './audio'
 export { LETTER_ART } from './art'
 export * from './types'
 
-export const LETTER_LESSONS: readonly LetterLesson[] = [letterA, letterE, letterI, letterO, letterU, setBcd, setFgh, mix1, setJkl, setMnp, mix2, setQrs, setTvw, setXyz, mix3, alphabetFinal, shortVowels, blend, shCh, th, soundsFinal, mediatePrice, a0Final, ...A1_M2, ...A1_M3]
+export const LETTER_LESSONS: readonly LetterLesson[] = [letterA, letterE, letterI, letterO, letterU, setBcd, setFgh, mix1, setJkl, setMnp, mix2, setQrs, setTvw, setXyz, mix3, alphabetFinal, shortVowels, blend, shCh, th, soundsFinal, mediatePrice, a0Final, ...A1_M2, ...A1_M3, ...A1_M4]
 
 export function findLetterLesson(id: string | undefined): LetterLesson | undefined {
   return LETTER_LESSONS.find((l) => l.id === id)

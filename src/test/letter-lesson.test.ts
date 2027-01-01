@@ -286,6 +286,28 @@ describe('A1 «Kundalik ehtiyoj»: eşitilgan son, joy va tartib', () => {
   })
 })
 
+describe('A1 «Joy va vaqt»: eşitilgan vaqt, yöl raqami va yönaliş', () => {
+  const NUM: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20, thirty: 30, 'thirty-five': 35, forty: 40, 'forty-five': 45, fifty: 50 }
+  const WORDS: [RegExp, RegExp][] = [
+    [/left/, /çap/i], [/right/, /öng/i], [/straight ahead/, /Töğri/], [/first street/, /birinçi/], [/second street/, /ikkinçi/],
+    [/past the/, /ötib/], [/Go to the/, /borib/], [/bank/, /bank/i], [/school/, /maktab/i], [/park/, /boğ/i], [/museum/, /muzey/i], [/bridge/, /köprik/i], [/market/, /bozor/i], [/library/, /kutubxona/], [/station/, /vokzal/i],
+  ]
+
+  it('kalit yozuvga har jihatdan mos, qolgan variantlarning birortasi mos emas', () => {
+    const items = LETTER_LESSONS.filter((l) => l.id.startsWith('a1-m4-')).flatMap(allLetterItems)
+    const heard = items.filter((i) => /^(The (train|bus|plane) |Turn|Go|Take)/.test(findLetterAudio(i.audioId)?.transcript ?? ''))
+    expect(heard).toHaveLength(42)
+    for (const i of heard) {
+      const said = findLetterAudio(i.audioId)!.transcript
+      const [, h, m] = /leaves at (\S+) ([a-z-]+)/.exec(said) ?? []
+      const track = /platform ([a-z]+)/.exec(said)?.[1]
+      const fits = (o: string) =>
+        (!h || new RegExp(`(^|\\s)${NUM[h]}:${NUM[m!]}\\b`).test(o)) && (!track || new RegExp(`(^|\\s)${NUM[track]}-yöl`).test(o)) && (h !== undefined || track !== undefined || WORDS.every(([en, uz]) => !en.test(said) || uz.test(o)))
+      expect(i.options.filter((o) => fits(o.text!)).map((o) => o.id), i.id).toEqual([i.answerId])
+    }
+  })
+})
+
 describe('urinish va variantlar tartibi', () => {
   it('tartib bir marta aralashadi, qayta ochilganda o‘zgarmaydi, kalit ID bo‘yicha qoladi', () => {
     const orders = new Set<string>()

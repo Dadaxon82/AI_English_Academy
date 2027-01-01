@@ -9,5 +9,6 @@
 
 - A1 da yangi «Yangi taniş» bölimi, 5 ta qisqa dars: yangi odam bilan tanişiş, oilasi haqida söraş, u haqida yoziş, joy va vaqtni boşqaga yetkaziş, yakuniy dars.
 - A1 da yana bir bölim, «Kundalik ehtiyoj», 5 ta qisqa dars: dökon, avtobus, dorixona, yaqinlar uçun gapiriş, yakuniy dars.
+- A1 ning oxirgi bölimi, «Joy va vaqt», 5 ta qisqa dars: yöl söraş, jadval va e’lon, qisqa xabar yoziş, yetkaziş, yakuniy dars.
 - A0 va A1 tinglaş maşqlarida yangi, aniqroq va sekinroq yozuvlar.
 - A1 darslaridagi noaniq savollar tuzatildi, daraja imtihonida variantlar tartibi aralaştirildi.

@@ -115,6 +115,18 @@ Dorixona darsida dori nomi va davolash maslahati yo'q, maqsad kartasida «haqiqi
 **Ovoz.** 74 yangi gap, shu ikki ovozda. Nutq tanuvchi model barchasini kutilgan so'zlarga yaqin eshitdi; sonlar (thirty, forty, sixteen)
 aniq. **Birinchi navbatda inson eshitishi kerak:** `a0-p1-403` (library), `-353` (seventy), `-374` (next stop).
 
+## A1 «Joy va vaqt» (A1.M4)
+
+| Dars | Savol | Matn va kalit (AI o'qib chiqdi) | Holat |
+|---|---|---|---|
+| `a1-m4-directions`, `-timetable`, `-message`, `-pass-on`, `-final` | har birida 7 mashq va 1 namuna, 12 test savoli, 4 tiklanish savoli | ha | inson tekshiruvi kerak |
+
+Vaqt, yo'l raqami va yo'nalish so'raladigan 42 savolda kalit yozuv matni bilan avtomatik solishtirilgan. E'lonlardagi vaqtlar o'quv
+misoli, darsning o'zida ham shunday yozilgan.
+
+**Ovoz.** 62 yangi gap (`a0-p1-421`…`-482`), shu ikki ovozda. Nutq tanuvchi model barchasini kutilgan so'zlarga yaqin eshitdi; soat va
+platforma raqamlari alohida ko'rib chiqildi. Inson qulog'i bilan hali tekshirilmagan.
+
 ## Barcha darajalar
 
 Daraja imtihoni va sakrash testi savollarida variantlar aralashtirilmagan edi: to'g'ri javob deyarli doim birinchi yoki ikkinchi
