@@ -62,6 +62,8 @@ export type BookCard =
   | { kind: 'goal'; titleUz: string; textUz: string; audioId: string; phraseEn: string; phraseUz: string }
   | { kind: 'letter'; titleUz: string; textUz: string; noteUz: string; letters: { upper: string; lower: string; audioId: string }[] }
   | { kind: 'word'; titleUz: string; textUz: string; noteUz: string; wordAudioId: string; /** Yakka tovuş yozuvi: undoşlarda yöq, ular sözda eşitiladi. */ soundAudioId?: string; nameAudioId: string; wordEn: string; wordUz: string; imageAltUz: string }
+  /** Sözlar röyxati: belgi (a, sh, th), söz, rasmi bölsa rasmi va yozuvi. */
+  | { kind: 'sounds'; titleUz: string; textUz: string; noteUz: string; rows: { mark: string; wordEn: string; wordUz: string; audioId: string }[] }
   | { kind: 'summary'; titleUz: string; mistakeUz: string; pointsUz: string[] }
 
 export type PracticeStep =

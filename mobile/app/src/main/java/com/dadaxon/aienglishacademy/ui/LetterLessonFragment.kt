@@ -41,6 +41,7 @@ import com.dadaxon.aienglishacademy.data.LetterPart
 import com.dadaxon.aienglishacademy.data.LetterPracticeStep
 import com.dadaxon.aienglishacademy.data.LetterRun
 import com.dadaxon.aienglishacademy.data.LetterSkills
+import com.dadaxon.aienglishacademy.data.LetterSoundRow
 import com.dadaxon.aienglishacademy.databinding.FragmentShellBinding
 import com.dadaxon.aienglishacademy.domain.BonusKind
 import com.dadaxon.aienglishacademy.domain.Completes
@@ -60,6 +61,10 @@ import java.util.Locale
 
 /** Dars so'zlarining rasmlari: fayllarni `scripts/export-content-mobile.mjs` yasaydi. */
 private val LETTER_ART = mapOf(
+    "ship" to R.drawable.ic_letter_ship,
+    "chair" to R.drawable.ic_letter_chair,
+    "three" to R.drawable.ic_letter_three,
+    "bath" to R.drawable.ic_letter_bath,
     "apple" to R.drawable.ic_letter_apple,
     "egg" to R.drawable.ic_letter_egg,
     "insect" to R.drawable.ic_letter_insect,
@@ -470,6 +475,11 @@ class LetterLessonFragment : Fragment() {
                 host.addView(Rows.body(ctx, card.noteUz.orEmpty()))
             }
             "word" -> addWordCard(host, card)
+            "sounds" -> {
+                host.addView(Rows.body(ctx, card.textUz.orEmpty()).apply { setTypeface(typeface, Typeface.BOLD) })
+                for (r in card.rows.orEmpty()) host.addView(soundRow(ctx, r))
+                host.addView(Rows.body(ctx, card.noteUz.orEmpty()))
+            }
             else -> {
                 for (point in card.pointsUz.orEmpty()) {
                     host.addView(panel(ctx) { it.addView(Rows.body(ctx, point).apply { setTypeface(typeface, Typeface.BOLD); top(0) }) })
@@ -477,8 +487,28 @@ class LetterLessonFragment : Fragment() {
                 host.addView(Rows.body(ctx, card.mistakeUz.orEmpty()))
             }
         }
-        val ids = card.letters?.map { it.audioId } ?: listOfNotNull(card.audioId ?: card.wordAudioId)
+        val ids = card.letters?.map { it.audioId } ?: card.rows?.map { it.audioId } ?: listOfNotNull(card.audioId ?: card.wordAudioId)
         if (ids.isNotEmpty()) addClipControls(host, ids)
+    }
+
+    /** Söz, tarjimasi va transkripsiyasi; rasmi bölsa çapda turadi. */
+    private fun soundRow(ctx: Context, r: LetterSoundRow) = row(ctx).apply {
+        LETTER_ART[r.wordEn]?.let { art ->
+            addView(
+                ImageView(ctx).apply {
+                    setImageResource(art)
+                    importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+                    layoutParams = LinearLayout.LayoutParams(Rows.dp(ctx, 48), Rows.dp(ctx, 48)).apply { marginEnd = Rows.dp(ctx, 12) }
+                },
+            )
+        }
+        addView(
+            column(ctx).apply {
+                layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+                addView(Rows.body(ctx, "${r.mark} ${letters.ipaOf(r.audioId)} · ${r.wordUz}").apply { top(0) })
+                addView(clipButton(r.audioId, english(r.wordEn)))
+            },
+        )
     }
 
     private fun addWordCard(host: ViewGroup, card: LetterBookCard) {
@@ -889,7 +919,10 @@ class LetterLessonFragment : Fragment() {
             if (lessons.isEmpty()) return
             host.addView(Rows.sectionTitle(ctx, f.getString(R.string.letters_card_title)))
             host.addView(Rows.small(ctx, f.getString(R.string.letters_card_body)))
+            var module = ""
             for (l in lessons) {
+                if (l.moduleUz != module) host.addView(Rows.small(ctx, l.moduleUz).apply { setTypeface(typeface, Typeface.BOLD) })
+                module = l.moduleUz
                 val run = data.letters[l.id]
                 val done = LetterLessonLogic.letterDone(data.path.passedTests, l.id)
                 val due = LetterLessonLogic.dueSkills(l, data.srs, data.attempts, System.currentTimeMillis()).isNotEmpty()

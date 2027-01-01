@@ -55,7 +55,9 @@ data class LetterExample(val textUz: String, val clips: List<LetterClip>)
 
 data class LetterShape(val upper: String, val lower: String, val audioId: String)
 
-/** Darslik kartasi; [kind]: `goal` | `letter` | `word` | `summary`. */
+data class LetterSoundRow(val mark: String, val wordEn: String, val wordUz: String, val audioId: String)
+
+/** Darslik kartasi; [kind]: `goal` | `letter` | `word` | `sounds` | `summary`. */
 data class LetterBookCard(
     val kind: String,
     val titleUz: String,
@@ -63,6 +65,7 @@ data class LetterBookCard(
     val noteUz: String?,
     val audioId: String?,
     val letters: List<LetterShape>?,
+    val rows: List<LetterSoundRow>?,
     val phraseEn: String?,
     val phraseUz: String?,
     val wordAudioId: String?,

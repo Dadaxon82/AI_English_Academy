@@ -38,13 +38,18 @@ export default function LetterLessonCard() {
     <Card as="section" className="grid gap-3">
       <div className="grid gap-1">
         <h2 className="text-lg font-extrabold">Alifbo: harf va tovuş</h2>
-        <p className="text-sm muted">Harfni taniş, nomini eşitib ajratiş va söz boşidagi tovuşni topiş. Bu darslar tavsiya: oçiq kunlaringiz va natijalaringiz özgarmaydi.</p>
+        <p className="text-sm muted">Harfni taniş, nomini eşitib ajratiş va qisqa sözlarni öqiş. Bu darslar tavsiya: oçiq kunlaringiz va natijalaringiz özgarmaydi.</p>
       </div>
-      <ul className="grid gap-2">
-        {LETTER_LESSONS.map((l) => (
-          <Row key={l.id} lesson={l} />
-        ))}
-      </ul>
+      {[...new Set(LETTER_LESSONS.map((l) => l.moduleUz))].map((module) => (
+        <div key={module} className="grid gap-2">
+          <p className="font-extrabold muted">{module}</p>
+          <ul aria-label={module} className="grid gap-2">
+            {LETTER_LESSONS.filter((l) => l.moduleUz === module).map((l) => (
+              <Row key={l.id} lesson={l} />
+            ))}
+          </ul>
+        </div>
+      ))}
     </Card>
   )
 }
