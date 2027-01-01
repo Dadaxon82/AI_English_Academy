@@ -35,7 +35,7 @@ function Row({ lesson }: { lesson: LetterLesson }) {
 
 const TEXT: Record<LetterLesson['level'], { title: string; body: string }> = {
   A0: { title: 'Alifbo, tovuşlar va birinçi muloqot', body: 'Harfni taniş, nomini eşitib ajratiş va qisqa sözlarni öqiş.' },
-  A1: { title: 'Qisqa muloqot darslari', body: 'Yangi odam bilan tanişiş, oilasi haqida söraş, xabarni yetkaziş. Yetti kunlik darslardan keyin qulay.' },
+  A1: { title: 'Qisqa muloqot darslari', body: 'Tanişuv, dökon, avtobus va dorixonada gaplaşiş, xabarni yetkaziş. Yetti kunlik darslardan keyin qulay.' },
 }
 
 export default function LetterLessonCard({ level }: { level: LetterLesson['level'] }) {
