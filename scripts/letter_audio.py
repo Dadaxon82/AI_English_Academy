@@ -57,7 +57,7 @@ def to_kokoro(ipa, kind, question=False):
 
 def ear_tokens(ipa, vocab):
     """Reyestr IPA si -> tanuvçi modelning belgilari (eng uzun moslik)."""
-    ipa = re.sub(r'[ˈˌ\s.,]', '', ipa).replace('ɜr', 'ɜː').replace('r', 'ɹ').replace('ɑ', 'ɑː').replace('g', 'ɡ')
+    ipa = re.sub(r'[ˈˌ\s.,?]', '', ipa).replace('ɜr', 'ɜː').replace('r', 'ɹ').replace('ɑ', 'ɑː').replace('g', 'ɡ')
     out = []
     while ipa:
         n = next((n for n in (3, 2, 1) if ipa[:n] in vocab and ipa[n:n + 1] != 'ː'), None)

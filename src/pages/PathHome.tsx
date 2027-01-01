@@ -24,7 +24,7 @@ export default function PathHome() {
   const unit = layout.units.find((u) => u.dayId === (seen ?? focus?.dayId)) ?? layout.units[0]
   const section = currentSectionInfo(data)?.section
   const part = section?.days.some((d) => d.id === unit?.dayId) ? section.part : unit && unit.dayNumber > 4 ? 2 : 1
-  const short = level === 'A0' || level === 'A1' ? nextLetterLesson(data.path.passedTests, level) : undefined
+  const short = level === 'A0' || level === 'A1' || level === 'A2' ? nextLetterLesson(data.path.passedTests, level) : undefined
 
   return (
     <div className="relative -mx-3 sm:mx-auto w-auto sm:w-full sm:max-w-[42.5rem] sm:rounded-3xl overflow-clip">

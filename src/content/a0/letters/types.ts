@@ -76,7 +76,7 @@ export type PracticeStep =
 export interface LetterLesson {
   id: string
   /** A1 dan boşlab şu qolipda qisqa muloqot darslari (`../../a1/m2.ts`). */
-  level: 'A0' | 'A1'
+  level: 'A0' | 'A1' | 'A2'
   moduleUz: string
   /** Ro'yxatdagi nom. */
   titleUz: string

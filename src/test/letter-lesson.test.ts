@@ -39,7 +39,7 @@ describe.each(LETTER_LESSONS.map((l) => [l.titleUz, l] as const))('kontent: %s',
   it('har savolda barqaror ID, bitta kalit, yordam va izoh bor', () => {
     expect(new Set(items.map((i) => i.id)).size).toBe(items.length)
     for (const i of items) {
-      expect(i.id).toMatch(/^(a0-ex-p|a1-ex-m)\d-/)
+      expect(i.id).toMatch(/^(a0-ex-p|a[12]-ex-m)\d-/)
       expect(i.id).not.toContain(':')
       expect(i.options.map((o) => o.id), i.id).toEqual(i.options.map((_, n) => `o${n + 1}`))
       expect(i.options.filter((o) => o.id === i.answerId), i.id).toHaveLength(1)

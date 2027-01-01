@@ -182,6 +182,7 @@ class SectionsFragment : Fragment() {
         // Alifbo darslari A1+ o'quvchiga ham ochiq: darajasini o'zgartirmasdan kiradi.
         if (s.id == "a0-1") LetterLessonFragment.addCards(this, col, Levels.A0)
         if (s.id == "a1-2") LetterLessonFragment.addCards(this, col, Levels.A1)
+        if (s.id == "a2-2") LetterLessonFragment.addCards(this, col, Levels.A2)
 
         // Tugmalar — veb'dagi holatlar (kontenti yo'q bo'limda tugma yo'q).
         when {
