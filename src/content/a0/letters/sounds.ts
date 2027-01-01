@@ -19,7 +19,7 @@ const UZ: Record<string, string> = {
   catch: 'tutib olmoq', chair: 'stul', cheap: 'arzon', chess: 'şaxmat', chin: 'iyak', chip: 'çip', chop: 'töğramoq', cup: 'piyola', cut: 'kesmoq', day: 'kun',
   den: 'in, uya', fan: 'ventilyator', fish: 'baliq', fix: 'tuzatmoq', fox: 'tulki', fun: 'maroqli', hand: 'qöl', hat: 'şlyapa', hen: 'tovuq', hot: 'issiq',
   hut: 'kulba', jam: 'murabbo', leg: 'oyoq', lunch: 'tuşlik', man: 'erkak kişi', map: 'xarita', math: 'matematika', men: 'erkaklar', milk: 'sut', mud: 'loy',
-  net: 'tör', not: 'emas', nut: 'yonğoq', pan: 'tova', pen: 'ruçka', pin: 'töğnoğiç', pot: 'qozon', red: 'qizil', run: 'yugurmoq', she: 'u (ayol)',
+  net: 'tör', not: 'emas', nut: 'yonğoq', pan: 'tova', pen: 'ruçka', pin: 'töğnoğiç', pot: 'qozon', red: 'qizil', run: 'yugurmoq', she: 'u, ayol kişi',
   sheep: 'qöy', shelf: 'tokça', ship: 'kema', shut: 'yopmoq', shop: 'döqon', sing: 'kuylamoq', sink: 'rakovina', sit: 'ötirmoq', six: 'olti', sun: 'quyoş',
   ten: 'ön', thank: 'raxmat aytmoq', that: 'ana u', then: 'keyin', they: 'ular', thin: 'ingiçka', thing: 'narsa', think: 'öylamoq', this: 'bu', three: 'uç',
   tin: 'qalay', top: 'tepa', tree: 'daraxt', up: 'yuqoriga', vest: 'jilet', wash: 'yuvmoq', watch: 'qöl soati', west: 'ğarb', wet: 'höl',

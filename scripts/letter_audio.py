@@ -32,6 +32,7 @@ SOUND_WORDS = {
     'ʌ': ('ˈʌp', 'ˈʌpəɹ', 'ˈʌɡli', 'ˈʌðəɹ'),
     'p': ('ˈʌp', 'mˈæp', 'kˈʌp', 'tˈɑp', 'stˈɑp'),
 }
+SHORT = ('æ', 'ɛ', 'ɪ', 'ɑː', 'ʌ')
 HOP = 600  # pred_dur dagi bitta qadam, 24 kHz da
 VOWELS = 'AIOQWYiuæɑɔəɚɛɜɪʊʌᵊ'
 # Reyestr IPA si -> Kokoro belgilari (amerikança): diftonglar bitta katta harf, uzunlik belgisi yöq
@@ -65,6 +66,14 @@ def ear_tokens(ipa, vocab):
         out.append(ipa[:n])
         ipa = ipa[n:]
     return out
+
+
+def rivals(tokens):
+    """Bir böğinli sözning unlisi boşqa qisqa unliga almaşgan körinişlari: pan uçun pɛn, pɪn, pɑːn, pʌn."""
+    at = [i for i, t in enumerate(tokens) if t in SHORT]
+    if len(at) != 1:
+        return []
+    return [[*tokens[:at[0]], v, *tokens[at[0] + 1:]] for v in SHORT if v != tokens[at[0]]]
 
 
 def finish(x):
@@ -220,7 +229,7 @@ def make(todo):
             yield f'uçlik {speed}', x, x, want
             if a['kind'] == 'word':
                 # Söz boşidagi kuçsiz f, v, p yakka aytilganda yöqolib qoladi: qisqa gapning pauzadan keyingi qismi
-                for lead in ('ɪt ɪz, ', 'ðɪs ɪz ə nˈu wˈɜɹd, '):
+                for lead in ('ɪt ɪz, ', 'ðɪs ɪz ə nˈu wˈɜɹd, ', 'nˈO, ɪt ɪz, ', 'ðə wˈɜɹd ɪz, '):
                     x, at = say(lead + ps, speed)
                     x = finish(x[at(len(lead) - 1):])
                     yield f'gapdan {speed}', x, x, want
@@ -264,10 +273,13 @@ def make(todo):
         tries = []
         for how, x, whole, tokens in variants(a, ps, wants[a['id']]):
             logp, got = listen(whole)
-            tries.append((score(logp, tokens), how, got, x))
-        bad, how, got, x = min(tries, key=lambda t: t[0])
+            bad = score(logp, tokens)
+            # Unlisi boşqa sözdan qança uzoq: manfiy bölsa, model aynan şu unlini eşitgan
+            margin = bad - min((score(logp, o) for o in rivals(tokens)), default=bad) if a['kind'] == 'word' else 0
+            tries.append((bad, margin, how, got, x))
+        bad, margin, how, got, x = min(tries, key=lambda t: t[0] + 2 * t[1])
         sf.write(ROOT / 'public' / a['src'], x, RATE, subtype='PCM_16')
-        print(f"ESHITILDI {bad:5.2f} {a['id']} {a['transcript']} /{a['ipa']}/ eşitildi: {got} ({how}, {len(x) / RATE:.2f}s)", flush=True)
+        print(f"ESHITILDI {bad:5.2f} {a['id']} {a['transcript']} /{a['ipa']}/ unli {margin:+.2f} eşitildi: {got} ({how}, {len(x) / RATE:.2f}s)", flush=True)
 
 
 def test():
@@ -276,6 +288,7 @@ def test():
     for (ipa, kind), want in cases.items():
         assert to_kokoro(ipa, kind) == want, (ipa, to_kokoro(ipa, kind), want)
     assert ear_tokens('ʌmˈbrɛlə', {*'ʌmbɹɛlə'}) == [*'ʌmbɹɛlə'] and ear_tokens('ˈɑn', {'ɑː', 'n'}) == ['ɑː', 'n'] and ear_tokens('juː', {'ju', 'j', 'uː'}) == ['j', 'uː']
+    assert rivals(['p', 'æ', 'n'])[0] == ['p', 'ɛ', 'n'] and len(rivals(['p', 'æ', 'n'])) == 4 and rivals(['æ', 'p', 'ɪ']) == []
 
 
 if __name__ == '__main__':
