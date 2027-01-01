@@ -237,8 +237,8 @@ const pharmacy: LetterLesson = {
   id: 'a1-m3-pharmacy',
   titleUz: 'Dorixonada',
   headingUz: 'Dorixona',
-  upper: '+',
-  lower: '+',
+  upper: 'Dori',
+  lower: 'Dori',
   goalsUz: {
     case: 'Dori qança va qaçon içilişini eşitib tuşunaman.',
     name: 'Nima oğriyotganini inglizça ayta olaman.',
@@ -344,8 +344,8 @@ const passOn: LetterLesson = {
   id: 'a1-m3-pass-on',
   titleUz: 'Yaqinlar uçun gapiriş',
   headingUz: 'Örtada turib',
-  upper: '↔',
-  lower: '↔',
+  upper: '2 til',
+  lower: '2 til',
   goalsUz: {
     case: 'Inglizça xarid röyxatini özbekça yetkaza olaman.',
     name: 'Yaqinimga kerak narsani sotuvçiga ayta olaman.',
