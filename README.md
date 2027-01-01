@@ -1138,4 +1138,4 @@ bajariladi.
 
 ## 7. Litsenziya va kontent
 
-Audio fayllarning hammasi Kokoro-82M (Apache 2.0) bilan sintezlangan: harf va qisqa darslar (`a0-p1-*-k.wav`, `.mp3`) «Harf audiosi», tinglaş suhbatlari (A0, A1) «Tinglaş audiosi» GitHub işida yaratiladi (`scripts/letter_audio.py`, `scripts/listening_audio.py`).
+Audio fayllarning hammasi Kokoro-82M (Apache 2.0) bilan sintezlangan: harf va qisqa darslar (`a0-p1-*-k.wav`, `.mp3`) «Harf audiosi», tinglaş suhbatlari (A0, A1, A2) «Tinglaş audiosi» GitHub işida yaratiladi (`scripts/letter_audio.py`, `scripts/listening_audio.py`).

@@ -306,7 +306,7 @@ export const listening: ListeningTask = {
       { start: 46, end: 50, text: 'Nodira: I agree. I’ll tell my parents tonight.' },
     ],
   },
-  transcriptPolicy: 'always',
+  transcriptPolicy: 'after-first-listen',
   exercises: [
     {
       ...L,

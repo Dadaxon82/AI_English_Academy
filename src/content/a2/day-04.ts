@@ -323,7 +323,7 @@ export const listening: ListeningTask = {
       { start: 43, end: 47, text: 'Presenter: Have a nice weekend, and don’t forget your umbrella on Sunday!' },
     ],
   },
-  transcriptPolicy: 'always',
+  transcriptPolicy: 'after-first-listen',
   exercises: [
     {
       ...L,

@@ -312,7 +312,7 @@ export const listening: ListeningTask = {
       { start: 44, end: 49, text: 'Mother: Look, they have just opened our gate. Let’s go!' },
     ],
   },
-  transcriptPolicy: 'always',
+  transcriptPolicy: 'after-first-listen',
   exercises: [
     {
       ...L,

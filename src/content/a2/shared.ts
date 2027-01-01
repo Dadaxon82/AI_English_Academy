@@ -9,7 +9,7 @@ export const R = { level: 'A2' as const, skill: 'reading' as const }
 export const L = { level: 'A2' as const, skill: 'listening' as const }
 export const V = { level: 'A2' as const, skill: 'vocabulary' as const }
 
-/** Tinglash audiosi: fayl hali yaratilmagan — pleyer KO'RSATILMAYDI, mashqlar transkript asosida. */
+/** Tinglaş audiosi: yozuv manzili va vaqtlari `listening-times.json` dan qöşiladi (`content/index.ts`). */
 export const NO_AUDIO = {
   src: '',
   fileAvailable: false,

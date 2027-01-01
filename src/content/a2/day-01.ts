@@ -326,13 +326,13 @@ export const listening: ListeningTask = {
       { start: 49, end: 53, text: 'Jasur: Show me your photos after the lesson!' },
     ],
   },
-  transcriptPolicy: 'always',
+  transcriptPolicy: 'after-first-listen',
   exercises: [
     {
       ...L,
       id: 'a2-ex-l1-01',
       kind: 'multiple-choice',
-      instructionUz: 'Suhbatni öqib (tinglab), savolga javob bering.',
+      instructionUz: 'Suhbatni tinglab, savolga javob bering.',
       explanationUz: 'Malika: “I travelled to Samarkand with my parents.”',
       difficulty: 1,
       tags: ['listening gist'],

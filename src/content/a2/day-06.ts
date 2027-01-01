@@ -317,7 +317,7 @@ export const listening: ListeningTask = {
       { start: 49, end: 52, text: 'Nigora: Thank you, doctor.' },
     ],
   },
-  transcriptPolicy: 'always',
+  transcriptPolicy: 'after-first-listen',
   exercises: [
     {
       ...L,

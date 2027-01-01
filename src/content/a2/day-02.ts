@@ -315,13 +315,13 @@ export const listening: ListeningTask = {
       { start: 49, end: 55, text: 'Bobur: I wrote my first story at twelve. It was about my dog, Böri.' },
     ],
   },
-  transcriptPolicy: 'always',
+  transcriptPolicy: 'after-first-listen',
   exercises: [
     {
       ...L,
       id: 'a2-ex-l2-01',
       kind: 'multiple-choice',
-      instructionUz: 'Intervyuni öqib (tinglab), savolga javob bering.',
+      instructionUz: 'Intervyuni tinglab, savolga javob bering.',
       explanationUz: 'Bobur: “My parents were teachers at the village school.”',
       difficulty: 1,
       tags: ['listening detail'],

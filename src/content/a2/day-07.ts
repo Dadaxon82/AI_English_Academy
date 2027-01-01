@@ -310,7 +310,7 @@ export const listening: ListeningTask = {
       { start: 45, end: 50, text: 'Madina: Here you are. Thank you very much!' },
     ],
   },
-  transcriptPolicy: 'always',
+  transcriptPolicy: 'after-first-listen',
   exercises: [
     {
       ...L,
