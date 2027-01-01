@@ -328,7 +328,7 @@ describe('A2 «Uçraşuvni kelişiş»: özgargan vaqt va joy', () => {
       const hour = HOURS.indexOf(times[0]![2]!) + 1
       const part = times[0]![1]
       const clock = part?.startsWith('half') ? `${hour}:30` : part === 'quarter past ' ? `${hour}:15` : part ? `${hour - 1}:45` : `${hour}:00`
-      const fits = (o: string) => o.endsWith(clock) && !/ertalab/.test(o) && (!o.includes(',') || DAYS.every(([en, uz]) => !en.test(text) || uz.test(o)))
+      const fits = (o: string) => ` ${o}`.endsWith(` ${clock}`) && !/ertalab/.test(o) && (!o.includes(',') || DAYS.every(([en, uz]) => !en.test(text) || uz.test(o)))
       expect(i.options.filter((o) => fits(o.text!)).map((o) => o.id), i.id).toEqual([i.answerId])
     }
   })
