@@ -7,7 +7,7 @@ Holat: 2027-01-01, ilova 1.11.0 (kod tayyor, chiqarish tasdig'i yo'q; oxirgi chi
 | Nima | Manba | Android qanday oladi | Nima tekshiradi |
 |---|---|---|---|
 | Darslar, savollar, so'zlar, suhbatlar | `src/content/` | `scripts/export-content-mobile.mjs` JSON yozadi | `ContentRepositoryTest`, `ExportedContentParityTest`, `DialoguesParityTest` |
-| Harf darslari va A1 qisqa darslari | `src/content/a0/letters`, `src/content/a1/m2.ts`, `m3.ts` | `letters.json` | `letter-parity.test.ts`, `LetterParityTest` |
+| Harf darslari va A1 qisqa darslari | `src/content/a0/letters`, `src/content/a1/m2.ts`, `m3.ts`, `m4.ts` | `letters.json` | `letter-parity.test.ts`, `LetterParityTest` |
 | Yasama savollar (so'z o'yini, dars qadamlari) | sayt funksiyalari | Kotlin nusxasi | `GeneratedExercisesParityTest` (3538 savol, 294 dars) |
 | Javobni tekshirish: baho, to'g'ri javob, izoh | `src/lib/check.ts` | `AnswerChecker.kt` | `CheckParityTest` (2028 javob) |
 | Variantlar tartibi | `src/lib/optionOrder.ts` | `OptionOrder.kt` | `src/test/fixtures/option-order.json`: ikkala testda bir fayl |

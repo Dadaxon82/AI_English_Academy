@@ -120,7 +120,7 @@ tanlanishi **loyiha egasi qarori**. Mavjud o'quvchiga A0.1 faqat tavsiya qilinad
 | **A1.M1 Boshlang'ich 7 kun** | `a1-day-01` … `a1-day-07`, sinov imtihoni bor | Mavjud. Qayta ishlanadi: kalit o'rni |
 | **A1.M2 Yangi tanish** | `a1-m2-meet`, `-ask-family`, `-write-about-friend`, `-pass-on`, `-final` | Tayyor, inson tekshiruvi kerak. Erkin yozuv va og'zaki suhbat baholanmaydi |
 | **A1.M3 Kundalik ehtiyoj** (dorixona, avtobus, do'kon) | `a1-m3-shop`, `-bus`, `-pharmacy`, `-pass-on`, `-final` | Tayyor, inson tekshiruvi kerak. Og'zaki suhbat baholanmaydi |
-| **A1.M4 Joy va vaqt** | `a1-m4-directions`, `-timetable`, `-message`, `-pass-on`, `-final` | Yangi |
+| **A1.M4 Joy va vaqt** | `a1-m4-directions`, `-timetable`, `-message`, `-pass-on`, `-final` | Tayyor, inson tekshiruvi kerak. Erkin yozuv va og'zaki suhbat baholanmaydi |
 
 | Natija | CEFR mosligi | Dars | Oldingi bilim | Mashq | Mustaqil dalil | Takror |
 |---|---|---|---|---|---|---|
@@ -288,12 +288,12 @@ uchun tasdiq kerak.
 | Daraja | Mavjud dars kuni | Qayta ishlanadigan | Taklif qilingan yangi dars | Shundan tayyor |
 |---|---:|---:|---:|---:|
 | A0 | 7 | 7 | 23 | 23 |
-| A1 | 7 | 7 | 15 | 10 |
+| A1 | 7 | 7 | 15 | 15 |
 | A2 | 7 | 7 | 15 va sinov imtihoni | 0 |
 | B1 | 7 | 7 | 15 va sinov imtihoni | 0 |
 | B2 | 7 | 7 | 15 va sinov imtihoni | 0 |
 | C1 | 7 | 7 | 15 va sinov imtihoni | 0 |
-| **Jami** | **42** | **42** | **98 va 5 sinov imtihoni** | **33** |
+| **Jami** | **42** | **42** | **98 va 5 sinov imtihoni** | **38** |
 
 Mavjud darslarning hammasi «Qayta ishlanadi» deb belgilandi, chunki javob kalitining o'rni barcha darajalarda taxmin
 qilinadigan bo'lib chiqdi. ID, matn va natijalar saqlanadi.
