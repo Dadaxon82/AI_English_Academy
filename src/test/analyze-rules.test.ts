@@ -49,6 +49,16 @@ describe('analyzeWriting — töğri matn jazolanmasin', () => {
 })
 
 describe('analyzeWriting — mustInclude qidiruvi', () => {
+  it.each([
+    ["didn't", 'I didn’t go out.'],
+    ["didn't", 'I did not go out.'],
+    ['i have', 'I’ve been to Khiva.'],
+    ['will', 'It won’t rain.'],
+  ])('«%s» bor: %s', (pattern, text) => {
+    const a = analyzeWriting(text, { ...stubTask, mustInclude: [{ pattern, whyUz: 'Kerak.' }] })
+    expect(a.errors.filter((e) => e.kind === 'content')).toEqual([])
+  })
+
   it('naqş matn örtasida bölsa ham topiladi', () => {
     const text = 'Yesterday my family and friends went out last weekend because it was sunny. ' + cleanA1
     const a = analyzeWriting(text, {

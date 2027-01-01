@@ -88,7 +88,7 @@ narx gaplaridagi thousand som.
 **Tinglash yozuvlari (A0 va A1).** 15 suhbat Kokoro-82M bilan qayta yozildi: har so'zlovchining o'z ovozi bor, tezlik A0 da
 daqiqasiga 85–125, A1 da 119–147 so'z (ism yorliqlarisiz). Gaplarning vaqti yozuvdan olingan; ilgari matndagi vaqt yozuvga to'g'ri
 kelmasdi. Nutq tanuvchi model (Whisper) ismlardan boshqa hamma so'zni to'g'ri eshitdi. **Inson eshitishi kerak:** o'zbekcha ismlar
-(Javlon, Gulnora Saidova, Bekzod, Dilnoza, Farrukh) va sekinlashtirilgan ovozning tabiiyligi. A2–C1 suhbatlarida yozuv hali yo'q.
+(Javlon, Gulnora Saidova, Bekzod, Dilnoza, Farrukh) va sekinlashtirilgan ovozning tabiiyligi. B1–C1 suhbatlarida yozuv hali yo'q.
 
 ## A1 «Yangi tanish» (A1.M2)
 
@@ -126,6 +126,25 @@ misoli, darsning o'zida ham shunday yozilgan.
 
 **Ovoz.** 62 yangi gap (`a0-p1-421`…`-482`), shu ikki ovozda. Nutq tanuvchi model barchasini kutilgan so'zlarga yaqin eshitdi; soat va
 platforma raqamlari alohida ko'rib chiqildi. Inson qulog'i bilan hali tekshirilmagan.
+
+## A2, 1–7-kun
+
+| Kun | Matn va kalit (AI o'qib chiqdi) | Topilgan va tuzatilgan | Holat |
+|---|---|---|---|
+| 1 | ha | suhbatda Jasur «o'ynamadim» deb, keyin o'yin o'n daqiqada to'xtaganini aytardi; undosh ikkilanishi qoidasi «visit → visited» ga to'g'ri kelmasdi | inson tekshiruvi kerak |
+| 2 | ha | yozma ishda «One day …» bilan boshlash mumkin deyilgan, tahlil esa «When I was» ni talab qilardi; tarjimada to'g'ri javoblar yetishmasdi | inson tekshiruvi kerak |
+| 3 | ha | «ikki bo'g'inli sifatlarga more» qoidasi darsning o'zidagi quieter va friendlier ga zid edi | inson tekshiruvi kerak |
+| 4 | ha | «probably» ga «balki» deb tarjima berilgan; «in your next holiday», «with thirty-four degrees», «going to arrive» g'alati iboralar edi | inson tekshiruvi kerak |
+| 5 | ha | «Have you ever …?» savoli talab qilinardi, lekin topshiriqda aytilmagan; Istanbulga parvoz vaqti haqiqatga yaqinlashtirildi | inson tekshiruvi kerak |
+| 6 | ha | «cough» ot deb berilib, fe'l sifatida izohlangan; «because» talabi topshiriqda yo'q edi | inson tekshiruvi kerak |
+| 7 | ha | «two waters» xato deb berilgan, og'zaki nutqda u uchraydi; «on a low fire»; «There's no milk» va shunga o'xshash to'g'ri javoblar qabul qilinmasdi | inson tekshiruvi kerak |
+
+**Yozma ish tahlili (hamma daraja, sayt va Android).** Telefon klaviaturasidagi egri apostrof (didn’t) va qisqartmalar (I've, won't)
+«topilmadi» deb hisoblanib, ball kamayardi. Endi «didn't», «didn’t» va «did not» bir xil.
+
+**Tinglash yozuvlari.** 7 suhbat Kokoro-82M bilan yozildi, har so'zlovchining o'z ovozi bor, tezlik daqiqasiga 137–153 so'z. Nutq
+tanuvchi model (Whisper) ismlar va joy nomlaridan boshqa hamma so'zni to'g'ri eshitdi. **Inson eshitishi kerak:** Dilshod, Anvar, Nigora,
+Khorezm, Fergana va «som». Matn endi A1 dagidek birinchi eshitishdan keyin ochiladi, «Hozir oçiş» tugmasi qoladi.
 
 ## Barcha darajalar
 

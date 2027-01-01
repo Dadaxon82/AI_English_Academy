@@ -169,7 +169,7 @@ export const grammar: GrammarTopic = {
       tags: ['irregular verbs'],
       source: 'My grandfather made a kite for me.',
       sourceLang: 'en',
-      accepted: ['Bobom menga varrak yasab berdi', 'Bobom men uçun varrak yasadi', 'Bobom menga varrak yasadi'],
+      accepted: ['Bobom menga varrak yasab berdi', 'Bobom men uçun varrak yasadi', 'Bobom menga varrak yasadi', 'Bobom men uçun varrak yasab berdi', 'Mening bobom menga varrak yasab berdi', 'Mening bobom men uçun varrak yasadi'],
     },
   ],
   commonMistakes: [
@@ -315,13 +315,13 @@ export const listening: ListeningTask = {
       { start: 49, end: 55, text: 'Bobur: I wrote my first story at twelve. It was about my dog, Böri.' },
     ],
   },
-  transcriptPolicy: 'always',
+  transcriptPolicy: 'after-first-listen',
   exercises: [
     {
       ...L,
       id: 'a2-ex-l2-01',
       kind: 'multiple-choice',
-      instructionUz: 'Intervyuni öqib (tinglab), savolga javob bering.',
+      instructionUz: 'Intervyuni tinglab, savolga javob bering.',
       explanationUz: 'Bobur: “My parents were teachers at the village school.”',
       difficulty: 1,
       tags: ['listening detail'],
@@ -417,7 +417,6 @@ export const writing: WritingTask = {
     'Oxirida his-tuyğu yoki xulosa bor.',
   ],
   mustInclude: [
-    { pattern: 'when i was', whyUz: 'Bolalikka qaytiş uçun “When I was …” iborasi kerak.' },
     { pattern: 'was', whyUz: 'Holat va his-tuyğularni was / were bilan tasvirlang.' },
   ],
   modelAnswerEn: 'When I was eight, my family went to the mountains for a picnic. My father took a big bag of food and my mother made samsa. First we walked to a small lake. The water was very cold, but my brother and I swam. Then we saw a little fox near the trees. I was scared at first, but it ran away. In the evening we ate by the fire and my grandfather told us stories. It was the best day of my childhood.',

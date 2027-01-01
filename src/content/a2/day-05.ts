@@ -20,12 +20,12 @@ export const vocab: VocabularyItem[] = [
   word('a2-v5-experience', 'experience', 'tajriba, keçinma', 'Something that happens to you and that you remember.', '/ɪkˈspɪriəns/', 'noun', 'life', 'Flying for the first time was a great experience.', 'Birinçi marta samolyotda uçiş ajoyib tajriba böldi.'),
   word('a2-v5-passport', 'passport', 'pasport (xorijga çiqiş)', 'An official document you need to travel to other countries.', '/ˈpæspɔːrt/', 'noun', 'travel', 'I have just got my first passport.', 'Hozirgina birinçi pasportimni oldim.'),
   word('a2-v5-airport', 'airport', 'aeroport', 'A place where planes arrive and leave.', '/ˈerpɔːrt/', 'noun', 'travel', 'We arrived at the airport two hours early.', 'Aeroportga ikki soat oldin yetib keldik.'),
-  word('a2-v5-flight', 'flight', 'parvoz, reys', 'A journey by plane.', '/flaɪt/', 'noun', 'travel', 'Our flight to Istanbul was four hours long.', 'Istanbulga parvozimiz tört soat davom etdi.'),
+  word('a2-v5-flight', 'flight', 'parvoz, reys', 'A journey by plane.', '/flaɪt/', 'noun', 'travel', 'Our flight to Istanbul was five hours long.', 'Istanbulga parvozimiz beş soat davom etdi.'),
   word('a2-v5-foreign', 'foreign', 'xorijiy, çet el', 'From another country.', '/ˈfɔːrən/', 'adjective', 'travel', 'She speaks two foreign languages.', 'U ikkita çet tilida gapiradi.'),
   word('a2-v5-sightseeing', 'sightseeing', 'diqqatga sazovor joylarni tomoşa qiliş', 'Visiting famous places as a tourist.', '/ˈsaɪtsiːɪŋ/', 'noun', 'travel', 'We went sightseeing in the old city.', 'Eski şaharda diqqatga sazovor joylarni tomoşa qildik.'),
   word('a2-v5-souvenir', 'souvenir', 'esdalik sovğa', 'A thing you buy to remember a place.', '/ˌsuːvəˈnɪr/', 'noun', 'travel', 'I bought a small souvenir for my teacher.', 'Öqituvçimga kiçik esdalik sovğa oldim.'),
   word('a2-v5-taste', 'taste', 'tatib körmoq; ta’m', 'To try food to see what it is like.', '/teɪst/', 'verb', 'food', 'Have you ever tasted Korean food?', 'Heç koreys taomini tatib körganmisiz?'),
-  word('a2-v5-already', 'already', 'allaqaçon, böldi', 'Before now, or earlier than expected.', '/ɔːlˈredi/', 'adverb', 'time', 'I have already packed my suitcase.', 'Çamadonimni allaqaçon yiğib böldim.'),
+  word('a2-v5-already', 'already', 'allaqaçon', 'Before now, or earlier than expected.', '/ɔːlˈredi/', 'adverb', 'time', 'I have already packed my suitcase.', 'Çamadonimni allaqaçon yiğib böldim.'),
   word('a2-v5-yet', 'yet', 'hali (inkor / söroqda)', 'Until now (used in negatives and questions).', '/jet/', 'adverb', 'time', 'Have you finished your homework yet?', 'Uy vazifangizni tugatib böldingizmi?'),
   word('a2-v5-suitcase', 'suitcase', 'çamadon', 'A large bag with a handle for carrying clothes on a trip.', '/ˈsuːtkeɪs/', 'noun', 'travel', 'My suitcase is too heavy.', 'Çamadonim juda oğir.'),
 ]
@@ -53,7 +53,7 @@ export const grammar: GrammarTopic = {
     { en: 'My grandmother has never flown on a plane.', uz: 'Buvim heç qaçon samolyotda uçmagan.' },
     { en: 'We have just arrived at the airport.', uz: 'Biz hozirgina aeroportga yetib keldik.' },
     { en: 'I have already bought the souvenirs.', uz: 'Esdalik sovğalarni allaqaçon sotib oldim.' },
-    { en: 'Has Jasur packed his suitcase yet? — No, he hasn’t.', uz: 'Jasur çamadonini yiğdimi hali? — Yöq, hali yiğmagan.' },
+    { en: 'Has Jasur packed his suitcase yet? — No, he hasn’t.', uz: 'Jasur çamadonini yiğib böldimi? — Yöq, hali yiğmagan.' },
   ],
   forms: {
     affirmative: ['I have been to Istanbul.', 'She has just called.', 'They have already left.'],
@@ -185,7 +185,7 @@ export const reading: ReadingPassage = {
   provenance: 'original',
   paragraphs: [
     'Laylo is twenty-two and she studies tourism in Samarkand. She has visited six countries, but she has never travelled alone. “My first trip abroad was to Kazakhstan with my university group. We went to Almaty by bus, and I saw snow in the mountains in June. It was an amazing experience,” she says.',
-    'Last year Laylo flew to Turkey with her family. It was her first flight. “I was a bit scared at the airport, but the flight was only four hours. In Istanbul we went sightseeing every day. I have tasted many foreign dishes, but Turkish breakfast is still my favourite.”',
+    'Last year Laylo flew to Turkey with her family. It was her first flight. “I was a bit scared at the airport, but the flight was only five hours. In Istanbul we went sightseeing every day. I have tasted many foreign dishes, but Turkish breakfast is still my favourite.”',
     'Laylo has just finished her third year at university, and she has already bought a ticket to Georgia for August. “I haven’t booked a hotel yet, because I want to stay with a local family,” she explains. She always brings home a small souvenir from each country. Her shelf is almost full!',
   ],
   glossary: [
@@ -312,7 +312,7 @@ export const listening: ListeningTask = {
       { start: 44, end: 49, text: 'Mother: Look, they have just opened our gate. Let’s go!' },
     ],
   },
-  transcriptPolicy: 'always',
+  transcriptPolicy: 'after-first-listen',
   exercises: [
     {
       ...L,
@@ -401,8 +401,8 @@ export const writing: WritingTask = {
   id: 'a2-w5-email-experiences',
   level: 'A2',
   genre: 'email',
-  promptEn: 'A new pen friend has asked you: “What interesting things have you done in your life?” Write an email. Tell them about two experiences (places, food, sports …) and one thing you have never done but want to do.',
-  instructionUz: 'Yangi xat döstingiz söradi: “Hayotingizda qanday qiziq işlar qilgansiz?” Javob xati yozing: ikkita tajribangiz (joy, taom, sport …) va hali qilmagan, lekin qilmoqçi bölgan bitta iş haqida. Present Perfect (I have …) bilan boşlab, tafsilotlarni Past Simple bilan yozing.',
+  promptEn: 'A new pen friend has asked you: “What interesting things have you done in your life?” Write an email. Tell them about two experiences (places, food, sports …) and one thing you have never done but want to do. Ask your pen friend a question, too.',
+  instructionUz: 'Yangi xat döstingiz söradi: “Hayotingizda qanday qiziq işlar qilgansiz?” Javob xati yozing: ikkita tajribangiz (joy, taom, sport …) va hali qilmagan, lekin qilmoqçi bölgan bitta iş haqida. Present Perfect (I have …) bilan boşlab, tafsilotlarni Past Simple bilan yozing. Oxirida döstingizga “Have you ever …?” deb savol bering.',
   minWords: 60,
   maxWords: 120,
   minutes: 20,
@@ -590,7 +590,7 @@ export const extraGrammar: Exercise[] = [
     ...G,
     id: 'a2-d5-cat-01',
     kind: 'categorize',
-    instructionUz: 'Vaqt sözlarini qaysi zamon bilan işlatilişiga qarab saralang.',
+    instructionUz: 'Vaqt sözlarini şu darsda qaysi zamon bilan kelganiga qarab saralang.',
     categories: ['Present Perfect', 'Past Simple'],
     sortItems: [
       { text: 'ever', category: 0 },

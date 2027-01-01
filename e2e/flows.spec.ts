@@ -95,9 +95,12 @@ test('A2: onboardingda A2 tanlansa — yöl, grammatika va tinglaş A2 kontentin
   await page.goto('grammar')
   await expect(page.getByText(/Past Simple/).first()).toBeVisible()
   await page.goto('listening')
-  await expect(page.getByText('Ovoz: qurilmangizning nutq sintezi').first()).toBeVisible()
-  // Fayl yo'q — soxta pleyer ko'rsatilmaydi
-  await expect(page.locator('audio')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Topşiriqni oçiş' }).first().click()
+  // Yozuvi bor: manbasi oçiq yozilgan, matn birinçi eşitişgaça yopiq
+  await expect(page.getByText(/Ovoz sintezlangan: Kokoro-82M/).first()).toBeVisible()
+  await expect(page.getByText('Only for ten minutes!')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Hozir oçiş' }).click()
+  await expect(page.getByText(/Only for ten minutes!/).first()).toBeVisible()
   await expectClean(page, errors)
 })
 
@@ -114,6 +117,10 @@ test('C1: onboardingda C1 tanlansa — yöl va grammatika C1 kontentini oçadi',
   await expect(page.getByText('Tanqidiy fikrlaş va ritorika').first()).toBeVisible()
   await page.goto('grammar')
   await expect(page.getByText(/Inversion/).first()).toBeVisible()
+  await page.goto('listening')
+  await expect(page.getByText('Ovoz: qurilmangizning nutq sintezi').first()).toBeVisible()
+  // Fayl yo'q — soxta pleyer ko'rsatilmaydi
+  await expect(page.locator('audio')).toHaveCount(0)
   await expectClean(page, errors)
 })
 

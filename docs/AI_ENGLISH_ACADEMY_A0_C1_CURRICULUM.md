@@ -139,7 +139,7 @@ tanlanishi **loyiha egasi qarori**. Mavjud o'quvchiga A0.1 faqat tavsiya qilinad
 
 | Modul | Darslar | Holat |
 |---|---|---|
-| **A2.M1 Boshlang'ich 7 kun** | `a2-day-01` … `a2-day-07` | Mavjud. Qayta ishlanadi: kalit o'rni, 1 ta matnsiz hukm, 7 ta audio, sinov imtihoni yo'q |
+| **A2.M1 Boshlang'ich 7 kun** | `a2-day-01` … `a2-day-07` | Mavjud, tekshirildi va tuzatildi (2027-01-01), yozuvlari bor. Inson tekshiruvi kerak. Sinov imtihoni yo'q |
 | **A2.M2 Uchrashuvni kelishish** | `a2-m2-voice-message`, `-suggest-time`, `-reply`, `-pass-on`, `-final` | Yangi |
 | **A2.M3 Kecha nima bo'ldi** | `a2-m3-tell`, `-ask-details`, `-diary`, `-pass-on`, `-final` | Yangi |
 | **A2.M4 Shifokor, bank, sayohat** | `a2-m4-clinic`, `-bank`, `-hotel`, `-pass-on`, `-final` | Yangi |

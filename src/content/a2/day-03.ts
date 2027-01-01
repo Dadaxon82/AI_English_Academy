@@ -37,7 +37,7 @@ export const grammar: GrammarTopic = {
   level: 'A2',
   explanationUz: [
     'Ikki narsani soliştirganda sifatning QIYOSIY darajasi va than işlatiladi: Tashkent is bigger than Samarkand (Toşkent Samarqanddan kattaroq). Bir böğinli sifatlarga -er qöşiladi: cheap → cheaper, old → older. e bilan tugasa -r: safe → safer. Qisqa unli + undoş: big → bigger, hot → hotter. Undoş + y: easy → easier, noisy → noisier.',
-    'Ikki va undan ortiq böğinli sifatlar oldiga more qöyiladi: expensive → more expensive, modern → more modern, crowded → more crowded. “More cheaper” yoki “expensiver” deyilmaydi — yo -er, yo more, ikkalasi birga emas.',
+    'Uç va undan ortiq böğinli sifatlar hamda ikki böğinlilarning köpi oldiga more qöyiladi: expensive → more expensive, modern → more modern, crowded → more crowded. Ikki böğinli bölsa ham -y bilan tugaganlar va quiet -er oladi: friendly → friendlier, quiet → quieter. “More cheaper” yoki “expensiver” deyilmaydi — yo -er, yo more, ikkalasi birga emas.',
     'Uç va undan ortiq narsa içida eng yuqorisini aytganda ORTTIRMA daraja işlatiladi va oldidan the keladi: the biggest, the cheapest, the most expensive, the most beautiful. Köpinça in yoki of bilan: the biggest city in Uzbekistan, the best day of my life.',
     'Uçta notöğri sifatni yodlang: good → better → the best, bad → worse → the worst, far → farther / further → the farthest. Teng narsalar uçun as … as: My village is as quiet as yours (Qişloğim siznikidek tinç). Inkor: not as big as — unçalik katta emas.',
   ],
@@ -306,7 +306,7 @@ export const listening: ListeningTask = {
       { start: 46, end: 50, text: 'Nodira: I agree. I’ll tell my parents tonight.' },
     ],
   },
-  transcriptPolicy: 'always',
+  transcriptPolicy: 'after-first-listen',
   exercises: [
     {
       ...L,
