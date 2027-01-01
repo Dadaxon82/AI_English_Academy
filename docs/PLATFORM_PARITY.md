@@ -1,6 +1,6 @@
 # Sayt, PWA va Android bir xilligi
 
-Holat: 2026-12-31, ilova 1.9.0 (chiqarilgan). PWA — saytning o'zi, shuning uchun alohida ustun yo'q.
+Holat: 2027-01-01, ilova 1.10.0 (chiqarishga tayyor, tasdiq kutilmoqda; oxirgi chiqarilgani 1.9.0). PWA — saytning o'zi, shuning uchun alohida ustun yo'q.
 
 ## Bitta manbadan keladigan narsalar
 

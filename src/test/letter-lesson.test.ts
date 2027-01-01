@@ -209,10 +209,32 @@ describe.each(LETTER_LESSONS.filter((l) => l.id.startsWith('a0-p2-')).map((l) =>
 })
 
 it('A0.2 yakuniy testidagi kamida beşta söz oldingi darslarda uçramaydi', () => {
-  const last = LETTER_LESSONS.at(-1)!
-  const before = new Set(LETTER_LESSONS.slice(0, -1).flatMap(lessonAudioIds))
+  const last = LETTER_LESSONS.find((l) => l.id === 'a0-p2-final')!
+  const before = new Set(LETTER_LESSONS.slice(0, LETTER_LESSONS.indexOf(last)).flatMap(lessonAudioIds))
   const read = allLetterItems(last).filter((i) => i.skill === 'name').map((i) => i.options.find((o) => o.id === i.answerId)!.audioId!)
   expect(read.filter((id) => !before.has(id)).length).toBeGreaterThanOrEqual(5)
+})
+
+describe('A0.3: narx va yakuniy test', () => {
+  const NUMBERS: Record<string, number> = { five: 5, ten: 10, twelve: 12, fifteen: 15, eighteen: 18, twenty: 20 }
+  const items = LETTER_LESSONS.filter((l) => l.id.startsWith('a0-p3-')).flatMap(allLetterItems)
+
+  it('eşitilgan son va narsa faqat kalitda töğri keladi', () => {
+    let checked = 0
+    for (const i of items.filter((x) => x.audioId && x.id.includes('-price-'))) {
+      const words = findLetterAudio(i.audioId)!.transcript.toLowerCase().split(/[^\p{L}]+/u)
+      const n = words.map((w) => NUMBERS[w]).find(Boolean)
+      const key = i.options.find((o) => o.id === i.answerId)!
+      if (n) expect(key.text, i.id).toContain(`${n} 000`)
+      if (key.art) expect(i.options.filter((o) => words.includes(o.art!)), i.id).toEqual([key])
+      checked++
+    }
+    expect(checked).toBe(18)
+  })
+
+  it('variant rasmi çizilgan', () => {
+    for (const o of items.flatMap((i) => i.options)) if (o.art) expect(LETTER_ART[o.art]?.length, o.art).toBeGreaterThan(0)
+  })
 })
 
 describe('urinish va variantlar tartibi', () => {

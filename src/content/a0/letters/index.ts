@@ -4,6 +4,7 @@ import { letterA } from './letter-a'
 import { setBcd, setFgh, setJkl, setMnp, setQrs, setTvw, setXyz } from './consonants'
 import { alphabetFinal, mix1, mix2, mix3 } from './mixes'
 import { blend, shCh, shortVowels, soundsFinal, th } from './sounds'
+import { a0Final, mediatePrice } from './talk'
 import { letterE, letterI, letterO, letterU } from './vowels'
 import type { LetterItem, LetterLesson } from './types'
 
@@ -11,7 +12,7 @@ export { LETTER_AUDIO, findLetterAudio } from './audio'
 export { LETTER_ART } from './art'
 export * from './types'
 
-export const LETTER_LESSONS: readonly LetterLesson[] = [letterA, letterE, letterI, letterO, letterU, setBcd, setFgh, mix1, setJkl, setMnp, mix2, setQrs, setTvw, setXyz, mix3, alphabetFinal, shortVowels, blend, shCh, th, soundsFinal]
+export const LETTER_LESSONS: readonly LetterLesson[] = [letterA, letterE, letterI, letterO, letterU, setBcd, setFgh, mix1, setJkl, setMnp, mix2, setQrs, setTvw, setXyz, mix3, alphabetFinal, shortVowels, blend, shCh, th, soundsFinal, mediatePrice, a0Final]
 
 /** Shu dars savollarining ID boshi — boshqa mashqlardan ajratish uchun. */
 export const LETTER_ITEM_PREFIX = 'a0-ex-p'

@@ -41,18 +41,18 @@ TO_KOKORO = (('eɪ', 'A'), ('aɪ', 'I'), ('oʊ', 'O'), ('aʊ', 'W'), ('ɔɪ', 'Y
 FROM_KOKORO = str.maketrans({'A': 'eɪ', 'O': 'oʊ', 'ᵊ': 'ə', 'ʧ': 'tʃ', 'i': 'iː', 'u': 'uː'})
 
 
-def to_kokoro(ipa, kind):
+def to_kokoro(ipa, kind, question=False):
     words = []
     for w in ipa.split():
         for a, b in TO_KOKORO:
             w = w.replace(a, b)
-        if 'ˈ' not in w and w not in ('æz', 'ɪn'):
+        if kind != 'sentence' and 'ˈ' not in w and w not in ('æz', 'ɪn'):
             w = 'ˈ' + w
         # Kokoroda urğu böğin emas, unli oldida turadi
         words.append(re.sub(rf'([ˈˌ])([^{VOWELS}]*)([{VOWELS}])', r'\2\1\3', w))
     if kind == 'phrase':
         words[0] += ','  # «A, as in apple.»
-    return ' '.join(words) + '.'
+    return ' '.join(words) + ('?' if question else '.')
 
 
 def ear_tokens(ipa, vocab):
@@ -222,7 +222,7 @@ def make(todo):
         for speed in SPEEDS:
             x = finish(say(ps, speed)[0])
             yield f'yakka {speed}', x, x, want
-            if a['kind'] == 'phrase':
+            if a['kind'] in ('phrase', 'sentence'):
                 continue
             x, at, start = last_of_three(ps[:-1], speed)
             x = finish(x[at(start):])
@@ -266,7 +266,7 @@ def make(todo):
             sf.write(ROOT / 'public' / a['src'], x, RATE, subtype='PCM_16')
             print(f"ESHITILDI {bad:5.2f} {a['id']} /{a['ipa']}/ söz eşitildi: {got} ({how}, {len(x) / RATE:.2f}s)", flush=True)
             continue
-        ps = to_kokoro(a['ipa'], a['kind'])
+        ps = to_kokoro(a['ipa'], a['kind'], a['transcript'].endswith('?'))
         unknown = [c for c in ps if c not in model.vocab]
         if unknown:
             raise SystemExit(f"XATO: {a['id']}: Kokoro bilmaydigan belgi {unknown}")
@@ -287,6 +287,7 @@ def test():
              ('juː', 'letter-name'): 'jˈu.', ('ˈæktɚ', 'word'): 'ˈæktəɹ.', ('kəmˈpjuːtɚ', 'word'): 'kəmpjˈutəɹ.', ('eɪ æz ɪn ˈæpəl', 'phrase'): 'ˈA, æz ɪn ˈæpᵊl.'}
     for (ipa, kind), want in cases.items():
         assert to_kokoro(ipa, kind) == want, (ipa, to_kokoro(ipa, kind), want)
+    assert to_kokoro('ðə ˈtiː ɪz ˈtɛn', 'sentence', True) == 'ðə tˈi ɪz tˈɛn?'
     assert ear_tokens('ʌmˈbrɛlə', {*'ʌmbɹɛlə'}) == [*'ʌmbɹɛlə'] and ear_tokens('ˈɑn', {'ɑː', 'n'}) == ['ɑː', 'n'] and ear_tokens('juː', {'ju', 'j', 'uː'}) == ['j', 'uː']
     assert rivals(['p', 'æ', 'n'])[0] == ['p', 'ɛ', 'n'] and len(rivals(['p', 'æ', 'n'])) == 4 and rivals(['æ', 'p', 'ɪ']) == []
 

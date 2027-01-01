@@ -58,6 +58,20 @@ shut, fix, ship, math, cash, bath, fan, fun, net, chess.
 `-22` /ʌ/ (model bunday qisqa bo'lakni baholay olmaydi) `-68` desk, `-70` city, `-78` fish, `-117` photo, `-125` quiet, `-139` video, `-153` yes, `-156` zero va `-07` hat, `-44` no, `-46` on, `-55` up, `-59` bus, `-60` cup
 (model unlini biroz boshqacha eshitdi).
 
+## A0.3 Narxni aytib berish va A0 yakuniy testi
+
+| Dars | Savol | Matn va kalit (AI o'qib chiqdi) | Holat |
+|---|---|---|---|
+| `a0-p3-mediate-price` | 7 mashq, 12 test savoli, 4 tiklanish savoli | ha | inson tekshiruvi kerak |
+| `a0-p3-final` | 7 mashq, 12 test savoli, 4 tiklanish savoli | ha | inson tekshiruvi kerak |
+
+Yakuniy testda anketa to'ldirish va o'zini og'zaki tanishtirish baholanmaydi: ular 1-kun vazifalarida (`a0-w1-form-name`,
+`a0-s1-hello`) qolgan. Bu darsning maqsad kartasida ham yozilgan.
+
+**Ovoz.** 35 yangi yozuv (`a0-p1-245`…`-279`: 4 so'z va 31 gap), jami 276. Nutq tanuvchi model hammasini kutilgan matnga yaqin
+eshitdi. Inson eshitishi kerak: `-248` banana (model oxirini boshqacha eshitdi), `-268` «Where is the bus?» (bus unlisi) va
+narx gaplaridagi thousand som.
+
 ## Barcha darajalar
 
 Barcha darajalarda: 130 ta o'qish va tinglash savolida manba havolasi (`passageId`) yo'q edi, shuning uchun
