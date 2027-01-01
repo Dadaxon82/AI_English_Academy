@@ -185,7 +185,7 @@ export const mockExamA1: MockExamSpec = {
         level: 'A1',
         genre: 'email',
         promptEn:
-          'Write an email to your English teacher. Tell her: (1) what you did last weekend, (2) what you are doing now, (3) when you can have the next lesson.',
+          'Write an email to your English teacher. Tell her: (1) where you were last weekend, (2) what you usually do after school or work, (3) when you can have the next lesson.',
         instructionUz:
           'Ingliz tilida aniq, sodda gaplar bilan yozing. Kamida 40 söz. Reja: kiriş — asosiy qism — yakun.',
         minWords: 40,
@@ -195,15 +195,15 @@ export const mockExamA1: MockExamSpec = {
         checklistUz: [
           'Uçala savolga ham javob berdingizmi?',
           'Salomlaşiş va vidolaşuv bormi?',
-          'Present Simple / Past Simple / Present Continuous töğri işlatildimi?',
+          'Was / were va Present Simple töğri işlatildimi?',
         ],
         mustInclude: [
-          { pattern: 'last weekend', whyUz: 'Ötmiş haqidagi qism uçun vaqt ifodasi kutiladi.' },
-          { pattern: 'now', whyUz: 'Hozirgi harakat (Present Continuous) uçun kerak.' },
+          { pattern: 'last weekend', whyUz: 'Ötgan dam oliş kunlari haqidagi qism uçun vaqt ifodasi kerak.' },
+          { pattern: 'usually', whyUz: 'Odatdagi işingizni aytiş uçun kerak.' },
           { pattern: 'can', whyUz: 'Keyingi dars vaqtini kelişiş uçun modallar.' },
         ],
         modelAnswerEn:
-          'Dear Miss Sarah, Last weekend I visited my grandparents and we cooked plov. It was delicious. Now I am doing my homework and studying English. Can we have the next lesson on Friday at five? Thank you very much. Best wishes, Malika',
+          'Dear Miss Sarah, Last weekend I was at my grandparents’ house in Chirchik. The plov was delicious. I usually come home at two o’clock and do my homework. In the evening I read English books. Can we have the next lesson on Friday at five? Thank you very much. Best wishes, Malika',
       },
     },
     {

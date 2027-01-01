@@ -155,6 +155,7 @@ export const GRAMMAR_EXTRA: Record<string, Exercise[]> = {
     {
       ...g,
       id: 'a1-d3-cat-01',
+      passageId: 'a1-r3-text-01',
       kind: 'categorize',
       instructionUz: 'Azizaning işlarini matnga köra kun vaqti böyiça saralang.',
       categories: ['Ertalab', 'Kunduzi', 'Keçqurun'],
@@ -284,7 +285,7 @@ export const GRAMMAR_EXTRA: Record<string, Exercise[]> = {
       id: 'a1-d6-dc-01',
       kind: 'dropdown-cloze',
       instructionUz: 'Matnga mos sözni tanlang.',
-      text: 'Sardor ___ play football very well. His sister ___ swim, so she doesn’t go to the pool. On Saturday Sardor and Farrukh ___ going to watch a film.',
+      text: 'Sardor is in the school team: he ___ play football very well. His sister ___ swim, so she doesn’t go to the pool. On Saturday Sardor and Farrukh ___ going to watch a film.',
       choices: [
         ['can', 'can’t'],
         ['can', 'can’t'],

@@ -87,7 +87,9 @@ function shuffleOptions(b: LevelBundle): LevelBundle {
     return e
   }
   const all = <T extends { exercises: Exercise[] }>(xs: T[]): T[] => xs.map((x) => ({ ...x, exercises: x.exercises.map(one) }))
-  return { ...b, grammar: all(b.grammar), reading: linkSources(all(b.reading)), listening: linkSources(all(b.listening)), tests: all(b.tests) }
+  // Kun ichidagi test daraja imtihoni va sakrash testiga töğridan-töğri beriladi, şuning uçun u ham aralaştiriladi.
+  const days = b.days.map((d) => (d.sectionTest ? { ...d, sectionTest: all([d.sectionTest])[0]! } : d))
+  return { ...b, days, grammar: all(b.grammar), reading: linkSources(all(b.reading)), listening: linkSources(all(b.listening)), tests: all(b.tests) }
 }
 
 export const a1: LevelBundle = shuffleOptions({

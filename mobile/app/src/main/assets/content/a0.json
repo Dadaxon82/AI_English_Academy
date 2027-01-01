@@ -87,12 +87,12 @@
       "difficulty": 1,
       "question": "What does “thank you” mean?",
       "options": [
+       "xayr",
        "rahmat",
        "iltimos",
-       "keçirasiz",
-       "xayr"
+       "keçirasiz"
       ],
-      "answerIndex": 0
+      "answerIndex": 1
      },
      {
       "level": "A0",
@@ -123,12 +123,12 @@
       "difficulty": 1,
       "question": "K, L, ___, N",
       "options": [
-       "M",
-       "O",
        "J",
-       "P"
+       "P",
+       "O",
+       "M"
       ],
-      "answerIndex": 0
+      "answerIndex": 3
      },
      {
       "level": "A0",
@@ -140,12 +140,12 @@
       "difficulty": 1,
       "question": "familiya",
       "options": [
-       "surname",
-       "first name",
+       "spell",
        "letter",
-       "spell"
+       "first name",
+       "surname"
       ],
-      "answerIndex": 0
+      "answerIndex": 3
      },
      {
       "level": "A0",
@@ -310,8 +310,8 @@
       "question": "20",
       "options": [
        "twenty",
-       "twelve",
        "two",
+       "twelve",
        "ten"
       ],
       "answerIndex": 0
@@ -340,12 +340,12 @@
       "difficulty": 1,
       "question": "Yoşni söraş:",
       "options": [
-       "How old are you?",
        "How many are you?",
+       "How old are you?",
        "What old are you?",
        "How are you old?"
       ],
-      "answerIndex": 0
+      "answerIndex": 1
      },
      {
       "level": "A0",
@@ -358,8 +358,8 @@
       "question": "Choose the correct sentence.",
       "options": [
        "I am twenty.",
-       "I have twenty.",
        "I twenty.",
+       "I have twenty.",
        "Me twenty."
       ],
       "answerIndex": 0
@@ -521,12 +521,12 @@
       "difficulty": 1,
       "question": "sariq",
       "options": [
-       "yellow",
-       "white",
        "green",
-       "red"
+       "yellow",
+       "red",
+       "white"
       ],
-      "answerIndex": 0
+      "answerIndex": 1
      },
      {
       "level": "A0",
@@ -557,8 +557,8 @@
       "question": "kök eşik",
       "options": [
        "a blue door",
-       "a door blue",
        "blue a door",
+       "a door blue",
        "an blue door"
       ],
       "answerIndex": 0
@@ -737,12 +737,12 @@
       "difficulty": 1,
       "question": "What does “daughter” mean?",
       "options": [
+       "ona",
        "qiz (farzand)",
        "öğil",
-       "ona",
        "xotin"
       ],
-      "answerIndex": 0
+      "answerIndex": 1
      },
      {
       "level": "A0",
@@ -772,12 +772,12 @@
       "difficulty": 1,
       "question": "Who is ___? — She is my wife.",
       "options": [
+       "her",
        "she",
        "he",
-       "his",
-       "her"
+       "his"
       ],
-      "answerIndex": 0
+      "answerIndex": 1
      },
      {
       "level": "A0",
@@ -789,12 +789,12 @@
       "difficulty": 1,
       "question": "sizning",
       "options": [
-       "your",
-       "my",
        "his",
-       "her"
+       "her",
+       "my",
+       "your"
       ],
-      "answerIndex": 0
+      "answerIndex": 3
      },
      {
       "level": "A0",
@@ -955,12 +955,12 @@
       "difficulty": 1,
       "question": "What does “juice” mean?",
       "options": [
+       "qahva",
        "şarbat",
-       "şakar",
        "çoy",
-       "qahva"
+       "şakar"
       ],
-      "answerIndex": 0
+      "answerIndex": 1
      },
      {
       "level": "A0",
@@ -991,12 +991,12 @@
       "difficulty": 1,
       "question": "Do you like coffee? — No, ___",
       "options": [
-       "I don’t.",
-       "I not.",
        "I am not like.",
-       "I no."
+       "I no.",
+       "I don’t.",
+       "I not."
       ],
-      "answerIndex": 0
+      "answerIndex": 2
      },
      {
       "level": "A0",
@@ -1008,12 +1008,12 @@
       "difficulty": 1,
       "question": "Choose the correct sentence.",
       "options": [
-       "I like tomatoes.",
        "I am like tomatoes.",
        "I likes tomatoes.",
-       "I like tomatoes is."
+       "I like tomatoes is.",
+       "I like tomatoes."
       ],
-      "answerIndex": 0
+      "answerIndex": 3
      },
      {
       "level": "A0",
@@ -1174,12 +1174,12 @@
       "difficulty": 1,
       "question": "payşanba",
       "options": [
-       "Thursday",
        "Tuesday",
-       "Wednesday",
-       "Saturday"
+       "Saturday",
+       "Thursday",
+       "Wednesday"
       ],
-      "answerIndex": 0
+      "answerIndex": 2
      },
      {
       "level": "A0",
@@ -1211,9 +1211,9 @@
       "question": "Bugun qaysi kun?",
       "options": [
        "What day is it today?",
-       "What is day today it?",
        "How day is today?",
-       "What today day?"
+       "What today day?",
+       "What is day today it?"
       ],
       "answerIndex": 0
      },
@@ -1393,12 +1393,12 @@
       "difficulty": 1,
       "question": "EXIT",
       "options": [
+       "yopiq",
        "çiqiş",
-       "kiriş",
        "oçiq",
-       "yopiq"
+       "kiriş"
       ],
-      "answerIndex": 0
+      "answerIndex": 1
      },
      {
       "level": "A0",
@@ -1430,9 +1430,9 @@
       "question": "The bank is ___ (uzoqda, anavi yerda).",
       "options": [
        "there",
-       "here",
+       "open",
        "where",
-       "open"
+       "here"
       ],
       "answerIndex": 0
      },
@@ -1446,12 +1446,12 @@
       "difficulty": 1,
       "question": "Kirmang.",
       "options": [
-       "Do not enter.",
-       "No enter you.",
        "Not enter.",
-       "Enter no."
+       "Enter no.",
+       "No enter you.",
+       "Do not enter."
       ],
-      "answerIndex": 0
+      "answerIndex": 3
      },
      {
       "level": "A0",

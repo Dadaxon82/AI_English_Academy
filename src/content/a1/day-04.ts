@@ -618,7 +618,7 @@ export const writingDay4: WritingTask = {
   mustInclude: [
     { pattern: 'there is', whyUz: 'Bitta narsa borligini aytiş uçun “There is ...” kerak.' },
     { pattern: 'there are', whyUz: 'Köp narsa borligini aytiş uçun “There are ...” kerak.' },
-    { pattern: 'under', whyUz: 'Narsa joyini körsatiş uçun predloglar (masalan “under”) albatta kerak.' },
+    { pattern: 'room', whyUz: 'Xonalar soni va sevimli xonangiz söralgan.' },
   ],
   modelAnswerEn:
     'My home is a flat in Tashkent. There are four rooms: a living room, two bedrooms and a kitchen. My favourite room is my bedroom. There is a bed, a desk and a small lamp in it. My books are on the desk and my shoes are under the bed. There isn’t a TV in my room. I like my flat because it is quiet and clean.',

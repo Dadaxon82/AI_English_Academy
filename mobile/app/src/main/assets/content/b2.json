@@ -87,12 +87,12 @@
       "difficulty": 1,
       "question": "What does “postpone” mean?",
       "options": [
-       "bekor qilmoq",
-       "keyinga qoldirmoq",
        "tasdiqlamoq",
-       "muhokama qilmoq"
+       "muhokama qilmoq",
+       "keyinga qoldirmoq",
+       "bekor qilmoq"
       ],
-      "answerIndex": 1
+      "answerIndex": 2
      },
      {
       "level": "B2",
@@ -104,12 +104,12 @@
       "difficulty": 2,
       "question": "“I can help you.” → He said he ___ help me.",
       "options": [
+       "will",
        "can",
        "could",
-       "will",
        "has"
       ],
-      "answerIndex": 1
+      "answerIndex": 2
      },
      {
       "level": "B2",
@@ -311,12 +311,12 @@
       "difficulty": 1,
       "question": "What does “affordable” mean?",
       "options": [
-       "qimmatbaho",
        "hamyonbop",
        "samarali",
+       "qimmatbaho",
        "zamonaviy"
       ],
-      "answerIndex": 1
+      "answerIndex": 0
      },
      {
       "level": "B2",
@@ -328,12 +328,12 @@
       "difficulty": 2,
       "question": "The student ___ project won the competition is from Navoi.",
       "options": [
-       "who",
-       "which",
        "whose",
-       "whom"
+       "whom",
+       "which",
+       "who"
       ],
-      "answerIndex": 2
+      "answerIndex": 0
      },
      {
       "level": "B2",
@@ -365,12 +365,12 @@
       "difficulty": 3,
       "question": "Which sentence is correct?",
       "options": [
-       "My laptop, that I bought in May, is broken.",
-       "My laptop, who I bought in May, is broken.",
        "My laptop, which I bought in May, is broken.",
-       "My laptop, which I bought it in May, is broken."
+       "My laptop, who I bought in May, is broken.",
+       "My laptop, which I bought it in May, is broken.",
+       "My laptop, that I bought in May, is broken."
       ],
-      "answerIndex": 2
+      "answerIndex": 0
      },
      {
       "level": "B2",
@@ -541,12 +541,12 @@
       "difficulty": 1,
       "question": "What does “drought” mean?",
       "options": [
-       "toşqin",
        "qurğoqçilik",
+       "toşqin",
        "böron",
        "zilzila"
       ],
-      "answerIndex": 1
+      "answerIndex": 0
      },
      {
       "level": "B2",
@@ -559,11 +559,11 @@
       "question": "If we had taken a map, we ___ lost.",
       "options": [
        "wouldn’t get",
-       "wouldn’t have got",
        "didn’t get",
+       "wouldn’t have got",
        "won’t have got"
       ],
-      "answerIndex": 1
+      "answerIndex": 2
      },
      {
       "level": "B2",
@@ -597,9 +597,9 @@
       "question": "Which sentence is correct?",
       "options": [
        "If it hadn’t rained, we would have played.",
-       "If it wouldn’t have rained, we would have played.",
+       "If it hadn’t rained, we would played.",
        "If it hadn’t rain, we would have played.",
-       "If it hadn’t rained, we would played."
+       "If it wouldn’t have rained, we would have played."
       ],
       "answerIndex": 0
      },
@@ -773,11 +773,11 @@
       "question": "What does “hospitality” mean?",
       "options": [
        "kasalxona",
+       "sayohat",
        "mehmondöstlik",
-       "mehmonxona",
-       "sayohat"
+       "mehmonxona"
       ],
-      "answerIndex": 1
+      "answerIndex": 2
      },
      {
       "level": "B2",
@@ -789,12 +789,12 @@
       "difficulty": 2,
       "question": "It ___ heavily when we left the hotel.",
       "options": [
-       "rained",
        "was raining",
        "had rained",
+       "rained",
        "has been raining"
       ],
-      "answerIndex": 1
+      "answerIndex": 0
      },
      {
       "level": "B2",
@@ -827,10 +827,10 @@
       "difficulty": 3,
       "question": "Which sentence is correct?",
       "options": [
-       "I was knowing nobody in the city.",
-       "I knew nobody in the city.",
        "I had been knowing nobody.",
-       "I was know nobody in the city."
+       "I knew nobody in the city.",
+       "I was know nobody in the city.",
+       "I was knowing nobody in the city."
       ],
       "answerIndex": 1
      },
@@ -1006,10 +1006,10 @@
       "difficulty": 1,
       "question": "What does “income” mean?",
       "options": [
-       "xarajat",
+       "soliq",
        "daromad",
-       "qarz",
-       "soliq"
+       "xarajat",
+       "qarz"
       ],
       "answerIndex": 1
      },
@@ -1023,12 +1023,12 @@
       "difficulty": 2,
       "question": "Have you considered ___ a cheaper phone plan?",
       "options": [
+       "get",
        "to get",
        "getting",
-       "get",
        "got"
       ],
-      "answerIndex": 1
+      "answerIndex": 2
      },
      {
       "level": "B2",
@@ -1056,11 +1056,11 @@
       "question": "Which sentence is correct?",
       "options": [
        "I look forward to hear from you.",
-       "I look forward to hearing from you.",
+       "I look forward for hearing from you.",
        "I look forward hearing from you.",
-       "I look forward for hearing from you."
+       "I look forward to hearing from you."
       ],
-      "answerIndex": 1
+      "answerIndex": 3
      },
      {
       "level": "B2",
@@ -1231,12 +1231,12 @@
       "difficulty": 1,
       "question": "What does “volunteer” mean?",
       "options": [
-       "köngilli",
        "xodim",
        "mehmon",
+       "köngilli",
        "qöşni"
       ],
-      "answerIndex": 0
+      "answerIndex": 2
      },
      {
       "level": "B2",
@@ -1248,12 +1248,12 @@
       "difficulty": 2,
       "question": "I wish my best friend ___ in the same city.",
       "options": [
-       "lives",
        "lived",
+       "lives",
        "has lived",
        "will live"
       ],
-      "answerIndex": 1
+      "answerIndex": 0
      },
      {
       "level": "B2",
@@ -1286,12 +1286,12 @@
       "difficulty": 3,
       "question": "Which sentence is correct?",
       "options": [
-       "I wish I would speak Chinese.",
-       "I wish I could speak Chinese.",
        "I wish I can speak Chinese.",
-       "I wish I will speak Chinese."
+       "I wish I will speak Chinese.",
+       "I wish I could speak Chinese.",
+       "I wish I would speak Chinese."
       ],
-      "answerIndex": 1
+      "answerIndex": 2
      },
      {
       "level": "B2",
@@ -1465,12 +1465,12 @@
       "difficulty": 1,
       "question": "What does “priority” mean?",
       "options": [
-       "ustuvor vazifa",
-       "muddat",
        "intiliş",
+       "muddat",
+       "ustuvor vazifa",
        "tajriba"
       ],
-      "answerIndex": 0
+      "answerIndex": 2
      },
      {
       "level": "B2",
@@ -1482,12 +1482,12 @@
       "difficulty": 2,
       "question": "By Monday, the builders ___ the new bridge.",
       "options": [
+       "will have finished",
        "have finished",
        "will be finishing",
-       "will have finished",
        "are finishing"
       ],
-      "answerIndex": 2
+      "answerIndex": 0
      },
      {
       "level": "B2",
@@ -1522,11 +1522,11 @@
       "question": "Which sentence is correct?",
       "options": [
        "By ten, everyone will have went home.",
-       "By ten, everyone will have gone home.",
        "By ten, everyone will gone home.",
-       "By ten, everyone will be gone home already."
+       "By ten, everyone will be gone home already.",
+       "By ten, everyone will have gone home."
       ],
-      "answerIndex": 1
+      "answerIndex": 3
      },
      {
       "level": "B2",
