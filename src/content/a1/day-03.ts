@@ -181,7 +181,7 @@ export const grammarDay3: GrammarTopic = {
   explanationUz: [
     'Har kuni takrorlanadigan işlarimizni Present Simple zamoni bilan aytamiz: I get up at six. She goes to school at eight. Bu zamon “men odatda şunday qilaman” degan ma’noni beradi, şuning uçun “every day”, “usually”, “never”, “on Monday” kabi sözlar köp işlatiladi.',
     'Ega uçinçi şaxs birlik bölsa (he, she, it, my mother, Bekzod), fe’lga -s yoki -es qöşiladi: he plays, she goes, he watches, she has. “have” → “has”, “go” → “goes”, “do” → “does” şakllarini alohida eslab qoliş kerak. Boşqa şaxslarda fe’l özgarmaydi: I play, you play, we play, they play.',
-    'Inkor va söroq gaplarda yordamçi fe’l do / does keladi va asosiy fe’l -siz qoladi: I do not (don’t) watch TV. He does not (doesn’t) get up late. Do you go to school by bus? Does she like English? “He doesn’t goes” deb ikki marta -s qöyilmaydi.',
+    'Inkor va söroq gaplarda yordamçi fe’l do / does keladi va asosiy fe’lga -s qöşilmaydi: I do not (don’t) watch TV. He does not (doesn’t) get up late. Do you go to school by bus? Does she like English? “He doesn’t goes” deb ikki marta -s qöyilmaydi.',
     'Vaqt bildirişda prepozitsiyalarni çalkaştirmang: soat bilan — at (at eight o’clock, at half past six); hafta kuni bilan — on (on Monday, on Friday); kunduz qismlari bilan — in (in the morning, in the evening). “half past six” — oltidan yarim ötgan, 6:30; “a quarter past seven” — 7:15; “a quarter to nine” — töqqizga çorak qoldi, 8:45. Kunlar katta harf bilan yoziladi: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.',
   ],
   formula: [
@@ -345,7 +345,7 @@ export const grammarDay3: GrammarTopic = {
     {
       wrong: 'She doesn’t goes to bed late.',
       right: 'She doesn’t go to bed late.',
-      whyUz: 'doesn’t dan keyin fe’l -siz keladi, -s yordamçida böladi.',
+      whyUz: 'doesn’t dan keyin fe’lga -s qöşilmaydi: uçinçi şaxsni does özi bildiradi.',
     },
     {
       wrong: 'I get up on six o’clock.',
@@ -483,8 +483,8 @@ export const listeningDay3: ListeningTask = {
   level: 'A1',
   audio: {
     id: 'a1-l3-audio-file-01',
-    src: '/audio/a1-l3-audio-file-01.wav',
-    fileAvailable: true,
+    src: '',
+    fileAvailable: false,
     source: 'original',
     attribution: 'AI English Academy (original, synthesized for practice)',
     license: 'CC0 — created for this project',
@@ -620,7 +620,7 @@ export const writingDay3: WritingTask = {
   level: 'A1',
   genre: 'paragraph',
   promptEn: 'Write a paragraph about your day. Say what time you wake up, get up and go to school. Say what you do in the afternoon and what time you go to bed.',
-  instructionUz: 'Bir kuningiz haqida paragraf yozing: neçida uyğonişingiz, örnidan turişingiz va maktabga borişingizni ayting. Kunduzdan keyin nima qilişingiz va neçida uxlaşga yotişingizni yozing. Present Simple işlatib, vaqtni at bilan körsating.',
+  instructionUz: 'Bir kuningiz haqida paragraf yozing: neçida uyğonişingiz, örnidan turişingiz va maktabga borişingizni ayting. Tuşdan keyin nima qilişingiz va neçida uxlaşga yotişingizni yozing. Present Simple işlatib, vaqtni at bilan körsating.',
   minWords: 40,
   maxWords: 100,
   minutes: 20,
@@ -629,7 +629,7 @@ export const writingDay3: WritingTask = {
     'Kamida uçta vaqt körsatilgan (uyğoniş, maktab, uxlaş).',
     'Present Simple fe’llari töğri işlatilgan (I go, I do, I have).',
     'at + soat qoidasi saqlangan.',
-    'Kunduzdan keyingi bir faoliyat aytilgan.',
+    'Tuşdan keyingi bir faoliyat aytilgan.',
     'Paragraf bitta butun matn bölib, nuqtalar qöyilgan.',
   ],
   mustInclude: [

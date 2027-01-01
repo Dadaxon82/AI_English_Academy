@@ -346,3 +346,10 @@ describe.each(['A0', 'A2', 'B1', 'B2', 'C1'] as const)('%s kontenti — tuzilma 
     expectClean(bad, 'fayli yöq audio uçun src böş bölişi kerak')
   })
 })
+
+describe('kun testi daraja imtihoniga aralaştirilgan holda boradi', () => {
+  it.each(LOADED_LEVELS)('%s: kun içidagi test röyxatdagi test bilan bir xil', (level) => {
+    const b = getBundle(level)
+    for (const d of b.days) expect(d.sectionTest, d.id).toEqual(b.tests.find((t) => t.id === d.sectionTest?.id))
+  })
+})

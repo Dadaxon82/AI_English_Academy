@@ -87,12 +87,12 @@
       "difficulty": 1,
       "question": "What does “relax” mean?",
       "options": [
-       "tozalamoq",
-       "dam olmoq",
        "pişirmoq",
-       "borib körmoq"
+       "borib körmoq",
+       "tozalamoq",
+       "dam olmoq"
       ],
-      "answerIndex": 1
+      "answerIndex": 3
      },
      {
       "level": "A2",
@@ -118,10 +118,10 @@
       "difficulty": 2,
       "question": "Which sentence is correct?",
       "options": [
-       "She didn’t cooked dinner.",
+       "She doesn’t cooked dinner.",
        "She not cooked dinner.",
        "She didn’t cook dinner.",
-       "She doesn’t cooked dinner."
+       "She didn’t cooked dinner."
       ],
       "answerIndex": 2
      },
@@ -173,12 +173,12 @@
       "difficulty": 2,
       "question": "We visited Khiva ___ .",
       "options": [
-       "last summer",
        "in last summer",
-       "summer ago",
-       "at last summer"
+       "last summer",
+       "at last summer",
+       "summer ago"
       ],
-      "answerIndex": 0
+      "answerIndex": 1
      },
      {
       "level": "A2",
@@ -308,11 +308,11 @@
       "question": "What is the past form of “take”?",
       "options": [
        "taked",
-       "took",
+       "tooked",
        "taken",
-       "tooked"
+       "took"
       ],
-      "answerIndex": 1
+      "answerIndex": 3
      },
      {
       "level": "A2",
@@ -342,10 +342,10 @@
       "difficulty": 2,
       "question": "Which sentence is correct?",
       "options": [
-       "We didn’t went to school.",
-       "We didn’t go to school.",
        "We not went to school.",
-       "We don’t went to school."
+       "We didn’t go to school.",
+       "We don’t went to school.",
+       "We didn’t went to school."
       ],
       "answerIndex": 1
      },
@@ -359,12 +359,12 @@
       "difficulty": 1,
       "question": "What does “neighbour” mean?",
       "options": [
-       "qarindoş",
        "qöşni",
+       "döst",
        "öqituvçi",
-       "döst"
+       "qarindoş"
       ],
-      "answerIndex": 1
+      "answerIndex": 0
      },
      {
       "level": "A2",
@@ -533,9 +533,9 @@
       "difficulty": 1,
       "question": "Today is ___ than yesterday.",
       "options": [
-       "hoter",
-       "hotter",
        "more hot",
+       "hotter",
+       "hoter",
        "hottest"
       ],
       "answerIndex": 1
@@ -564,12 +564,12 @@
       "difficulty": 1,
       "question": "What does “crowded” mean?",
       "options": [
+       "xavfsiz",
        "böm-böş",
-       "odam gavjum",
        "arzon",
-       "xavfsiz"
+       "odam gavjum"
       ],
-      "answerIndex": 1
+      "answerIndex": 3
      },
      {
       "level": "A2",
@@ -581,12 +581,12 @@
       "difficulty": 2,
       "question": "Which sentence is correct?",
       "options": [
-       "This bus is more modern than that one.",
-       "This bus is moderner than that one.",
        "This bus is most modern than that one.",
+       "This bus is moderner than that one.",
+       "This bus is more modern than that one.",
        "This bus is more modern that that one."
       ],
-      "answerIndex": 0
+      "answerIndex": 2
      },
      {
       "level": "A2",
@@ -766,12 +766,12 @@
       "difficulty": 1,
       "question": "She has the tickets. She ___ fly to Istanbul on Monday.",
       "options": [
-       "is going to",
        "going to",
+       "is going to",
        "will to",
        "goes to"
       ],
-      "answerIndex": 0
+      "answerIndex": 1
      },
      {
       "level": "A2",
@@ -803,12 +803,12 @@
       "difficulty": 1,
       "question": "What does “forecast” mean?",
       "options": [
-       "çipta",
-       "ob-havo ma’lumoti",
        "mehmonxona",
-       "harorat"
+       "harorat",
+       "ob-havo ma’lumoti",
+       "çipta"
       ],
-      "answerIndex": 1
+      "answerIndex": 2
      },
      {
       "level": "A2",
@@ -822,8 +822,8 @@
       "options": [
        "It will is cold tomorrow.",
        "It will be cold tomorrow.",
-       "It will being cold tomorrow.",
-       "It wills be cold tomorrow."
+       "It wills be cold tomorrow.",
+       "It will being cold tomorrow."
       ],
       "answerIndex": 1
      },
@@ -1003,12 +1003,12 @@
       "difficulty": 1,
       "question": "He ___ Bukhara three times.",
       "options": [
+       "visiting",
        "have visited",
-       "has visited",
        "has visit",
-       "visiting"
+       "has visited"
       ],
-      "answerIndex": 1
+      "answerIndex": 3
      },
      {
       "level": "A2",
@@ -1034,12 +1034,12 @@
       "difficulty": 1,
       "question": "What does “abroad” mean?",
       "options": [
-       "uyda",
        "çet elda",
+       "qişloqda",
        "aeroportda",
-       "qişloqda"
+       "uyda"
       ],
-      "answerIndex": 1
+      "answerIndex": 0
      },
      {
       "level": "A2",
@@ -1051,10 +1051,10 @@
       "difficulty": 3,
       "question": "Which sentence is correct?",
       "options": [
-       "I have seen him yesterday.",
+       "I seen him yesterday.",
        "I saw him yesterday.",
-       "I have saw him yesterday.",
-       "I seen him yesterday."
+       "I have seen him yesterday.",
+       "I have saw him yesterday."
       ],
       "answerIndex": 1
      },
@@ -1230,9 +1230,9 @@
       "question": "You look tired. You ___ go to bed early.",
       "options": [
        "should",
-       "mustn’t",
        "don’t have to",
-       "has to"
+       "has to",
+       "mustn’t"
       ],
       "answerIndex": 0
      },
@@ -1264,12 +1264,12 @@
       "difficulty": 1,
       "question": "What does “pharmacy” mean?",
       "options": [
-       "kasalxona",
-       "dorixona",
        "oşxona",
-       "maktab"
+       "maktab",
+       "kasalxona",
+       "dorixona"
       ],
-      "answerIndex": 1
+      "answerIndex": 3
      },
      {
       "level": "A2",
@@ -1281,12 +1281,12 @@
       "difficulty": 3,
       "question": "The museum is free. You ___ pay.",
       "options": [
-       "mustn’t",
        "don’t have to",
-       "must",
-       "should"
+       "should",
+       "mustn’t",
+       "must"
       ],
-      "answerIndex": 1
+      "answerIndex": 0
      },
      {
       "level": "A2",
@@ -1463,10 +1463,10 @@
       "difficulty": 1,
       "question": "How ___ money have you got?",
       "options": [
-       "many",
+       "few",
        "much",
        "a",
-       "few"
+       "many"
       ],
       "answerIndex": 1
      },
@@ -1498,12 +1498,12 @@
       "difficulty": 1,
       "question": "What does “flour” mean?",
       "options": [
-       "gul",
        "un",
-       "yoğ",
-       "guruç"
+       "gul",
+       "guruç",
+       "yoğ"
       ],
-      "answerIndex": 1
+      "answerIndex": 0
      },
      {
       "level": "A2",
@@ -1516,11 +1516,11 @@
       "question": "Which sentence is correct?",
       "options": [
        "I bought two waters.",
+       "I bought a waters.",
        "I bought two bottles of water.",
-       "I bought two bottle of waters.",
-       "I bought a waters."
+       "I bought two bottle of waters."
       ],
-      "answerIndex": 1
+      "answerIndex": 2
      },
      {
       "level": "A2",

@@ -87,12 +87,12 @@
       "difficulty": 1,
       "question": "What does “colleague” mean?",
       "options": [
+       "raqib",
        "mijoz",
        "hamkasb",
-       "rahbar",
-       "raqib"
+       "rahbar"
       ],
-      "answerIndex": 1
+      "answerIndex": 2
      },
      {
       "level": "B1",
@@ -104,12 +104,12 @@
       "difficulty": 2,
       "question": "We ___ to Tashkent two years ago.",
       "options": [
+       "move",
        "have moved",
-       "moved",
        "have been moving",
-       "move"
+       "moved"
       ],
-      "answerIndex": 1
+      "answerIndex": 3
      },
      {
       "level": "B1",
@@ -142,12 +142,12 @@
       "difficulty": 2,
       "question": "Which sentence is correct?",
       "options": [
-       "I didn’t receive my contract yet already.",
        "I haven’t received my contract yet.",
-       "I haven’t received my contract already.",
-       "I have received not my contract yet."
+       "I didn’t receive my contract yet already.",
+       "I have received not my contract yet.",
+       "I haven’t received my contract already."
       ],
-      "answerIndex": 1
+      "answerIndex": 0
      },
      {
       "level": "B1",
@@ -319,11 +319,11 @@
       "question": "What does “reliable” mean?",
       "options": [
        "qimmat",
-       "işonçli",
+       "eski",
        "avtomatik",
-       "eski"
+       "işonçli"
       ],
-      "answerIndex": 1
+      "answerIndex": 3
      },
      {
       "level": "B1",
@@ -335,10 +335,10 @@
       "difficulty": 2,
       "question": "Take an umbrella. It ___ rain this afternoon.",
       "options": [
-       "must",
+       "mustn’t",
        "might",
        "can’t",
-       "mustn’t"
+       "must"
       ],
       "answerIndex": 1
      },
@@ -373,12 +373,12 @@
       "difficulty": 2,
       "question": "Which sentence is correct?",
       "options": [
+       "It coulds be the router.",
        "It could is the router.",
        "It could be the router.",
-       "It could to be the router.",
-       "It coulds be the router."
+       "It could to be the router."
       ],
-      "answerIndex": 1
+      "answerIndex": 2
      },
      {
       "level": "B1",
@@ -547,8 +547,8 @@
       "options": [
        "esdalik sovğasi",
        "mehmonxona",
-       "çipta",
-       "gid"
+       "gid",
+       "çipta"
       ],
       "answerIndex": 0
      },
@@ -562,12 +562,12 @@
       "difficulty": 2,
       "question": "These photos ___ in Termez last summer.",
       "options": [
-       "was taken",
-       "were taken",
        "are taking",
-       "took"
+       "took",
+       "were taken",
+       "was taken"
       ],
-      "answerIndex": 1
+      "answerIndex": 2
      },
      {
       "level": "B1",
@@ -593,12 +593,12 @@
       "difficulty": 2,
       "question": "Which sentence is correct?",
       "options": [
-       "The museum didn’t damaged.",
-       "The museum wasn’t damaged.",
        "The museum not was damaged.",
-       "The museum wasn’t damage."
+       "The museum didn’t damaged.",
+       "The museum wasn’t damage.",
+       "The museum wasn’t damaged."
       ],
-      "answerIndex": 1
+      "answerIndex": 3
      },
      {
       "level": "B1",
@@ -765,12 +765,12 @@
       "difficulty": 1,
       "question": "What does “neighbour” mean?",
       "options": [
+       "hamkasb",
        "qarindoş",
        "qöşni",
-       "hamkasb",
        "mehmon"
       ],
-      "answerIndex": 1
+      "answerIndex": 2
      },
      {
       "level": "B1",
@@ -782,12 +782,12 @@
       "difficulty": 2,
       "question": "There ___ a park here, but now it’s a car park.",
       "options": [
-       "use to be",
-       "used to be",
+       "was used to be",
        "would be",
-       "was used to be"
+       "used to be",
+       "use to be"
       ],
-      "answerIndex": 1
+      "answerIndex": 2
      },
      {
       "level": "B1",
@@ -820,12 +820,12 @@
       "difficulty": 3,
       "question": "Which sentence is correct?",
       "options": [
-       "We would live in Nukus.",
-       "We used to live in Nukus.",
        "We use to live in Nukus.",
-       "We were used to live in Nukus."
+       "We were used to live in Nukus.",
+       "We used to live in Nukus.",
+       "We would live in Nukus."
       ],
-      "answerIndex": 1
+      "answerIndex": 2
      },
      {
       "level": "B1",
@@ -995,11 +995,11 @@
       "question": "What does “ingredient” mean?",
       "options": [
        "idiş",
+       "oşpaz",
        "masalliq",
-       "retsept",
-       "oşpaz"
+       "retsept"
       ],
-      "answerIndex": 1
+      "answerIndex": 2
      },
      {
       "level": "B1",
@@ -1011,12 +1011,12 @@
       "difficulty": 2,
       "question": "If you don’t wash the rice, the plov ___ sticky.",
       "options": [
+       "would be",
        "is going",
        "will be",
-       "would be",
        "be"
       ],
-      "answerIndex": 1
+      "answerIndex": 2
      },
      {
       "level": "B1",
@@ -1049,8 +1049,8 @@
       "options": [
        "Unless you don’t hurry, we’ll be late.",
        "Unless you hurry, we’ll be late.",
-       "Unless you will hurry, we’ll be late.",
-       "Unless you hurry, we are late tomorrow."
+       "Unless you hurry, we are late tomorrow.",
+       "Unless you will hurry, we’ll be late."
       ],
       "answerIndex": 1
      },
@@ -1228,11 +1228,11 @@
       "question": "What does “deadline” mean?",
       "options": [
        "ta’til",
-       "oxirgi muddat",
+       "majlis",
        "iş haqi",
-       "majlis"
+       "oxirgi muddat"
       ],
-      "answerIndex": 1
+      "answerIndex": 3
      },
      {
       "level": "B1",
@@ -1245,9 +1245,9 @@
       "question": "We ___ for the doctor for an hour.",
       "options": [
        "wait",
-       "are waiting",
+       "were wait",
        "have been waiting",
-       "were wait"
+       "are waiting"
       ],
       "answerIndex": 2
      },
@@ -1276,11 +1276,11 @@
       "question": "Which sentence is correct?",
       "options": [
        "I have been sending four emails today.",
-       "I have sent four emails today.",
+       "I have been sent four emails today.",
        "I am sending four emails today already.",
-       "I have been sent four emails today."
+       "I have sent four emails today."
       ],
-      "answerIndex": 1
+      "answerIndex": 3
      },
      {
       "level": "B1",
@@ -1453,12 +1453,12 @@
       "difficulty": 1,
       "question": "What does “heritage” mean?",
       "options": [
-       "meros",
-       "bayram",
        "avlod",
-       "hunar"
+       "hunar",
+       "bayram",
+       "meros"
       ],
-      "answerIndex": 0
+      "answerIndex": 3
      },
      {
       "level": "B1",
@@ -1470,12 +1470,12 @@
       "difficulty": 2,
       "question": "If I spoke Korean, I ___ in Seoul.",
       "options": [
-       "will work",
-       "would work",
        "worked",
-       "work"
+       "work",
+       "will work",
+       "would work"
       ],
-      "answerIndex": 1
+      "answerIndex": 3
      },
      {
       "level": "B1",
@@ -1502,11 +1502,11 @@
       "question": "Which sentence is correct?",
       "options": [
        "If I would be rich, I would help everyone.",
-       "If I was rich, I will help everyone.",
        "If I were rich, I would help everyone.",
+       "If I was rich, I will help everyone.",
        "If I am rich, I would help everyone."
       ],
-      "answerIndex": 2
+      "answerIndex": 1
      },
      {
       "level": "B1",

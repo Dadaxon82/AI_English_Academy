@@ -1,74 +1,136 @@
 {
-  "generatedAt": "2026-10-31T11:35:31.574Z",
   "items": [
     {
+      "id": "a0-l1-audio-file-01",
+      "src": "/audio/a0-l1-audio-file-01.mp3",
+      "title": "At the Library: Spell Your Name",
+      "durationSec": 28.94,
+      "license": "CC0 — created for this project",
+      "attribution": "AI English Academy (original script)",
+      "available": true
+    },
+    {
+      "id": "a0-l2-audio-file-01",
+      "src": "/audio/a0-l2-audio-file-01.mp3",
+      "title": "At the Clinic: Age and Phone Number",
+      "durationSec": 24.28,
+      "license": "CC0 — created for this project",
+      "attribution": "AI English Academy (original script)",
+      "available": true
+    },
+    {
+      "id": "a0-l3-audio-file-01",
+      "src": "/audio/a0-l3-audio-file-01.mp3",
+      "title": "In a Shop: Choosing a Colour",
+      "durationSec": 24.88,
+      "license": "CC0 — created for this project",
+      "attribution": "AI English Academy (original script)",
+      "available": true
+    },
+    {
+      "id": "a0-l4-audio-file-01",
+      "src": "/audio/a0-l4-audio-file-01.mp3",
+      "title": "At a Wedding: Who Is Who?",
+      "durationSec": 25.78,
+      "license": "CC0 — created for this project",
+      "attribution": "AI English Academy (original script)",
+      "available": true
+    },
+    {
+      "id": "a0-l5-audio-file-01",
+      "src": "/audio/a0-l5-audio-file-01.mp3",
+      "title": "In a Café: Ordering",
+      "durationSec": 23.89,
+      "license": "CC0 — created for this project",
+      "attribution": "AI English Academy (original script)",
+      "available": true
+    },
+    {
+      "id": "a0-l6-audio-file-01",
+      "src": "/audio/a0-l6-audio-file-01.mp3",
+      "title": "On the Phone: Booking a Haircut",
+      "durationSec": 25.34,
+      "license": "CC0 — created for this project",
+      "attribution": "AI English Academy (original script)",
+      "available": true
+    },
+    {
+      "id": "a0-l7-audio-file-01",
+      "src": "/audio/a0-l7-audio-file-01.mp3",
+      "title": "In a Shopping Centre: Where Is the Bank?",
+      "durationSec": 27.19,
+      "license": "CC0 — created for this project",
+      "attribution": "AI English Academy (original script)",
+      "available": true
+    },
+    {
       "id": "a1-l1-audio-file-01",
-      "src": "/audio/a1-l1-audio-file-01.wav",
+      "src": "/audio/a1-l1-audio-file-01.mp3",
       "title": "First Day in the Classroom",
-      "durationSec": 71.13124716553288,
+      "durationSec": 53.84,
       "license": "CC0 — created for this project",
       "attribution": "AI English Academy (original, synthesized for practice)",
       "available": true
     },
     {
       "id": "a1-l2-audio-file-01",
-      "src": "/audio/a1-l2-audio-file-01.wav",
+      "src": "/audio/a1-l2-audio-file-01.mp3",
       "title": "A Photo of My Family",
-      "durationSec": 64.46721088435375,
+      "durationSec": 51.82,
       "license": "CC0 — created for this project",
       "attribution": "AI English Academy (original, synthesized for practice)",
       "available": true
     },
     {
       "id": "a1-l3-audio-file-01",
-      "src": "/audio/a1-l3-audio-file-01.wav",
+      "src": "/audio/a1-l3-audio-file-01.mp3",
       "title": "A Day in My Life",
-      "durationSec": 63.42140589569161,
+      "durationSec": 77.73,
       "license": "CC0 — created for this project",
       "attribution": "AI English Academy (original, synthesized for practice)",
       "available": true
     },
     {
       "id": "a1-l-audio-04-file",
-      "src": "/audio/a1-l-audio-04-file.wav",
+      "src": "/audio/a1-l-audio-04-file.mp3",
       "title": "A Tour of Aziza’s Home",
-      "durationSec": 94.17959183673469,
+      "durationSec": 76.85,
       "license": "CC0 — created for this project",
       "attribution": "AI English Academy (original, synthesized for practice)",
       "available": true
     },
     {
       "id": "a1-l-audio-05-file",
-      "src": "/audio/a1-l-audio-05-file.wav",
+      "src": "/audio/a1-l-audio-05-file.mp3",
       "title": "Breakfast in the Kitchen",
-      "durationSec": 104.88825396825396,
+      "durationSec": 78.83,
       "license": "CC0 — created for this project",
       "attribution": "AI English Academy (original, synthesized for practice)",
       "available": true
     },
     {
       "id": "a1-l-audio-06-file",
-      "src": "/audio/a1-l-audio-06-file.wav",
+      "src": "/audio/a1-l-audio-06-file.mp3",
       "title": "Weekend Plans",
-      "durationSec": 100.19891156462585,
+      "durationSec": 82.26,
       "license": "CC0 — created for this project",
       "attribution": "AI English Academy (original, synthesized for practice)",
       "available": true
     },
     {
       "id": "a1-l-audio-07-file",
-      "src": "/audio/a1-l-audio-07-file.wav",
+      "src": "/audio/a1-l-audio-07-file.mp3",
       "title": "Asking the Way in Tashkent",
-      "durationSec": 93.47954648526077,
+      "durationSec": 80.16,
       "license": "CC0 — created for this project",
       "attribution": "AI English Academy (original, synthesized for practice)",
       "available": true
     },
     {
       "id": "a1-mock-audio-01",
-      "src": "/audio/a1-mock-audio-01.wav",
+      "src": "/audio/a1-mock-audio-01.mp3",
       "title": "A phone call about a picnic",
-      "durationSec": 74.23727891156463,
+      "durationSec": 58.27,
       "license": "CC0 — created for this project",
       "attribution": "AI English Academy (original, synthesized for practice)",
       "available": true

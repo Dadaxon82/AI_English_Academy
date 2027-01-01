@@ -12,8 +12,8 @@ import type { MockExamSpec, AudioAsset } from './types'
 
 const examAudio: AudioAsset = {
   id: 'a1-mock-audio-01',
-  src: '/audio/a1-mock-audio-01.wav',
-  fileAvailable: true,
+  src: '',
+  fileAvailable: false,
   source: 'original',
   attribution: 'AI English Academy (original, synthesized for practice)',
   license: 'CC0 — created for this project',
@@ -29,8 +29,8 @@ const examAudio: AudioAsset = {
     { start: 25, end: 33, text: "Let's meet at nine o'clock, at the main gate of the park." },
     { start: 33, end: 40, text: "OK. I'm bringing fruit and water. Can your brother come too?" },
     { start: 40, end: 48, text: 'Yes, he can. He is making a cake for everyone on Friday evening.' },
-    { start: 48, end: 55, text: "Perfect! What's the weather like on Friday? Is it going to rain?" },
-    { start: 55, end: 63, text: "The radio says it will be sunny all weekend, so we're lucky." },
+    { start: 48, end: 55, text: "Perfect! Is it going to rain on Saturday?" },
+    { start: 55, end: 63, text: "No, it isn't. It is going to be sunny all weekend." },
     { start: 63, end: 71, text: "Wonderful. See you on Saturday then. Goodbye, Sardor!" },
     { start: 71, end: 75, text: 'Bye, Dilnoza! See you at nine.' },
   ],
@@ -185,7 +185,7 @@ export const mockExamA1: MockExamSpec = {
         level: 'A1',
         genre: 'email',
         promptEn:
-          'Write an email to your English teacher. Tell her: (1) what you did last weekend, (2) what you are doing now, (3) when you can have the next lesson.',
+          'Write an email to your English teacher. Tell her: (1) where you were last weekend, (2) what you usually do after school or work, (3) when you can have the next lesson.',
         instructionUz:
           'Ingliz tilida aniq, sodda gaplar bilan yozing. Kamida 40 söz. Reja: kiriş — asosiy qism — yakun.',
         minWords: 40,
@@ -195,15 +195,15 @@ export const mockExamA1: MockExamSpec = {
         checklistUz: [
           'Uçala savolga ham javob berdingizmi?',
           'Salomlaşiş va vidolaşuv bormi?',
-          'Present Simple / Past Simple / Present Continuous töğri işlatildimi?',
+          'Was / were va Present Simple töğri işlatildimi?',
         ],
         mustInclude: [
-          { pattern: 'last weekend', whyUz: 'Ötmiş haqidagi qism uçun vaqt ifodasi kutiladi.' },
-          { pattern: 'now', whyUz: 'Hozirgi harakat (Present Continuous) uçun kerak.' },
+          { pattern: 'last weekend', whyUz: 'Ötgan dam oliş kunlari haqidagi qism uçun vaqt ifodasi kerak.' },
+          { pattern: 'usually', whyUz: 'Odatdagi işingizni aytiş uçun kerak.' },
           { pattern: 'can', whyUz: 'Keyingi dars vaqtini kelişiş uçun modallar.' },
         ],
         modelAnswerEn:
-          'Dear Miss Sarah, Last weekend I visited my grandparents and we cooked plov. It was delicious. Now I am doing my homework and studying English. Can we have the next lesson on Friday at five? Thank you very much. Best wishes, Malika',
+          'Dear Miss Sarah, Last weekend I was at my grandparents’ house in Chirchik. The plov was delicious. I usually come home at two o’clock and do my homework. In the evening I read English books. Can we have the next lesson on Friday at five? Thank you very much. Best wishes, Malika',
       },
     },
     {

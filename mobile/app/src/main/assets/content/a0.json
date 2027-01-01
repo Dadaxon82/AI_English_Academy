@@ -87,12 +87,12 @@
       "difficulty": 1,
       "question": "What does “thank you” mean?",
       "options": [
+       "xayr",
        "rahmat",
        "iltimos",
-       "keçirasiz",
-       "xayr"
+       "keçirasiz"
       ],
-      "answerIndex": 0
+      "answerIndex": 1
      },
      {
       "level": "A0",
@@ -123,12 +123,12 @@
       "difficulty": 1,
       "question": "K, L, ___, N",
       "options": [
-       "M",
-       "O",
        "J",
-       "P"
+       "P",
+       "O",
+       "M"
       ],
-      "answerIndex": 0
+      "answerIndex": 3
      },
      {
       "level": "A0",
@@ -140,12 +140,12 @@
       "difficulty": 1,
       "question": "familiya",
       "options": [
-       "surname",
-       "first name",
+       "spell",
        "letter",
-       "spell"
+       "first name",
+       "surname"
       ],
-      "answerIndex": 0
+      "answerIndex": 3
      },
      {
       "level": "A0",
@@ -310,8 +310,8 @@
       "question": "20",
       "options": [
        "twenty",
-       "twelve",
        "two",
+       "twelve",
        "ten"
       ],
       "answerIndex": 0
@@ -340,12 +340,12 @@
       "difficulty": 1,
       "question": "Yoşni söraş:",
       "options": [
-       "How old are you?",
        "How many are you?",
+       "How old are you?",
        "What old are you?",
        "How are you old?"
       ],
-      "answerIndex": 0
+      "answerIndex": 1
      },
      {
       "level": "A0",
@@ -358,8 +358,8 @@
       "question": "Choose the correct sentence.",
       "options": [
        "I am twenty.",
-       "I have twenty.",
        "I twenty.",
+       "I have twenty.",
        "Me twenty."
       ],
       "answerIndex": 0
@@ -521,12 +521,12 @@
       "difficulty": 1,
       "question": "sariq",
       "options": [
-       "yellow",
-       "white",
        "green",
-       "red"
+       "yellow",
+       "red",
+       "white"
       ],
-      "answerIndex": 0
+      "answerIndex": 1
      },
      {
       "level": "A0",
@@ -557,8 +557,8 @@
       "question": "kök eşik",
       "options": [
        "a blue door",
-       "a door blue",
        "blue a door",
+       "a door blue",
        "an blue door"
       ],
       "answerIndex": 0
@@ -737,12 +737,12 @@
       "difficulty": 1,
       "question": "What does “daughter” mean?",
       "options": [
+       "ona",
        "qiz (farzand)",
        "öğil",
-       "ona",
        "xotin"
       ],
-      "answerIndex": 0
+      "answerIndex": 1
      },
      {
       "level": "A0",
@@ -772,12 +772,12 @@
       "difficulty": 1,
       "question": "Who is ___? — She is my wife.",
       "options": [
+       "her",
        "she",
        "he",
-       "his",
-       "her"
+       "his"
       ],
-      "answerIndex": 0
+      "answerIndex": 1
      },
      {
       "level": "A0",
@@ -789,12 +789,12 @@
       "difficulty": 1,
       "question": "sizning",
       "options": [
-       "your",
-       "my",
        "his",
-       "her"
+       "her",
+       "my",
+       "your"
       ],
-      "answerIndex": 0
+      "answerIndex": 3
      },
      {
       "level": "A0",
@@ -955,12 +955,12 @@
       "difficulty": 1,
       "question": "What does “juice” mean?",
       "options": [
+       "qahva",
        "şarbat",
-       "şakar",
        "çoy",
-       "qahva"
+       "şakar"
       ],
-      "answerIndex": 0
+      "answerIndex": 1
      },
      {
       "level": "A0",
@@ -991,12 +991,12 @@
       "difficulty": 1,
       "question": "Do you like coffee? — No, ___",
       "options": [
-       "I don’t.",
-       "I not.",
        "I am not like.",
-       "I no."
+       "I no.",
+       "I don’t.",
+       "I not."
       ],
-      "answerIndex": 0
+      "answerIndex": 2
      },
      {
       "level": "A0",
@@ -1008,12 +1008,12 @@
       "difficulty": 1,
       "question": "Choose the correct sentence.",
       "options": [
-       "I like tomatoes.",
        "I am like tomatoes.",
        "I likes tomatoes.",
-       "I like tomatoes is."
+       "I like tomatoes is.",
+       "I like tomatoes."
       ],
-      "answerIndex": 0
+      "answerIndex": 3
      },
      {
       "level": "A0",
@@ -1174,12 +1174,12 @@
       "difficulty": 1,
       "question": "payşanba",
       "options": [
-       "Thursday",
        "Tuesday",
-       "Wednesday",
-       "Saturday"
+       "Saturday",
+       "Thursday",
+       "Wednesday"
       ],
-      "answerIndex": 0
+      "answerIndex": 2
      },
      {
       "level": "A0",
@@ -1211,9 +1211,9 @@
       "question": "Bugun qaysi kun?",
       "options": [
        "What day is it today?",
-       "What is day today it?",
        "How day is today?",
-       "What today day?"
+       "What today day?",
+       "What is day today it?"
       ],
       "answerIndex": 0
      },
@@ -1393,12 +1393,12 @@
       "difficulty": 1,
       "question": "EXIT",
       "options": [
+       "yopiq",
        "çiqiş",
-       "kiriş",
        "oçiq",
-       "yopiq"
+       "kiriş"
       ],
-      "answerIndex": 0
+      "answerIndex": 1
      },
      {
       "level": "A0",
@@ -1430,9 +1430,9 @@
       "question": "The bank is ___ (uzoqda, anavi yerda).",
       "options": [
        "there",
-       "here",
+       "open",
        "where",
-       "open"
+       "here"
       ],
       "answerIndex": 0
      },
@@ -1446,12 +1446,12 @@
       "difficulty": 1,
       "question": "Kirmang.",
       "options": [
-       "Do not enter.",
-       "No enter you.",
        "Not enter.",
-       "Enter no."
+       "Enter no.",
+       "No enter you.",
+       "Do not enter."
       ],
-      "answerIndex": 0
+      "answerIndex": 3
      },
      {
       "level": "A0",
@@ -6472,10 +6472,10 @@
    "title": "Kutubxonada: ismni harflab aytiş",
    "level": "A0",
    "audio": {
-    "src": "",
-    "fileAvailable": false,
-    "source": "original",
-    "attribution": "AI English Academy (original script)",
+    "src": "/audio/a0-l1-audio-file-01.mp3",
+    "fileAvailable": true,
+    "source": "generated-tts",
+    "attribution": "AI English Academy. Ovoz sintezlangan: Kokoro-82M",
     "license": "CC0 — created for this project",
     "offlineAllowed": true,
     "level": "A0",
@@ -6483,46 +6483,47 @@
     "title": "At the Library: Spell Your Name",
     "transcript": [
      {
-      "start": 0,
-      "end": 4,
+      "start": 0.15,
+      "end": 3.28,
       "text": "Woman: Hello! What is your name, please?"
      },
      {
-      "start": 4,
-      "end": 7,
+      "start": 4.08,
+      "end": 7.01,
       "text": "Man: Hi. My name is Javlon."
      },
      {
-      "start": 7,
-      "end": 10,
+      "start": 7.81,
+      "end": 9.34,
       "text": "Woman: How do you spell it?"
      },
      {
-      "start": 10,
-      "end": 15,
+      "start": 10.14,
+      "end": 12.93,
       "text": "Man: J-A-V-L-O-N."
      },
      {
-      "start": 15,
-      "end": 18,
+      "start": 13.73,
+      "end": 15.23,
       "text": "Woman: And your surname?"
      },
      {
-      "start": 18,
-      "end": 24,
+      "start": 16.03,
+      "end": 20.55,
       "text": "Man: Usmonov. U-S-M-O-N-O-V."
      },
      {
-      "start": 24,
-      "end": 28,
+      "start": 21.35,
+      "end": 26.25,
       "text": "Woman: Thank you, Javlon. Here is your library card."
      },
      {
-      "start": 28,
-      "end": 30,
+      "start": 27.05,
+      "end": 28.94,
       "text": "Man: Thank you. Bye!"
      }
-    ]
+    ],
+    "durationSec": 28.94
    },
    "transcriptPolicy": "always",
    "exercises": [
@@ -6660,10 +6661,10 @@
    "title": "Klinikada: yoş va telefon raqami",
    "level": "A0",
    "audio": {
-    "src": "",
-    "fileAvailable": false,
-    "source": "original",
-    "attribution": "AI English Academy (original script)",
+    "src": "/audio/a0-l2-audio-file-01.mp3",
+    "fileAvailable": true,
+    "source": "generated-tts",
+    "attribution": "AI English Academy. Ovoz sintezlangan: Kokoro-82M",
     "license": "CC0 — created for this project",
     "offlineAllowed": true,
     "level": "A0",
@@ -6671,41 +6672,42 @@
     "title": "At the Clinic: Age and Phone Number",
     "transcript": [
      {
-      "start": 0,
-      "end": 4,
+      "start": 0.15,
+      "end": 2.51,
       "text": "Nurse: Hello. What is your name?"
      },
      {
-      "start": 4,
-      "end": 7,
+      "start": 3.31,
+      "end": 5.18,
       "text": "Woman: Gulnora Saidova."
      },
      {
-      "start": 7,
-      "end": 10,
+      "start": 5.98,
+      "end": 8.41,
       "text": "Nurse: How old are you, Gulnora?"
      },
      {
-      "start": 10,
-      "end": 13,
+      "start": 9.21,
+      "end": 10.66,
       "text": "Woman: I am eighteen."
      },
      {
-      "start": 13,
-      "end": 16,
+      "start": 11.46,
+      "end": 13.38,
       "text": "Nurse: And your phone number?"
      },
      {
-      "start": 16,
-      "end": 23,
+      "start": 14.18,
+      "end": 20.17,
       "text": "Woman: It is nine-four, three-one-five, one-two, zero-eight."
      },
      {
-      "start": 23,
-      "end": 27,
+      "start": 20.97,
+      "end": 24.28,
       "text": "Nurse: Thank you. Please go to room four."
      }
-    ]
+    ],
+    "durationSec": 24.28
    },
    "transcriptPolicy": "always",
    "exercises": [
@@ -6838,10 +6840,10 @@
    "title": "Dökonda: rang tanlaş",
    "level": "A0",
    "audio": {
-    "src": "",
-    "fileAvailable": false,
-    "source": "original",
-    "attribution": "AI English Academy (original script)",
+    "src": "/audio/a0-l3-audio-file-01.mp3",
+    "fileAvailable": true,
+    "source": "generated-tts",
+    "attribution": "AI English Academy. Ovoz sintezlangan: Kokoro-82M",
     "license": "CC0 — created for this project",
     "offlineAllowed": true,
     "level": "A0",
@@ -6849,36 +6851,37 @@
     "title": "In a Shop: Choosing a Colour",
     "transcript": [
      {
-      "start": 0,
-      "end": 4,
+      "start": 0.15,
+      "end": 2.93,
       "text": "Woman: Hello. A bag, please."
      },
      {
-      "start": 4,
-      "end": 7,
+      "start": 3.73,
+      "end": 5.67,
       "text": "Seller: This blue bag?"
      },
      {
-      "start": 7,
-      "end": 11,
+      "start": 6.47,
+      "end": 10.77,
       "text": "Woman: No, thank you. The green bag, please."
      },
      {
-      "start": 11,
-      "end": 15,
+      "start": 11.57,
+      "end": 17.85,
       "text": "Seller: Here you are. And a cup? This yellow cup is nice."
      },
      {
-      "start": 15,
-      "end": 19,
+      "start": 18.65,
+      "end": 22.21,
       "text": "Woman: Yes, please. One yellow cup."
      },
      {
-      "start": 19,
-      "end": 22,
+      "start": 23.01,
+      "end": 24.88,
       "text": "Seller: Thank you. Bye!"
      }
-    ]
+    ],
+    "durationSec": 24.88
    },
    "transcriptPolicy": "always",
    "exercises": [
@@ -7012,10 +7015,10 @@
    "title": "Töyda: kim kim?",
    "level": "A0",
    "audio": {
-    "src": "",
-    "fileAvailable": false,
-    "source": "original",
-    "attribution": "AI English Academy (original script)",
+    "src": "/audio/a0-l4-audio-file-01.mp3",
+    "fileAvailable": true,
+    "source": "generated-tts",
+    "attribution": "AI English Academy. Ovoz sintezlangan: Kokoro-82M",
     "license": "CC0 — created for this project",
     "offlineAllowed": true,
     "level": "A0",
@@ -7023,36 +7026,37 @@
     "title": "At a Wedding: Who Is Who?",
     "transcript": [
      {
-      "start": 0,
-      "end": 4,
+      "start": 0.15,
+      "end": 3.64,
       "text": "Kamila: Hi, Rustam! Who is that man?"
      },
      {
-      "start": 4,
-      "end": 8,
+      "start": 4.44,
+      "end": 9.36,
       "text": "Rustam: That is my father. His name is Anvar."
      },
      {
-      "start": 8,
-      "end": 11,
+      "start": 10.16,
+      "end": 13.04,
       "text": "Kamila: And the woman in the green dress?"
      },
      {
-      "start": 11,
-      "end": 15,
+      "start": 13.84,
+      "end": 16.5,
       "text": "Rustam: She is my wife, Dilbar."
      },
      {
-      "start": 15,
-      "end": 19,
+      "start": 17.3,
+      "end": 19.52,
       "text": "Kamila: Is the boy your son?"
      },
      {
-      "start": 19,
-      "end": 24,
+      "start": 20.32,
+      "end": 25.78,
       "text": "Rustam: No, he is my friend’s son. My son is at home."
      }
-    ]
+    ],
+    "durationSec": 25.78
    },
    "transcriptPolicy": "always",
    "exercises": [
@@ -7186,10 +7190,10 @@
    "title": "Kafeda: buyurtma",
    "level": "A0",
    "audio": {
-    "src": "",
-    "fileAvailable": false,
-    "source": "original",
-    "attribution": "AI English Academy (original script)",
+    "src": "/audio/a0-l5-audio-file-01.mp3",
+    "fileAvailable": true,
+    "source": "generated-tts",
+    "attribution": "AI English Academy. Ovoz sintezlangan: Kokoro-82M",
     "license": "CC0 — created for this project",
     "offlineAllowed": true,
     "level": "A0",
@@ -7197,36 +7201,37 @@
     "title": "In a Café: Ordering",
     "transcript": [
      {
-      "start": 0,
-      "end": 3,
+      "start": 0.15,
+      "end": 2.81,
       "text": "Waiter: Hello! Here is the menu."
      },
      {
-      "start": 3,
-      "end": 7,
+      "start": 3.61,
+      "end": 7.69,
       "text": "Otabek: Thank you. Chicken soup, please. And green tea."
      },
      {
-      "start": 7,
-      "end": 10,
+      "start": 8.49,
+      "end": 10.02,
       "text": "Waiter: With sugar?"
      },
      {
-      "start": 10,
-      "end": 13,
+      "start": 10.82,
+      "end": 13.45,
       "text": "Otabek: No, thank you. I don’t like sugar."
      },
      {
-      "start": 13,
-      "end": 16,
+      "start": 14.25,
+      "end": 19.53,
       "text": "Waiter: Do you like fish? The fish is very good today."
      },
      {
-      "start": 16,
-      "end": 20,
+      "start": 20.33,
+      "end": 23.89,
       "text": "Otabek: No, I don’t. Just the soup and tea, please."
      }
-    ]
+    ],
+    "durationSec": 23.89
    },
    "transcriptPolicy": "always",
    "exercises": [
@@ -7360,10 +7365,10 @@
    "title": "Telefonda: sartaroşxonaga yoziliş",
    "level": "A0",
    "audio": {
-    "src": "",
-    "fileAvailable": false,
-    "source": "original",
-    "attribution": "AI English Academy (original script)",
+    "src": "/audio/a0-l6-audio-file-01.mp3",
+    "fileAvailable": true,
+    "source": "generated-tts",
+    "attribution": "AI English Academy. Ovoz sintezlangan: Kokoro-82M",
     "license": "CC0 — created for this project",
     "offlineAllowed": true,
     "level": "A0",
@@ -7371,36 +7376,37 @@
     "title": "On the Phone: Booking a Haircut",
     "transcript": [
      {
-      "start": 0,
-      "end": 4,
+      "start": 0.15,
+      "end": 2.64,
       "text": "Woman: Hello, Lola Salon."
      },
      {
-      "start": 4,
-      "end": 8,
+      "start": 3.44,
+      "end": 7.7,
       "text": "Man: Hello. Can I come tomorrow, on Tuesday?"
      },
      {
-      "start": 8,
-      "end": 12,
+      "start": 8.5,
+      "end": 13.3,
       "text": "Woman: Sorry, Tuesday is full. Wednesday at three?"
      },
      {
-      "start": 12,
-      "end": 15,
+      "start": 14.1,
+      "end": 17.33,
       "text": "Man: Yes, Wednesday at three is good."
      },
      {
-      "start": 15,
-      "end": 18,
+      "start": 18.13,
+      "end": 20.21,
       "text": "Woman: What is your name, please?"
      },
      {
-      "start": 18,
-      "end": 22,
+      "start": 21.01,
+      "end": 25.34,
       "text": "Man: Akmal. Thank you. See you on Wednesday!"
      }
-    ]
+    ],
+    "durationSec": 25.34
    },
    "transcriptPolicy": "always",
    "exercises": [
@@ -7533,10 +7539,10 @@
    "title": "Savdo markazida: bank qayerda?",
    "level": "A0",
    "audio": {
-    "src": "",
-    "fileAvailable": false,
-    "source": "original",
-    "attribution": "AI English Academy (original script)",
+    "src": "/audio/a0-l7-audio-file-01.mp3",
+    "fileAvailable": true,
+    "source": "generated-tts",
+    "attribution": "AI English Academy. Ovoz sintezlangan: Kokoro-82M",
     "license": "CC0 — created for this project",
     "offlineAllowed": true,
     "level": "A0",
@@ -7544,41 +7550,42 @@
     "title": "In a Shopping Centre: Where Is the Bank?",
     "transcript": [
      {
-      "start": 0,
-      "end": 4,
+      "start": 0.15,
+      "end": 3.3,
       "text": "Woman: Excuse me, where is the bank?"
      },
      {
-      "start": 4,
-      "end": 8,
+      "start": 4.1,
+      "end": 8.36,
       "text": "Guard: The bank? It is there, next to the phone shop."
      },
      {
-      "start": 8,
-      "end": 11,
+      "start": 9.16,
+      "end": 10.94,
       "text": "Woman: Is it open now?"
      },
      {
-      "start": 11,
-      "end": 15,
+      "start": 11.74,
+      "end": 17.09,
       "text": "Guard: Yes, it is open. It is closed on Sunday."
      },
      {
-      "start": 15,
-      "end": 18,
+      "start": 17.89,
+      "end": 19.95,
       "text": "Woman: And where is the toilet?"
      },
      {
-      "start": 18,
-      "end": 22,
+      "start": 20.75,
+      "end": 25.27,
       "text": "Guard: It is here, on the right. Then the exit."
      },
      {
-      "start": 22,
-      "end": 24,
+      "start": 26.07,
+      "end": 27.19,
       "text": "Woman: Thank you!"
      }
-    ]
+    ],
+    "durationSec": 27.19
    },
    "transcriptPolicy": "always",
    "exercises": [

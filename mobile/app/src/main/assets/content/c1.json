@@ -87,12 +87,12 @@
       "difficulty": 1,
       "question": "What does “bias” mean?",
       "options": [
-       "dalil",
        "tarafkaşlik",
        "manba",
-       "xulosa"
+       "xulosa",
+       "dalil"
       ],
-      "answerIndex": 1
+      "answerIndex": 0
      },
      {
       "level": "C1",
@@ -104,12 +104,12 @@
       "difficulty": 2,
       "question": "Seldom ___ such a detailed report.",
       "options": [
+       "received we",
        "we have received",
        "have we received",
-       "we received",
-       "received we"
+       "we received"
       ],
-      "answerIndex": 1
+      "answerIndex": 2
      },
      {
       "level": "C1",
@@ -135,12 +135,12 @@
       "difficulty": 3,
       "question": "Which sentence is correct?",
       "options": [
-       "Not until the next day they realised the mistake.",
-       "Not until the next day did they realise the mistake.",
+       "Not until the next day realised they the mistake.",
        "Not until the next day they did realise the mistake.",
-       "Not until the next day realised they the mistake."
+       "Not until the next day did they realise the mistake.",
+       "Not until the next day they realised the mistake."
       ],
-      "answerIndex": 1
+      "answerIndex": 2
      },
      {
       "level": "C1",
@@ -310,12 +310,12 @@
       "difficulty": 1,
       "question": "What does “vacancy” mean?",
       "options": [
-       "ta’til",
        "böş iş örni",
+       "ta’til",
        "maoş",
        "işsizlik"
       ],
-      "answerIndex": 1
+      "answerIndex": 0
      },
      {
       "level": "C1",
@@ -328,11 +328,11 @@
       "question": "___ is better public transport.",
       "options": [
        "That our town needs",
-       "What our town needs",
        "It our town needs",
+       "What our town needs",
        "Which our town needs"
       ],
-      "answerIndex": 1
+      "answerIndex": 2
      },
      {
       "level": "C1",
@@ -365,12 +365,12 @@
       "difficulty": 3,
       "question": "Which sentence is correct?",
       "options": [
-       "The reason is because of the cost.",
        "The reason is that it costs too much.",
-       "The reason it is that the cost.",
-       "The reason is what it costs too much."
+       "The reason is what it costs too much.",
+       "The reason is because of the cost.",
+       "The reason it is that the cost."
       ],
-      "answerIndex": 1
+      "answerIndex": 0
      },
      {
       "level": "C1",
@@ -541,12 +541,12 @@
       "difficulty": 1,
       "question": "What does “tariff” mean?",
       "options": [
-       "boj",
        "kredit",
+       "narx",
        "foyda",
-       "narx"
+       "boj"
       ],
-      "answerIndex": 0
+      "answerIndex": 3
      },
      {
       "level": "C1",
@@ -558,12 +558,12 @@
       "difficulty": 2,
       "question": "The new minister ___ very experienced.",
       "options": [
-       "is said being",
        "is said to be",
-       "said to be",
-       "is saying to be"
+       "is said being",
+       "is saying to be",
+       "said to be"
       ],
-      "answerIndex": 1
+      "answerIndex": 0
      },
      {
       "level": "C1",
@@ -591,11 +591,11 @@
       "question": "Which sentence is correct?",
       "options": [
        "The company is reported that it has lost money.",
-       "It is reported that the company has lost money.",
        "It is reported the company to have lost money.",
-       "The company reported to have lost money."
+       "The company reported to have lost money.",
+       "It is reported that the company has lost money."
       ],
-      "answerIndex": 1
+      "answerIndex": 3
      },
      {
       "level": "C1",
@@ -766,12 +766,12 @@
       "difficulty": 1,
       "question": "What does “bilingual” mean?",
       "options": [
-       "ikki tilli",
+       "muhojir",
        "tilşunos",
        "tarjimon",
-       "muhojir"
+       "ikki tilli"
       ],
-      "answerIndex": 0
+      "answerIndex": 3
      },
      {
       "level": "C1",
@@ -783,12 +783,12 @@
       "difficulty": 2,
       "question": "If I had accepted that job, I ___ in Dubai now.",
       "options": [
-       "would live",
        "would have lived",
        "will live",
+       "would live",
        "lived"
       ],
-      "answerIndex": 0
+      "answerIndex": 2
      },
      {
       "level": "C1",
@@ -828,10 +828,10 @@
       "difficulty": 3,
       "question": "Which sentence is correct?",
       "options": [
-       "If I had studied law, I would have been a lawyer now.",
-       "If I had studied law, I would be a lawyer now.",
        "If I studied law, I would have been a lawyer now.",
-       "If I would study law, I would be a lawyer now."
+       "If I had studied law, I would be a lawyer now.",
+       "If I would study law, I would be a lawyer now.",
+       "If I had studied law, I would have been a lawyer now."
       ],
       "answerIndex": 1
      },
@@ -1011,12 +1011,12 @@
       "difficulty": 1,
       "question": "What does “transparency” mean?",
       "options": [
-       "foyda",
-       "şaffoflik",
+       "soliq",
        "raqobat",
-       "soliq"
+       "şaffoflik",
+       "foyda"
       ],
-      "answerIndex": 1
+      "answerIndex": 2
      },
      {
       "level": "C1",
@@ -1028,12 +1028,12 @@
       "difficulty": 2,
       "question": "The new policy ___ effective so far.",
       "options": [
-       "seems to be",
        "seems being",
+       "seems to be",
        "is seem to be",
        "seems be"
       ],
-      "answerIndex": 0
+      "answerIndex": 1
      },
      {
       "level": "C1",
@@ -1060,12 +1060,12 @@
       "difficulty": 2,
       "question": "A single interview ___ that staff are unhappy.",
       "options": [
+       "confirms",
        "proves",
        "suggests",
-       "confirms",
        "demonstrates beyond doubt"
       ],
-      "answerIndex": 1
+      "answerIndex": 2
      },
      {
       "level": "C1",
@@ -1234,12 +1234,12 @@
       "difficulty": 1,
       "question": "What does “replicate” mean?",
       "options": [
+       "rad etmoq",
        "çop etmoq",
-       "takrorlab tasdiqlamoq",
        "moliyalaştirmoq",
-       "rad etmoq"
+       "takrorlab tasdiqlamoq"
       ],
-      "answerIndex": 1
+      "answerIndex": 3
      },
      {
       "level": "C1",
@@ -1251,12 +1251,12 @@
       "difficulty": 2,
       "question": "___ in large letters, the leaflet was easy to read.",
       "options": [
-       "Printing",
        "Printed",
        "Having printed",
+       "Printing",
        "To print"
       ],
-      "answerIndex": 1
+      "answerIndex": 0
      },
      {
       "level": "C1",
@@ -1283,12 +1283,12 @@
       "difficulty": 3,
       "question": "Choose the correct sentence.",
       "options": [
-       "Not having enough water, the crops failed.",
-       "Having not enough water, the crops failed.",
        "Not had enough water, the crops failed.",
-       "No having enough water, the crops failed."
+       "Having not enough water, the crops failed.",
+       "No having enough water, the crops failed.",
+       "Not having enough water, the crops failed."
       ],
-      "answerIndex": 0
+      "answerIndex": 3
      },
      {
       "level": "C1",
@@ -1461,12 +1461,12 @@
       "difficulty": 1,
       "question": "What does “coherent” mean?",
       "options": [
-       "izçil, mantiqli",
+       "rasmiy",
        "uzun",
-       "qiyin",
-       "rasmiy"
+       "izçil, mantiqli",
+       "qiyin"
       ],
-      "answerIndex": 0
+      "answerIndex": 2
      },
      {
       "level": "C1",
@@ -1479,11 +1479,11 @@
       "question": "The scheme is cheap. ___, it is easy to manage.",
       "options": [
        "Nevertheless",
-       "Furthermore",
        "Whereas",
+       "Furthermore",
        "Consequently"
       ],
-      "answerIndex": 1
+      "answerIndex": 2
      },
      {
       "level": "C1",
@@ -1509,12 +1509,12 @@
       "difficulty": 3,
       "question": "Choose the correct sentence.",
       "options": [
-       "The data were limited, despite the results were useful.",
        "The data were limited. However, the results were useful.",
        "The data were limited, nevertheless the results useful.",
+       "The data were limited, despite the results were useful.",
        "However the data were limited, the results were useful."
       ],
-      "answerIndex": 1
+      "answerIndex": 0
      },
      {
       "level": "C1",

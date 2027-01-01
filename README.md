@@ -16,7 +16,7 @@ Loyiha talabnomasi (`AI English Academy_v2.docx`) to'liq bajarilgan:
 - ✅ **14 sahifa**: Dashboard, Learning Path, Vocabulary, Grammar, Reading, Listening, Writing, Speaking, Mock Exam, Progress, Error Log, Settings, Login, 404
 - ✅ Premium **dark/light** mavzu, to'liq **responsiv**; har joyda **loading / empty / success / error** holatlari
 - ✅ **SRS lug'at** (SM-2): har so'z statistikasida tekshiruvlar ikki marta sanalmaydi; Reading matnidan saqlangan glossariy so'zlari ham Lug'at bo'limida qayta ko'rinadi va takrorlanadi
-- ✅ Tinglash uchun **HAQIQIY audio** (`npm run audio:build` — Windows SAPI). Manifestda fayli bo'lmagan audio uchun pleyer umuman ko'rsatilmaydi — soxta tugma yo'q
+- ✅ Tinglash uchun **HAQIQIY audio** (A0 va A1: Kokoro-82M sintezi, GitHub’dagi «Tinglaş audiosi» ishi). Manifestda fayli bo'lmagan audio uchun pleyer umuman ko'rsatilmaydi — soxta tugma yo'q
 - ✅ Speaking audio **rozilik siz serverga yuborilmaydi** (`audio_stored: false`)
 - ✅ **Jonli taymer** — sahifa yangilansa ham vaqt yo'qolmaydi (IndexedDB'da saqlanadi)
 - ✅ **Offline / PWA**: sync navbati, Service Worker; logout'da avval sinxronlanadi (yuborilmagan narsa qolsa tasdiq so'raladi), so'ng kesh tozalanadi
@@ -36,13 +36,13 @@ Loyiha talabnomasi (`AI English Academy_v2.docx`) to'liq bajarilgan:
 ### Joriy sonlar
 
 <!-- STATS:START -->
-_Avtomatik o‘lchandi (`npm run stats`, 2026-11-16). Qo‘lda tahrirlamang._
+_Avtomatik o‘lchandi (`npm run stats`, 2027-01-01). Qo‘lda tahrirlamang._
 
-**Testlar:** vitest **600/600** (61 fayl) · **Kod:** veb 268 fayl / 69441 qator (TS/TSX), mobil 119 fayl / 29295 qator (Kotlin)
+**Testlar:** vitest **1005/1005** (76 fayl) · **Kod:** veb 341 fayl / 81232 qator (TS/TSX), mobil 141 fayl / 34083 qator (Kotlin)
 
 | Daraja | Kun | Lug‘at | Mashq | Turlar | Audio fayl / tinglash | Mock |
 |---|---|---|---|---|---|---|
-| A0 | 7 | 84 + 35 glossariy | 217 | multiple-choice 69, true-false-notgiven 42, gap-fill 30, matching 27, word-order 14, translation 14, short-answer 7, categorize 6, sequence 5, dropdown-cloze 2, multi-select 1 | 0/7 | yo‘q |
+| A0 | 7 | 84 + 35 glossariy | 217 | multiple-choice 69, true-false-notgiven 42, gap-fill 30, matching 27, word-order 14, translation 14, short-answer 7, categorize 6, sequence 5, dropdown-cloze 2, multi-select 1 | 7/7 | yo‘q |
 | A1 | 7 | 84 + 35 glossariy | 238 | multiple-choice 62, true-false-notgiven 49, gap-fill 37, translation 22, matching 18, word-order 15, multi-select 7, dropdown-cloze 7, categorize 7, sequence 7, short-answer 7 | 7/7 | bor |
 | A2 | 7 | 84 + 35 glossariy | 238 | multiple-choice 69, gap-fill 42, true-false-notgiven 36, translation 21, matching 21, word-order 14, multi-select 7, dropdown-cloze 7, categorize 7, sequence 7, short-answer 7 | 0/7 | yo‘q |
 | B1 | 7 | 84 + 35 glossariy | 218 | multiple-choice 72, true-false-notgiven 42, gap-fill 33, translation 21, matching 21, word-order 14, short-answer 7, categorize 3, multi-select 2, dropdown-cloze 2, sequence 1 | 0/7 | yo‘q |
@@ -214,7 +214,7 @@ to'g'ri ishlaydi (quyidagi 5 band — veb va mobil testlarda qoplangan).
 ## 4. Audio va ikonalar
 
 ```bash
-npm run audio:build   # 8 ta HAQIQIY WAV (Windows SAPI) + public/audio/manifest.json
+python scripts/listening_audio.py --test   # yozuvlarni GitHub’dagi «Tinglaş audiosi» yaratadi
 npm run icons:build   # PWA ikonalaria (0 bog'liqlik, sof Node)
 ```
 
@@ -1107,7 +1107,7 @@ src/lib/
 tools/dulo_scan/
   dulo_facts.py  DULO_FAKTLAR.json    # namunaviy APK dan o'lchangan sonlar (qayta ishga tushiriladi)
 scripts/
-  build-audio.mjs  make-icons.mjs  smoke.mjs  render-check.mjs
+  listening_audio.py  make-icons.mjs  smoke.mjs  render-check.mjs
 ```
 
 **Vaqt hisobi (yagona manba):** kundalik sekundlar `activity[kun].seconds`da saqlanadi.

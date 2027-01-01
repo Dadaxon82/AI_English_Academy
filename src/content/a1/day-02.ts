@@ -182,7 +182,7 @@ export const grammarDay2: GrammarTopic = {
   level: 'A1',
   explanationUz: [
     'Narsa kimniki ekanini aytiş uçun ingliz tilida ismga ’s qöşiladi: Bekzod’s book (Bekzodning kitobi), my sister’s bag (singlimning sumkasi). Agar egalardan bir neçta bölsa va ular bir narsaga tegişli bölsa, ’s oxirgi ismga qöyiladi: Aziz and Malika’s home. Egalik “of” bilan ham aytiladi, lekin A1 darajasida ’s eng tabiiy yöldir.',
-    'my, your, his, her, our, their sözlari “kimniki” degan savolga javob beradi va har doim ot oldida keladi: my book, your pen, his name, her hair, our class, their friends. Bu sözlar özi egalikni bildiradi, ularga ’s qöşilmaydi: “my book” (heç qaçon “my’s book” emas). Javobda otni takrorlamaslik ham mumkin: “Is this your pen?” — “Yes, it is my pen.”',
+    'my, your, his, her, our, their sözlari “kimniki” degan savolga javob beradi va har doim ot oldida keladi: my book, your pen, his name, her hair, our class, their friends. Bu sözlar özi egalikni bildiradi, ularga ’s qöşilmaydi: “my book” (heç qaçon “my’s book” emas). Javobda otni takrorlamaslik ham mumkin: “Is this your pen?” — “Yes, it is.”',
     'Biror narsaga ega ekanlikni have got bilan ifodalaymiz: I have got a bike. She has got two brothers. Uçinçi şaxs birlikda has işlatilişini unutmang. Inkor: I haven’t got a phone. She hasn’t got a bike. Söroq: Have you got a pen? Has he got a red bag? Qisqartmalar sözlaşuvda köp: I’ve got, she’s got, he hasn’t got.',
     'Odamni tasvirlaşda ham have got işlatiladi: He has got short black hair. She has got blue eyes. Sifatlar ot oldida keladi va köplikda özgarmaydi: two tall boys (tall söziga -lar qöşilmaydi). Kasb, yoş va kayfiyat esa to be fe’li bilan aytiladi: She is a teacher. He is eight. Bu ikki tuzilmani aralaştirmang: egalik — have got, sifat, kasb va yoş — to be.',
   ],
@@ -496,8 +496,8 @@ export const listeningDay2: ListeningTask = {
   level: 'A1',
   audio: {
     id: 'a1-l2-audio-file-01',
-    src: '/audio/a1-l2-audio-file-01.wav',
-    fileAvailable: true,
+    src: '',
+    fileAvailable: false,
     source: 'original',
     attribution: 'AI English Academy (original, synthesized for practice)',
     license: 'CC0 — created for this project',
@@ -524,7 +524,7 @@ export const listeningDay2: ListeningTask = {
       {
         start: 38.8,
         end: 46.6,
-        text: 'Sardor: Yes, his name is Sanjay. He is three years old and he has got a small red ball.',
+        text: 'Sardor: Yes, his name is Sanjar. He is three years old and he has got a small red ball.',
       },
       { start: 47.0, end: 50.4, text: 'Madina: Your family is big and very nice!' },
       { start: 50.8, end: 54.0, text: 'Sardor: Thank you. I love my family.' },
@@ -649,7 +649,7 @@ export const writingDay2: WritingTask = {
   mustInclude: [
     { pattern: 'my family', whyUz: 'Mavzuga kiriş uçun “My family has ...” gap kerak.' },
     { pattern: 'has got', whyUz: 'Egalik va tavsifda has / have got şakli işlatilişi talab qilinadi.' },
-    { pattern: 'my mother', whyUz: 'Tavsif obyekti aniq bölişi uçun yaqin qarindoş tanlanadi.' },
+    { pattern: 'hair', whyUz: 'Odamning körinişini tavsiflaşda soçini ham aytiş söralgan.' },
   ],
   // Model javob o'quv matni (a1-r2-text-01) bilan MOS bo'lishi kerak:
   // oilada besh kishi — ona, ota, ukam, buvim va men; ko'k velosiped — otada.
@@ -667,7 +667,7 @@ export const speakingDay2: SpeakingTask[] = [
     minSeconds: 30,
     targetSeconds: 60,
     textAlternative: 'Suratingizdagi 4 kişini röyxat qiling va har biriga bittadan gap ayting.',
-    followUpsEn: ['Is your family big or small?', 'Who is your grandmother?'],
+    followUpsEn: ['Is your family big or small?', 'What is your grandmother’s name?'],
   },
   {
     id: 'a1-s2-describe-a-person',

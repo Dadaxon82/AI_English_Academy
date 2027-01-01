@@ -13,7 +13,7 @@
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { a1, mockExamA1 } from '../content'
+import { a1 } from '../content'
 
 // vitest ish chiqlangani doim loyiha ildizi (jsdom'da import.meta.url
 // file:// bo'lmaganligi uchun readFileSync ishlamaydi).
@@ -33,7 +33,7 @@ const byId = new Map(manifest.items.map((i) => [i.id, i]))
 
 const audioRefs = [
   ...a1.listening.map((t) => ({ where: t.id, audio: t.audio })),
-  ...mockExamA1.sections.filter((s) => s.audio).map((s) => ({ where: s.id, audio: s.audio! })),
+  ...a1.mockExam!.sections.filter((s) => s.audio).map((s) => ({ where: s.id, audio: s.audio! })),
 ]
 
 describe('Audio yaxlitligi', () => {

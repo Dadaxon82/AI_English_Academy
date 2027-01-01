@@ -2,7 +2,7 @@
  * Audio manifesti — "Audio topilmasa, soxta audio yoki ishlamaydigan
  * tugma ko'rsatmaslik" talabi uchun yagona manba.
  *
- * public/audio/manifest.json `npm run audio:build` bilan yaratiladi.
+ * public/audio/manifest.json `scripts/listening_audio.py` bilan yaratiladi.
  * Manifest bo'lmasa yoki item.available === false bo'lsa pleyer
  * ko'rsatilmaydi.
  */

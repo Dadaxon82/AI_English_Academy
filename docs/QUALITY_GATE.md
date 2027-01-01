@@ -72,7 +72,28 @@ Yakuniy testda anketa to'ldirish va o'zini og'zaki tanishtirish baholanmaydi: ul
 eshitdi. Inson eshitishi kerak: `-248` banana (model oxirini boshqacha eshitdi), `-268` «Where is the bus?» (bus unlisi) va
 narx gaplaridagi thousand som.
 
+## A1, 1–7-kun va namunaviy imtihon
+
+| Kun | Matn va kalit (AI o'qib chiqdi) | Topilgan va tuzatilgan | Holat |
+|---|---|---|---|
+| 1 | ha | gapirish topshirig'i o'quvchining haqiqiy telefon raqamini so'rardi, endi o'ylab topilgan raqam | inson tekshiruvi kerak |
+| 2 | ha | yozma ish «my mother» ni talab qilardi, holbuki istalgan qarindosh mumkin; «Who is your grandmother?» g'alati savol edi; otni takrorlamaslik misolida ot takrorlangan edi | inson tekshiruvi kerak |
+| 3 | ha | saralash mashqi «matnga ko'ra» der edi, matn esa ko'rinmasdi; «fe'l -siz qoladi» noaniq qoida | inson tekshiruvi kerak |
+| 4 | ha | yozma ish «under» so'zini majbur qilardi, holbuki predlogni o'quvchi tanlaydi | inson tekshiruvi kerak |
+| 5 | ha | «like dan keyin doim -ing» noto'g'ri qoida edi (like to cook ham to'g'ri); a/an qoidasida «oldingi tovush» yozilgan edi | inson tekshiruvi kerak |
+| 6 | ha | `a1-ex-g6-01` va `a1-d6-dc-01`: «can» ham, «can't» ham to'g'ri bo'lishi mumkin edi; «can not» o'rniga «cannot» | inson tekshiruvi kerak |
+| 7 | ha | «My brother and I» uchun «they» deyilgan edi (to'g'risi we); yozma ish «station» so'zini majbur qilardi | inson tekshiruvi kerak |
+| Imtihon | ha | yozma topshiriq bu modulda o'rgatilmagan zamonlarni so'rardi (Past Simple, Present Continuous) | inson tekshiruvi kerak |
+
+**Tinglash yozuvlari (A0 va A1).** 15 suhbat Kokoro-82M bilan qayta yozildi: har so'zlovchining o'z ovozi bor, tezlik A0 da
+daqiqasiga 85–125, A1 da 119–147 so'z (ism yorliqlarisiz). Gaplarning vaqti yozuvdan olingan; ilgari matndagi vaqt yozuvga to'g'ri
+kelmasdi. Nutq tanuvchi model (Whisper) ismlardan boshqa hamma so'zni to'g'ri eshitdi. **Inson eshitishi kerak:** o'zbekcha ismlar
+(Javlon, Gulnora Saidova, Bekzod, Dilnoza, Farrukh) va sekinlashtirilgan ovozning tabiiyligi. A2–C1 suhbatlarida yozuv hali yo'q.
+
 ## Barcha darajalar
+
+Daraja imtihoni va sakrash testi savollarida variantlar aralashtirilmagan edi: to'g'ri javob deyarli doim birinchi yoki ikkinchi
+o'rinda turardi. Endi olti darajada ham aralashtiriladi va test buni qo'riqlaydi (`src/test/content-audit.test.ts`).
 
 Barcha darajalarda: 130 ta o'qish va tinglash savolida manba havolasi (`passageId`) yo'q edi, shuning uchun
 ular Xatolar ro'yxatida matnsiz chiqardi. Endi havola kontent yig'ilganda qo'yiladi, test buni qo'riqlaydi
@@ -81,6 +102,6 @@ ular Xatolar ro'yxatida matnsiz chiqardi. Endi havola kontent yig'ilganda qo'yil
 ## Hali tekshirilmagan
 
 - Ingliz tilida so'zlashuvchi yoki o'qituvchi A0 matnlarini o'qimagan.
-- A0 tinglash darslarida yozuv yo'q: suhbat qurilma ovozi bilan o'qiladi, matni ochiq turadi.
+- Tinglash yozuvlarini hech kim quloq bilan eshitib tasdiqlamagan.
 - Harf darslari yozuvlarini hech kim quloq bilan eshitib tasdiqlamagan.
 - Mikrofon va haqiqiy telefondagi ko'rinish.

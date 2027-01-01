@@ -90,12 +90,12 @@
       ],
       "question": "Which word means \"sinf xonasi\"?",
       "options": [
+       "playground",
        "classroom",
-       "bedroom",
        "kitchen",
-       "playground"
+       "bedroom"
       ],
-      "answerIndex": 0
+      "answerIndex": 1
      },
      {
       "id": "a1-ex-t1-02",
@@ -148,8 +148,8 @@
       ],
       "question": "These pencils ___ mine.",
       "options": [
-       "is",
        "am",
+       "is",
        "are",
        "be"
       ],
@@ -185,12 +185,12 @@
       "passageId": "a1-l1-audio-01",
       "question": "What time do the students come back to class?",
       "options": [
-       "At eight o’clock",
        "At ten o’clock",
+       "At seven o’clock",
        "At twelve o’clock",
-       "At seven o’clock"
+       "At eight o’clock"
       ],
-      "answerIndex": 0
+      "answerIndex": 3
      },
      {
       "id": "a1-ex-t1-07",
@@ -369,12 +369,12 @@
       ],
       "question": "Your grandmother is 70. You say: “My grandmother ...”",
       "options": [
-       "is seventy years old",
-       "has seventy years old",
        "am seventy years old",
+       "has seventy years old",
+       "is seventy years old",
        "are seventy"
       ],
-      "answerIndex": 0
+      "answerIndex": 2
      },
      {
       "id": "a1-ex-t2-03",
@@ -430,12 +430,12 @@
       "passageId": "a1-l2-audio-01",
       "question": "What has Sardor’s father got?",
       "options": [
-       "Short black hair",
+       "A green dress",
        "Long grey hair",
        "A red ball",
-       "A green dress"
+       "Short black hair"
       ],
-      "answerIndex": 0
+      "answerIndex": 3
      },
      {
       "id": "a1-ex-t2-06",
@@ -469,12 +469,12 @@
       ],
       "question": "Which question is correct?",
       "options": [
-       "Has your sister got long hair?",
-       "Your sister has got long hair?",
+       "Is your sister got long hair?",
        "Has got your sister long hair?",
-       "Is your sister got long hair?"
+       "Has your sister got long hair?",
+       "Your sister has got long hair?"
       ],
-      "answerIndex": 0
+      "answerIndex": 2
      },
      {
       "id": "a1-ex-t2-08",
@@ -644,12 +644,12 @@
       ],
       "question": "My sister ___ TV in the evening.",
       "options": [
-       "watchs",
-       "watches",
        "watch",
-       "watching"
+       "watching",
+       "watchs",
+       "watches"
       ],
-      "answerIndex": 1
+      "answerIndex": 3
      },
      {
       "id": "a1-ex-t3-04",
@@ -850,12 +850,12 @@
       ],
       "question": "Which word means \"oşxona\"?",
       "options": [
-       "bedroom",
-       "kitchen",
        "bathroom",
-       "living room"
+       "bedroom",
+       "living room",
+       "kitchen"
       ],
-      "answerIndex": 1
+      "answerIndex": 3
      },
      {
       "id": "a1-ex-t4-02",
@@ -870,12 +870,12 @@
       ],
       "question": "The pillow is ___ (ustida) the bed.",
       "options": [
-       "under",
-       "in",
        "on",
-       "at"
+       "at",
+       "in",
+       "under"
       ],
-      "answerIndex": 2
+      "answerIndex": 0
      },
      {
       "id": "a1-ex-t4-03",
@@ -890,12 +890,12 @@
       ],
       "question": "___ three lamps in the shop.",
       "options": [
+       "It is",
        "There is",
-       "There are",
        "There be",
-       "It is"
+       "There are"
       ],
-      "answerIndex": 1
+      "answerIndex": 3
      },
      {
       "id": "a1-ex-t4-04",
@@ -1093,12 +1093,12 @@
       ],
       "question": "Which word means \"çanqagan\"?",
       "options": [
-       "hungry",
        "thirsty",
-       "early",
-       "sweet"
+       "sweet",
+       "hungry",
+       "early"
       ],
-      "answerIndex": 1
+      "answerIndex": 0
      },
      {
       "id": "a1-ex-t5-02",
@@ -1114,10 +1114,10 @@
       ],
       "question": "There aren’t ___ bananas in the bag.",
       "options": [
-       "some",
+       "much",
        "any",
        "a",
-       "much"
+       "some"
       ],
       "answerIndex": 1
      },
@@ -1134,12 +1134,12 @@
       ],
       "question": "Which sentence is correct?",
       "options": [
-       "There aren’t any waters in the glass.",
        "There isn’t any water in the glass.",
+       "There are any water in the glass.",
        "There isn’t any waters in the glass.",
-       "There are any water in the glass."
+       "There aren’t any waters in the glass."
       ],
-      "answerIndex": 1
+      "answerIndex": 0
      },
      {
       "id": "a1-ex-t5-04",
@@ -1340,10 +1340,10 @@
       ],
       "question": "Which word means \"kinoteatr\"?",
       "options": [
-       "park",
-       "cinema",
        "market",
-       "classroom"
+       "cinema",
+       "classroom",
+       "park"
       ],
       "answerIndex": 1
      },
@@ -1360,12 +1360,12 @@
       ],
       "question": "My sister can ___ three English songs.",
       "options": [
-       "sings",
-       "sing",
+       "to sing",
        "singing",
-       "to sing"
+       "sing",
+       "sings"
       ],
-      "answerIndex": 1
+      "answerIndex": 2
      },
      {
       "id": "a1-ex-t6-03",
@@ -1380,12 +1380,12 @@
       ],
       "question": "Which sentence is correct?",
       "options": [
+       "He goes to swim on Sunday.",
        "He is going to swim on Sunday.",
        "He going to swim on Sunday.",
-       "He goes to swim on Sunday.",
        "He is going swim on Sunday."
       ],
-      "answerIndex": 0
+      "answerIndex": 1
      },
      {
       "id": "a1-ex-t6-04",
@@ -1600,12 +1600,12 @@
       ],
       "question": "She ___ a teacher and I ___ her student.",
       "options": [
-       "is / am",
-       "are / am",
        "is / are",
+       "are / am",
+       "is / am",
        "am / is"
       ],
-      "answerIndex": 0
+      "answerIndex": 2
      },
      {
       "id": "a1-ex-t7-02",
@@ -1622,8 +1622,8 @@
       "options": [
        "cousin",
        "brother",
-       "grandfather",
-       "aunt"
+       "aunt",
+       "grandfather"
       ],
       "answerIndex": 0
      },
@@ -1666,12 +1666,12 @@
       ],
       "question": "___ two buses at the stop, and the stop is ___ our building.",
       "options": [
-       "There are / next to",
-       "There is / next to",
+       "There is / between",
        "There are / under",
-       "There is / between"
+       "There is / next to",
+       "There are / next to"
       ],
-      "answerIndex": 0
+      "answerIndex": 3
      },
      {
       "id": "a1-ex-t7-05",
@@ -3664,7 +3664,7 @@
    "level": "A1",
    "explanationUz": [
     "Narsa kimniki ekanini aytiş uçun ingliz tilida ismga ’s qöşiladi: Bekzod’s book (Bekzodning kitobi), my sister’s bag (singlimning sumkasi). Agar egalardan bir neçta bölsa va ular bir narsaga tegişli bölsa, ’s oxirgi ismga qöyiladi: Aziz and Malika’s home. Egalik “of” bilan ham aytiladi, lekin A1 darajasida ’s eng tabiiy yöldir.",
-    "my, your, his, her, our, their sözlari “kimniki” degan savolga javob beradi va har doim ot oldida keladi: my book, your pen, his name, her hair, our class, their friends. Bu sözlar özi egalikni bildiradi, ularga ’s qöşilmaydi: “my book” (heç qaçon “my’s book” emas). Javobda otni takrorlamaslik ham mumkin: “Is this your pen?” — “Yes, it is my pen.”",
+    "my, your, his, her, our, their sözlari “kimniki” degan savolga javob beradi va har doim ot oldida keladi: my book, your pen, his name, her hair, our class, their friends. Bu sözlar özi egalikni bildiradi, ularga ’s qöşilmaydi: “my book” (heç qaçon “my’s book” emas). Javobda otni takrorlamaslik ham mumkin: “Is this your pen?” — “Yes, it is.”",
     "Biror narsaga ega ekanlikni have got bilan ifodalaymiz: I have got a bike. She has got two brothers. Uçinçi şaxs birlikda has işlatilişini unutmang. Inkor: I haven’t got a phone. She hasn’t got a bike. Söroq: Have you got a pen? Has he got a red bag? Qisqartmalar sözlaşuvda köp: I’ve got, she’s got, he hasn’t got.",
     "Odamni tasvirlaşda ham have got işlatiladi: He has got short black hair. She has got blue eyes. Sifatlar ot oldida keladi va köplikda özgarmaydi: two tall boys (tall söziga -lar qöşilmaydi). Kasb, yoş va kayfiyat esa to be fe’li bilan aytiladi: She is a teacher. He is eight. Bu ikki tuzilmani aralaştirmang: egalik — have got, sifat, kasb va yoş — to be."
    ],
@@ -4070,7 +4070,7 @@
    "explanationUz": [
     "Har kuni takrorlanadigan işlarimizni Present Simple zamoni bilan aytamiz: I get up at six. She goes to school at eight. Bu zamon “men odatda şunday qilaman” degan ma’noni beradi, şuning uçun “every day”, “usually”, “never”, “on Monday” kabi sözlar köp işlatiladi.",
     "Ega uçinçi şaxs birlik bölsa (he, she, it, my mother, Bekzod), fe’lga -s yoki -es qöşiladi: he plays, she goes, he watches, she has. “have” → “has”, “go” → “goes”, “do” → “does” şakllarini alohida eslab qoliş kerak. Boşqa şaxslarda fe’l özgarmaydi: I play, you play, we play, they play.",
-    "Inkor va söroq gaplarda yordamçi fe’l do / does keladi va asosiy fe’l -siz qoladi: I do not (don’t) watch TV. He does not (doesn’t) get up late. Do you go to school by bus? Does she like English? “He doesn’t goes” deb ikki marta -s qöyilmaydi.",
+    "Inkor va söroq gaplarda yordamçi fe’l do / does keladi va asosiy fe’lga -s qöşilmaydi: I do not (don’t) watch TV. He does not (doesn’t) get up late. Do you go to school by bus? Does she like English? “He doesn’t goes” deb ikki marta -s qöyilmaydi.",
     "Vaqt bildirişda prepozitsiyalarni çalkaştirmang: soat bilan — at (at eight o’clock, at half past six); hafta kuni bilan — on (on Monday, on Friday); kunduz qismlari bilan — in (in the morning, in the evening). “half past six” — oltidan yarim ötgan, 6:30; “a quarter past seven” — 7:15; “a quarter to nine” — töqqizga çorak qoldi, 8:45. Kunlar katta harf bilan yoziladi: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday."
    ],
    "formula": [
@@ -4397,6 +4397,7 @@
      "level": "A1",
      "skill": "grammar",
      "id": "a1-d3-cat-01",
+     "passageId": "a1-r3-text-01",
      "kind": "categorize",
      "instructionUz": "Azizaning işlarini matnga köra kun vaqti böyiça saralang.",
      "categories": [
@@ -4447,7 +4448,7 @@
     {
      "wrong": "She doesn’t goes to bed late.",
      "right": "She doesn’t go to bed late.",
-     "whyUz": "doesn’t dan keyin fe’l -siz keladi, -s yordamçida böladi."
+     "whyUz": "doesn’t dan keyin fe’lga -s qöşilmaydi: uçinçi şaxsni does özi bildiradi."
     },
     {
      "wrong": "I get up on six o’clock.",
@@ -4856,7 +4857,7 @@
     "Inkor va söroq gaplarda esa any işlatiladi: There isn’t any milk. Are there any apples? Any ham sanaladigan köplik, ham sanalmaydigan ism bilan keladi. Ruxsat söraş yoki taklif qilişda esa some işlatiladi: Can I have some water? Would you like some tea?",
     "Ingliz tilida ismlar ikki turga bölinadi. Sanaladigan ismlar bitta va köplik şaklga ega: an apple — two apples, an egg — three eggs. Ulardan oldin a/an qöyiladi va köplikda -s qöşiladi. Sanalmaydigan ismlar (bread, rice, water, milk, cheese, meat) heç qaçon -s olamaydi va ular bilan “is” işlatiladi: The rice is hot. There is some rice in the box.",
     "Miqdor söraşda how many sanaladigan köplik bilan, how much esa sanalmaydigan ism bilan keladi: How many eggs do we need? How much water do you drink? Sanalmaydigan ism miqdori idiş orqali aytiladi: a glass of water, a cup of tea, a kilo of rice.",
-    "Biror narsani yoqtirişni aytişda like va enjoy’den keyin fe’l -ing şaklida keladi: I like cooking. My parents enjoy eating together. Inkor şakl — like’ni don’t / doesn’t bilan: I don’t like soup. She doesn’t like cooking fish."
+    "Biror işni yoqtirişni aytişda like va enjoy’dan keyin fe’l -ing şaklida keladi: I like cooking. My parents enjoy eating together. Like’dan keyin to + fe’l ham töğri (I like to cook), enjoy’dan keyin esa faqat -ing. Inkor şakl — like’ni don’t / doesn’t bilan: I don’t like soup. She doesn’t like cooking fish."
    ],
    "formula": [
     {
@@ -4869,7 +4870,7 @@
     },
     {
      "form": "a / an + birlikdagi sanaladigan ot",
-     "noteUz": "“an apple”, “an egg” — undan oldingi tovuş unli bölgani uçun “an” işlatiladi."
+     "noteUz": "“an apple”, “an egg” — söz unli tovuş bilan boşlangani uçun “an” işlatiladi."
     },
     {
      "form": "How many + köplik? / How much + sanalmaydigan ism?",
@@ -5230,7 +5231,7 @@
     {
      "wrong": "I like cook soup.",
      "right": "I like cooking soup.",
-     "whyUz": "“like” va “enjoy” dan keyin fe’l doim -ing şaklida keladi."
+     "whyUz": "“like”dan keyin fe’l yolğiz kelmaydi: I like cooking yoki I like to cook deyiladi."
     }
    ]
   },
@@ -5241,7 +5242,7 @@
    "level": "A1",
    "explanationUz": [
     "Biror işni bila oliş yoki qila olişni aytiş uçun “can” işlatiladi. “Can”dan keyin fe’l doim öz şaklida keladi: heç qanday -s, -ing yoki “to” qöşilmaydi. I can swim. She can play the guitar. He can ride a bike.",
-    "Qila olmaslikni “can’t” (can not) bilan aytamiz: I can’t swim. My brother can’t dance. Söroqda “can” egadan oldin çiqadi: Can you dance? Can your sister sing? Qisqa javoblar: Yes, I can. / No, I can’t.",
+    "Qila olmaslikni “can’t” (cannot) bilan aytamiz: I can’t swim. My brother can’t dance. Söroqda “can” egadan oldin çiqadi: Can you dance? Can your sister sing? Qisqa javoblar: Yes, I can. / No, I can’t.",
     "“Can”dan keyingi fe’l şaxsga qarab özgarmasligini esda saqlang: “She cans”, “He can plays” deyilmaydi. Töğri: She can sing, he can sing. Bu qoida boşqa fe’llardan farq qiladi.",
     "Kelasi hafta yoki yakşanba uçun rejangiz borligini aytişda “be + going to” işlatiladi: I am going to watch a film. We are going to play football in the park. Bu yerda “am / is / are” şaxsga mos tanlanadi: I am, he/she/it is, we/you/they are.",
     "Reja haqidagi söroqda “am / is / are” egadan oldinga çiqadi: What are you going to do on Saturday? Where is she going to play? Inkor uçun not qöşiladi: I am not going to stay at home. Rejalar köpinça aniq vaqt bilan keladi: on Saturday, at nine o’clock, this weekend."
@@ -5325,7 +5326,7 @@
       "can",
       "can’t"
      ],
-     "text": "I ___ swim very well, but I ___ dance at all. My brother ___ play football very well. ___ you ride a bike?",
+     "text": "I ___ swim very well, but I ___ dance at all. My brother is in the school team: he ___ play football very well. ___ you ride a bike?",
      "answers": [
       "can",
       "can't",
@@ -5337,7 +5338,7 @@
        "can"
       ],
       [
-       "can not",
+       "cannot",
        "can't"
       ],
       [
@@ -5555,7 +5556,7 @@
      "id": "a1-d6-dc-01",
      "kind": "dropdown-cloze",
      "instructionUz": "Matnga mos sözni tanlang.",
-     "text": "Sardor ___ play football very well. His sister ___ swim, so she doesn’t go to the pool. On Saturday Sardor and Farrukh ___ going to watch a film.",
+     "text": "Sardor is in the school team: he ___ play football very well. His sister ___ swim, so she doesn’t go to the pool. On Saturday Sardor and Farrukh ___ going to watch a film.",
      "choices": [
       [
        "can’t",
@@ -5776,7 +5777,7 @@
      "instructionUz": "Test: böş joyga töğri sözni tanlang.",
      "level": "A1",
      "skill": "grammar",
-     "explanationUz": "“My brother and I” — ikki kişi (they), şuning uçun were.",
+     "explanationUz": "“My brother and I” — bu “biz” (we), şuning uçun were.",
      "difficulty": 2,
      "tags": [
       "were"
@@ -7603,64 +7604,64 @@
    "level": "A1",
    "audio": {
     "id": "a1-l1-audio-file-01",
-    "src": "/audio/a1-l1-audio-file-01.wav",
+    "src": "/audio/a1-l1-audio-file-01.mp3",
     "fileAvailable": true,
-    "source": "original",
-    "attribution": "AI English Academy (original, synthesized for practice)",
+    "source": "generated-tts",
+    "attribution": "AI English Academy. Ovoz sintezlangan: Kokoro-82M",
     "license": "CC0 — created for this project",
     "offlineAllowed": true,
     "level": "A1",
     "title": "First Day in the Classroom",
-    "durationSec": 50,
+    "durationSec": 53.84,
     "transcript": [
      {
-      "start": 0,
-      "end": 5.2,
+      "start": 0.15,
+      "end": 5.43,
       "text": "Teacher Nurina: Good morning, class! I am Nurina. I am your English teacher."
      },
      {
-      "start": 5.6,
-      "end": 10.4,
+      "start": 6.23,
+      "end": 10.91,
       "text": "Teacher Nurina: Welcome to our classroom. My name is on the board."
      },
      {
-      "start": 10.8,
-      "end": 16.4,
+      "start": 11.71,
+      "end": 17.22,
       "text": "Teacher Nurina: Today we meet new friends. Please say your name and your number."
      },
      {
-      "start": 16.6,
-      "end": 20.2,
+      "start": 18.02,
+      "end": 21.36,
       "text": "Samir: Hello, my name is Samir. I am eleven."
      },
      {
-      "start": 20.4,
-      "end": 24.4,
+      "start": 22.16,
+      "end": 25.64,
       "text": "Samir: My number is seven. I am in Class Seven."
      },
      {
-      "start": 24.6,
-      "end": 29.4,
+      "start": 26.44,
+      "end": 31.92,
       "text": "Bekzod: Hi Samir, I am Bekzod. I am twelve years old."
      },
      {
-      "start": 29.6,
-      "end": 34.4,
+      "start": 32.72,
+      "end": 37.01,
       "text": "Bekzod: I have a blue pen and two books in my bag."
      },
      {
-      "start": 34.6,
-      "end": 40.2,
+      "start": 37.81,
+      "end": 42.84,
       "text": "Samir: I have one pencil and ten books. Ten books is a lot!"
      },
      {
-      "start": 40.4,
-      "end": 45.6,
+      "start": 43.64,
+      "end": 49.45,
       "text": "Teacher Nurina: Goodbye now. See you tomorrow, class. See you at eight o'clock."
      },
      {
-      "start": 45.8,
-      "end": 49.4,
+      "start": 50.25,
+      "end": 53.84,
       "text": "Samir and Bekzod: See you tomorrow, teacher. Goodbye!"
      }
     ]
@@ -7798,67 +7799,67 @@
    "level": "A1",
    "audio": {
     "id": "a1-l2-audio-file-01",
-    "src": "/audio/a1-l2-audio-file-01.wav",
+    "src": "/audio/a1-l2-audio-file-01.mp3",
     "fileAvailable": true,
-    "source": "original",
-    "attribution": "AI English Academy (original, synthesized for practice)",
+    "source": "generated-tts",
+    "attribution": "AI English Academy. Ovoz sintezlangan: Kokoro-82M",
     "license": "CC0 — created for this project",
     "transcript": [
      {
-      "start": 0,
-      "end": 4.2,
+      "start": 0.15,
+      "end": 3.65,
       "text": "Madina: Is this a photo of your family, Sardor?"
      },
      {
-      "start": 4.6,
-      "end": 10.8,
+      "start": 4.45,
+      "end": 10.61,
       "text": "Sardor: Yes, it is. This is my mother, my father, my sister and my brother."
      },
      {
-      "start": 11.2,
-      "end": 16.4,
+      "start": 11.41,
+      "end": 15.19,
       "text": "Sardor: My father is tall and he has got short black hair."
      },
      {
-      "start": 16.8,
-      "end": 23,
+      "start": 15.99,
+      "end": 21.21,
       "text": "Sardor: My mother is short. She has got long hair and she is very kind."
      },
      {
-      "start": 23.4,
-      "end": 27.2,
+      "start": 22.01,
+      "end": 24.85,
       "text": "Madina: Who is the girl in the green dress?"
      },
      {
-      "start": 27.6,
-      "end": 34.2,
+      "start": 25.65,
+      "end": 32.52,
       "text": "Sardor: That is my sister, Nilufar. She is fifteen and she is tall like my father."
      },
      {
-      "start": 34.6,
-      "end": 38.4,
+      "start": 33.32,
+      "end": 36.8,
       "text": "Madina: And the little boy? Is he your brother?"
      },
      {
-      "start": 38.8,
-      "end": 46.6,
-      "text": "Sardor: Yes, his name is Sanjay. He is three years old and he has got a small red ball."
+      "start": 37.6,
+      "end": 44.83,
+      "text": "Sardor: Yes, his name is Sanjar. He is three years old and he has got a small red ball."
      },
      {
-      "start": 47,
-      "end": 50.4,
+      "start": 45.63,
+      "end": 48.73,
       "text": "Madina: Your family is big and very nice!"
      },
      {
-      "start": 50.8,
-      "end": 54,
+      "start": 49.53,
+      "end": 51.82,
       "text": "Sardor: Thank you. I love my family."
      }
     ],
     "offlineAllowed": true,
     "level": "A1",
     "title": "A Photo of My Family",
-    "durationSec": 54
+    "durationSec": 51.82
    },
    "transcriptPolicy": "after-first-listen",
    "exercises": [
@@ -7993,59 +7994,59 @@
    "level": "A1",
    "audio": {
     "id": "a1-l3-audio-file-01",
-    "src": "/audio/a1-l3-audio-file-01.wav",
+    "src": "/audio/a1-l3-audio-file-01.mp3",
     "fileAvailable": true,
-    "source": "original",
-    "attribution": "AI English Academy (original, synthesized for practice)",
+    "source": "generated-tts",
+    "attribution": "AI English Academy. Ovoz sintezlangan: Kokoro-82M",
     "license": "CC0 — created for this project",
     "offlineAllowed": true,
     "level": "A1",
     "title": "A Day in My Life",
-    "durationSec": 58,
+    "durationSec": 77.73,
     "transcript": [
      {
-      "start": 0,
-      "end": 6.4,
+      "start": 0.15,
+      "end": 7.51,
       "text": "Hello, I am Bekzod and I am twelve. Let me tell you about my day."
      },
      {
-      "start": 6.8,
-      "end": 14,
+      "start": 8.31,
+      "end": 16.48,
       "text": "I wake up at six thirty in the morning and I get up fast, because I am never late."
      },
      {
-      "start": 14.4,
-      "end": 21.6,
+      "start": 17.28,
+      "end": 27.28,
       "text": "I brush my teeth, wash my face and have breakfast. I usually eat bread and drink hot tea."
      },
      {
-      "start": 22,
-      "end": 28.8,
+      "start": 28.08,
+      "end": 36.46,
       "text": "I go to school with my friend. School starts at eight o’clock and we have six lessons."
      },
      {
-      "start": 29.2,
-      "end": 34,
+      "start": 37.26,
+      "end": 45.15,
       "text": "My favourite day is Friday, because we have an English lesson on Friday."
      },
      {
-      "start": 34.4,
-      "end": 41.2,
+      "start": 45.95,
+      "end": 54.13,
       "text": "At twelve o’clock we have lunch at school. School finishes at two and I go home."
      },
      {
-      "start": 41.6,
-      "end": 46.4,
+      "start": 54.93,
+      "end": 61.47,
       "text": "In the evening I do my homework and I play tennis with my sister."
      },
      {
-      "start": 46.8,
-      "end": 52.4,
+      "start": 62.27,
+      "end": 69.36,
       "text": "At nine o’clock I go to bed, and I sleep nine hours every night."
      },
      {
-      "start": 52.8,
-      "end": 58,
+      "start": 70.16,
+      "end": 77.73,
       "text": "On Saturday and Sunday I get up late. I am very happy on the weekend!"
      }
     ]
@@ -8184,84 +8185,84 @@
    "level": "A1",
    "audio": {
     "id": "a1-l-audio-04-file",
-    "src": "/audio/a1-l-audio-04-file.wav",
+    "src": "/audio/a1-l-audio-04-file.mp3",
     "fileAvailable": true,
-    "source": "original",
-    "attribution": "AI English Academy (original, synthesized for practice)",
+    "source": "generated-tts",
+    "attribution": "AI English Academy. Ovoz sintezlangan: Kokoro-82M",
     "license": "CC0 — created for this project",
     "offlineAllowed": true,
     "level": "A1",
     "title": "A Tour of Aziza’s Home",
-    "durationSec": 82,
+    "durationSec": 76.85,
     "transcript": [
      {
-      "start": 0,
-      "end": 6,
+      "start": 0.15,
+      "end": 5.56,
       "text": "Aziza: Hello Madina! Welcome to my home. Come in, please."
      },
      {
-      "start": 6.4,
-      "end": 12,
+      "start": 6.36,
+      "end": 11.12,
       "text": "Aziza: This is the living room. There is a big sofa here."
      },
      {
-      "start": 12.4,
-      "end": 17.6,
+      "start": 11.92,
+      "end": 15.54,
       "text": "Madina: What a nice room! Is there a TV in it?"
      },
      {
-      "start": 18,
-      "end": 24,
+      "start": 16.34,
+      "end": 22.73,
       "text": "Aziza: Yes, there is. The TV is next to the window, under the picture."
      },
      {
-      "start": 24.4,
-      "end": 30,
+      "start": 23.53,
+      "end": 28.71,
       "text": "Aziza: And there are two chairs next to the small table near the door."
      },
      {
-      "start": 30.4,
-      "end": 35.8,
+      "start": 29.51,
+      "end": 35.35,
       "text": "Aziza: This is the kitchen. There are four chairs and a big table in it."
      },
      {
-      "start": 36.2,
-      "end": 41.6,
+      "start": 36.15,
+      "end": 39.79,
       "text": "Madina: I am hungry! Is the food ready now?"
      },
      {
-      "start": 42,
-      "end": 47.6,
+      "start": 40.59,
+      "end": 45.83,
       "text": "Aziza: No, not now. My mother cooks dinner at seven o’clock."
      },
      {
-      "start": 48,
-      "end": 53.4,
+      "start": 46.63,
+      "end": 51.5,
       "text": "Aziza: Now come and see my bedroom. It is small but clean."
      },
      {
-      "start": 53.8,
-      "end": 59.4,
+      "start": 52.3,
+      "end": 58.31,
       "text": "Aziza: There is a bed, a desk and a lamp. My books are on the desk."
      },
      {
-      "start": 59.8,
-      "end": 65,
+      "start": 59.11,
+      "end": 63.35,
       "text": "Aziza: My cat is under the bed. Her name is Boni."
      },
      {
-      "start": 65.4,
-      "end": 70.6,
+      "start": 64.15,
+      "end": 68,
       "text": "Madina: What a lovely home! Can I come tomorrow too?"
      },
      {
-      "start": 71,
-      "end": 76.4,
+      "start": 68.8,
+      "end": 73.15,
       "text": "Aziza: Yes! We can do homework together in my room."
      },
      {
-      "start": 76.8,
-      "end": 81.4,
+      "start": 73.95,
+      "end": 76.85,
       "text": "Madina: Great. See you tomorrow. Goodbye!"
      }
     ]
@@ -8393,84 +8394,84 @@
    "level": "A1",
    "audio": {
     "id": "a1-l-audio-05-file",
-    "src": "/audio/a1-l-audio-05-file.wav",
+    "src": "/audio/a1-l-audio-05-file.mp3",
     "fileAvailable": true,
-    "source": "original",
-    "attribution": "AI English Academy (original, synthesized for practice)",
+    "source": "generated-tts",
+    "attribution": "AI English Academy. Ovoz sintezlangan: Kokoro-82M",
     "license": "CC0 — created for this project",
     "offlineAllowed": true,
     "level": "A1",
     "title": "Breakfast in the Kitchen",
-    "durationSec": 66,
+    "durationSec": 78.83,
     "transcript": [
      {
-      "start": 0,
-      "end": 4,
+      "start": 0.15,
+      "end": 5.88,
       "text": "Malika: Good morning! I am hungry. Is there any bread for breakfast?"
      },
      {
-      "start": 4.4,
-      "end": 9.6,
+      "start": 6.68,
+      "end": 11.92,
       "text": "Mother: Yes, there is some bread on the table. There are two eggs too."
      },
      {
-      "start": 10,
-      "end": 13.4,
+      "start": 12.71,
+      "end": 16.27,
       "text": "Malika: Great! Is there any cheese in the fridge?"
      },
      {
-      "start": 13.8,
-      "end": 18.4,
+      "start": 17.07,
+      "end": 22.34,
       "text": "Mother: No, there isn’t any cheese. We can buy some after school."
      },
      {
-      "start": 18.8,
-      "end": 23.2,
+      "start": 23.14,
+      "end": 27.18,
       "text": "Malika: OK. I want tea with sugar. Can I have some honey?"
      },
      {
-      "start": 23.6,
-      "end": 28.8,
+      "start": 27.98,
+      "end": 32.94,
       "text": "Mother: Yes, there is a little honey in the green cup on the table."
      },
      {
-      "start": 29.2,
-      "end": 34,
+      "start": 33.74,
+      "end": 37.83,
       "text": "Sanjar: I don’t like eggs. I want a banana and some water, please."
      },
      {
-      "start": 34.4,
-      "end": 39.6,
+      "start": 38.63,
+      "end": 44.48,
       "text": "Malika: Bananas are good. There are four bananas in the bag near the door."
      },
      {
-      "start": 40,
-      "end": 43,
+      "start": 45.28,
+      "end": 48.19,
       "text": "Sanjar: Thanks! Are there any tomatoes for a salad?"
      },
      {
-      "start": 43.4,
-      "end": 48.6,
+      "start": 48.99,
+      "end": 55,
       "text": "Mother: No, there aren’t any tomatoes. But there is some rice in the box."
      },
      {
-      "start": 49,
-      "end": 53.8,
+      "start": 55.8,
+      "end": 60.6,
       "text": "Sanjar: I like cooking rice. I can make rice and eggs for lunch."
      },
      {
-      "start": 54.2,
-      "end": 57.4,
+      "start": 61.4,
+      "end": 66.15,
       "text": "Malika: Nice! Let’s clean the kitchen after breakfast together."
      },
      {
-      "start": 57.8,
-      "end": 62,
+      "start": 66.95,
+      "end": 73.6,
       "text": "Mother: Good plan. Eat slowly, the school bus comes at half past seven."
      },
      {
-      "start": 62.4,
-      "end": 65.8,
+      "start": 74.4,
+      "end": 78.83,
       "text": "Malika and Sanjar: OK, Mum. The food is delicious. Thank you!"
      }
     ]
@@ -8602,79 +8603,79 @@
    "level": "A1",
    "audio": {
     "id": "a1-l-audio-06-file",
-    "src": "/audio/a1-l-audio-06-file.wav",
+    "src": "/audio/a1-l-audio-06-file.mp3",
     "fileAvailable": true,
-    "source": "original",
-    "attribution": "AI English Academy (original, synthesized for practice)",
+    "source": "generated-tts",
+    "attribution": "AI English Academy. Ovoz sintezlangan: Kokoro-82M",
     "license": "CC0 — created for this project",
     "offlineAllowed": true,
     "level": "A1",
     "title": "Weekend Plans",
-    "durationSec": 72,
+    "durationSec": 82.26,
     "transcript": [
      {
-      "start": 0,
-      "end": 4.4,
+      "start": 0.15,
+      "end": 3.52,
       "text": "Sardor: Hi Farrukh! What are you going to do this weekend?"
      },
      {
-      "start": 4.8,
-      "end": 10.6,
+      "start": 4.32,
+      "end": 10.99,
       "text": "Farrukh: On Saturday I am going to play football with my brothers in the park."
      },
      {
-      "start": 11,
-      "end": 15.6,
+      "start": 11.79,
+      "end": 16.32,
       "text": "Sardor: Nice! Can I come too? I can play football very well."
      },
      {
-      "start": 16,
-      "end": 21.6,
+      "start": 17.12,
+      "end": 23.11,
       "text": "Farrukh: Of course! We are going to play from nine to eleven in the morning."
      },
      {
-      "start": 22,
-      "end": 25,
+      "start": 23.91,
+      "end": 26.02,
       "text": "Sardor: What time do we meet, and where?"
      },
      {
-      "start": 25.4,
-      "end": 30.8,
+      "start": 26.82,
+      "end": 32.39,
       "text": "Farrukh: Let’s meet at nine o’clock, next to the big blue gate."
      },
      {
-      "start": 31.2,
-      "end": 36,
+      "start": 33.19,
+      "end": 37.64,
       "text": "Sardor: OK. I can bring water and some apples for everyone."
      },
      {
-      "start": 36.4,
-      "end": 42.2,
+      "start": 38.44,
+      "end": 46.02,
       "text": "Farrukh: Great! Can you bring my guitar too? I am going to play music in the park."
      },
      {
-      "start": 42.6,
-      "end": 47.8,
+      "start": 46.82,
+      "end": 51.48,
       "text": "Sardor: Yes, I can. My bike is big, so I can take it with me."
      },
      {
-      "start": 48.2,
-      "end": 54.2,
+      "start": 52.28,
+      "end": 60.16,
       "text": "Farrukh: Thanks! On Sunday I am going to watch a film with my cousin. Do you want to come?"
      },
      {
-      "start": 54.6,
-      "end": 60.6,
+      "start": 60.96,
+      "end": 66.27,
       "text": "Sardor: I am going to ride a bike with my father on Sunday, but thank you!"
      },
      {
-      "start": 61,
-      "end": 67,
+      "start": 67.07,
+      "end": 77.78,
       "text": "Farrukh: No problem. Football on Saturday, music in the park, a film on Sunday. What a nice weekend!"
      },
      {
-      "start": 67.4,
-      "end": 71.2,
+      "start": 78.58,
+      "end": 82.26,
       "text": "Sardor: See you on Saturday at nine. Bye, Farrukh!"
      }
     ]
@@ -8806,84 +8807,84 @@
    "level": "A1",
    "audio": {
     "id": "a1-l-audio-07-file",
-    "src": "/audio/a1-l-audio-07-file.wav",
+    "src": "/audio/a1-l-audio-07-file.mp3",
     "fileAvailable": true,
-    "source": "original",
-    "attribution": "AI English Academy (original, synthesized for practice)",
+    "source": "generated-tts",
+    "attribution": "AI English Academy. Ovoz sintezlangan: Kokoro-82M",
     "license": "CC0 — created for this project",
     "offlineAllowed": true,
     "level": "A1",
     "title": "Asking the Way in Tashkent",
-    "durationSec": 70,
+    "durationSec": 80.16,
     "transcript": [
      {
-      "start": 0,
-      "end": 4.4,
+      "start": 0.15,
+      "end": 3.97,
       "text": "Tourist: Excuse me! How do I get to the airport, please?"
      },
      {
-      "start": 4.8,
-      "end": 10,
+      "start": 4.77,
+      "end": 10.7,
       "text": "Local: The airport is far. You can take the metro to the station."
      },
      {
-      "start": 10.4,
-      "end": 12.4,
+      "start": 11.5,
+      "end": 13.42,
       "text": "Tourist: Is the station near here?"
      },
      {
-      "start": 12.8,
-      "end": 21.6,
+      "start": 14.22,
+      "end": 25.19,
       "text": "Local: Yes, it is. Go straight ahead and turn left at the crossing. The station is next to the big blue gate."
      },
      {
-      "start": 22,
-      "end": 26,
+      "start": 25.99,
+      "end": 29.92,
       "text": "Tourist: Thank you! What time does the metro finish at night?"
      },
      {
-      "start": 26.4,
-      "end": 32,
+      "start": 30.72,
+      "end": 36.42,
       "text": "Local: It finishes at eleven o’clock, so you have a lot of time."
      },
      {
-      "start": 32.4,
-      "end": 34.4,
+      "start": 37.22,
+      "end": 39.24,
       "text": "Tourist: Are tickets cheap here?"
      },
      {
-      "start": 34.8,
-      "end": 39.6,
+      "start": 40.04,
+      "end": 46.51,
       "text": "Local: Yes. A metro ticket and a bus ticket cost about the same."
      },
      {
-      "start": 40,
-      "end": 46.4,
+      "start": 47.31,
+      "end": 53.53,
       "text": "Tourist: Great! Yesterday I was on a bus for three hours. That was a long day."
      },
      {
-      "start": 46.8,
-      "end": 52.8,
+      "start": 54.33,
+      "end": 62.15,
       "text": "Local: Tashkent is big. The metro is fast and clean, so take it to the station."
      },
      {
-      "start": 53.2,
-      "end": 56,
+      "start": 62.95,
+      "end": 65.25,
       "text": "Tourist: OK. Where do I buy a ticket?"
      },
      {
-      "start": 56.4,
-      "end": 62,
+      "start": 66.05,
+      "end": 72.3,
       "text": "Local: At the small window next to the gate. The man there can help you."
      },
      {
-      "start": 62.4,
-      "end": 66,
+      "start": 73.1,
+      "end": 76.38,
       "text": "Tourist: Thanks a lot! Have a nice day. Goodbye!"
      },
      {
-      "start": 66.4,
-      "end": 68.8,
+      "start": 77.18,
+      "end": 80.16,
       "text": "Local: Goodbye, and enjoy Tashkent!"
      }
     ]
@@ -9083,8 +9084,8 @@
      "whyUz": "Egalik va tavsifda has / have got şakli işlatilişi talab qilinadi."
     },
     {
-     "pattern": "my mother",
-     "whyUz": "Tavsif obyekti aniq bölişi uçun yaqin qarindoş tanlanadi."
+     "pattern": "hair",
+     "whyUz": "Odamning körinişini tavsiflaşda soçini ham aytiş söralgan."
     }
    ],
    "modelAnswerEn": "Hi Aziza! My family has five people: my mother, my father, my little brother, my grandmother and me. My mother’s name is Malika. She is thirty-two and she is tall. She has got long black hair. My father has got a blue bike. I love my family! See you at school, Dilnoza."
@@ -9094,7 +9095,7 @@
    "level": "A1",
    "genre": "paragraph",
    "promptEn": "Write a paragraph about your day. Say what time you wake up, get up and go to school. Say what you do in the afternoon and what time you go to bed.",
-   "instructionUz": "Bir kuningiz haqida paragraf yozing: neçida uyğonişingiz, örnidan turişingiz va maktabga borişingizni ayting. Kunduzdan keyin nima qilişingiz va neçida uxlaşga yotişingizni yozing. Present Simple işlatib, vaqtni at bilan körsating.",
+   "instructionUz": "Bir kuningiz haqida paragraf yozing: neçida uyğonişingiz, örnidan turişingiz va maktabga borişingizni ayting. Tuşdan keyin nima qilişingiz va neçida uxlaşga yotişingizni yozing. Present Simple işlatib, vaqtni at bilan körsating.",
    "minWords": 40,
    "maxWords": 100,
    "minutes": 20,
@@ -9109,7 +9110,7 @@
     "Kamida uçta vaqt körsatilgan (uyğoniş, maktab, uxlaş).",
     "Present Simple fe’llari töğri işlatilgan (I go, I do, I have).",
     "at + soat qoidasi saqlangan.",
-    "Kunduzdan keyingi bir faoliyat aytilgan.",
+    "Tuşdan keyingi bir faoliyat aytilgan.",
     "Paragraf bitta butun matn bölib, nuqtalar qöyilgan."
    ],
    "mustInclude": [
@@ -9161,8 +9162,8 @@
      "whyUz": "Köp narsa borligini aytiş uçun “There are ...” kerak."
     },
     {
-     "pattern": "under",
-     "whyUz": "Narsa joyini körsatiş uçun predloglar (masalan “under”) albatta kerak."
+     "pattern": "room",
+     "whyUz": "Xonalar soni va sevimli xonangiz söralgan."
     }
    ],
    "modelAnswerEn": "My home is a flat in Tashkent. There are four rooms: a living room, two bedrooms and a kitchen. My favourite room is my bedroom. There is a bed, a desk and a small lamp in it. My books are on the desk and my shoes are under the bed. There isn’t a TV in my room. I like my flat because it is quiet and clean."
@@ -9265,17 +9266,17 @@
     "Xabarda kamida ikkita “was / were” bilan gap bor.",
     "Transport turi aytilgan (by bus, by train, by metro).",
     "Yöl körsatiş iborasi qöllanilgan (Go straight ahead / Turn left / Turn right).",
-    "Biror joyning yaqin yoki uzoq ekanini aytilgan (near / far).",
+    "Biror joyning yaqin yoki uzoq ekani aytilgan (near / far).",
     "Xabar salom bilan boşlanib, ism bilan tugatilgan."
    ],
    "mustInclude": [
     {
      "pattern": "was",
-     "whyUz": "Ötgan kun qayerda bölganingizni “I was / it was” bilan aytiladi."
+     "whyUz": "Ötgan kun qayerda bölganingiz “I was / it was” bilan aytiladi."
     },
     {
-     "pattern": "station",
-     "whyUz": "Sayohat mavzusida transport joyi (station) albatta kerak."
+     "pattern": " by ",
+     "whyUz": "Qanday transportda borganingiz söralgan: by bus, by train, by metro."
     },
     {
      "pattern": "straight ahead",
@@ -9318,11 +9319,11 @@
    "id": "a1-s1-numbers-1-20",
    "level": "A1",
    "topicUz": "1–20 sonlari va telefon raqami",
-   "questionEn": "Say your phone number in English, one number at a time.",
+   "questionEn": "Say a phone number in English, one number at a time. Use an invented number.",
    "hintUz": "Raqamlarni bittadan ayting: zero, one, two ... Töqqizni \"nine\" deb ayting.",
    "minSeconds": 20,
    "targetSeconds": 40,
-   "textAlternative": "Telefon raqamingizni inglizça sözlar bilan yozib çiqing.",
+   "textAlternative": "Öylab topilgan telefon raqamini inglizça sözlar bilan yozib çiqing. Öz raqamingizni yozmang.",
    "followUpsEn": [
     "What is your class number?",
     "How many students are in your class?"
@@ -9339,7 +9340,7 @@
    "textAlternative": "Suratingizdagi 4 kişini röyxat qiling va har biriga bittadan gap ayting.",
    "followUpsEn": [
     "Is your family big or small?",
-    "Who is your grandmother?"
+    "What is your grandmother’s name?"
    ]
   },
   {
@@ -10949,69 +10950,69 @@
     "formatNote": "Audio — loyihada original yaratilgan fayl. Rasmiy audio emas.",
     "audio": {
      "id": "a1-mock-audio-01",
-     "src": "/audio/a1-mock-audio-01.wav",
+     "src": "/audio/a1-mock-audio-01.mp3",
      "fileAvailable": true,
-     "source": "original",
-     "attribution": "AI English Academy (original, synthesized for practice)",
+     "source": "generated-tts",
+     "attribution": "AI English Academy. Ovoz sintezlangan: Kokoro-82M",
      "license": "CC0 — created for this project",
      "offlineAllowed": true,
      "level": "A1",
      "title": "A phone call about a picnic",
-     "durationSec": 75,
+     "durationSec": 58.27,
      "transcript": [
       {
-       "start": 0,
-       "end": 6,
+       "start": 0.15,
+       "end": 5.18,
        "text": "Hello, Dilnoza! This is Sardor. Are you free on Saturday?"
       },
       {
-       "start": 6,
-       "end": 12,
+       "start": 5.98,
+       "end": 10.22,
        "text": "Hi, Sardor! Yes, I am. What are you doing?"
       },
       {
-       "start": 12,
-       "end": 19,
+       "start": 11.02,
+       "end": 16.33,
        "text": "My family is going to the park for a picnic. Do you want to come?"
       },
       {
-       "start": 19,
-       "end": 25,
+       "start": 17.13,
+       "end": 20.8,
        "text": "That sounds great! What time do we meet?"
       },
       {
-       "start": 25,
-       "end": 33,
+       "start": 21.6,
+       "end": 25.97,
        "text": "Let's meet at nine o'clock, at the main gate of the park."
       },
       {
-       "start": 33,
-       "end": 40,
+       "start": 26.77,
+       "end": 32.18,
        "text": "OK. I'm bringing fruit and water. Can your brother come too?"
       },
       {
-       "start": 40,
-       "end": 48,
+       "start": 32.98,
+       "end": 38.77,
        "text": "Yes, he can. He is making a cake for everyone on Friday evening."
       },
       {
-       "start": 48,
-       "end": 55,
-       "text": "Perfect! What's the weather like on Friday? Is it going to rain?"
+       "start": 39.57,
+       "end": 43.97,
+       "text": "Perfect! Is it going to rain on Saturday?"
       },
       {
-       "start": 55,
-       "end": 63,
-       "text": "The radio says it will be sunny all weekend, so we're lucky."
+       "start": 44.77,
+       "end": 48.97,
+       "text": "No, it isn't. It is going to be sunny all weekend."
       },
       {
-       "start": 63,
-       "end": 71,
+       "start": 49.77,
+       "end": 55.3,
        "text": "Wonderful. See you on Saturday then. Goodbye, Sardor!"
       },
       {
-       "start": 71,
-       "end": 75,
+       "start": 56.1,
+       "end": 58.27,
        "text": "Bye, Dilnoza! See you at nine."
       }
      ]
@@ -11097,7 +11098,7 @@
      "id": "a1-mock-w-01",
      "level": "A1",
      "genre": "email",
-     "promptEn": "Write an email to your English teacher. Tell her: (1) what you did last weekend, (2) what you are doing now, (3) when you can have the next lesson.",
+     "promptEn": "Write an email to your English teacher. Tell her: (1) where you were last weekend, (2) what you usually do after school or work, (3) when you can have the next lesson.",
      "instructionUz": "Ingliz tilida aniq, sodda gaplar bilan yozing. Kamida 40 söz. Reja: kiriş — asosiy qism — yakun.",
      "minWords": 40,
      "maxWords": 120,
@@ -11112,23 +11113,23 @@
      "checklistUz": [
       "Uçala savolga ham javob berdingizmi?",
       "Salomlaşiş va vidolaşuv bormi?",
-      "Present Simple / Past Simple / Present Continuous töğri işlatildimi?"
+      "Was / were va Present Simple töğri işlatildimi?"
      ],
      "mustInclude": [
       {
        "pattern": "last weekend",
-       "whyUz": "Ötmiş haqidagi qism uçun vaqt ifodasi kutiladi."
+       "whyUz": "Ötgan dam oliş kunlari haqidagi qism uçun vaqt ifodasi kerak."
       },
       {
-       "pattern": "now",
-       "whyUz": "Hozirgi harakat (Present Continuous) uçun kerak."
+       "pattern": "usually",
+       "whyUz": "Odatdagi işingizni aytiş uçun kerak."
       },
       {
        "pattern": "can",
        "whyUz": "Keyingi dars vaqtini kelişiş uçun modallar."
       }
      ],
-     "modelAnswerEn": "Dear Miss Sarah, Last weekend I visited my grandparents and we cooked plov. It was delicious. Now I am doing my homework and studying English. Can we have the next lesson on Friday at five? Thank you very much. Best wishes, Malika"
+     "modelAnswerEn": "Dear Miss Sarah, Last weekend I was at my grandparents’ house in Chirchik. The plov was delicious. I usually come home at two o’clock and do my homework. In the evening I read English books. Can we have the next lesson on Friday at five? Thank you very much. Best wishes, Malika"
     }
    },
    {

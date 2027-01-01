@@ -183,12 +183,12 @@ export const grammarDay5: GrammarTopic = {
     'Inkor va söroq gaplarda esa any işlatiladi: There isn’t any milk. Are there any apples? Any ham sanaladigan köplik, ham sanalmaydigan ism bilan keladi. Ruxsat söraş yoki taklif qilişda esa some işlatiladi: Can I have some water? Would you like some tea?',
     'Ingliz tilida ismlar ikki turga bölinadi. Sanaladigan ismlar bitta va köplik şaklga ega: an apple — two apples, an egg — three eggs. Ulardan oldin a/an qöyiladi va köplikda -s qöşiladi. Sanalmaydigan ismlar (bread, rice, water, milk, cheese, meat) heç qaçon -s olamaydi va ular bilan “is” işlatiladi: The rice is hot. There is some rice in the box.',
     'Miqdor söraşda how many sanaladigan köplik bilan, how much esa sanalmaydigan ism bilan keladi: How many eggs do we need? How much water do you drink? Sanalmaydigan ism miqdori idiş orqali aytiladi: a glass of water, a cup of tea, a kilo of rice.',
-    'Biror narsani yoqtirişni aytişda like va enjoy’den keyin fe’l -ing şaklida keladi: I like cooking. My parents enjoy eating together. Inkor şakl — like’ni don’t / doesn’t bilan: I don’t like soup. She doesn’t like cooking fish.',
+    'Biror işni yoqtirişni aytişda like va enjoy’dan keyin fe’l -ing şaklida keladi: I like cooking. My parents enjoy eating together. Like’dan keyin to + fe’l ham töğri (I like to cook), enjoy’dan keyin esa faqat -ing. Inkor şakl — like’ni don’t / doesn’t bilan: I don’t like soup. She doesn’t like cooking fish.',
   ],
   formula: [
     { form: 'some + sanalmaydigan ism / köplikdagi ism (tasdiq gapda)', noteUz: 'There is some cheese in the fridge.' },
     { form: 'any + sanalmaydigan ism / köplik (inkor va söroqda)', noteUz: 'There isn’t any milk. Are there any eggs?' },
-    { form: 'a / an + birlikdagi sanaladigan ot', noteUz: '“an apple”, “an egg” — undan oldingi tovuş unli bölgani uçun “an” işlatiladi.' },
+    { form: 'a / an + birlikdagi sanaladigan ot', noteUz: '“an apple”, “an egg” — söz unli tovuş bilan boşlangani uçun “an” işlatiladi.' },
     { form: 'How many + köplik? / How much + sanalmaydigan ism?', noteUz: 'How many apples? How much rice?' },
     { form: 'like / enjoy + V-ing', noteUz: 'I like cooking rice. We enjoy eating out.' },
   ],
@@ -343,7 +343,7 @@ export const grammarDay5: GrammarTopic = {
     {
       wrong: 'I like cook soup.',
       right: 'I like cooking soup.',
-      whyUz: '“like” va “enjoy” dan keyin fe’l doim -ing şaklida keladi.',
+      whyUz: '“like”dan keyin fe’l yolğiz kelmaydi: I like cooking yoki I like to cook deyiladi.',
     },
   ],
 }
@@ -482,8 +482,8 @@ export const listeningDay5: ListeningTask = {
   level: 'A1',
   audio: {
     id: 'a1-l-audio-05-file',
-    src: '/audio/a1-l-audio-05-file.wav',
-    fileAvailable: true,
+    src: '',
+    fileAvailable: false,
     source: 'original',
     attribution: 'AI English Academy (original, synthesized for practice)',
     license: 'CC0 — created for this project',
