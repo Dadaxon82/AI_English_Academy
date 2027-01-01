@@ -20711,6 +20711,3539 @@
      "whyUz": "At one — soat 1 da. 9 — nine."
     }
    ]
+  },
+  {
+   "level": "A1",
+   "moduleUz": "Kundalik ehtiyoj",
+   "minutesUz": "10–12 daqiqa",
+   "sourceUz": "Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Kokoro-82M). Til mutaxassisi körigi: kutilmoqda.",
+   "id": "a1-m3-shop",
+   "titleUz": "Dökonda xarid qiliş",
+   "headingUz": "Dökonda",
+   "upper": "1 kg",
+   "lower": "1 kg",
+   "goalsUz": {
+    "case": "Sotuvçining savoliga mos javob bera olaman.",
+    "name": "Kerakli narsani miqdori bilan söray olaman.",
+    "sound": "Kassada aytilgan summani eşitib tuşunaman.",
+    "contrast": "How much va how many ni töğri işlata olaman."
+   },
+   "skillsUz": {
+    "case": "Sotuvçiga javob",
+    "name": "Narsa söraş",
+    "sound": "Jami narx",
+    "contrast": "Much yoki many"
+   },
+   "examples": {
+    "case": {
+     "textUz": "Miqdor söralsa son ayting: Two kilos of apples, please.",
+     "clips": [
+      {
+       "audioId": "a0-p1-362",
+       "labelUz": "How many apples do you want?"
+      },
+      {
+       "audioId": "a0-p1-367",
+       "labelUz": "Two kilos of apples, please."
+      }
+     ]
+    },
+    "name": {
+     "textUz": "Of — kilo va narsa orasida: a bottle of water.",
+     "clips": [
+      {
+       "audioId": "a0-p1-369",
+       "labelUz": "Can I have a bottle of water, please?"
+      }
+     ]
+    },
+    "sound": {
+     "textUz": "Avval son, keyin thousand eşitiladi: seventy thousand — 70 000.",
+     "clips": [
+      {
+       "audioId": "a0-p1-353",
+       "labelUz": "That’s seventy thousand som."
+      }
+     ]
+    },
+    "contrast": {
+     "textUz": "Olma sanaladi: how many apples. Guruç sanalmaydi: how much rice.",
+     "clips": [
+      {
+       "audioId": "a0-p1-362",
+       "labelUz": "How many apples do you want?"
+      },
+      {
+       "audioId": "a0-p1-411",
+       "labelUz": "How much rice do you want?"
+      }
+     ]
+    }
+   },
+   "book": [
+    {
+     "kind": "goal",
+     "titleUz": "Çet eldagi dökon",
+     "textUz": "Siz safardasiz va mehmonxona yonidagi kiçik dökonga kirdingiz. Sotuvçi faqat inglizça gaplaşadi. U şunday söraydi:",
+     "audioId": "a0-p1-361",
+     "phraseEn": "Can I help you?",
+     "phraseUz": "Yordam beraymi?"
+    },
+    {
+     "kind": "sounds",
+     "titleUz": "Xarid gaplari",
+     "textUz": "Siz aytadigan uçta gap. Har birini tinglang.",
+     "noteUz": "Please gap oxirida keladi va iltimosni xuşmuomala qiladi.",
+     "rows": [
+      {
+       "mark": "miqdor",
+       "wordEn": "Two kilos of apples, please.",
+       "wordUz": "Ikki kilo olma bering, iltimos.",
+       "audioId": "a0-p1-367"
+      },
+      {
+       "mark": "narx",
+       "wordEn": "How much is this?",
+       "wordUz": "Bu qança turadi?",
+       "audioId": "a0-p1-370"
+      },
+      {
+       "mark": "tamom",
+       "wordEn": "No, that’s all, thanks.",
+       "wordUz": "Yöq, şuning özi, rahmat.",
+       "audioId": "a0-p1-368"
+      }
+     ]
+    },
+    {
+     "kind": "summary",
+     "titleUz": "Esda tuting",
+     "mistakeUz": "Köp uçraydigan xato: two kilo apples. Ikkitadan boşlab kilos, keyin esa of keladi: two kilos of apples.",
+     "pointsUz": [
+      "Söraş: Can I have …, please? Yoki: Do you have any …?",
+      "Sanaladigan narsa: how many eggs. Sanalmaydigan: how much rice.",
+      "Anything else? — Yana nimadir kerakmi? Javob: No, that’s all, thanks."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "item",
+     "mode": "sample",
+     "item": {
+      "id": "a1-ex-m3-shop-w1",
+      "skill": "case",
+      "promptUz": "Sotuvçini tinglang. Qaysi javob mos?",
+      "audioId": "a0-p1-361",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Yes, please. I need some rice."
+       },
+       {
+        "id": "o2",
+        "text": "I’m fine, thanks."
+       },
+       {
+        "id": "o3",
+        "text": "It’s ten o’clock."
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Savol nima haqida: yordammi, miqdormi yoki tanlaşmi? Javob şunga mos bölsin.",
+      "whyUz": "Can I help you? — Yordam beraymi? Javob: Yes, please. I need some rice."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m3-shop-w2",
+      "skill": "sound",
+      "promptUz": "Sotuvçini tinglang. Jami qança bölibdi?",
+      "audioId": "a0-p1-351",
+      "options": [
+       {
+        "id": "o1",
+        "text": "20 000 söm"
+       },
+       {
+        "id": "o2",
+        "text": "25 000 söm"
+       },
+       {
+        "id": "o3",
+        "text": "45 000 söm"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Thousand sözidan oldingi sonni eşiting. -teen oxiri çöziladi, -ty oxiri qisqa aytiladi.",
+      "whyUz": "twenty-five — 25, thousand — ming. Demak, 25 000 söm."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m3-shop-w3",
+      "skill": "name",
+      "promptUz": "Sotuvçiga aytmoqçisiz: «Ikki kilo olma, iltimos.» Qaysi gap töğri?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Two kilo apples, please."
+       },
+       {
+        "id": "o2",
+        "text": "Two apples of kilos, please."
+       },
+       {
+        "id": "o3",
+        "text": "Two kilos of apples, please."
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Miqdor qolipi: son + kilo yoki bottle + of + narsa. Söraşda avval can, do yoki is keladi.",
+      "whyUz": "Ikkita — kilos, keyin of va narsa: two kilos of apples."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m3-shop-w4",
+      "skill": "case",
+      "promptUz": "Sotuvçini tinglang. Qaysi javob mos?",
+      "audioId": "a0-p1-362",
+      "options": [
+       {
+        "id": "o1",
+        "text": "They’re red."
+       },
+       {
+        "id": "o2",
+        "text": "Six, please."
+       },
+       {
+        "id": "o3",
+        "text": "Yes, please."
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Savol nima haqida: yordammi, miqdormi yoki tanlaşmi? Javob şunga mos bölsin.",
+      "whyUz": "How many apples do you want? — Neçta olma kerak? Javob: Six, please."
+     }
+    },
+    {
+     "kind": "listen",
+     "id": "compare",
+     "titleUz": "Dökondagi suhbat",
+     "textUz": "Xaridor olma söradi, keyin boşqa narsa kerak emasligini aytdi. Jami 18 ming söm böldi.",
+     "audioIds": [
+      "a0-p1-367",
+      "a0-p1-363",
+      "a0-p1-368",
+      "a0-p1-347"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m3-shop-w5",
+      "skill": "contrast",
+      "promptUz": "Boş joyga nima mos? ___ eggs do you want?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "How much"
+       },
+       {
+        "id": "o2",
+        "text": "How many"
+       },
+       {
+        "id": "o3",
+        "text": "How old"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Donalab sanasa böladimi? Ha bölsa many, yöq bölsa much.",
+      "whyUz": "Tuxum donalab sanaladi: how many eggs."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m3-shop-w6",
+      "skill": "sound",
+      "promptUz": "Sotuvçini tinglang. Jami qança bölibdi?",
+      "audioId": "a0-p1-348",
+      "options": [
+       {
+        "id": "o1",
+        "text": "30 000 söm"
+       },
+       {
+        "id": "o2",
+        "text": "13 000 söm"
+       },
+       {
+        "id": "o3",
+        "text": "3 000 söm"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Thousand sözidan oldingi sonni eşiting. -teen oxiri çöziladi, -ty oxiri qisqa aytiladi.",
+      "whyUz": "thirty — 30, thousand — ming. Demak, 30 000 söm."
+     }
+    },
+    {
+     "kind": "recall",
+     "id": "say-aloud",
+     "titleUz": "Özingiz sörang",
+     "textUz": "Sotuvçidan bir şişa suv sörang, keyin narxini bilib oling. Ovoz çiqarib ayting, söng namunani tinglang.",
+     "audioIds": [
+      "a0-p1-369",
+      "a0-p1-370"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m3-shop-w7",
+      "skill": "name",
+      "promptUz": "Sotuvçiga aytmoqçisiz: «Sizda non bormi?» Qaysi gap töğri?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Do you have any bread?"
+       },
+       {
+        "id": "o2",
+        "text": "Are you have any bread?"
+       },
+       {
+        "id": "o3",
+        "text": "You any bread have?"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Miqdor qolipi: son + kilo yoki bottle + of + narsa. Söraşda avval can, do yoki is keladi.",
+      "whyUz": "Have bilan savol do bilan boşlanadi: Do you have any …?"
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m3-shop-w8",
+      "skill": "contrast",
+      "promptUz": "Boş joyga nima mos? ___ water do you want?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "How many"
+       },
+       {
+        "id": "o2",
+        "text": "How long"
+       },
+       {
+        "id": "o3",
+        "text": "How much"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Donalab sanasa böladimi? Ha bölsa many, yöq bölsa much.",
+      "whyUz": "Suv donalab sanalmaydi: how much water."
+     }
+    }
+   ],
+   "test": [
+    {
+     "skill": "case",
+     "items": [
+      {
+       "id": "a1-ex-m3-shop-t1",
+       "skill": "case",
+       "promptUz": "Sotuvçini tinglang. Qaysi javob mos?",
+       "audioId": "a0-p1-363",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Yes, it is."
+        },
+        {
+         "id": "o2",
+         "text": "No, that’s all, thanks."
+        },
+        {
+         "id": "o3",
+         "text": "It’s six thousand som."
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Savol nima haqida: yordammi, miqdormi yoki tanlaşmi? Javob şunga mos bölsin.",
+       "whyUz": "Anything else? — Yana nimadir kerakmi? Javob: No, that’s all, thanks."
+      },
+      {
+       "id": "a1-ex-m3-shop-t1b",
+       "skill": "case",
+       "promptUz": "Sotuvçini tinglang. Qaysi javob mos?",
+       "audioId": "a0-p1-364",
+       "options": [
+        {
+         "id": "o1",
+         "text": "No, thank you."
+        },
+        {
+         "id": "o2",
+         "text": "No, it isn’t."
+        },
+        {
+         "id": "o3",
+         "text": "It’s Monday."
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Savol nima haqida: yordammi, miqdormi yoki tanlaşmi? Javob şunga mos bölsin.",
+       "whyUz": "Do you want a bag? — Paket kerakmi? Javob: No, thank you."
+      },
+      {
+       "id": "a1-ex-m3-shop-t1c",
+       "skill": "case",
+       "promptUz": "Sotuvçini tinglang. Qaysi javob mos?",
+       "audioId": "a0-p1-365",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Yes, I do."
+        },
+        {
+         "id": "o2",
+         "text": "I’m from Tashkent."
+        },
+        {
+         "id": "o3",
+         "text": "The small one, please."
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Savol nima haqida: yordammi, miqdormi yoki tanlaşmi? Javob şunga mos bölsin.",
+       "whyUz": "Which one do you want? — Qaysi birini olasiz? Javob: The small one, please."
+      }
+     ]
+    },
+    {
+     "skill": "name",
+     "items": [
+      {
+       "id": "a1-ex-m3-shop-t2",
+       "skill": "name",
+       "promptUz": "Sotuvçiga aytmoqçisiz: «Bir kilo guruç, iltimos.» Qaysi gap töğri?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "One kilo of rice, please."
+        },
+        {
+         "id": "o2",
+         "text": "One kilo rice of, please."
+        },
+        {
+         "id": "o3",
+         "text": "One of rice kilo, please."
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Miqdor qolipi: son + kilo yoki bottle + of + narsa. Söraşda avval can, do yoki is keladi.",
+       "whyUz": "One kilo + of + rice."
+      },
+      {
+       "id": "a1-ex-m3-shop-t2b",
+       "skill": "name",
+       "promptUz": "Sotuvçiga aytmoqçisiz: «Bu qança turadi?» Qaysi gap töğri?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "How many is this?"
+        },
+        {
+         "id": "o2",
+         "text": "How much this is?"
+        },
+        {
+         "id": "o3",
+         "text": "How much is this?"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Miqdor qolipi: son + kilo yoki bottle + of + narsa. Söraşda avval can, do yoki is keladi.",
+       "whyUz": "Narx — how much, keyin is va this."
+      },
+      {
+       "id": "a1-ex-m3-shop-t2c",
+       "skill": "name",
+       "promptUz": "Sotuvçiga aytmoqçisiz: «Bir şişa suv bera olasizmi?» Qaysi gap töğri?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "I can have a bottle water, please?"
+        },
+        {
+         "id": "o2",
+         "text": "Can I have a bottle of water, please?"
+        },
+        {
+         "id": "o3",
+         "text": "Can I have a water of bottle, please?"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Miqdor qolipi: son + kilo yoki bottle + of + narsa. Söraşda avval can, do yoki is keladi.",
+       "whyUz": "Can I have + a bottle of water?"
+      }
+     ]
+    },
+    {
+     "skill": "sound",
+     "items": [
+      {
+       "id": "a1-ex-m3-shop-t3",
+       "skill": "sound",
+       "promptUz": "Sotuvçini tinglang. Jami qança bölibdi?",
+       "audioId": "a0-p1-349",
+       "options": [
+        {
+         "id": "o1",
+         "text": "15 000 söm"
+        },
+        {
+         "id": "o2",
+         "text": "50 000 söm"
+        },
+        {
+         "id": "o3",
+         "text": "5 000 söm"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Thousand sözidan oldingi sonni eşiting. -teen oxiri çöziladi, -ty oxiri qisqa aytiladi.",
+       "whyUz": "fifty — 50, thousand — ming. Demak, 50 000 söm."
+      },
+      {
+       "id": "a1-ex-m3-shop-t3b",
+       "skill": "sound",
+       "promptUz": "Sotuvçini tinglang. Jami qança bölibdi?",
+       "audioId": "a0-p1-352",
+       "options": [
+        {
+         "id": "o1",
+         "text": "42 000 söm"
+        },
+        {
+         "id": "o2",
+         "text": "24 000 söm"
+        },
+        {
+         "id": "o3",
+         "text": "40 000 söm"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Thousand sözidan oldingi sonni eşiting. -teen oxiri çöziladi, -ty oxiri qisqa aytiladi.",
+       "whyUz": "forty-two — 42, thousand — ming. Demak, 42 000 söm."
+      },
+      {
+       "id": "a1-ex-m3-shop-t3c",
+       "skill": "sound",
+       "promptUz": "Sotuvçini tinglang. Jami qança bölibdi?",
+       "audioId": "a0-p1-347",
+       "options": [
+        {
+         "id": "o1",
+         "text": "80 000 söm"
+        },
+        {
+         "id": "o2",
+         "text": "8 000 söm"
+        },
+        {
+         "id": "o3",
+         "text": "18 000 söm"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Thousand sözidan oldingi sonni eşiting. -teen oxiri çöziladi, -ty oxiri qisqa aytiladi.",
+       "whyUz": "eighteen — 18, thousand — ming. Demak, 18 000 söm."
+      }
+     ]
+    },
+    {
+     "skill": "contrast",
+     "items": [
+      {
+       "id": "a1-ex-m3-shop-t4",
+       "skill": "contrast",
+       "promptUz": "Boş joyga nima mos? ___ tomatoes do you want?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "How much"
+        },
+        {
+         "id": "o2",
+         "text": "How old"
+        },
+        {
+         "id": "o3",
+         "text": "How many"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Donalab sanasa böladimi? Ha bölsa many, yöq bölsa much.",
+       "whyUz": "Pomidor donalab sanaladi: how many tomatoes."
+      },
+      {
+       "id": "a1-ex-m3-shop-t4b",
+       "skill": "contrast",
+       "promptUz": "Boş joyga nima mos? ___ rice do you want?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "How much"
+        },
+        {
+         "id": "o2",
+         "text": "How many"
+        },
+        {
+         "id": "o3",
+         "text": "How old"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Donalab sanasa böladimi? Ha bölsa many, yöq bölsa much.",
+       "whyUz": "Guruç donalab sanalmaydi: how much rice."
+      },
+      {
+       "id": "a1-ex-m3-shop-t4c",
+       "skill": "contrast",
+       "promptUz": "Boş joyga nima mos? ___ bananas do you want?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "How long"
+        },
+        {
+         "id": "o2",
+         "text": "How many"
+        },
+        {
+         "id": "o3",
+         "text": "How much"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Donalab sanasa böladimi? Ha bölsa many, yöq bölsa much.",
+       "whyUz": "Banan donalab sanaladi: how many bananas."
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "id": "a1-ex-m3-shop-r1",
+     "skill": "case",
+     "promptUz": "Sotuvçini tinglang. Qaysi javob mos?",
+     "audioId": "a0-p1-366",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Thank you."
+      },
+      {
+       "id": "o2",
+       "text": "Yes, I am."
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Savol nima haqida: yordammi, miqdormi yoki tanlaşmi? Javob şunga mos bölsin.",
+     "whyUz": "Here you are. — Marhamat, oling. Javob: Thank you."
+    },
+    {
+     "id": "a1-ex-m3-shop-r2",
+     "skill": "name",
+     "promptUz": "Sotuvçiga aytmoqçisiz: «Sizda sut bormi?» Qaysi gap töğri?",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Are you have any milk?"
+      },
+      {
+       "id": "o2",
+       "text": "Do you have any milk?"
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Miqdor qolipi: son + kilo yoki bottle + of + narsa. Söraşda avval can, do yoki is keladi.",
+     "whyUz": "Have bilan do keladi."
+    },
+    {
+     "id": "a1-ex-m3-shop-r3",
+     "skill": "sound",
+     "promptUz": "Sotuvçini tinglang. Jami qança bölibdi?",
+     "audioId": "a0-p1-350",
+     "options": [
+      {
+       "id": "o1",
+       "text": "60 000 söm"
+      },
+      {
+       "id": "o2",
+       "text": "16 000 söm"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Thousand sözidan oldingi sonni eşiting. -teen oxiri çöziladi, -ty oxiri qisqa aytiladi.",
+     "whyUz": "sixty — 60, thousand — ming. Demak, 60 000 söm."
+    },
+    {
+     "id": "a1-ex-m3-shop-r4",
+     "skill": "contrast",
+     "promptUz": "Boş joyga nima mos? ___ bottles do you want?",
+     "options": [
+      {
+       "id": "o1",
+       "text": "How much"
+      },
+      {
+       "id": "o2",
+       "text": "How many"
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Donalab sanasa böladimi? Ha bölsa many, yöq bölsa much.",
+     "whyUz": "Şişalar sanaladi: how many bottles."
+    }
+   ]
+  },
+  {
+   "level": "A1",
+   "moduleUz": "Kundalik ehtiyoj",
+   "minutesUz": "10–12 daqiqa",
+   "sourceUz": "Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Kokoro-82M). Til mutaxassisi körigi: kutilmoqda.",
+   "id": "a1-m3-bus",
+   "titleUz": "Avtobusda yöl söraş",
+   "headingUz": "Bekatda",
+   "upper": "Bus",
+   "lower": "Bus",
+   "goalsUz": {
+    "case": "Avtobus raqamini eşitib tuşunaman.",
+    "name": "Avtobus, bekat va çipta haqida savol bera olaman.",
+    "sound": "Qayerda tuşişim kerakligini eşitib tuşunaman.",
+    "contrast": "Avtobusdagi oddiy vaziyatda mos ibora ayta olaman."
+   },
+   "skillsUz": {
+    "case": "Avtobus raqami",
+    "name": "Savol beriş",
+    "sound": "Tuşiş joyi",
+    "contrast": "Vaziyatga mos ibora"
+   },
+   "examples": {
+    "case": {
+     "textUz": "Seventeen — 17, seventy — 70: birida -teen, birida -ty.",
+     "clips": [
+      {
+       "audioId": "a0-p1-360",
+       "labelUz": "Take bus number seventeen."
+      }
+     ]
+    },
+    "name": {
+     "textUz": "Does bor, şuning uçun go qöşimçasiz.",
+     "clips": [
+      {
+       "audioId": "a0-p1-371",
+       "labelUz": "Does this bus go to the market?"
+      }
+     ]
+    },
+    "sound": {
+     "textUz": "Get off — tuşmoq. Hospital — kasalxona.",
+     "clips": [
+      {
+       "audioId": "a0-p1-375",
+       "labelUz": "Get off at the hospital."
+      }
+     ]
+    },
+    "contrast": {
+     "textUz": "Joy boşligini bilmoqçi bölsangiz:",
+     "clips": [
+      {
+       "audioId": "a0-p1-373",
+       "labelUz": "Is this seat free?"
+      }
+     ]
+    }
+   },
+   "book": [
+    {
+     "kind": "goal",
+     "titleUz": "Notaniş şaharda",
+     "textUz": "Siz bozorga bormoqçisiz, lekin qaysi avtobus kerakligini bilmaysiz. Bekatda turgan ayoldan söraysiz:",
+     "audioId": "a0-p1-371",
+     "phraseEn": "Does this bus go to the market?",
+     "phraseUz": "Bu avtobus bozorga boradimi?"
+    },
+    {
+     "kind": "sounds",
+     "titleUz": "Tuşiş joyi",
+     "textUz": "Haydovçi get off desa, u tuşiş joyini aytadi.",
+     "noteUz": "Get on — avtobusga çiqmoq, get off — avtobusdan tuşmoq.",
+     "rows": [
+      {
+       "mark": "keyingi",
+       "wordEn": "Get off at the next stop.",
+       "wordUz": "Keyingi bekatda tuşing.",
+       "audioId": "a0-p1-374"
+      },
+      {
+       "mark": "uçinçi",
+       "wordEn": "Get off at the third stop.",
+       "wordUz": "Uçinçi bekatda tuşing.",
+       "audioId": "a0-p1-377"
+      },
+      {
+       "mark": "oxirgi",
+       "wordEn": "Get off at the last stop.",
+       "wordUz": "Oxirgi bekatda tuşing.",
+       "audioId": "a0-p1-376"
+      }
+     ]
+    },
+    {
+     "kind": "summary",
+     "titleUz": "Esda tuting",
+     "mistakeUz": "Köp uçraydigan xato: Do this bus go …? This bus — bitta, şuning uçun does: Does this bus go to the market?",
+     "pointsUz": [
+      "13 va 30: thirteen oxiri çöziladi, thirty oxiri qisqa.",
+      "Birovdan söraşdan oldin: Excuse me.",
+      "Thank you ga javob: You’re welcome."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "item",
+     "mode": "sample",
+     "item": {
+      "id": "a1-ex-m3-bus-w1",
+      "skill": "case",
+      "promptUz": "Yölovçi maslahat beryapti. Neçançi avtobusga çiqasiz?",
+      "audioId": "a0-p1-354",
+      "options": [
+       {
+        "id": "o1",
+        "text": "12-avtobus"
+       },
+       {
+        "id": "o2",
+        "text": "20-avtobus"
+       },
+       {
+        "id": "o3",
+        "text": "2-avtobus"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Number sözidan keyingi sonni eşiting. -teen oxiri çöziladi, -ty oxiri qisqa aytiladi.",
+      "whyUz": "Number twelve — 12-raqam."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m3-bus-w2",
+      "skill": "sound",
+      "promptUz": "Haydovçini tinglang. Qayerda tuşasiz?",
+      "audioId": "a0-p1-374",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Oxirgi bekatda"
+       },
+       {
+        "id": "o2",
+        "text": "Keyingi bekatda"
+       },
+       {
+        "id": "o3",
+        "text": "Ikkinçi bekatda"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Get off at … — tuşiş joyi. At dan keyingi sözni eşiting.",
+      "whyUz": "Next — keyingi. Oxirgi — last."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m3-bus-w3",
+      "skill": "name",
+      "promptUz": "Bekatda söramoqçisiz: «Bu avtobus bozorga boradimi?» Qaysi savol töğri?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Do this bus go to the market?"
+       },
+       {
+        "id": "o2",
+        "text": "Is this bus go to the market?"
+       },
+       {
+        "id": "o3",
+        "text": "Does this bus go to the market?"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "This bus — u, şuning uçun does. Joy va vaqt esa is bilan söraladi.",
+      "whyUz": "This bus + go: savol does bilan boşlanadi."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m3-bus-w4",
+      "skill": "case",
+      "promptUz": "Yölovçi maslahat beryapti. Neçançi avtobusga çiqasiz?",
+      "audioId": "a0-p1-355",
+      "options": [
+       {
+        "id": "o1",
+        "text": "14-avtobus"
+       },
+       {
+        "id": "o2",
+        "text": "40-avtobus"
+       },
+       {
+        "id": "o3",
+        "text": "4-avtobus"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Number sözidan keyingi sonni eşiting. -teen oxiri çöziladi, -ty oxiri qisqa aytiladi.",
+      "whyUz": "Number forty — 40-raqam."
+     }
+    },
+    {
+     "kind": "listen",
+     "id": "compare",
+     "titleUz": "Bekatdagi suhbat",
+     "textUz": "Ayol qaysi avtobus borişini söradi. Unga 30-avtobusga çiqib, bozorda tuşiş kerakligini aytişdi.",
+     "audioIds": [
+      "a0-p1-371",
+      "a0-p1-356",
+      "a0-p1-379"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m3-bus-w5",
+      "skill": "contrast",
+      "promptUz": "Yölovçining yonida joy bor. Boşmi yöqmi, bilmoqçisiz. Nima deysiz?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Is this seat free?"
+       },
+       {
+        "id": "o2",
+        "text": "You’re welcome."
+       },
+       {
+        "id": "o3",
+        "text": "See you tomorrow."
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Siz söramoqçimisiz, rahmat aytmoqçimisiz yoki javob bermoqçimisiz? Vaziyatdan kelib çiqing.",
+      "whyUz": "Is this seat free? — Bu joy boşmi?"
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m3-bus-w6",
+      "skill": "sound",
+      "promptUz": "Haydovçini tinglang. Qayerda tuşasiz?",
+      "audioId": "a0-p1-375",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Vokzalda"
+       },
+       {
+        "id": "o2",
+        "text": "Maktabda"
+       },
+       {
+        "id": "o3",
+        "text": "Kasalxonada"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Get off at … — tuşiş joyi. At dan keyingi sözni eşiting.",
+      "whyUz": "Hospital — kasalxona. Vokzal — station, maktab — school."
+     }
+    },
+    {
+     "kind": "recall",
+     "id": "say-aloud",
+     "titleUz": "Özingiz sörang",
+     "textUz": "Ikki savolni ovoz çiqarib bering: bu avtobus bozorga boradimi va keyingi avtobus qaçon? Keyin namunani tinglang.",
+     "audioIds": [
+      "a0-p1-371",
+      "a0-p1-372"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m3-bus-w7",
+      "skill": "name",
+      "promptUz": "Bekatda söramoqçisiz: «Keyingi avtobus qaçon?» Qaysi savol töğri?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "When is the next bus?"
+       },
+       {
+        "id": "o2",
+        "text": "When the next bus is?"
+       },
+       {
+        "id": "o3",
+        "text": "When are the next bus?"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "This bus — u, şuning uçun does. Joy va vaqt esa is bilan söraladi.",
+      "whyUz": "When + is + the next bus?"
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m3-bus-w8",
+      "skill": "contrast",
+      "promptUz": "Siz tuşmoqçisiz, lekin eşik oldida odam turibdi. Nima deysiz?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "You’re welcome."
+       },
+       {
+        "id": "o2",
+        "text": "Excuse me, please."
+       },
+       {
+        "id": "o3",
+        "text": "Nice to meet you."
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Siz söramoqçimisiz, rahmat aytmoqçimisiz yoki javob bermoqçimisiz? Vaziyatdan kelib çiqing.",
+      "whyUz": "Excuse me, please — uzr, ötib olay. Yöl söraganda şunday deyiladi."
+     }
+    }
+   ],
+   "test": [
+    {
+     "skill": "case",
+     "items": [
+      {
+       "id": "a1-ex-m3-bus-t1",
+       "skill": "case",
+       "promptUz": "Yölovçi maslahat beryapti. Neçançi avtobusga çiqasiz?",
+       "audioId": "a0-p1-357",
+       "options": [
+        {
+         "id": "o1",
+         "text": "50-avtobus"
+        },
+        {
+         "id": "o2",
+         "text": "5-avtobus"
+        },
+        {
+         "id": "o3",
+         "text": "15-avtobus"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Number sözidan keyingi sonni eşiting. -teen oxiri çöziladi, -ty oxiri qisqa aytiladi.",
+       "whyUz": "Number fifteen — 15-raqam."
+      },
+      {
+       "id": "a1-ex-m3-bus-t1b",
+       "skill": "case",
+       "promptUz": "Yölovçi maslahat beryapti. Neçançi avtobusga çiqasiz?",
+       "audioId": "a0-p1-359",
+       "options": [
+        {
+         "id": "o1",
+         "text": "19-avtobus"
+        },
+        {
+         "id": "o2",
+         "text": "90-avtobus"
+        },
+        {
+         "id": "o3",
+         "text": "9-avtobus"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Number sözidan keyingi sonni eşiting. -teen oxiri çöziladi, -ty oxiri qisqa aytiladi.",
+       "whyUz": "Number nineteen — 19-raqam."
+      },
+      {
+       "id": "a1-ex-m3-bus-t1c",
+       "skill": "case",
+       "promptUz": "Yölovçi maslahat beryapti. Neçançi avtobusga çiqasiz?",
+       "audioId": "a0-p1-358",
+       "options": [
+        {
+         "id": "o1",
+         "text": "56-avtobus"
+        },
+        {
+         "id": "o2",
+         "text": "65-avtobus"
+        },
+        {
+         "id": "o3",
+         "text": "16-avtobus"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Number sözidan keyingi sonni eşiting. -teen oxiri çöziladi, -ty oxiri qisqa aytiladi.",
+       "whyUz": "Number sixty-five — 65-raqam."
+      }
+     ]
+    },
+    {
+     "skill": "name",
+     "items": [
+      {
+       "id": "a1-ex-m3-bus-t2",
+       "skill": "name",
+       "promptUz": "Bekatda söramoqçisiz: «Çipta qança turadi?» Qaysi savol töğri?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "How much a ticket is?"
+        },
+        {
+         "id": "o2",
+         "text": "How much is a ticket?"
+        },
+        {
+         "id": "o3",
+         "text": "How many is a ticket?"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "This bus — u, şuning uçun does. Joy va vaqt esa is bilan söraladi.",
+       "whyUz": "Narx: How much + is + a ticket?"
+      },
+      {
+       "id": "a1-ex-m3-bus-t2b",
+       "skill": "name",
+       "promptUz": "Bekatda söramoqçisiz: «Avtobus bekati qayerda?» Qaysi savol töğri?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Where is the bus stop?"
+        },
+        {
+         "id": "o2",
+         "text": "Where the bus stop is?"
+        },
+        {
+         "id": "o3",
+         "text": "Where are the bus stop?"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "This bus — u, şuning uçun does. Joy va vaqt esa is bilan söraladi.",
+       "whyUz": "Where + is + the bus stop?"
+      },
+      {
+       "id": "a1-ex-m3-bus-t2c",
+       "skill": "name",
+       "promptUz": "Bekatda söramoqçisiz: «Qaysi avtobus vokzalga boradi?» Qaysi savol töğri?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Which bus go to the station?"
+        },
+        {
+         "id": "o2",
+         "text": "Which bus is go to the station?"
+        },
+        {
+         "id": "o3",
+         "text": "Which bus goes to the station?"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "This bus — u, şuning uçun does. Joy va vaqt esa is bilan söraladi.",
+       "whyUz": "Which bus — ega, bitta avtobus, fe’l -s oladi: goes."
+      }
+     ]
+    },
+    {
+     "skill": "sound",
+     "items": [
+      {
+       "id": "a1-ex-m3-bus-t3",
+       "skill": "sound",
+       "promptUz": "Haydovçini tinglang. Qayerda tuşasiz?",
+       "audioId": "a0-p1-376",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Oxirgi bekatda"
+        },
+        {
+         "id": "o2",
+         "text": "Keyingi bekatda"
+        },
+        {
+         "id": "o3",
+         "text": "Uçinçi bekatda"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Get off at … — tuşiş joyi. At dan keyingi sözni eşiting.",
+       "whyUz": "Last — oxirgi. Keyingi — next."
+      },
+      {
+       "id": "a1-ex-m3-bus-t3b",
+       "skill": "sound",
+       "promptUz": "Haydovçini tinglang. Qayerda tuşasiz?",
+       "audioId": "a0-p1-378",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Bozorda"
+        },
+        {
+         "id": "o2",
+         "text": "Kutubxonada"
+        },
+        {
+         "id": "o3",
+         "text": "Muzeyda"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Get off at … — tuşiş joyi. At dan keyingi sözni eşiting.",
+       "whyUz": "Museum — muzey. Bozor — market."
+      },
+      {
+       "id": "a1-ex-m3-bus-t3c",
+       "skill": "sound",
+       "promptUz": "Haydovçini tinglang. Qayerda tuşasiz?",
+       "audioId": "a0-p1-377",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Ikkinçi bekatda"
+        },
+        {
+         "id": "o2",
+         "text": "Uçinçi bekatda"
+        },
+        {
+         "id": "o3",
+         "text": "Birinçi bekatda"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Get off at … — tuşiş joyi. At dan keyingi sözni eşiting.",
+       "whyUz": "Third — uçinçi, second — ikkinçi, first — birinçi."
+      }
+     ]
+    },
+    {
+     "skill": "contrast",
+     "items": [
+      {
+       "id": "a1-ex-m3-bus-t4",
+       "skill": "contrast",
+       "promptUz": "Keksa otaxonga joy bermoqçisiz. Nima deysiz?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Is this seat free?"
+        },
+        {
+         "id": "o2",
+         "text": "Please, sit here."
+        },
+        {
+         "id": "o3",
+         "text": "How much is a ticket?"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Siz söramoqçimisiz, rahmat aytmoqçimisiz yoki javob bermoqçimisiz? Vaziyatdan kelib çiqing.",
+       "whyUz": "Please, sit here — marhamat, şu yerga ötiring."
+      },
+      {
+       "id": "a1-ex-m3-bus-t4b",
+       "skill": "contrast",
+       "promptUz": "Sizga «Thank you very much» deyişdi. Nima deysiz?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Excuse me."
+        },
+        {
+         "id": "o2",
+         "text": "Yes, please."
+        },
+        {
+         "id": "o3",
+         "text": "You’re welcome."
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Siz söramoqçimisiz, rahmat aytmoqçimisiz yoki javob bermoqçimisiz? Vaziyatdan kelib çiqing.",
+       "whyUz": "You’re welcome — arzimaydi."
+      },
+      {
+       "id": "a1-ex-m3-bus-t4c",
+       "skill": "contrast",
+       "promptUz": "Xaritani tuşunmadingiz, yölovçidan yordam söramoqçisiz. Nima deysiz?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Can you help me, please?"
+        },
+        {
+         "id": "o2",
+         "text": "You can help me."
+        },
+        {
+         "id": "o3",
+         "text": "Can I help you?"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Siz söramoqçimisiz, rahmat aytmoqçimisiz yoki javob bermoqçimisiz? Vaziyatdan kelib çiqing.",
+       "whyUz": "Can you help me? — Menga yordam bera olasizmi? Can I help you? esa özingiz yordam taklif qilganda aytiladi."
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "id": "a1-ex-m3-bus-r1",
+     "skill": "case",
+     "promptUz": "Yölovçi maslahat beryapti. Neçançi avtobusga çiqasiz?",
+     "audioId": "a0-p1-360",
+     "options": [
+      {
+       "id": "o1",
+       "text": "70-avtobus"
+      },
+      {
+       "id": "o2",
+       "text": "17-avtobus"
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Number sözidan keyingi sonni eşiting. -teen oxiri çöziladi, -ty oxiri qisqa aytiladi.",
+     "whyUz": "Number seventeen — 17-raqam."
+    },
+    {
+     "id": "a1-ex-m3-bus-r2",
+     "skill": "name",
+     "promptUz": "Bekatda söramoqçisiz: «Bu avtobus parkka boradimi?» Qaysi savol töğri?",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Does this bus go to the park?"
+      },
+      {
+       "id": "o2",
+       "text": "Do this bus go to the park?"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "This bus — u, şuning uçun does. Joy va vaqt esa is bilan söraladi.",
+     "whyUz": "This bus — bitta: does."
+    },
+    {
+     "id": "a1-ex-m3-bus-r3",
+     "skill": "sound",
+     "promptUz": "Haydovçini tinglang. Qayerda tuşasiz?",
+     "audioId": "a0-p1-379",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Muzeyda"
+      },
+      {
+       "id": "o2",
+       "text": "Bozorda"
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Get off at … — tuşiş joyi. At dan keyingi sözni eşiting.",
+     "whyUz": "Market — bozor, museum — muzey."
+    },
+    {
+     "id": "a1-ex-m3-bus-r4",
+     "skill": "contrast",
+     "promptUz": "Sizga joy berişdi. Nima deysiz?",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Thank you very much."
+      },
+      {
+       "id": "o2",
+       "text": "You’re welcome."
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Siz söramoqçimisiz, rahmat aytmoqçimisiz yoki javob bermoqçimisiz? Vaziyatdan kelib çiqing.",
+     "whyUz": "Sizga yaxşilik qilişdi, siz rahmat aytasiz."
+    }
+   ]
+  },
+  {
+   "level": "A1",
+   "moduleUz": "Kundalik ehtiyoj",
+   "minutesUz": "10–12 daqiqa",
+   "sourceUz": "Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Kokoro-82M). Til mutaxassisi körigi: kutilmoqda.",
+   "id": "a1-m3-pharmacy",
+   "titleUz": "Dorixonada",
+   "headingUz": "Dorixona",
+   "upper": "+",
+   "lower": "+",
+   "goalsUz": {
+    "case": "Dori qança va qaçon içilişini eşitib tuşunaman.",
+    "name": "Nima oğriyotganini inglizça ayta olaman.",
+    "sound": "Kimga nima bölganini eşitib tuşunaman.",
+    "contrast": "Dori qutisidagi qisqa yozuvni tuşunaman."
+   },
+   "skillsUz": {
+    "case": "Qanday içiş",
+    "name": "Şikoyatni aytiş",
+    "sound": "Kimga nima bölgan",
+    "contrast": "Qutidagi yozuv"
+   },
+   "examples": {
+    "case": {
+     "textUz": "One tablet — bitta tabletka, twice a day — kuniga ikki marta.",
+     "clips": [
+      {
+       "audioId": "a0-p1-381",
+       "labelUz": "Take one tablet twice a day."
+      }
+     ]
+    },
+    "name": {
+     "textUz": "I have + a + kasallik belgisi.",
+     "clips": [
+      {
+       "audioId": "a0-p1-386",
+       "labelUz": "I have a headache."
+      },
+      {
+       "audioId": "a0-p1-388",
+       "labelUz": "I have a sore throat."
+      }
+     ]
+    },
+    "sound": {
+     "textUz": "My wife — ayolim, a cough — yötal.",
+     "clips": [
+      {
+       "audioId": "a0-p1-394",
+       "labelUz": "My wife has a cough."
+      }
+     ]
+    },
+    "contrast": {
+     "textUz": "Before food — ovqatdan oldin, after food — ovqatdan keyin.",
+     "clips": []
+    }
+   },
+   "book": [
+    {
+     "kind": "goal",
+     "titleUz": "Safarda boşingiz oğridi",
+     "textUz": "Siz dorixonaga kirdingiz. Nima bölganini aytasiz va dorini qanday içişni tinglaysiz. Bu dars faqat til uçun: haqiqiy dorini şifokor aytganidek içing.",
+     "audioId": "a0-p1-386",
+     "phraseEn": "I have a headache.",
+     "phraseUz": "Boşim oğriyapti."
+    },
+    {
+     "kind": "sounds",
+     "titleUz": "Kuniga neça marta",
+     "textUz": "Har gapda ikki son bor: neçta va neça marta.",
+     "noteUz": "Bir marta — once, ikki marta — twice, uçdan boşlab three times, four times.",
+     "rows": [
+      {
+       "mark": "2 × 1",
+       "wordEn": "Take two tablets once a day.",
+       "wordUz": "Kuniga bir marta ikkitadan içing.",
+       "audioId": "a0-p1-382"
+      },
+      {
+       "mark": "1 × 2",
+       "wordEn": "Take one tablet twice a day.",
+       "wordUz": "Kuniga ikki marta bittadan içing.",
+       "audioId": "a0-p1-381"
+      },
+      {
+       "mark": "1 × 3",
+       "wordEn": "Take one tablet three times a day.",
+       "wordUz": "Kuniga uç marta bittadan içing.",
+       "audioId": "a0-p1-383"
+      }
+     ]
+    },
+    {
+     "kind": "summary",
+     "titleUz": "Esda tuting",
+     "mistakeUz": "Köp uçraydigan xato: I am a headache. Belgi have bilan aytiladi: I have a headache.",
+     "pointsUz": [
+      "Özingiz haqingizda I have, boşqa odam haqida he has yoki she has.",
+      "A cough — yötal, a fever — isitma, a sore throat — tomoq oğriği.",
+      "Tuşunmasangiz, qayta sörang: Can you say that again, please?"
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "item",
+     "mode": "sample",
+     "item": {
+      "id": "a1-ex-m3-pharmacy-w1",
+      "skill": "case",
+      "promptUz": "Dorixonaçini tinglang. Qanday içiş kerak?",
+      "audioId": "a0-p1-380",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Nonuştadan oldin 1 ta"
+       },
+       {
+        "id": "o2",
+        "text": "Nonuştadan keyin 1 ta"
+       },
+       {
+        "id": "o3",
+        "text": "Nonuştadan keyin 2 ta"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Ikki sonni ajrating: neçta tabletka va kuniga neça marta. Once — bir, twice — ikki marta.",
+      "whyUz": "One tablet — 1 ta, after breakfast — nonuştadan keyin."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m3-pharmacy-w2",
+      "skill": "sound",
+      "promptUz": "Navbatdagi kişini tinglang. Kimga nima bölgan?",
+      "audioId": "a0-p1-389",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Öğlida yötal bor"
+       },
+       {
+        "id": "o2",
+        "text": "Qizida yötal bor"
+       },
+       {
+        "id": "o3",
+        "text": "Öğlining boşi oğriyapti"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Avval kim: son, daughter, mother. Keyin nima bölgani: has a …",
+      "whyUz": "My son — öğlim, a cough — yötal."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m3-pharmacy-w3",
+      "skill": "name",
+      "promptUz": "Dorixonaçiga aytmoqçisiz: «Boşim oğriyapti.» Qaysi gap töğri?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "I am a headache."
+       },
+       {
+        "id": "o2",
+        "text": "I has a headache."
+       },
+       {
+        "id": "o3",
+        "text": "I have a headache."
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Kasallik belgisi have bilan aytiladi, am bilan emas: I have a …",
+      "whyUz": "I + have + a headache."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m3-pharmacy-w4",
+      "skill": "case",
+      "promptUz": "Dorixonaçini tinglang. Qanday içiş kerak?",
+      "audioId": "a0-p1-384",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Tuşlikdan oldin 2 ta"
+       },
+       {
+        "id": "o2",
+        "text": "Tuşlikdan keyin 2 ta"
+       },
+       {
+        "id": "o3",
+        "text": "Tuşlikdan oldin 1 ta"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Ikki sonni ajrating: neçta tabletka va kuniga neça marta. Once — bir, twice — ikki marta.",
+      "whyUz": "Two tablets — 2 ta, before lunch — tuşlikdan oldin."
+     }
+    },
+    {
+     "kind": "listen",
+     "id": "compare",
+     "titleUz": "Dorixonadagi suhbat",
+     "textUz": "Xaridor yötali borligini aytdi, dorixonaçi dorini qanday içişni tuşuntirdi.",
+     "audioIds": [
+      "a0-p1-387",
+      "a0-p1-383"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m3-pharmacy-w5",
+      "skill": "contrast",
+      "promptUz": "Quti ustida yozilgan: «After food». Bu nima degani?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Ovqatdan oldin"
+       },
+       {
+        "id": "o2",
+        "text": "Ovqat örniga"
+       },
+       {
+        "id": "o3",
+        "text": "Ovqatdan keyin"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Asosiy sözni toping: before — oldin, after — keyin, only — faqat, not — mumkin emas.",
+      "whyUz": "After — keyin. Oldin — before."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m3-pharmacy-w6",
+      "skill": "sound",
+      "promptUz": "Navbatdagi kişini tinglang. Kimga nima bölgan?",
+      "audioId": "a0-p1-390",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Ayolining isitmasi bor"
+       },
+       {
+        "id": "o2",
+        "text": "Qizining isitmasi bor"
+       },
+       {
+        "id": "o3",
+        "text": "Qizining tişi oğriyapti"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Avval kim: son, daughter, mother. Keyin nima bölgani: has a …",
+      "whyUz": "My daughter — qizim, a fever — isitma."
+     }
+    },
+    {
+     "kind": "recall",
+     "id": "say-aloud",
+     "titleUz": "Özingiz ayting",
+     "textUz": "Dorixonaçiga ikki gap ayting: tomoğingiz oğriyapti va sizda yötal bor. Keyin namunani tinglang.",
+     "audioIds": [
+      "a0-p1-388",
+      "a0-p1-387"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m3-pharmacy-w7",
+      "skill": "name",
+      "promptUz": "Dorixonaçiga aytmoqçisiz: «Öğlimda yötal bor.» Qaysi gap töğri?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "My son have a cough."
+       },
+       {
+        "id": "o2",
+        "text": "My son has a cough."
+       },
+       {
+        "id": "o3",
+        "text": "My son is a cough."
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Kasallik belgisi have bilan aytiladi, am bilan emas: I have a …",
+      "whyUz": "My son — u, şuning uçun has."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m3-pharmacy-w8",
+      "skill": "contrast",
+      "promptUz": "Quti ustida yozilgan: «For adults only». Bu nima degani?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Faqat kattalar uçun"
+       },
+       {
+        "id": "o2",
+        "text": "Faqat bolalar uçun"
+       },
+       {
+        "id": "o3",
+        "text": "Hamma uçun"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Asosiy sözni toping: before — oldin, after — keyin, only — faqat, not — mumkin emas.",
+      "whyUz": "Adults — kattalar, only — faqat."
+     }
+    }
+   ],
+   "test": [
+    {
+     "skill": "case",
+     "items": [
+      {
+       "id": "a1-ex-m3-pharmacy-t1",
+       "skill": "case",
+       "promptUz": "Dorixonaçini tinglang. Qanday içiş kerak?",
+       "audioId": "a0-p1-381",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Kuniga 1 marta 2 ta"
+        },
+        {
+         "id": "o2",
+         "text": "Kuniga 3 marta 1 ta"
+        },
+        {
+         "id": "o3",
+         "text": "Kuniga 2 marta 1 ta"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Ikki sonni ajrating: neçta tabletka va kuniga neça marta. Once — bir, twice — ikki marta.",
+       "whyUz": "One tablet — 1 ta, twice a day — kuniga 2 marta."
+      },
+      {
+       "id": "a1-ex-m3-pharmacy-t1b",
+       "skill": "case",
+       "promptUz": "Dorixonaçini tinglang. Qanday içiş kerak?",
+       "audioId": "a0-p1-382",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Kuniga 1 marta 2 ta"
+        },
+        {
+         "id": "o2",
+         "text": "Kuniga 2 marta 1 ta"
+        },
+        {
+         "id": "o3",
+         "text": "Kuniga 2 marta 2 ta"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Ikki sonni ajrating: neçta tabletka va kuniga neça marta. Once — bir, twice — ikki marta.",
+       "whyUz": "Two tablets — 2 ta, once a day — kuniga 1 marta."
+      },
+      {
+       "id": "a1-ex-m3-pharmacy-t1c",
+       "skill": "case",
+       "promptUz": "Dorixonaçini tinglang. Qanday içiş kerak?",
+       "audioId": "a0-p1-383",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Kuniga 1 marta 3 ta"
+        },
+        {
+         "id": "o2",
+         "text": "Kuniga 3 marta 1 ta"
+        },
+        {
+         "id": "o3",
+         "text": "Kuniga 3 marta 3 ta"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Ikki sonni ajrating: neçta tabletka va kuniga neça marta. Once — bir, twice — ikki marta.",
+       "whyUz": "One tablet — 1 ta, three times a day — kuniga 3 marta."
+      }
+     ]
+    },
+    {
+     "skill": "name",
+     "items": [
+      {
+       "id": "a1-ex-m3-pharmacy-t2",
+       "skill": "name",
+       "promptUz": "Dorixonaçiga aytmoqçisiz: «Tomoğim oğriyapti.» Qaysi gap töğri?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "I have a sore throat."
+        },
+        {
+         "id": "o2",
+         "text": "I am a sore throat."
+        },
+        {
+         "id": "o3",
+         "text": "I has a sore throat."
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Kasallik belgisi have bilan aytiladi, am bilan emas: I have a …",
+       "whyUz": "I + have + a sore throat."
+      },
+      {
+       "id": "a1-ex-m3-pharmacy-t2b",
+       "skill": "name",
+       "promptUz": "Dorixonaçiga aytmoqçisiz: «Qizimning isitmasi bor.» Qaysi gap töğri?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "My daughter have a fever."
+        },
+        {
+         "id": "o2",
+         "text": "My daughter is a fever."
+        },
+        {
+         "id": "o3",
+         "text": "My daughter has a fever."
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Kasallik belgisi have bilan aytiladi, am bilan emas: I have a …",
+       "whyUz": "My daughter — u, şuning uçun has."
+      },
+      {
+       "id": "a1-ex-m3-pharmacy-t2c",
+       "skill": "name",
+       "promptUz": "Dorixonaçiga aytmoqçisiz: «Menda yötal bor.» Qaysi gap töğri?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "I has a cough."
+        },
+        {
+         "id": "o2",
+         "text": "I have a cough."
+        },
+        {
+         "id": "o3",
+         "text": "I am a cough."
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Kasallik belgisi have bilan aytiladi, am bilan emas: I have a …",
+       "whyUz": "I + have + a cough."
+      }
+     ]
+    },
+    {
+     "skill": "sound",
+     "items": [
+      {
+       "id": "a1-ex-m3-pharmacy-t3",
+       "skill": "sound",
+       "promptUz": "Navbatdagi kişini tinglang. Kimga nima bölgan?",
+       "audioId": "a0-p1-391",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Otasining boşi oğriyapti"
+        },
+        {
+         "id": "o2",
+         "text": "Onasining boşi oğriyapti"
+        },
+        {
+         "id": "o3",
+         "text": "Onasida yötal bor"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Avval kim: son, daughter, mother. Keyin nima bölgani: has a …",
+       "whyUz": "My mother — onam, a headache — boş oğriği."
+      },
+      {
+       "id": "a1-ex-m3-pharmacy-t3b",
+       "skill": "sound",
+       "promptUz": "Navbatdagi kişini tinglang. Kimga nima bölgan?",
+       "audioId": "a0-p1-392",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Ukasining tişi oğriyapti"
+        },
+        {
+         "id": "o2",
+         "text": "Otasining tomoği oğriyapti"
+        },
+        {
+         "id": "o3",
+         "text": "Ukasining tomoği oğriyapti"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Avval kim: son, daughter, mother. Keyin nima bölgani: has a …",
+       "whyUz": "My brother — ukam, a sore throat — tomoq oğriği."
+      },
+      {
+       "id": "a1-ex-m3-pharmacy-t3c",
+       "skill": "sound",
+       "promptUz": "Navbatdagi kişini tinglang. Kimga nima bölgan?",
+       "audioId": "a0-p1-393",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Otasining tişi oğriyapti"
+        },
+        {
+         "id": "o2",
+         "text": "Onasining tişi oğriyapti"
+        },
+        {
+         "id": "o3",
+         "text": "Otasining boşi oğriyapti"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Avval kim: son, daughter, mother. Keyin nima bölgani: has a …",
+       "whyUz": "My father — otam, a toothache — tiş oğriği."
+      }
+     ]
+    },
+    {
+     "skill": "contrast",
+     "items": [
+      {
+       "id": "a1-ex-m3-pharmacy-t4",
+       "skill": "contrast",
+       "promptUz": "Quti ustida yozilgan: «Do not take with milk». Bu nima degani?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Sut bilan içing"
+        },
+        {
+         "id": "o2",
+         "text": "Sut bilan içmang"
+        },
+        {
+         "id": "o3",
+         "text": "Sutdan keyin içing"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Asosiy sözni toping: before — oldin, after — keyin, only — faqat, not — mumkin emas.",
+       "whyUz": "Do not take — içmang, with milk — sut bilan."
+      },
+      {
+       "id": "a1-ex-m3-pharmacy-t4b",
+       "skill": "contrast",
+       "promptUz": "Quti ustida yozilgan: «Keep in the fridge». Bu nima degani?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Muzlatgiçda saqlang"
+        },
+        {
+         "id": "o2",
+         "text": "Quyoşda saqlang"
+        },
+        {
+         "id": "o3",
+         "text": "Muzlatgiçda saqlamang"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Asosiy sözni toping: before — oldin, after — keyin, only — faqat, not — mumkin emas.",
+       "whyUz": "Keep — saqlang, fridge — muzlatgiç."
+      },
+      {
+       "id": "a1-ex-m3-pharmacy-t4c",
+       "skill": "contrast",
+       "promptUz": "Quti ustida yozilgan: «For children over six». Bu nima degani?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Olti yoşgaça bolalar uçun"
+        },
+        {
+         "id": "o2",
+         "text": "Olti nafar bola uçun"
+        },
+        {
+         "id": "o3",
+         "text": "Olti yoşdan katta bolalar uçun"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Asosiy sözni toping: before — oldin, after — keyin, only — faqat, not — mumkin emas.",
+       "whyUz": "Over six — oltidan katta."
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "id": "a1-ex-m3-pharmacy-r1",
+     "skill": "case",
+     "promptUz": "Dorixonaçini tinglang. Qanday içiş kerak?",
+     "audioId": "a0-p1-385",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Keçasi 1 ta"
+      },
+      {
+       "id": "o2",
+       "text": "Ertalab 1 ta"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Ikki sonni ajrating: neçta tabletka va kuniga neça marta. Once — bir, twice — ikki marta.",
+     "whyUz": "At night — keçasi."
+    },
+    {
+     "id": "a1-ex-m3-pharmacy-r2",
+     "skill": "name",
+     "promptUz": "Dorixonaçiga aytmoqçisiz: «Onamning boşi oğriyapti.» Qaysi gap töğri?",
+     "options": [
+      {
+       "id": "o1",
+       "text": "My mother have a headache."
+      },
+      {
+       "id": "o2",
+       "text": "My mother has a headache."
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Kasallik belgisi have bilan aytiladi, am bilan emas: I have a …",
+     "whyUz": "My mother — u: has."
+    },
+    {
+     "id": "a1-ex-m3-pharmacy-r3",
+     "skill": "sound",
+     "promptUz": "Navbatdagi kişini tinglang. Kimga nima bölgan?",
+     "audioId": "a0-p1-394",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ayolida yötal bor"
+      },
+      {
+       "id": "o2",
+       "text": "Onasida yötal bor"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Avval kim: son, daughter, mother. Keyin nima bölgani: has a …",
+     "whyUz": "My wife — ayolim."
+    },
+    {
+     "id": "a1-ex-m3-pharmacy-r4",
+     "skill": "contrast",
+     "promptUz": "Quti ustida yozilgan: «Before food». Bu nima degani?",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ovqatdan keyin"
+      },
+      {
+       "id": "o2",
+       "text": "Ovqatdan oldin"
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Asosiy sözni toping: before — oldin, after — keyin, only — faqat, not — mumkin emas.",
+     "whyUz": "Before — oldin, after — keyin."
+    }
+   ]
+  },
+  {
+   "level": "A1",
+   "moduleUz": "Kundalik ehtiyoj",
+   "minutesUz": "10–12 daqiqa",
+   "sourceUz": "Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Kokoro-82M). Til mutaxassisi körigi: kutilmoqda.",
+   "id": "a1-m3-pass-on",
+   "titleUz": "Yaqinlar uçun gapiriş",
+   "headingUz": "Örtada turib",
+   "upper": "↔",
+   "lower": "↔",
+   "goalsUz": {
+    "case": "Inglizça xarid röyxatini özbekça yetkaza olaman.",
+    "name": "Yaqinimga kerak narsani sotuvçiga ayta olaman.",
+    "sound": "Inglizça aytilgan yölni özbekça tuşuntira olaman.",
+    "contrast": "Yaqinimga nima bölganini dorixonaçiga ayta olaman."
+   },
+   "skillsUz": {
+    "case": "Xarid röyxati",
+    "name": "Sotuvçiga aytiş",
+    "sound": "Yölni tuşuntiriş",
+    "contrast": "Dorixonaçiga aytiş"
+   },
+   "examples": {
+    "case": {
+     "textUz": "I need … — menga … kerak.",
+     "clips": [
+      {
+       "audioId": "a0-p1-397",
+       "labelUz": "I need a kilo of rice and some tea."
+      }
+     ]
+    },
+    "name": {
+     "textUz": "Ayol haqida: She needs …",
+     "clips": [
+      {
+       "audioId": "a0-p1-407",
+       "labelUz": "She needs a kilo of tomatoes and six eggs."
+      }
+     ]
+    },
+    "sound": {
+     "textUz": "Twelve — avtobus raqami, hospital — tuşiş joyi.",
+     "clips": [
+      {
+       "audioId": "a0-p1-401",
+       "labelUz": "Take bus number twelve and get off at the hospital."
+      }
+     ]
+    },
+    "contrast": {
+     "textUz": "Mening buvim — my grandmother.",
+     "clips": [
+      {
+       "audioId": "a0-p1-408",
+       "labelUz": "My grandmother has a headache."
+      }
+     ]
+    }
+   },
+   "book": [
+    {
+     "kind": "goal",
+     "titleUz": "Siz tarjimonsiz",
+     "textUz": "Oilangiz safarda. Buvingiz inglizça bilmaydi, sotuvçi va haydovçi esa özbekça. Siz ikki tomonga yetkazasiz. Dorixonada şunday deysiz:",
+     "audioId": "a0-p1-408",
+     "phraseEn": "My grandmother has a headache.",
+     "phraseUz": "Buvimning boşi oğriyapti."
+    },
+    {
+     "kind": "sounds",
+     "titleUz": "I dan she ga",
+     "textUz": "Birinçi gapni odam özi aytadi, ikkinçisida siz u haqida gapirasiz.",
+     "noteUz": "Özi aytsa: I need, I have. Siz u haqida aytsangiz: she needs, she has.",
+     "rows": [
+      {
+       "mark": "özi",
+       "wordEn": "I need some bread and six eggs.",
+       "wordUz": "Menga non va oltita tuxum kerak.",
+       "audioId": "a0-p1-396"
+      },
+      {
+       "mark": "siz",
+       "wordEn": "She needs a kilo of tomatoes and six eggs.",
+       "wordUz": "Unga bir kilo pomidor va oltita tuxum kerak.",
+       "audioId": "a0-p1-407"
+      }
+     ]
+    },
+    {
+     "kind": "summary",
+     "titleUz": "Esda tuting",
+     "mistakeUz": "Köp uçraydigan xato: My grandmother have a headache. Boşqa odam haqida: My grandmother has a headache.",
+     "pointsUz": [
+      "Xaridda ikki narsa: nima va qança.",
+      "Yölda ikki narsa: neçançi avtobus va qayerda tuşiş.",
+      "Hammasini tarjima qilmang, muhimini yetkazing."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "item",
+     "mode": "sample",
+     "item": {
+      "id": "a1-ex-m3-pass-w1",
+      "skill": "case",
+      "promptUz": "Daniel telefonda aytyapti. Bozordagi Azizga qanday yetkazasiz?",
+      "audioId": "a0-p1-395",
+      "options": [
+       {
+        "id": "o1",
+        "text": "2 kilo kartoşka va sut oling"
+       },
+       {
+        "id": "o2",
+        "text": "2 kilo pomidor va sut oling"
+       },
+       {
+        "id": "o3",
+        "text": "3 kilo kartoşka va sut oling"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Röyxatda ikki narsa bor. Har birining miqdorini alohida eşiting.",
+      "whyUz": "Two kilos of potatoes — 2 kilo kartoşka, milk — sut."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m3-pass-w2",
+      "skill": "sound",
+      "promptUz": "Yölni tinglang. Buvingizga qanday aytasiz?",
+      "audioId": "a0-p1-401",
+      "options": [
+       {
+        "id": "o1",
+        "text": "20-avtobusga çiqib, kasalxonada tuşing"
+       },
+       {
+        "id": "o2",
+        "text": "12-avtobusga çiqib, kasalxonada tuşing"
+       },
+       {
+        "id": "o3",
+        "text": "12-avtobusga çiqib, vokzalda tuşing"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Ikki narsani alohida eşiting: avtobus raqami va tuşiş joyi.",
+      "whyUz": "Twelve — 12, hospital — kasalxona."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m3-pass-w3",
+      "skill": "name",
+      "promptUz": "Onangiz yozdi: «Bir kilo pomidor va oltita tuxum kerak.» Sotuvçiga qanday aytasiz?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "She needs a kilo of potatoes and six eggs."
+       },
+       {
+        "id": "o2",
+        "text": "She need a kilo of tomatoes and ten eggs."
+       },
+       {
+        "id": "o3",
+        "text": "She needs a kilo of tomatoes and six eggs."
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Ikki narsani va sonni tekşiring. Boşqa odam haqida gapirganda needs yoki has keladi.",
+      "whyUz": "Pomidor — tomatoes, oltita — six. She bilan needs."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m3-pass-w4",
+      "skill": "case",
+      "promptUz": "Daniel telefonda aytyapti. Bozordagi Azizga qanday yetkazasiz?",
+      "audioId": "a0-p1-396",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Non va 6 ta tuxum oling"
+       },
+       {
+        "id": "o2",
+        "text": "Non va 7 ta tuxum oling"
+       },
+       {
+        "id": "o3",
+        "text": "Guruç va 6 ta tuxum oling"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Röyxatda ikki narsa bor. Har birining miqdorini alohida eşiting.",
+      "whyUz": "Bread — non, six eggs — 6 ta tuxum."
+     }
+    },
+    {
+     "kind": "listen",
+     "id": "compare",
+     "titleUz": "Ikki kişi bir narsani aytadi",
+     "textUz": "Daniel özi haqida gapirdi, siz esa buvingiz haqida. Have va has farqiga quloq soling.",
+     "audioIds": [
+      "a0-p1-386",
+      "a0-p1-408"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m3-pass-w5",
+      "skill": "contrast",
+      "promptUz": "Buvingiz dedi: «Boşim oğriyapti.» Dorixonaçiga qanday aytasiz?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "My grandmother has a headache."
+       },
+       {
+        "id": "o2",
+        "text": "My grandmother has a cough."
+       },
+       {
+        "id": "o3",
+        "text": "My grandmother have a headache."
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Kim va nima bölgan: ikkalasi ham özbekça gapdagidek bölsin.",
+      "whyUz": "Boş oğriği — a headache, buvi — she: has."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m3-pass-w6",
+      "skill": "sound",
+      "promptUz": "Yölni tinglang. Buvingizga qanday aytasiz?",
+      "audioId": "a0-p1-402",
+      "options": [
+       {
+        "id": "o1",
+        "text": "9-avtobusga çiqib, uçinçi bekatda tuşing"
+       },
+       {
+        "id": "o2",
+        "text": "5-avtobusga çiqib, ikkinçi bekatda tuşing"
+       },
+       {
+        "id": "o3",
+        "text": "9-avtobusga çiqib, ikkinçi bekatda tuşing"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Ikki narsani alohida eşiting: avtobus raqami va tuşiş joyi.",
+      "whyUz": "Nine — 9, second — ikkinçi."
+     }
+    },
+    {
+     "kind": "recall",
+     "id": "say-aloud",
+     "titleUz": "Özingiz yetkazing",
+     "textUz": "Onangiz yozdi: «Bir kilo pomidor va oltita tuxum kerak.» Buni sotuvçiga inglizça, ovoz çiqarib ayting. Keyin namunani tinglang.",
+     "audioIds": [
+      "a0-p1-407"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m3-pass-w7",
+      "skill": "name",
+      "promptUz": "Otangiz yozdi: «Ikki şişa suv va non kerak.» Sotuvçiga qanday aytasiz?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "He needs two bottles of milk and some bread."
+       },
+       {
+        "id": "o2",
+        "text": "He needs two bottles of water and some bread."
+       },
+       {
+        "id": "o3",
+        "text": "He needs a bottle of water and some bread."
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Ikki narsani va sonni tekşiring. Boşqa odam haqida gapirganda needs yoki has keladi.",
+      "whyUz": "Ikki şişa suv — two bottles of water, non — bread."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m3-pass-w8",
+      "skill": "contrast",
+      "promptUz": "Buvingiz dedi: «Tomoğim oğriyapti.» Dorixonaçiga qanday aytasiz?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "My grandmother is a sore throat."
+       },
+       {
+        "id": "o2",
+        "text": "My grandmother has a toothache."
+       },
+       {
+        "id": "o3",
+        "text": "My grandmother has a sore throat."
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Kim va nima bölgan: ikkalasi ham özbekça gapdagidek bölsin.",
+      "whyUz": "Tomoq oğriği — a sore throat. Toothache — tiş oğriği."
+     }
+    }
+   ],
+   "test": [
+    {
+     "skill": "case",
+     "items": [
+      {
+       "id": "a1-ex-m3-pass-t1",
+       "skill": "case",
+       "promptUz": "Daniel telefonda aytyapti. Bozordagi Azizga qanday yetkazasiz?",
+       "audioId": "a0-p1-397",
+       "options": [
+        {
+         "id": "o1",
+         "text": "1 kilo guruç va qahva oling"
+        },
+        {
+         "id": "o2",
+         "text": "1 kilo guruç va çoy oling"
+        },
+        {
+         "id": "o3",
+         "text": "2 kilo guruç va çoy oling"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Röyxatda ikki narsa bor. Har birining miqdorini alohida eşiting.",
+       "whyUz": "A kilo of rice — 1 kilo guruç, tea — çoy."
+      },
+      {
+       "id": "a1-ex-m3-pass-t1b",
+       "skill": "case",
+       "promptUz": "Daniel telefonda aytyapti. Bozordagi Azizga qanday yetkazasiz?",
+       "audioId": "a0-p1-398",
+       "options": [
+        {
+         "id": "o1",
+         "text": "3 ta limon va 1 şişa suv oling"
+        },
+        {
+         "id": "o2",
+         "text": "2 ta limon va 1 şişa suv oling"
+        },
+        {
+         "id": "o3",
+         "text": "3 ta limon va 1 şişa sut oling"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Röyxatda ikki narsa bor. Har birining miqdorini alohida eşiting.",
+       "whyUz": "Three lemons — 3 ta limon, a bottle of water — 1 şişa suv."
+      },
+      {
+       "id": "a1-ex-m3-pass-t1c",
+       "skill": "case",
+       "promptUz": "Daniel telefonda aytyapti. Bozordagi Azizga qanday yetkazasiz?",
+       "audioId": "a0-p1-399",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Pişloq va 1 şişa şarbat oling"
+        },
+        {
+         "id": "o2",
+         "text": "Saryoğ va 2 şişa şarbat oling"
+        },
+        {
+         "id": "o3",
+         "text": "Pişloq va 2 şişa şarbat oling"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Röyxatda ikki narsa bor. Har birining miqdorini alohida eşiting.",
+       "whyUz": "Cheese — pişloq, two bottles of juice — 2 şişa şarbat. Saryoğ — butter."
+      }
+     ]
+    },
+    {
+     "skill": "name",
+     "items": [
+      {
+       "id": "a1-ex-m3-pass-t2",
+       "skill": "name",
+       "promptUz": "Onangiz yozdi: «Yarim kilo pişloq va non kerak.» Sotuvçiga qanday aytasiz?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "She needs half a kilo of cheese and some bread."
+        },
+        {
+         "id": "o2",
+         "text": "She needs a kilo of cheese and some bread."
+        },
+        {
+         "id": "o3",
+         "text": "She needs half a kilo of butter and some bread."
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Ikki narsani va sonni tekşiring. Boşqa odam haqida gapirganda needs yoki has keladi.",
+       "whyUz": "Yarim kilo — half a kilo, pişloq — cheese."
+      },
+      {
+       "id": "a1-ex-m3-pass-t2b",
+       "skill": "name",
+       "promptUz": "Otangiz yozdi: «Uçta limon va çoy kerak.» Sotuvçiga qanday aytasiz?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "He needs two lemons and some tea."
+        },
+        {
+         "id": "o2",
+         "text": "He needs three lemons and some coffee."
+        },
+        {
+         "id": "o3",
+         "text": "He needs three lemons and some tea."
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Ikki narsani va sonni tekşiring. Boşqa odam haqida gapirganda needs yoki has keladi.",
+       "whyUz": "Uçta — three, çoy — tea."
+      },
+      {
+       "id": "a1-ex-m3-pass-t2c",
+       "skill": "name",
+       "promptUz": "Onangiz yozdi: «Ikki kilo kartoşka va sut kerak.» Sotuvçiga qanday aytasiz?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "She needs two kilos of tomatoes and some milk."
+        },
+        {
+         "id": "o2",
+         "text": "She needs two kilos of potatoes and some milk."
+        },
+        {
+         "id": "o3",
+         "text": "She needs two kilos of potatoes and some juice."
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Ikki narsani va sonni tekşiring. Boşqa odam haqida gapirganda needs yoki has keladi.",
+       "whyUz": "Kartoşka — potatoes, sut — milk."
+      }
+     ]
+    },
+    {
+     "skill": "sound",
+     "items": [
+      {
+       "id": "a1-ex-m3-pass-t3",
+       "skill": "sound",
+       "promptUz": "Yölni tinglang. Buvingizga qanday aytasiz?",
+       "audioId": "a0-p1-403",
+       "options": [
+        {
+         "id": "o1",
+         "text": "14-avtobusga çiqib, kutubxonada tuşing"
+        },
+        {
+         "id": "o2",
+         "text": "40-avtobusga çiqib, kutubxonada tuşing"
+        },
+        {
+         "id": "o3",
+         "text": "40-avtobusga çiqib, bozorda tuşing"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Ikki narsani alohida eşiting: avtobus raqami va tuşiş joyi.",
+       "whyUz": "Forty — 40, library — kutubxona."
+      },
+      {
+       "id": "a1-ex-m3-pass-t3b",
+       "skill": "sound",
+       "promptUz": "Yölni tinglang. Buvingizga qanday aytasiz?",
+       "audioId": "a0-p1-404",
+       "options": [
+        {
+         "id": "o1",
+         "text": "16-avtobusga çiqib, boğda tuşing"
+        },
+        {
+         "id": "o2",
+         "text": "60-avtobusga çiqib, boğda tuşing"
+        },
+        {
+         "id": "o3",
+         "text": "16-avtobusga çiqib, maktabda tuşing"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Ikki narsani alohida eşiting: avtobus raqami va tuşiş joyi.",
+       "whyUz": "Sixteen — 16, park — boğ."
+      },
+      {
+       "id": "a1-ex-m3-pass-t3c",
+       "skill": "sound",
+       "promptUz": "Yölni tinglang. Buvingizga qanday aytasiz?",
+       "audioId": "a0-p1-405",
+       "options": [
+        {
+         "id": "o1",
+         "text": "5-avtobusga çiqib, keyingi bekatda tuşing"
+        },
+        {
+         "id": "o2",
+         "text": "9-avtobusga çiqib, oxirgi bekatda tuşing"
+        },
+        {
+         "id": "o3",
+         "text": "5-avtobusga çiqib, oxirgi bekatda tuşing"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Ikki narsani alohida eşiting: avtobus raqami va tuşiş joyi.",
+       "whyUz": "Five — 5, last — oxirgi."
+      }
+     ]
+    },
+    {
+     "skill": "contrast",
+     "items": [
+      {
+       "id": "a1-ex-m3-pass-t4",
+       "skill": "contrast",
+       "promptUz": "Buvingiz dedi: «Menda yötal bor.» Dorixonaçiga qanday aytasiz?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "My grandmother has a fever."
+        },
+        {
+         "id": "o2",
+         "text": "My grandmother have a cough."
+        },
+        {
+         "id": "o3",
+         "text": "My grandmother has a cough."
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Kim va nima bölgan: ikkalasi ham özbekça gapdagidek bölsin.",
+       "whyUz": "Yötal — a cough, buvi — she: has."
+      },
+      {
+       "id": "a1-ex-m3-pass-t4b",
+       "skill": "contrast",
+       "promptUz": "Buvingiz dedi: «Tişim oğriyapti.» Dorixonaçiga qanday aytasiz?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "My grandmother has a toothache."
+        },
+        {
+         "id": "o2",
+         "text": "My grandmother has a headache."
+        },
+        {
+         "id": "o3",
+         "text": "My grandmother is a toothache."
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Kim va nima bölgan: ikkalasi ham özbekça gapdagidek bölsin.",
+       "whyUz": "Tiş oğriği — a toothache. Headache — boş oğriği."
+      },
+      {
+       "id": "a1-ex-m3-pass-t4c",
+       "skill": "contrast",
+       "promptUz": "Buvingiz dedi: «Isitmam bor.» Dorixonaçiga qanday aytasiz?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "My grandmother has a cough."
+        },
+        {
+         "id": "o2",
+         "text": "My grandmother has a fever."
+        },
+        {
+         "id": "o3",
+         "text": "My grandmother have a fever."
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Kim va nima bölgan: ikkalasi ham özbekça gapdagidek bölsin.",
+       "whyUz": "Isitma — a fever, buvi — she: has."
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "id": "a1-ex-m3-pass-r1",
+     "skill": "case",
+     "promptUz": "Daniel telefonda aytyapti. Bozordagi Azizga qanday yetkazasiz?",
+     "audioId": "a0-p1-400",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Saryoğ oling"
+      },
+      {
+       "id": "o2",
+       "text": "Pişloq oling"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Röyxatda ikki narsa bor. Har birining miqdorini alohida eşiting.",
+     "whyUz": "Butter — saryoğ, cheese — pişloq."
+    },
+    {
+     "id": "a1-ex-m3-pass-r2",
+     "skill": "name",
+     "promptUz": "Otangiz yozdi: «Oltita tuxum kerak.» Sotuvçiga qanday aytasiz?",
+     "options": [
+      {
+       "id": "o1",
+       "text": "He needs seven eggs."
+      },
+      {
+       "id": "o2",
+       "text": "He needs six eggs."
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Ikki narsani va sonni tekşiring. Boşqa odam haqida gapirganda needs yoki has keladi.",
+     "whyUz": "Oltita — six, yettita — seven."
+    },
+    {
+     "id": "a1-ex-m3-pass-r3",
+     "skill": "sound",
+     "promptUz": "Yölni tinglang. Buvingizga qanday aytasiz?",
+     "audioId": "a0-p1-406",
+     "options": [
+      {
+       "id": "o1",
+       "text": "8-avtobusga çiqib, maktabda tuşing"
+      },
+      {
+       "id": "o2",
+       "text": "18-avtobusga çiqib, maktabda tuşing"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Ikki narsani alohida eşiting: avtobus raqami va tuşiş joyi.",
+     "whyUz": "Eight — 8. 18 — eighteen."
+    },
+    {
+     "id": "a1-ex-m3-pass-r4",
+     "skill": "contrast",
+     "promptUz": "Buvingiz dedi: «Boşim oğriyapti.» Dorixonaçiga qanday aytasiz?",
+     "options": [
+      {
+       "id": "o1",
+       "text": "My grandmother have a headache."
+      },
+      {
+       "id": "o2",
+       "text": "My grandmother has a headache."
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Kim va nima bölgan: ikkalasi ham özbekça gapdagidek bölsin.",
+     "whyUz": "Buvi — she: has."
+    }
+   ]
+  },
+  {
+   "level": "A1",
+   "moduleUz": "Kundalik ehtiyoj",
+   "minutesUz": "10–12 daqiqa",
+   "sourceUz": "Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Kokoro-82M). Til mutaxassisi körigi: kutilmoqda.",
+   "id": "a1-m3-final",
+   "titleUz": "«Kundalik ehtiyoj» yakuniy darsi",
+   "headingUz": "Yakuniy dars",
+   "upper": "A1",
+   "lower": "A1",
+   "goalsUz": {
+    "case": "Dökon, kassa va dorixonadagi savolga javob bera olaman.",
+    "name": "Uç joyda ham kerakli gapni özim ayta olaman.",
+    "sound": "Yölni bir marta eşitib, raqam va joyni topa olaman.",
+    "contrast": "Dori içiş tartibini yaqinimga yetkaza olaman."
+   },
+   "skillsUz": {
+    "case": "Savolga javob",
+    "name": "Kerakli gap",
+    "sound": "Yölni tuşuniş",
+    "contrast": "Tartibni yetkaziş"
+   },
+   "examples": {
+    "case": {
+     "textUz": "Qayerga? savoliga joy aytiladi: To the station, please.",
+     "clips": [
+      {
+       "audioId": "a0-p1-412",
+       "labelUz": "Where do you want to go?"
+      }
+     ]
+    },
+    "name": {
+     "textUz": "Dökonda: Can I have … ? Dorixonada: I have a …",
+     "clips": [
+      {
+       "audioId": "a0-p1-369",
+       "labelUz": "Can I have a bottle of water, please?"
+      },
+      {
+       "audioId": "a0-p1-386",
+       "labelUz": "I have a headache."
+      }
+     ]
+    },
+    "sound": {
+     "textUz": "Fourteen — 14, museum — muzey.",
+     "clips": [
+      {
+       "audioId": "a0-p1-416",
+       "labelUz": "Take bus number fourteen and get off at the museum."
+      }
+     ]
+    },
+    "contrast": {
+     "textUz": "After dinner — keçki ovqatdan keyin.",
+     "clips": [
+      {
+       "audioId": "a0-p1-417",
+       "labelUz": "Take two tablets after dinner."
+      }
+     ]
+    }
+   },
+   "book": [
+    {
+     "kind": "goal",
+     "titleUz": "Bir kunda uç joy",
+     "textUz": "Bugun otangiz bilan dökonga, bekatga va dorixonaga borasiz. Gapirişingiz bu yerda baholanmaydi, lekin rolli suhbatni ovoz çiqarib bajaring. Kassir şunday söraydi:",
+     "audioId": "a0-p1-412",
+     "phraseEn": "Where do you want to go?",
+     "phraseUz": "Qayerga bormoqçisiz?"
+    },
+    {
+     "kind": "summary",
+     "titleUz": "Testdan oldin",
+     "mistakeUz": "Boşqa odam haqida: My father has …, he needs … Özingiz haqingizda: I have …, I need …",
+     "pointsUz": [
+      "Dökon: Can I have …, please? How much is this?",
+      "Bekat: Does this bus go to …? When is the next bus?",
+      "Dorixona: I have a … Once — bir marta, twice — ikki marta."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "item",
+     "mode": "sample",
+     "item": {
+      "id": "a1-ex-m3-final-w1",
+      "skill": "case",
+      "promptUz": "Sizdan sörayaptilar. Qaysi javob mos?",
+      "audioId": "a0-p1-410",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Two, please."
+       },
+       {
+        "id": "o2",
+        "text": "Yes, I do."
+       },
+       {
+        "id": "o3",
+        "text": "It’s a ticket."
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Savolning asosiy sözini toping: bag — paket, tickets — çipta, how much — qança.",
+      "whyUz": "How many tickets do you want? — Neçta çipta kerak? Javob: Two, please."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m3-final-w2",
+      "skill": "sound",
+      "promptUz": "Yölni tinglang. Nima qilasiz?",
+      "audioId": "a0-p1-413",
+      "options": [
+       {
+        "id": "o1",
+        "text": "13-avtobus, bozorda tuşiş"
+       },
+       {
+        "id": "o2",
+        "text": "30-avtobus, muzeyda tuşiş"
+       },
+       {
+        "id": "o3",
+        "text": "30-avtobus, bozorda tuşiş"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Ikki narsani alohida eşiting: avtobus raqami va tuşiş joyi.",
+      "whyUz": "Thirty — 30, market — bozor."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m3-final-w3",
+      "skill": "name",
+      "promptUz": "Dökonda: «Bir şişa suv bera olasizmi?» Inglizça qaysi gap töğri?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Can I have a bottle water, please?"
+       },
+       {
+        "id": "o2",
+        "text": "Can I have a bottle of water, please?"
+       },
+       {
+        "id": "o3",
+        "text": "Can I has a bottle of water, please?"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Avval vaziyatni aniqlang: dökonmi, bekatmi yoki dorixona? Keyin söz tartibini tekşiring.",
+      "whyUz": "Can I have + a bottle + of + water?"
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m3-final-w4",
+      "skill": "case",
+      "promptUz": "Sizdan sörayaptilar. Qaysi javob mos?",
+      "audioId": "a0-p1-409",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Yes, I do."
+       },
+       {
+        "id": "o2",
+        "text": "It’s twenty thousand som."
+       },
+       {
+        "id": "o3",
+        "text": "No, it’s for my father."
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Savolning asosiy sözini toping: bag — paket, tickets — çipta, how much — qança.",
+      "whyUz": "Is it for you? — Bu sizgami? Javob: No, it’s for my father."
+     }
+    },
+    {
+     "kind": "listen",
+     "id": "compare",
+     "titleUz": "Ikki xil savol",
+     "textUz": "Çipta sanaladi, guruç sanalmaydi. Many va much farqini eşiting.",
+     "audioIds": [
+      "a0-p1-410",
+      "a0-p1-411"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m3-final-w5",
+      "skill": "contrast",
+      "promptUz": "Dorixonaçini tinglang. Otangizga qanday aytasiz?",
+      "audioId": "a0-p1-417",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Keçki ovqatdan keyin 2 ta"
+       },
+       {
+        "id": "o2",
+        "text": "Keçki ovqatdan oldin 2 ta"
+       },
+       {
+        "id": "o3",
+        "text": "Keçki ovqatdan keyin 1 ta"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Tabletka soni va içiş vaqti: before — oldin, after — keyin, twice — ikki marta.",
+      "whyUz": "Two — 2 ta, after dinner — keçki ovqatdan keyin."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m3-final-w6",
+      "skill": "sound",
+      "promptUz": "Yölni tinglang. Nima qilasiz?",
+      "audioId": "a0-p1-414",
+      "options": [
+       {
+        "id": "o1",
+        "text": "80-avtobus, keyingi bekatda tuşiş"
+       },
+       {
+        "id": "o2",
+        "text": "18-avtobus, keyingi bekatda tuşiş"
+       },
+       {
+        "id": "o3",
+        "text": "18-avtobus, oxirgi bekatda tuşiş"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Ikki narsani alohida eşiting: avtobus raqami va tuşiş joyi.",
+      "whyUz": "Eighteen — 18, next — keyingi."
+     }
+    },
+    {
+     "kind": "recall",
+     "id": "role-play",
+     "titleUz": "Rolli suhbat",
+     "textUz": "Savollarga ovoz çiqarib javob bering, keyin özingiz bitta narsa sörang. Özingizni tekşiring: tuşunarli aytdimmi, miqdorni aytdimmi, please dedimmi?",
+     "audioIds": [
+      "a0-p1-361",
+      "a0-p1-363",
+      "a0-p1-364"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m3-final-w7",
+      "skill": "name",
+      "promptUz": "Bekatda: «Keyingi avtobus qaçon?» Inglizça qaysi gap töğri?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "When is the next bus?"
+       },
+       {
+        "id": "o2",
+        "text": "When does the next bus?"
+       },
+       {
+        "id": "o3",
+        "text": "When the next bus?"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Avval vaziyatni aniqlang: dökonmi, bekatmi yoki dorixona? Keyin söz tartibini tekşiring.",
+      "whyUz": "When + is + the next bus?"
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m3-final-w8",
+      "skill": "contrast",
+      "promptUz": "Dorixonaçini tinglang. Otangizga qanday aytasiz?",
+      "audioId": "a0-p1-418",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Nonuştadan keyin 1 ta"
+       },
+       {
+        "id": "o2",
+        "text": "Nonuştadan oldin 2 ta"
+       },
+       {
+        "id": "o3",
+        "text": "Nonuştadan oldin 1 ta"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Tabletka soni va içiş vaqti: before — oldin, after — keyin, twice — ikki marta.",
+      "whyUz": "One — 1 ta, before breakfast — nonuştadan oldin."
+     }
+    }
+   ],
+   "test": [
+    {
+     "skill": "case",
+     "items": [
+      {
+       "id": "a1-ex-m3-final-t1",
+       "skill": "case",
+       "promptUz": "Sizdan sörayaptilar. Qaysi javob mos?",
+       "audioId": "a0-p1-411",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Yes, please."
+        },
+        {
+         "id": "o2",
+         "text": "Two kilos, please."
+        },
+        {
+         "id": "o3",
+         "text": "It’s white."
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Savolning asosiy sözini toping: bag — paket, tickets — çipta, how much — qança.",
+       "whyUz": "How much rice do you want? — Qança guruç kerak? Javob: Two kilos, please."
+      },
+      {
+       "id": "a1-ex-m3-final-t1b",
+       "skill": "case",
+       "promptUz": "Sizdan sörayaptilar. Qaysi javob mos?",
+       "audioId": "a0-p1-412",
+       "options": [
+        {
+         "id": "o1",
+         "text": "To the station, please."
+        },
+        {
+         "id": "o2",
+         "text": "At six o’clock."
+        },
+        {
+         "id": "o3",
+         "text": "Two, please."
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Savolning asosiy sözini toping: bag — paket, tickets — çipta, how much — qança.",
+       "whyUz": "Where do you want to go? — Qayerga bormoqçisiz? Javob: To the station, please."
+      },
+      {
+       "id": "a1-ex-m3-final-t1c",
+       "skill": "case",
+       "promptUz": "Sizdan sörayaptilar. Qaysi javob mos?",
+       "audioId": "a0-p1-361",
+       "options": [
+        {
+         "id": "o1",
+         "text": "You’re welcome."
+        },
+        {
+         "id": "o2",
+         "text": "I’m a teacher."
+        },
+        {
+         "id": "o3",
+         "text": "Yes, please. I need some bread."
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Savolning asosiy sözini toping: bag — paket, tickets — çipta, how much — qança.",
+       "whyUz": "Can I help you? — Yordam beraymi? Javob: Yes, please. I need some bread."
+      }
+     ]
+    },
+    {
+     "skill": "name",
+     "items": [
+      {
+       "id": "a1-ex-m3-final-t2",
+       "skill": "name",
+       "promptUz": "Dorixonada: «Otamning tişi oğriyapti.» Inglizça qaysi gap töğri?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "My father has a toothache."
+        },
+        {
+         "id": "o2",
+         "text": "My father is a toothache."
+        },
+        {
+         "id": "o3",
+         "text": "My father have a toothache."
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Avval vaziyatni aniqlang: dökonmi, bekatmi yoki dorixona? Keyin söz tartibini tekşiring.",
+       "whyUz": "My father — u, şuning uçun has."
+      },
+      {
+       "id": "a1-ex-m3-final-t2b",
+       "skill": "name",
+       "promptUz": "Bekatda: «Bu avtobus vokzalga boradimi?» Inglizça qaysi gap töğri?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Do this bus go to the station?"
+        },
+        {
+         "id": "o2",
+         "text": "Is this bus go to the station?"
+        },
+        {
+         "id": "o3",
+         "text": "Does this bus go to the station?"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Avval vaziyatni aniqlang: dökonmi, bekatmi yoki dorixona? Keyin söz tartibini tekşiring.",
+       "whyUz": "This bus + go: savol does bilan."
+      },
+      {
+       "id": "a1-ex-m3-final-t2c",
+       "skill": "name",
+       "promptUz": "Dökonda: «Ikki kilo guruç, iltimos.» Inglizça qaysi gap töğri?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Two kilo rice, please."
+        },
+        {
+         "id": "o2",
+         "text": "Two kilos of rice, please."
+        },
+        {
+         "id": "o3",
+         "text": "Two rices of kilo, please."
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Avval vaziyatni aniqlang: dökonmi, bekatmi yoki dorixona? Keyin söz tartibini tekşiring.",
+       "whyUz": "Two kilos + of + rice."
+      }
+     ]
+    },
+    {
+     "skill": "sound",
+     "items": [
+      {
+       "id": "a1-ex-m3-final-t3",
+       "skill": "sound",
+       "promptUz": "Yölni tinglang. Nima qilasiz?",
+       "audioId": "a0-p1-416",
+       "options": [
+        {
+         "id": "o1",
+         "text": "40-avtobus, muzeyda tuşiş"
+        },
+        {
+         "id": "o2",
+         "text": "14-avtobus, muzeyda tuşiş"
+        },
+        {
+         "id": "o3",
+         "text": "14-avtobus, bozorda tuşiş"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Ikki narsani alohida eşiting: avtobus raqami va tuşiş joyi.",
+       "whyUz": "Fourteen — 14, museum — muzey."
+      },
+      {
+       "id": "a1-ex-m3-final-t3b",
+       "skill": "sound",
+       "promptUz": "Yölni tinglang. Nima qilasiz?",
+       "audioId": "a0-p1-415",
+       "options": [
+        {
+         "id": "o1",
+         "text": "2-avtobus, bankda tuşiş"
+        },
+        {
+         "id": "o2",
+         "text": "10-avtobus, bankda tuşiş"
+        },
+        {
+         "id": "o3",
+         "text": "2-avtobus, boğda tuşiş"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Ikki narsani alohida eşiting: avtobus raqami va tuşiş joyi.",
+       "whyUz": "Two — 2, bank — bank. Boğ — park."
+      },
+      {
+       "id": "a1-ex-m3-final-t3c",
+       "skill": "sound",
+       "promptUz": "Yölni tinglang. Nima qilasiz?",
+       "audioId": "a0-p1-402",
+       "options": [
+        {
+         "id": "o1",
+         "text": "9-avtobus, birinçi bekatda tuşiş"
+        },
+        {
+         "id": "o2",
+         "text": "5-avtobus, ikkinçi bekatda tuşiş"
+        },
+        {
+         "id": "o3",
+         "text": "9-avtobus, ikkinçi bekatda tuşiş"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Ikki narsani alohida eşiting: avtobus raqami va tuşiş joyi.",
+       "whyUz": "Nine — 9, second — ikkinçi."
+      }
+     ]
+    },
+    {
+     "skill": "contrast",
+     "items": [
+      {
+       "id": "a1-ex-m3-final-t4",
+       "skill": "contrast",
+       "promptUz": "Dorixonaçini tinglang. Otangizga qanday aytasiz?",
+       "audioId": "a0-p1-419",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Kuniga 2 marta 1 ta"
+        },
+        {
+         "id": "o2",
+         "text": "Kuniga 1 marta 2 ta"
+        },
+        {
+         "id": "o3",
+         "text": "Kuniga 2 marta 2 ta"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Tabletka soni va içiş vaqti: before — oldin, after — keyin, twice — ikki marta.",
+       "whyUz": "Two tablets — 2 ta, twice a day — kuniga 2 marta."
+      },
+      {
+       "id": "a1-ex-m3-final-t4b",
+       "skill": "contrast",
+       "promptUz": "Dorixonaçini tinglang. Otangizga qanday aytasiz?",
+       "audioId": "a0-p1-420",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Kuniga 1 marta 1 ta"
+        },
+        {
+         "id": "o2",
+         "text": "Kuniga 2 marta 1 ta"
+        },
+        {
+         "id": "o3",
+         "text": "Kuniga 1 marta 2 ta"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Tabletka soni va içiş vaqti: before — oldin, after — keyin, twice — ikki marta.",
+       "whyUz": "One tablet — 1 ta, once a day — kuniga 1 marta."
+      },
+      {
+       "id": "a1-ex-m3-final-t4c",
+       "skill": "contrast",
+       "promptUz": "Dorixonaçini tinglang. Otangizga qanday aytasiz?",
+       "audioId": "a0-p1-383",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Kuniga 1 marta 3 ta"
+        },
+        {
+         "id": "o2",
+         "text": "Kuniga 3 marta 1 ta"
+        },
+        {
+         "id": "o3",
+         "text": "Kuniga 3 marta 2 ta"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Tabletka soni va içiş vaqti: before — oldin, after — keyin, twice — ikki marta.",
+       "whyUz": "One tablet — 1 ta, three times a day — kuniga 3 marta."
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "id": "a1-ex-m3-final-r1",
+     "skill": "case",
+     "promptUz": "Sizdan sörayaptilar. Qaysi javob mos?",
+     "audioId": "a0-p1-364",
+     "options": [
+      {
+       "id": "o1",
+       "text": "It’s two kilos."
+      },
+      {
+       "id": "o2",
+       "text": "Yes, please."
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Savolning asosiy sözini toping: bag — paket, tickets — çipta, how much — qança.",
+     "whyUz": "Do you want a bag? — Paket kerakmi? Javob: Yes, please."
+    },
+    {
+     "id": "a1-ex-m3-final-r2",
+     "skill": "name",
+     "promptUz": "Dorixonada: «Menda yötal bor.» Inglizça qaysi gap töğri?",
+     "options": [
+      {
+       "id": "o1",
+       "text": "I have a cough."
+      },
+      {
+       "id": "o2",
+       "text": "I am a cough."
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Avval vaziyatni aniqlang: dökonmi, bekatmi yoki dorixona? Keyin söz tartibini tekşiring.",
+     "whyUz": "I + have + a cough."
+    },
+    {
+     "id": "a1-ex-m3-final-r3",
+     "skill": "sound",
+     "promptUz": "Yölni tinglang. Nima qilasiz?",
+     "audioId": "a0-p1-406",
+     "options": [
+      {
+       "id": "o1",
+       "text": "8-avtobus, kasalxonada tuşiş"
+      },
+      {
+       "id": "o2",
+       "text": "8-avtobus, maktabda tuşiş"
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Ikki narsani alohida eşiting: avtobus raqami va tuşiş joyi.",
+     "whyUz": "School — maktab, hospital — kasalxona."
+    },
+    {
+     "id": "a1-ex-m3-final-r4",
+     "skill": "contrast",
+     "promptUz": "Dorixonaçini tinglang. Otangizga qanday aytasiz?",
+     "audioId": "a0-p1-385",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Keçasi 1 ta"
+      },
+      {
+       "id": "o2",
+       "text": "Ertalab 1 ta"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Tabletka soni va içiş vaqti: before — oldin, after — keyin, twice — ikki marta.",
+     "whyUz": "At night — keçasi."
+    }
+   ]
   }
  ],
  "audio": [
@@ -25513,6 +29046,1042 @@
    "voice": "synthetic",
    "voiceLabelUz": "Sintezlangan ovoz",
    "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-347",
+   "src": "audio/a0-p1-347-k.mp3",
+   "kind": "sentence",
+   "transcript": "That’s eighteen thousand som.",
+   "ipa": "ˈðæts eɪˈtiːn ˈθaʊzənd ˈsoʊm",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-348",
+   "src": "audio/a0-p1-348-k.mp3",
+   "kind": "sentence",
+   "transcript": "That’s thirty thousand som.",
+   "ipa": "ˈðæts ˈθɜrtiː ˈθaʊzənd ˈsoʊm",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-349",
+   "src": "audio/a0-p1-349-k.mp3",
+   "kind": "sentence",
+   "transcript": "That’s fifty thousand som.",
+   "ipa": "ˈðæts ˈfɪftiː ˈθaʊzənd ˈsoʊm",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-350",
+   "src": "audio/a0-p1-350-k.mp3",
+   "kind": "sentence",
+   "transcript": "That’s sixty thousand som.",
+   "ipa": "ˈðæts ˈsɪkstiː ˈθaʊzənd ˈsoʊm",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-351",
+   "src": "audio/a0-p1-351-k.mp3",
+   "kind": "sentence",
+   "transcript": "That’s twenty-five thousand som.",
+   "ipa": "ˈðæts ˈtwɛntiː ˈfaɪv ˈθaʊzənd ˈsoʊm",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-352",
+   "src": "audio/a0-p1-352-k.mp3",
+   "kind": "sentence",
+   "transcript": "That’s forty-two thousand som.",
+   "ipa": "ˈðæts ˈfɔrtiː ˈtuː ˈθaʊzənd ˈsoʊm",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-353",
+   "src": "audio/a0-p1-353-k.mp3",
+   "kind": "sentence",
+   "transcript": "That’s seventy thousand som.",
+   "ipa": "ˈðæts ˈsɛvəntiː ˈθaʊzənd ˈsoʊm",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-354",
+   "src": "audio/a0-p1-354-k.mp3",
+   "kind": "sentence",
+   "transcript": "Take bus number twelve.",
+   "ipa": "ˈteɪk ˈbʌs ˈnʌmbɚ ˈtwɛlv",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-355",
+   "src": "audio/a0-p1-355-k.mp3",
+   "kind": "sentence",
+   "transcript": "Take bus number forty.",
+   "ipa": "ˈteɪk ˈbʌs ˈnʌmbɚ ˈfɔrtiː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-356",
+   "src": "audio/a0-p1-356-k.mp3",
+   "kind": "sentence",
+   "transcript": "Take bus number thirty.",
+   "ipa": "ˈteɪk ˈbʌs ˈnʌmbɚ ˈθɜrtiː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-357",
+   "src": "audio/a0-p1-357-k.mp3",
+   "kind": "sentence",
+   "transcript": "Take bus number fifteen.",
+   "ipa": "ˈteɪk ˈbʌs ˈnʌmbɚ fɪfˈtiːn",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-358",
+   "src": "audio/a0-p1-358-k.mp3",
+   "kind": "sentence",
+   "transcript": "Take bus number sixty-five.",
+   "ipa": "ˈteɪk ˈbʌs ˈnʌmbɚ ˈsɪkstiː ˈfaɪv",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-359",
+   "src": "audio/a0-p1-359-k.mp3",
+   "kind": "sentence",
+   "transcript": "Take bus number nineteen.",
+   "ipa": "ˈteɪk ˈbʌs ˈnʌmbɚ naɪnˈtiːn",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-360",
+   "src": "audio/a0-p1-360-k.mp3",
+   "kind": "sentence",
+   "transcript": "Take bus number seventeen.",
+   "ipa": "ˈteɪk ˈbʌs ˈnʌmbɚ sɛvənˈtiːn",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-361",
+   "src": "audio/a0-p1-361-k.mp3",
+   "kind": "sentence",
+   "transcript": "Can I help you?",
+   "ipa": "kæn aɪ ˈhɛlp juː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-362",
+   "src": "audio/a0-p1-362-k.mp3",
+   "kind": "sentence",
+   "transcript": "How many apples do you want?",
+   "ipa": "ˈhaʊ ˈmɛniː ˈæpəlz duː juː ˈwɑnt",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-363",
+   "src": "audio/a0-p1-363-k.mp3",
+   "kind": "sentence",
+   "transcript": "Anything else?",
+   "ipa": "ˈɛniːθɪŋ ˈɛls",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-364",
+   "src": "audio/a0-p1-364-k.mp3",
+   "kind": "sentence",
+   "transcript": "Do you want a bag?",
+   "ipa": "duː juː ˈwɑnt ə ˈbæɡ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-365",
+   "src": "audio/a0-p1-365-k.mp3",
+   "kind": "sentence",
+   "transcript": "Which one do you want?",
+   "ipa": "ˈwɪtʃ ˈwʌn duː juː ˈwɑnt",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-366",
+   "src": "audio/a0-p1-366-k.mp3",
+   "kind": "sentence",
+   "transcript": "Here you are.",
+   "ipa": "ˈhɪr juː ˈɑr",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-367",
+   "src": "audio/a0-p1-367-k.mp3",
+   "kind": "sentence",
+   "transcript": "Two kilos of apples, please.",
+   "ipa": "ˈtuː ˈkiːloʊz əv ˈæpəlz ˈpliːz",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-368",
+   "src": "audio/a0-p1-368-k.mp3",
+   "kind": "sentence",
+   "transcript": "No, that’s all, thanks.",
+   "ipa": "ˈnoʊ ˈðæts ˈɔl ˈθæŋks",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-369",
+   "src": "audio/a0-p1-369-k.mp3",
+   "kind": "sentence",
+   "transcript": "Can I have a bottle of water, please?",
+   "ipa": "kæn aɪ ˈhæv ə ˈbɑtəl əv ˈwɔtɚ ˈpliːz",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-370",
+   "src": "audio/a0-p1-370-k.mp3",
+   "kind": "sentence",
+   "transcript": "How much is this?",
+   "ipa": "ˈhaʊ ˈmʌtʃ ɪz ˈðɪs",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-371",
+   "src": "audio/a0-p1-371-k.mp3",
+   "kind": "sentence",
+   "transcript": "Does this bus go to the market?",
+   "ipa": "dʌz ˈðɪs ˈbʌs ˈɡoʊ tə ðə ˈmɑrkɪt",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-372",
+   "src": "audio/a0-p1-372-k.mp3",
+   "kind": "sentence",
+   "transcript": "When is the next bus?",
+   "ipa": "ˈwɛn ɪz ðə ˈnɛkst ˈbʌs",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-373",
+   "src": "audio/a0-p1-373-k.mp3",
+   "kind": "sentence",
+   "transcript": "Is this seat free?",
+   "ipa": "ɪz ˈðɪs ˈsiːt ˈfriː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-374",
+   "src": "audio/a0-p1-374-k.mp3",
+   "kind": "sentence",
+   "transcript": "Get off at the next stop.",
+   "ipa": "ˈɡɛt ˈɔf æt ðə ˈnɛkst ˈstɑp",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-375",
+   "src": "audio/a0-p1-375-k.mp3",
+   "kind": "sentence",
+   "transcript": "Get off at the hospital.",
+   "ipa": "ˈɡɛt ˈɔf æt ðə ˈhɑspɪtəl",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-376",
+   "src": "audio/a0-p1-376-k.mp3",
+   "kind": "sentence",
+   "transcript": "Get off at the last stop.",
+   "ipa": "ˈɡɛt ˈɔf æt ðə ˈlæst ˈstɑp",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-377",
+   "src": "audio/a0-p1-377-k.mp3",
+   "kind": "sentence",
+   "transcript": "Get off at the third stop.",
+   "ipa": "ˈɡɛt ˈɔf æt ðə ˈθɜrd ˈstɑp",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-378",
+   "src": "audio/a0-p1-378-k.mp3",
+   "kind": "sentence",
+   "transcript": "Get off at the museum.",
+   "ipa": "ˈɡɛt ˈɔf æt ðə mjuːˈziːəm",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-379",
+   "src": "audio/a0-p1-379-k.mp3",
+   "kind": "sentence",
+   "transcript": "Get off at the market.",
+   "ipa": "ˈɡɛt ˈɔf æt ðə ˈmɑrkɪt",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-380",
+   "src": "audio/a0-p1-380-k.mp3",
+   "kind": "sentence",
+   "transcript": "Take one tablet after breakfast.",
+   "ipa": "ˈteɪk ˈwʌn ˈtæblət ˈæftɚ ˈbrɛkfəst",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-381",
+   "src": "audio/a0-p1-381-k.mp3",
+   "kind": "sentence",
+   "transcript": "Take one tablet twice a day.",
+   "ipa": "ˈteɪk ˈwʌn ˈtæblət ˈtwaɪs ə ˈdeɪ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-382",
+   "src": "audio/a0-p1-382-k.mp3",
+   "kind": "sentence",
+   "transcript": "Take two tablets once a day.",
+   "ipa": "ˈteɪk ˈtuː ˈtæbləts ˈwʌns ə ˈdeɪ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-383",
+   "src": "audio/a0-p1-383-k.mp3",
+   "kind": "sentence",
+   "transcript": "Take one tablet three times a day.",
+   "ipa": "ˈteɪk ˈwʌn ˈtæblət ˈθriː ˈtaɪmz ə ˈdeɪ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-384",
+   "src": "audio/a0-p1-384-k.mp3",
+   "kind": "sentence",
+   "transcript": "Take two tablets before lunch.",
+   "ipa": "ˈteɪk ˈtuː ˈtæbləts bɪˈfɔr ˈlʌntʃ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-385",
+   "src": "audio/a0-p1-385-k.mp3",
+   "kind": "sentence",
+   "transcript": "Take one tablet at night.",
+   "ipa": "ˈteɪk ˈwʌn ˈtæblət æt ˈnaɪt",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-386",
+   "src": "audio/a0-p1-386-k.mp3",
+   "kind": "sentence",
+   "transcript": "I have a headache.",
+   "ipa": "aɪ ˈhæv ə ˈhɛdeɪk",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-387",
+   "src": "audio/a0-p1-387-k.mp3",
+   "kind": "sentence",
+   "transcript": "I have a cough.",
+   "ipa": "aɪ ˈhæv ə ˈkɔf",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-388",
+   "src": "audio/a0-p1-388-k.mp3",
+   "kind": "sentence",
+   "transcript": "I have a sore throat.",
+   "ipa": "aɪ ˈhæv ə ˈsɔr ˈθroʊt",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-389",
+   "src": "audio/a0-p1-389-k.mp3",
+   "kind": "sentence",
+   "transcript": "My son has a cough.",
+   "ipa": "maɪ ˈsʌn ˈhæz ə ˈkɔf",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-390",
+   "src": "audio/a0-p1-390-k.mp3",
+   "kind": "sentence",
+   "transcript": "My daughter has a fever.",
+   "ipa": "maɪ ˈdɔtɚ ˈhæz ə ˈfiːvɚ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-391",
+   "src": "audio/a0-p1-391-k.mp3",
+   "kind": "sentence",
+   "transcript": "My mother has a headache.",
+   "ipa": "maɪ ˈmʌðɚ ˈhæz ə ˈhɛdeɪk",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-392",
+   "src": "audio/a0-p1-392-k.mp3",
+   "kind": "sentence",
+   "transcript": "My brother has a sore throat.",
+   "ipa": "maɪ ˈbrʌðɚ ˈhæz ə ˈsɔr ˈθroʊt",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-393",
+   "src": "audio/a0-p1-393-k.mp3",
+   "kind": "sentence",
+   "transcript": "My father has a toothache.",
+   "ipa": "maɪ ˈfɑðɚ ˈhæz ə ˈtuːθeɪk",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-394",
+   "src": "audio/a0-p1-394-k.mp3",
+   "kind": "sentence",
+   "transcript": "My wife has a cough.",
+   "ipa": "maɪ ˈwaɪf ˈhæz ə ˈkɔf",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-395",
+   "src": "audio/a0-p1-395-k.mp3",
+   "kind": "sentence",
+   "transcript": "I need two kilos of potatoes and some milk.",
+   "ipa": "aɪ ˈniːd ˈtuː ˈkiːloʊz əv pəˈteɪtoʊz ænd sʌm ˈmɪlk",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-396",
+   "src": "audio/a0-p1-396-k.mp3",
+   "kind": "sentence",
+   "transcript": "I need some bread and six eggs.",
+   "ipa": "aɪ ˈniːd sʌm ˈbrɛd ænd ˈsɪks ˈɛɡz",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-397",
+   "src": "audio/a0-p1-397-k.mp3",
+   "kind": "sentence",
+   "transcript": "I need a kilo of rice and some tea.",
+   "ipa": "aɪ ˈniːd ə ˈkiːloʊ əv ˈraɪs ænd sʌm ˈtiː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-398",
+   "src": "audio/a0-p1-398-k.mp3",
+   "kind": "sentence",
+   "transcript": "I need three lemons and a bottle of water.",
+   "ipa": "aɪ ˈniːd ˈθriː ˈlɛmənz ænd ə ˈbɑtəl əv ˈwɔtɚ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-399",
+   "src": "audio/a0-p1-399-k.mp3",
+   "kind": "sentence",
+   "transcript": "I need some cheese and two bottles of juice.",
+   "ipa": "aɪ ˈniːd sʌm ˈtʃiːz ænd ˈtuː ˈbɑtəlz əv ˈdʒuːs",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-400",
+   "src": "audio/a0-p1-400-k.mp3",
+   "kind": "sentence",
+   "transcript": "I need some butter.",
+   "ipa": "aɪ ˈniːd sʌm ˈbʌtɚ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-401",
+   "src": "audio/a0-p1-401-k.mp3",
+   "kind": "sentence",
+   "transcript": "Take bus number twelve and get off at the hospital.",
+   "ipa": "ˈteɪk ˈbʌs ˈnʌmbɚ ˈtwɛlv ænd ˈɡɛt ˈɔf æt ðə ˈhɑspɪtəl",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-402",
+   "src": "audio/a0-p1-402-k.mp3",
+   "kind": "sentence",
+   "transcript": "Take bus number nine and get off at the second stop.",
+   "ipa": "ˈteɪk ˈbʌs ˈnʌmbɚ ˈnaɪn ænd ˈɡɛt ˈɔf æt ðə ˈsɛkənd ˈstɑp",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-403",
+   "src": "audio/a0-p1-403-k.mp3",
+   "kind": "sentence",
+   "transcript": "Take bus number forty and get off at the library.",
+   "ipa": "ˈteɪk ˈbʌs ˈnʌmbɚ ˈfɔrtiː ænd ˈɡɛt ˈɔf æt ðə ˈlaɪbrɛriː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-404",
+   "src": "audio/a0-p1-404-k.mp3",
+   "kind": "sentence",
+   "transcript": "Take bus number sixteen and get off at the park.",
+   "ipa": "ˈteɪk ˈbʌs ˈnʌmbɚ sɪksˈtiːn ænd ˈɡɛt ˈɔf æt ðə ˈpɑrk",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-405",
+   "src": "audio/a0-p1-405-k.mp3",
+   "kind": "sentence",
+   "transcript": "Take bus number five and get off at the last stop.",
+   "ipa": "ˈteɪk ˈbʌs ˈnʌmbɚ ˈfaɪv ænd ˈɡɛt ˈɔf æt ðə ˈlæst ˈstɑp",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-406",
+   "src": "audio/a0-p1-406-k.mp3",
+   "kind": "sentence",
+   "transcript": "Take bus number eight and get off at the school.",
+   "ipa": "ˈteɪk ˈbʌs ˈnʌmbɚ ˈeɪt ænd ˈɡɛt ˈɔf æt ðə ˈskuːl",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-407",
+   "src": "audio/a0-p1-407-k.mp3",
+   "kind": "sentence",
+   "transcript": "She needs a kilo of tomatoes and six eggs.",
+   "ipa": "ʃiː ˈniːdz ə ˈkiːloʊ əv təˈmeɪtoʊz ænd ˈsɪks ˈɛɡz",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-408",
+   "src": "audio/a0-p1-408-k.mp3",
+   "kind": "sentence",
+   "transcript": "My grandmother has a headache.",
+   "ipa": "maɪ ˈɡrænmʌðɚ ˈhæz ə ˈhɛdeɪk",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-409",
+   "src": "audio/a0-p1-409-k.mp3",
+   "kind": "sentence",
+   "transcript": "Is it for you?",
+   "ipa": "ɪz ɪt fɔr ˈjuː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-410",
+   "src": "audio/a0-p1-410-k.mp3",
+   "kind": "sentence",
+   "transcript": "How many tickets do you want?",
+   "ipa": "ˈhaʊ ˈmɛniː ˈtɪkɪts duː juː ˈwɑnt",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-411",
+   "src": "audio/a0-p1-411-k.mp3",
+   "kind": "sentence",
+   "transcript": "How much rice do you want?",
+   "ipa": "ˈhaʊ ˈmʌtʃ ˈraɪs duː juː ˈwɑnt",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-412",
+   "src": "audio/a0-p1-412-k.mp3",
+   "kind": "sentence",
+   "transcript": "Where do you want to go?",
+   "ipa": "ˈwɛr duː juː ˈwɑnt tə ˈɡoʊ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-413",
+   "src": "audio/a0-p1-413-k.mp3",
+   "kind": "sentence",
+   "transcript": "Take bus number thirty and get off at the market.",
+   "ipa": "ˈteɪk ˈbʌs ˈnʌmbɚ ˈθɜrtiː ænd ˈɡɛt ˈɔf æt ðə ˈmɑrkɪt",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-414",
+   "src": "audio/a0-p1-414-k.mp3",
+   "kind": "sentence",
+   "transcript": "Take bus number eighteen and get off at the next stop.",
+   "ipa": "ˈteɪk ˈbʌs ˈnʌmbɚ eɪˈtiːn ænd ˈɡɛt ˈɔf æt ðə ˈnɛkst ˈstɑp",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-415",
+   "src": "audio/a0-p1-415-k.mp3",
+   "kind": "sentence",
+   "transcript": "Take bus number two and get off at the bank.",
+   "ipa": "ˈteɪk ˈbʌs ˈnʌmbɚ ˈtuː ænd ˈɡɛt ˈɔf æt ðə ˈbæŋk",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-416",
+   "src": "audio/a0-p1-416-k.mp3",
+   "kind": "sentence",
+   "transcript": "Take bus number fourteen and get off at the museum.",
+   "ipa": "ˈteɪk ˈbʌs ˈnʌmbɚ fɔrˈtiːn ænd ˈɡɛt ˈɔf æt ðə mjuːˈziːəm",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-417",
+   "src": "audio/a0-p1-417-k.mp3",
+   "kind": "sentence",
+   "transcript": "Take two tablets after dinner.",
+   "ipa": "ˈteɪk ˈtuː ˈtæbləts ˈæftɚ ˈdɪnɚ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-418",
+   "src": "audio/a0-p1-418-k.mp3",
+   "kind": "sentence",
+   "transcript": "Take one tablet before breakfast.",
+   "ipa": "ˈteɪk ˈwʌn ˈtæblət bɪˈfɔr ˈbrɛkfəst",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-419",
+   "src": "audio/a0-p1-419-k.mp3",
+   "kind": "sentence",
+   "transcript": "Take two tablets twice a day.",
+   "ipa": "ˈteɪk ˈtuː ˈtæbləts ˈtwaɪs ə ˈdeɪ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-420",
+   "src": "audio/a0-p1-420-k.mp3",
+   "kind": "sentence",
+   "transcript": "Take one tablet once a day.",
+   "ipa": "ˈteɪk ˈwʌn ˈtæblət ˈwʌns ə ˈdeɪ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
    "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
    "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
   }

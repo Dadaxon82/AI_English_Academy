@@ -38,7 +38,7 @@ Loyiha talabnomasi (`AI English Academy_v2.docx`) to'liq bajarilgan:
 <!-- STATS:START -->
 _Avtomatik o‘lchandi (`npm run stats`, 2027-01-01). Qo‘lda tahrirlamang._
 
-**Testlar:** vitest **1041/1041** (76 fayl) · **Kod:** veb 342 fayl / 81900 qator (TS/TSX), mobil 141 fayl / 34089 qator (Kotlin)
+**Testlar:** vitest **1077/1077** (76 fayl) · **Kod:** veb 343 fayl / 82526 qator (TS/TSX), mobil 141 fayl / 34089 qator (Kotlin)
 
 | Daraja | Kun | Lug‘at | Mashq | Turlar | Audio fayl / tinglash | Mock |
 |---|---|---|---|---|---|---|
