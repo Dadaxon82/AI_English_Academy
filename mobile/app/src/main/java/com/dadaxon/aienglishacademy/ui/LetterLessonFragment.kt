@@ -514,7 +514,9 @@ class LetterLessonFragment : Fragment() {
         addView(
             column(ctx).apply {
                 layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
-                addView(Rows.body(ctx, "${r.mark} ${letters.ipaOf(r.audioId)} · ${r.wordUz}").apply { top(0) })
+                // Bir neça gapli xabarda transkripsiya foyda bermaydi (veb `BookCards` bilan bir xil).
+                val ipa = if (Regex("[.?!] ").containsMatchIn(r.wordEn)) "" else " " + letters.ipaOf(r.audioId)
+                addView(Rows.body(ctx, "${r.mark}$ipa · ${r.wordUz}").apply { top(0) })
                 addView(clipButton(r.audioId, english(r.wordEn)))
             },
         )
