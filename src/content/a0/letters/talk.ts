@@ -16,10 +16,11 @@ const SOURCE = 'Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Koko
 /** Rasm variantlari: söz -> ekrandagi özbekça nomi. */
 const PICTURES: Record<string, string> = { tea: 'çoy', coffee: 'qahva', juice: 'şarbat', soup: 'şörva', fish: 'baliq', banana: 'banan', house: 'uy', bus: 'avtobus', cat: 'muşuk', key: 'kalit', tree: 'daraxt', window: 'deraza' }
 
-const maker =
-  (code: string, hints: Record<LetterSkill, string>) =>
+/** Savol yasovçi; `prefix` — savol ID sining boşi. A1 qisqa darslari ham işlatadi (`../../a1/m2.ts`). */
+export const maker =
+  (prefix: string, hints: Record<LetterSkill, string>) =>
   (no: string, skill: LetterSkill, promptUz: string, options: (string | Omit<LetterOption, 'id'>)[], key: number, whyUz: string, said?: string): LetterItem => ({
-    id: `a0-ex-p3-${code}-${no}`,
+    id: `${prefix}-${no}`,
     skill,
     promptUz,
     ...(said ? { audioId: clip(said) } : {}),
@@ -29,10 +30,10 @@ const maker =
     whyUz,
   })
 const pictures = (words: string) => words.split(' ').map((w) => ({ text: PICTURES[w]!, art: w }))
-const sample = (item: LetterItem): PracticeStep => ({ kind: 'item', mode: 'sample', item })
-const ask = (item: LetterItem): PracticeStep => ({ kind: 'item', mode: 'practice', item })
+export const sample = (item: LetterItem): PracticeStep => ({ kind: 'item', mode: 'sample', item })
+export const ask = (item: LetterItem): PracticeStep => ({ kind: 'item', mode: 'practice', item })
 
-const price = maker('price', {
+const price = maker('a0-ex-p3-price', {
   case: 'Thousand — «ming». Undan oldingi sonni eşiting: five — 5, ten — 10, twelve — 12.',
   name: 'Avval narsaning nomini, keyin sonni tekşiring. Ikkalasi ham taomnomadagidek böliş kerak.',
   sound: 'Savolning oxirgi sözini tinglang: How much is the …?',
@@ -114,7 +115,7 @@ export const mediatePrice: LetterLesson = {
   sourceUz: SOURCE,
 }
 
-const last = maker('final', {
+const last = maker('a0-ex-p3-final', {
   case: 'Gapdagi asosiy sözni toping: u köpinça oxirida keladi.',
   name: 'Yozuvni qismlarga böling va taniş sözni toping. Kim uçun va qayerga osilgan bölişi mumkin?',
   sound: 'Savolning boşini tinglang: What is your name — ism, How old — yoş, What day — kun.',

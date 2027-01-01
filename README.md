@@ -38,7 +38,7 @@ Loyiha talabnomasi (`AI English Academy_v2.docx`) to'liq bajarilgan:
 <!-- STATS:START -->
 _Avtomatik o‘lchandi (`npm run stats`, 2027-01-01). Qo‘lda tahrirlamang._
 
-**Testlar:** vitest **1005/1005** (76 fayl) · **Kod:** veb 341 fayl / 81232 qator (TS/TSX), mobil 141 fayl / 34083 qator (Kotlin)
+**Testlar:** vitest **1041/1041** (76 fayl) · **Kod:** veb 342 fayl / 81900 qator (TS/TSX), mobil 141 fayl / 34089 qator (Kotlin)
 
 | Daraja | Kun | Lug‘at | Mashq | Turlar | Audio fayl / tinglash | Mock |
 |---|---|---|---|---|---|---|
@@ -1138,4 +1138,4 @@ bajariladi.
 
 ## 7. Litsenziya va kontent
 
-Audio fayllar Windows SAPI (`Microsoft Zira`) ovozi bilan generatsiya qilingan; manifestda litsenziya maydoni bo'sh — tashqi audio qo'shsangiz shu maydonga kiriting. Harf darslari audiosi (`a0-p1-*-k.wav`) — Kokoro-82M (Apache 2.0), uni «Harf audiosi» GitHub işi yaratadi (`scripts/letter_audio.py`).
+Audio fayllarning hammasi Kokoro-82M (Apache 2.0) bilan sintezlangan: harf va qisqa darslar (`a0-p1-*-k.wav`, `.mp3`) «Harf audiosi», tinglaş suhbatlari (A0, A1) «Tinglaş audiosi» GitHub işida yaratiladi (`scripts/letter_audio.py`, `scripts/listening_audio.py`).

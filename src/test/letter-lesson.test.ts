@@ -4,7 +4,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { LETTER_ART, LETTER_AUDIO, LETTER_ITEM_PREFIX, LETTER_LESSONS, LETTER_SKILLS, allLetterItems, findLetterAudio, findLetterItem, ipaOf, lessonAudioIds, type LetterItem, type LetterLesson } from '../content/a0/letters'
+import { LETTER_ART, LETTER_AUDIO, LETTER_LESSONS, LETTER_SKILLS, allLetterItems, findLetterAudio, findLetterItem, ipaOf, lessonAudioIds, type LetterItem, type LetterLesson } from '../content/a0/letters'
 import { findExercise } from '../content'
 import { eventOf, letterDoneKey } from '../lib/learningEvents'
 import { answerRecord, completesTask, dueSkills, firstWrongOption, letterDone, letterQuestion, newAttemptId, newRun, nextLetterLesson, nextPosition, optionLabel, optionsInOrder, practiceStepFor, practiceSummary, reshuffle, skillStates } from '../lib/letterLesson'
@@ -39,7 +39,7 @@ describe.each(LETTER_LESSONS.map((l) => [l.titleUz, l] as const))('kontent: %s',
   it('har savolda barqaror ID, bitta kalit, yordam va izoh bor', () => {
     expect(new Set(items.map((i) => i.id)).size).toBe(items.length)
     for (const i of items) {
-      expect(i.id.startsWith(LETTER_ITEM_PREFIX), i.id).toBe(true)
+      expect(i.id).toMatch(/^(a0-ex-p|a1-ex-m)\d-/)
       expect(i.id).not.toContain(':')
       expect(i.options.map((o) => o.id), i.id).toEqual(i.options.map((_, n) => `o${n + 1}`))
       expect(i.options.filter((o) => o.id === i.answerId), i.id).toHaveLength(1)
@@ -88,9 +88,9 @@ describe.each(LETTER_LESSONS.map((l) => [l.titleUz, l] as const))('kontent: %s',
   it('audio reyestri to‘liq: fayl, transkript, IPA, manba, huquq; nomi neytral', () => {
     expect(new Set(LETTER_AUDIO.map((a) => a.id)).size).toBe(LETTER_AUDIO.length)
     for (const a of LETTER_AUDIO) {
-      expect(a.src).toMatch(/^audio\/a0-p1-\d{2,3}-k\.wav$/)
+      expect(a.src).toMatch(/^audio\/a0-p1-\d{2,3}-k\.(wav|mp3)$/)
       expect(existsSync(`public/${a.src}`), a.src).toBe(true)
-      expect(readFileSync(`public/${a.src}`).subarray(0, 4).toString(), a.src).toBe('RIFF')
+      expect(readFileSync(`public/${a.src}`).toString('latin1', 0, 4), a.src).toMatch(/^(RIFF|ID3|\xff[\xe2-\xfb])/)
       for (const v of [a.transcript, a.ipa, a.source, a.rights, a.voiceLabelUz, a.offlineUz]) expect(v.length, a.id).toBeGreaterThan(0)
     }
     expect([...new Set(LETTER_LESSONS.flatMap(lessonAudioIds))].sort()).toEqual(LETTER_AUDIO.map((a) => a.id).sort())
@@ -237,6 +237,33 @@ describe('A0.3: narx va yakuniy test', () => {
   })
 })
 
+describe('A1 «Yangi taniş»: eşitilgan joy, kun va vaqt', () => {
+  const HOURS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
+  const WORDS: [RegExp, RegExp][] = [
+    [/Monday/, /Duşanba/], [/Tuesday/, /Seşanba/], [/Friday/, /juma/], [/Saturday/, /Şanba/], [/Sunday/, /Yakşanba/],
+    [/park/, /boğ/], [/café/, /kafe/], [/station/, /vokzal/i], [/office/, /ofis/], [/the bank/, /bank/i], [/museum/, /muzey/], [/bus stop/, /bekat/], [/library/, /kutubxona/i],
+    [/in front of/, /oldida/], [/behind/, /orqasida/], [/next to/, /yonida/],
+  ]
+  /** «at half past five» -> 5:30. */
+  const clock = (said: string) => {
+    const [, part, h] = /at (half past |a quarter past |a quarter to )?(\w+)\.$/.exec(said)!
+    const hour = HOURS.indexOf(h!) + 1
+    return part?.startsWith('half') ? `${hour}:30` : part?.endsWith('past ') ? `${hour}:15` : part ? `${hour - 1}:45` : `${hour}:00`
+  }
+
+  it('kalit yozuvga har jihatdan mos, qolgan variantlarning birortasi mos emas', () => {
+    const items = LETTER_LESSONS.filter((l) => /^a1-m2-(pass-on|final)$/.test(l.id)).flatMap(allLetterItems)
+    const timed = items.filter((i) => / at (half|a quarter|\w+\.$)/.test(findLetterAudio(i.audioId)?.transcript ?? ''))
+    expect(timed).toHaveLength(18)
+    for (const i of timed) {
+      const said = findLetterAudio(i.audioId)!.transcript
+      const hour = (o: string) => (/\d+:\d\d/.exec(o)?.[0] ?? `${/soat (\d+)/i.exec(o)![1]}:00`)
+      const fits = (o: string) => hour(o) === clock(said) && (i.skill === 'case' || WORDS.every(([en, uz]) => !en.test(said) || uz.test(o)))
+      expect(i.options.filter((o) => fits(o.text!)).map((o) => o.id), i.id).toEqual([i.answerId])
+    }
+  })
+})
+
 describe('urinish va variantlar tartibi', () => {
   it('tartib bir marta aralashadi, qayta ochilganda o‘zgarmaydi, kalit ID bo‘yicha qoladi', () => {
     const orders = new Set<string>()
@@ -276,10 +303,12 @@ describe('urinish va variantlar tartibi', () => {
 
 describe('dars yo‘li', () => {
   it('navbatdagi harf darsi: birinchi yakunlanmagani, hammasi tugasa birinchisi', () => {
-    const done = (n: number) => Object.fromEntries(LETTER_LESSONS.slice(0, n).map((l) => [letterDoneKey(l.id), 100]))
+    const a0 = LETTER_LESSONS.filter((l) => l.level === 'A0')
+    const done = (n: number) => Object.fromEntries(a0.slice(0, n).map((l) => [letterDoneKey(l.id), 100]))
     expect(nextLetterLesson({}).id).toBe('a0-p1-letter-a')
     expect(nextLetterLesson(done(2)).id).toBe('a0-p1-letter-i')
-    expect(nextLetterLesson(done(LETTER_LESSONS.length)).id).toBe('a0-p1-letter-a')
+    expect(nextLetterLesson(done(a0.length)).id).toBe('a0-p1-letter-a')
+    expect(nextLetterLesson({}, 'A1').id).toBe('a1-m2-meet')
   })
 
   it('darslik → mashq → test → natija', () => {
@@ -376,7 +405,8 @@ describe('takrorlash', () => {
 describe('xatolar daftari', () => {
   it('harf savolining matni, to‘g‘ri javobi va darsi topiladi', () => {
     const t3 = findLetterItem('a0-ex-p1-t3')!.item
-    expect(letterQuestion(t3.id)).toEqual({ promptUz: t3.promptUz, expected: '/æ/', whyUz: t3.whyUz, to: '/alphabet/a0-p1-letter-a' })
+    expect(letterQuestion(t3.id)).toEqual({ promptUz: t3.promptUz, expected: '/æ/', whyUz: t3.whyUz, to: '/alphabet/a0-p1-letter-a', badgeUz: 'Alifbo' })
+    expect(letterQuestion('a1-ex-m2-meet-t1')).toMatchObject({ to: '/alphabet/a1-m2-meet', badgeUz: 'Qisqa dars' })
     expect(letterQuestion('a1-ex-1')).toBeNull()
   })
 })

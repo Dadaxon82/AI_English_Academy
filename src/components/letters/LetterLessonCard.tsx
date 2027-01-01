@@ -1,4 +1,4 @@
-/** O'quv yo'lidagi alifbo kartasi: A0 da ko'rinadi, hech bir kunni qulflamaydi. */
+/** O'quv yo'lidagi qisqa darslar kartasi (A0 da alifbo, A1 da muloqot): hech bir kunni qulflamaydi. */
 import { Link } from 'react-router-dom'
 import { LETTER_LESSONS, type LetterLesson } from '../../content/a0/letters'
 import { useNow } from '../../lib/clock'
@@ -33,18 +33,24 @@ function Row({ lesson }: { lesson: LetterLesson }) {
   )
 }
 
-export default function LetterLessonCard() {
+const TEXT: Record<LetterLesson['level'], { title: string; body: string }> = {
+  A0: { title: 'Alifbo, tovuşlar va birinçi muloqot', body: 'Harfni taniş, nomini eşitib ajratiş va qisqa sözlarni öqiş.' },
+  A1: { title: 'Qisqa muloqot darslari', body: 'Yangi odam bilan tanişiş, oilasi haqida söraş, xabarni yetkaziş. Yetti kunlik darslardan keyin qulay.' },
+}
+
+export default function LetterLessonCard({ level }: { level: LetterLesson['level'] }) {
+  const lessons = LETTER_LESSONS.filter((l) => l.level === level)
   return (
     <Card as="section" className="grid gap-3">
       <div className="grid gap-1">
-        <h2 className="text-lg font-extrabold">Alifbo, tovuşlar va birinçi muloqot</h2>
-        <p className="text-sm muted">Harfni taniş, nomini eşitib ajratiş va qisqa sözlarni öqiş. Bu darslar tavsiya: oçiq kunlaringiz va natijalaringiz özgarmaydi.</p>
+        <h2 className="text-lg font-extrabold">{TEXT[level].title}</h2>
+        <p className="text-sm muted">{TEXT[level].body} Bu darslar tavsiya: oçiq kunlaringiz va natijalaringiz özgarmaydi.</p>
       </div>
-      {[...new Set(LETTER_LESSONS.map((l) => l.moduleUz))].map((module) => (
+      {[...new Set(lessons.map((l) => l.moduleUz))].map((module) => (
         <div key={module} className="grid gap-2">
           <p className="font-extrabold muted">{module}</p>
           <ul aria-label={module} className="grid gap-2">
-            {LETTER_LESSONS.filter((l) => l.moduleUz === module).map((l) => (
+            {lessons.filter((l) => l.moduleUz === module).map((l) => (
               <Row key={l.id} lesson={l} />
             ))}
           </ul>

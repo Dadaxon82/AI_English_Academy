@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RATE = 24000
-VOICE = 'af_bella'  # 62 yozuvda af_heart bilan soliştirildi: fonema farqi 0.87, af_heart niki 0.97
+VOICE = 'af_bella'  # A1 suhbatlarida ikkinçi ovoz reyestrdagi `source` da;  62 yozuvda af_heart bilan soliştirildi: fonema farqi 0.87, af_heart niki 0.97
 SPEEDS = (0.8, 0.9, 1.0, 1.1)
 # Yakka tovuş şu sözlardan kesiladi (Kokoro belgilarida)
 SOUND_WORDS = {
@@ -57,7 +57,7 @@ def to_kokoro(ipa, kind, question=False):
 
 def ear_tokens(ipa, vocab):
     """Reyestr IPA si -> tanuvçi modelning belgilari (eng uzun moslik)."""
-    ipa = re.sub(r'[ˈˌ\s.,]', '', ipa).replace('r', 'ɹ').replace('ɑ', 'ɑː').replace('g', 'ɡ')
+    ipa = re.sub(r'[ˈˌ\s.,]', '', ipa).replace('ɜr', 'ɜː').replace('r', 'ɹ').replace('ɑ', 'ɑː').replace('g', 'ɡ')
     out = []
     while ipa:
         n = next((n for n in (3, 2, 1) if ipa[:n] in vocab and ipa[n:n + 1] != 'ː'), None)
@@ -182,7 +182,9 @@ def make(todo):
     repo = 'hexgrad/Kokoro-82M'
     print('Model:', repo, HfApi().model_info(repo).sha)
     model = KModel(repo_id=repo).eval()
-    pack = torch.load(hf_hub_download(repo, f'voices/{VOICE}.pt'), weights_only=True)
+    voice_of = {a['id']: re.search(r'ovoz: (\w+)', a['source'])[1] for a in todo}
+    packs = {v: torch.load(hf_hub_download(repo, f'voices/{v}.pt'), weights_only=True) for v in {VOICE, *voice_of.values()}}
+    pack = packs[VOICE]
     ear_repo = 'facebook/wav2vec2-lv-60-espeak-cv-ft'
     ear = AutoModelForCTC.from_pretrained(ear_repo).eval()
     features = AutoFeatureExtractor.from_pretrained(ear_repo)
@@ -261,9 +263,10 @@ def make(todo):
 
     wants = {a['id']: ear_tokens(a['ipa'], vocab) for a in todo}
     for a in todo:
+        pack = packs[voice_of[a['id']]]
         if a['kind'] == 'sound':
             bad, how, got, x = sound(a)
-            sf.write(ROOT / 'public' / a['src'], x, RATE, subtype='PCM_16')
+            sf.write(ROOT / 'public' / a['src'], x, RATE)
             print(f"ESHITILDI {bad:5.2f} {a['id']} /{a['ipa']}/ söz eşitildi: {got} ({how}, {len(x) / RATE:.2f}s)", flush=True)
             continue
         ps = to_kokoro(a['ipa'], a['kind'], a['transcript'].endswith('?'))
@@ -278,7 +281,7 @@ def make(todo):
             margin = bad - min((score(logp, o) for o in rivals(tokens)), default=bad) if a['kind'] == 'word' else 0
             tries.append((bad, margin, how, got, x))
         bad, margin, how, got, x = min(tries, key=lambda t: t[0] + 2 * t[1])
-        sf.write(ROOT / 'public' / a['src'], x, RATE, subtype='PCM_16')
+        sf.write(ROOT / 'public' / a['src'], x, RATE)
         print(f"ESHITILDI {bad:5.2f} {a['id']} {a['transcript']} /{a['ipa']}/ unli {margin:+.2f} eşitildi: {got} ({how}, {len(x) / RATE:.2f}s)", flush=True)
 
 
@@ -288,6 +291,7 @@ def test():
     for (ipa, kind), want in cases.items():
         assert to_kokoro(ipa, kind) == want, (ipa, to_kokoro(ipa, kind), want)
     assert to_kokoro('ðə ˈtiː ɪz ˈtɛn', 'sentence', True) == 'ðə tˈi ɪz tˈɛn?'
+    assert to_kokoro('aɪm ə ˈnɜrs', 'sentence') == 'Im ə nˈɜɹs.' and ear_tokens('ˈnɜrs', {*'ns', 'ɜː'}) == ['n', 'ɜː', 's']
     assert ear_tokens('ʌmˈbrɛlə', {*'ʌmbɹɛlə'}) == [*'ʌmbɹɛlə'] and ear_tokens('ˈɑn', {'ɑː', 'n'}) == ['ɑː', 'n'] and ear_tokens('juː', {'ju', 'j', 'uː'}) == ['j', 'uː']
     assert rivals(['p', 'æ', 'n'])[0] == ['p', 'ɛ', 'n'] and len(rivals(['p', 'æ', 'n'])) == 4 and rivals(['æ', 'p', 'ɪ']) == []
 

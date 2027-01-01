@@ -17172,6 +17172,3545 @@
     }
    ],
    "sourceUz": "Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Kokoro-82M). Til mutaxassisi körigi: kutilmoqda."
+  },
+  {
+   "level": "A1",
+   "moduleUz": "Yangi taniş",
+   "minutesUz": "10–12 daqiqa",
+   "sourceUz": "Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Kokoro-82M). Til mutaxassisi körigi: kutilmoqda.",
+   "id": "a1-m2-meet",
+   "titleUz": "Yangi odam bilan tanişiş",
+   "headingUz": "Ingliz tili klubida",
+   "upper": "Hi!",
+   "lower": "Hi!",
+   "goalsUz": {
+    "case": "Tanişuvda beriladigan savolga mos javob bera olaman.",
+    "name": "Qayerdanligim va kasbimni töğri gap bilan ayta olaman.",
+    "sound": "Suhbatdoşning davlati, kasbi va yaşaş joyini eşitib tuşunaman.",
+    "contrast": "Körişiş, yana uçraşiş va xayrlaşişda mos ibora tanlay olaman."
+   },
+   "skillsUz": {
+    "case": "Savolga javob",
+    "name": "Özi haqida aytiş",
+    "sound": "Eşitib tuşuniş",
+    "contrast": "Vaziyatga mos ibora"
+   },
+   "examples": {
+    "case": {
+     "textUz": "«Qayerdansiz?» savoliga I’m from … deb javob beriladi.",
+     "clips": [
+      {
+       "audioId": "a0-p1-281",
+       "labelUz": "Where are you from?"
+      },
+      {
+       "audioId": "a0-p1-286",
+       "labelUz": "I’m from Canada."
+      }
+     ]
+    },
+    "name": {
+     "textUz": "Kasb nomidan oldin a, unli tovuşdan oldin an keladi.",
+     "clips": [
+      {
+       "audioId": "a0-p1-292",
+       "labelUz": "I’m a nurse."
+      },
+      {
+       "audioId": "a0-p1-287",
+       "labelUz": "I’m an engineer."
+      }
+     ]
+    },
+    "sound": {
+     "textUz": "From dan keyin davlat yoki şahar nomi eşitiladi.",
+     "clips": [
+      {
+       "audioId": "a0-p1-286",
+       "labelUz": "I’m from Canada."
+      }
+     ]
+    },
+    "contrast": {
+     "textUz": "Birinçi marta: Nice to meet you. Keyingi safar: Nice to see you again.",
+     "clips": [
+      {
+       "audioId": "a0-p1-279",
+       "labelUz": "Nice to meet you."
+      },
+      {
+       "audioId": "a0-p1-293",
+       "labelUz": "Nice to see you again."
+      }
+     ]
+    }
+   },
+   "book": [
+    {
+     "kind": "goal",
+     "titleUz": "Klubga yangi odam keldi",
+     "textUz": "Toşkentdagi ingliz tili klubiga Daniel keldi. U Kanadadan, muhandis. Siz u bilan birinçi bölib tanişasiz. U şunday gap boşlaydi:",
+     "audioId": "a0-p1-280",
+     "phraseEn": "Hi! I’m Daniel.",
+     "phraseUz": "Salom! Men Danielman."
+    },
+    {
+     "kind": "sounds",
+     "titleUz": "Uçta savol",
+     "textUz": "Savolni tinglang va nima söralayotganiga qarang.",
+     "noteUz": "What do you do? — «Kasbingiz nima?» degani. Javobi kasb: I’m a teacher.",
+     "rows": [
+      {
+       "mark": "qayer",
+       "wordEn": "Where are you from?",
+       "wordUz": "Qayerdansiz?",
+       "audioId": "a0-p1-281"
+      },
+      {
+       "mark": "kasb",
+       "wordEn": "What do you do?",
+       "wordUz": "Kasbingiz nima?",
+       "audioId": "a0-p1-282"
+      },
+      {
+       "mark": "uy",
+       "wordEn": "Do you live in Tashkent?",
+       "wordUz": "Toşkentda yaşaysizmi?",
+       "audioId": "a0-p1-283"
+      }
+     ]
+    },
+    {
+     "kind": "summary",
+     "titleUz": "Esda tuting",
+     "mistakeUz": "Köp uçraydigan xato: I from Samarkand. Özbekçada fe’l yöq, inglizçada esa am kerak: I’m from Samarkand.",
+     "pointsUz": [
+      "Kasb: I’m a nurse. I’m an engineer.",
+      "Do you …? savoliga qisqa javob: Yes, I do. Yoki: No, I don’t.",
+      "Nice to meet you faqat birinçi tanişuvda aytiladi."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "item",
+     "mode": "sample",
+     "item": {
+      "id": "a1-ex-m2-meet-w1",
+      "skill": "case",
+      "promptUz": "Savolni tinglang. Qaysi javob mos?",
+      "audioId": "a0-p1-281",
+      "options": [
+       {
+        "id": "o1",
+        "text": "I’m from Canada."
+       },
+       {
+        "id": "o2",
+        "text": "I’m an engineer."
+       },
+       {
+        "id": "o3",
+        "text": "I’m twenty."
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Savolning boşini eşiting: Where — qayer, What do you do — kasb, How are you — hol-ahvol.",
+      "whyUz": "Where are you from? — Qayerdansiz? Javob: I’m from Canada."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m2-meet-w2",
+      "skill": "sound",
+      "promptUz": "Yangi tanişni tinglang. U qayerdan?",
+      "audioId": "a0-p1-286",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Turkiya"
+       },
+       {
+        "id": "o2",
+        "text": "Kanada"
+       },
+       {
+        "id": "o3",
+        "text": "Koreya"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Yozuvda bitta muhim söz bor. Uni topib, savolga qaytib qarang.",
+      "whyUz": "I’m from Canada — men Kanadadanman."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m2-meet-w3",
+      "skill": "name",
+      "promptUz": "Özingiz haqingizda aytmoqçisiz: «Men Samarqanddanman.» Qaysi gap töğri?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "I from Samarkand."
+       },
+       {
+        "id": "o2",
+        "text": "I’m Samarkand."
+       },
+       {
+        "id": "o3",
+        "text": "I’m from Samarkand."
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Kasbdan oldin a yoki an keladi, şahardan oldin from (qayerdan) yoki in (qayerda).",
+      "whyUz": "Qayerdan — from, undan oldin I’m: I’m from Samarkand."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m2-meet-w4",
+      "skill": "case",
+      "promptUz": "Savolni tinglang. Qaysi javob mos?",
+      "audioId": "a0-p1-283",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Yes, I do."
+       },
+       {
+        "id": "o2",
+        "text": "Yes, I am."
+       },
+       {
+        "id": "o3",
+        "text": "No, I’m not."
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Savolning boşini eşiting: Where — qayer, What do you do — kasb, How are you — hol-ahvol.",
+      "whyUz": "Do you live in Tashkent? — Toşkentda yaşaysizmi? Javob: Yes, I do."
+     }
+    },
+    {
+     "kind": "listen",
+     "id": "compare",
+     "titleUz": "Tanişuv suhbati",
+     "textUz": "Savol va javobni ketma-ket tinglang. Daniel park yaqinida yaşaydi.",
+     "audioIds": [
+      "a0-p1-281",
+      "a0-p1-286",
+      "a0-p1-283",
+      "a0-p1-288"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m2-meet-w5",
+      "skill": "contrast",
+      "promptUz": "Daniel bilan birinçi marta körişdingiz. Nima deysiz?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "See you tomorrow."
+       },
+       {
+        "id": "o2",
+        "text": "Nice to meet you."
+       },
+       {
+        "id": "o3",
+        "text": "Nice to see you again."
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Vaziyatga qarang: birinçi marta körişyapsizmi, yana uçraşdingizmi yoki xayrlaşyapsizmi?",
+      "whyUz": "Nice to meet you — tanişganimdan xursandman. Again — yana, u keyingi uçraşuvda aytiladi."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m2-meet-w6",
+      "skill": "sound",
+      "promptUz": "Yangi tanişni tinglang. U kim bölib işlaydi?",
+      "audioId": "a0-p1-287",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Muhandis"
+       },
+       {
+        "id": "o2",
+        "text": "Haydovçi"
+       },
+       {
+        "id": "o3",
+        "text": "Şifokor"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Yozuvda bitta muhim söz bor. Uni topib, savolga qaytib qarang.",
+      "whyUz": "Engineer — muhandis. Haydovçi — driver, şifokor — doctor."
+     }
+    },
+    {
+     "kind": "recall",
+     "id": "say-aloud",
+     "titleUz": "Özingizni taniştiring",
+     "textUz": "Uç gapni ovoz çiqarib ayting: ismingiz, qayerdanligingiz, kasbingiz yoki öqişingiz. Keyin Leylaning gapini tinglab soliştiring.",
+     "audioIds": [
+      "a0-p1-291",
+      "a0-p1-292"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m2-meet-w7",
+      "skill": "name",
+      "promptUz": "Özingiz haqingizda aytmoqçisiz: «Men öqituvçiman.» Qaysi gap töğri?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "I’m a teacher."
+       },
+       {
+        "id": "o2",
+        "text": "I’m teacher."
+       },
+       {
+        "id": "o3",
+        "text": "I teacher."
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Kasbdan oldin a yoki an keladi, şahardan oldin from (qayerdan) yoki in (qayerda).",
+      "whyUz": "Kasbdan oldin a keladi: I’m a teacher."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m2-meet-w8",
+      "skill": "contrast",
+      "promptUz": "Keçagi yangi tanişingizni bugun yana uçratdingiz. Nima deysiz?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Nice to meet you."
+       },
+       {
+        "id": "o2",
+        "text": "Goodbye."
+       },
+       {
+        "id": "o3",
+        "text": "Nice to see you again."
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Vaziyatga qarang: birinçi marta körişyapsizmi, yana uçraşdingizmi yoki xayrlaşyapsizmi?",
+      "whyUz": "Again — yana. Nice to see you again — sizni yana körganimdan xursandman."
+     }
+    }
+   ],
+   "test": [
+    {
+     "skill": "case",
+     "items": [
+      {
+       "id": "a1-ex-m2-meet-t1",
+       "skill": "case",
+       "promptUz": "Savolni tinglang. Qaysi javob mos?",
+       "audioId": "a0-p1-284",
+       "options": [
+        {
+         "id": "o1",
+         "text": "I’m a doctor."
+        },
+        {
+         "id": "o2",
+         "text": "I’m fine, thanks."
+        },
+        {
+         "id": "o3",
+         "text": "I’m from Tashkent."
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Savolning boşini eşiting: Where — qayer, What do you do — kasb, How are you — hol-ahvol.",
+       "whyUz": "How are you? — Qalaysiz? Javob: I’m fine, thanks."
+      },
+      {
+       "id": "a1-ex-m2-meet-t1b",
+       "skill": "case",
+       "promptUz": "Savolni tinglang. Qaysi javob mos?",
+       "audioId": "a0-p1-282",
+       "options": [
+        {
+         "id": "o1",
+         "text": "I’m fine, thank you."
+        },
+        {
+         "id": "o2",
+         "text": "I’m from Samarkand."
+        },
+        {
+         "id": "o3",
+         "text": "I’m a teacher."
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Savolning boşini eşiting: Where — qayer, What do you do — kasb, How are you — hol-ahvol.",
+       "whyUz": "What do you do? — Kasbingiz nima? Javob: I’m a teacher."
+      },
+      {
+       "id": "a1-ex-m2-meet-t1c",
+       "skill": "case",
+       "promptUz": "Savolni tinglang. Qaysi javob mos?",
+       "audioId": "a0-p1-285",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Yes, a little."
+        },
+        {
+         "id": "o2",
+         "text": "Yes, I am."
+        },
+        {
+         "id": "o3",
+         "text": "It’s Monday."
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Savolning boşini eşiting: Where — qayer, What do you do — kasb, How are you — hol-ahvol.",
+       "whyUz": "Do you speak English? — Inglizça gapirasizmi? Javob: Yes, a little."
+      }
+     ]
+    },
+    {
+     "skill": "name",
+     "items": [
+      {
+       "id": "a1-ex-m2-meet-t2",
+       "skill": "name",
+       "promptUz": "Özingiz haqingizda aytmoqçisiz: «Men hamşiraman.» Qaysi gap töğri?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "I’m nurse."
+        },
+        {
+         "id": "o2",
+         "text": "I a nurse."
+        },
+        {
+         "id": "o3",
+         "text": "I’m a nurse."
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Kasbdan oldin a yoki an keladi, şahardan oldin from (qayerdan) yoki in (qayerda).",
+       "whyUz": "Kasb: I’m + a + nurse."
+      },
+      {
+       "id": "a1-ex-m2-meet-t2b",
+       "skill": "name",
+       "promptUz": "Özingiz haqingizda aytmoqçisiz: «Men Toşkentda yaşayman.» Qaysi gap töğri?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "I live in Tashkent."
+        },
+        {
+         "id": "o2",
+         "text": "I’m live in Tashkent."
+        },
+        {
+         "id": "o3",
+         "text": "I live Tashkent."
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Kasbdan oldin a yoki an keladi, şahardan oldin from (qayerdan) yoki in (qayerda).",
+       "whyUz": "Live — fe’l, yonida am kerak emas. Şahardan oldin in keladi."
+      },
+      {
+       "id": "a1-ex-m2-meet-t2c",
+       "skill": "name",
+       "promptUz": "Özingiz haqingizda aytmoqçisiz: «Men Buxorodanman.» Qaysi gap töğri?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "I’m in Bukhara."
+        },
+        {
+         "id": "o2",
+         "text": "I’m from Bukhara."
+        },
+        {
+         "id": "o3",
+         "text": "I from Bukhara."
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Kasbdan oldin a yoki an keladi, şahardan oldin from (qayerdan) yoki in (qayerda).",
+       "whyUz": "From — qayerdan. I’m in Bukhara — men hozir Buxorodaman degani."
+      }
+     ]
+    },
+    {
+     "skill": "sound",
+     "items": [
+      {
+       "id": "a1-ex-m2-meet-t3",
+       "skill": "sound",
+       "promptUz": "Yangi tanişni tinglang. U qayerdan?",
+       "audioId": "a0-p1-291",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Turkiya"
+        },
+        {
+         "id": "o2",
+         "text": "Kanada"
+        },
+        {
+         "id": "o3",
+         "text": "Yaponiya"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Yozuvda bitta muhim söz bor. Uni topib, savolga qaytib qarang.",
+       "whyUz": "I’m from Turkey — men Turkiyadanman."
+      },
+      {
+       "id": "a1-ex-m2-meet-t3b",
+       "skill": "sound",
+       "promptUz": "Yangi tanişni tinglang. U kim bölib işlaydi?",
+       "audioId": "a0-p1-292",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Öqituvçi"
+        },
+        {
+         "id": "o2",
+         "text": "Oşpaz"
+        },
+        {
+         "id": "o3",
+         "text": "Hamşira"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Yozuvda bitta muhim söz bor. Uni topib, savolga qaytib qarang.",
+       "whyUz": "Nurse — hamşira. Öqituvçi — teacher, oşpaz — cook."
+      },
+      {
+       "id": "a1-ex-m2-meet-t3c",
+       "skill": "sound",
+       "promptUz": "Yangi tanişni tinglang. U hozir qayerda yaşaydi?",
+       "audioId": "a0-p1-290",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Koreyada"
+        },
+        {
+         "id": "o2",
+         "text": "Toşkentda"
+        },
+        {
+         "id": "o3",
+         "text": "Samarqandda"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Yozuvda bitta muhim söz bor. Uni topib, savolga qaytib qarang.",
+       "whyUz": "From Korea — asli Koreyadan. But I live in Tashkent — lekin Toşkentda yaşaydi."
+      }
+     ]
+    },
+    {
+     "skill": "contrast",
+     "items": [
+      {
+       "id": "a1-ex-m2-meet-t4",
+       "skill": "contrast",
+       "promptUz": "Suhbat tugadi, ertaga yana körişasiz. Nima deysiz?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "See you tomorrow."
+        },
+        {
+         "id": "o2",
+         "text": "How are you?"
+        },
+        {
+         "id": "o3",
+         "text": "Good morning."
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Vaziyatga qarang: birinçi marta körişyapsizmi, yana uçraşdingizmi yoki xayrlaşyapsizmi?",
+       "whyUz": "Tomorrow — ertaga. See you tomorrow — ertagaça."
+      },
+      {
+       "id": "a1-ex-m2-meet-t4b",
+       "skill": "contrast",
+       "promptUz": "Daniel tez gapirdi, siz tuşunmay qoldingiz. Nima deysiz?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "I’m fine, thanks."
+        },
+        {
+         "id": "o2",
+         "text": "Can you say that again, please?"
+        },
+        {
+         "id": "o3",
+         "text": "Nice to see you again."
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Vaziyatga qarang: birinçi marta körişyapsizmi, yana uçraşdingizmi yoki xayrlaşyapsizmi?",
+       "whyUz": "Can you say that again, please? — Yana bir marta ayta olasizmi? Bunday söraş odatiy hol."
+      },
+      {
+       "id": "a1-ex-m2-meet-t4c",
+       "skill": "contrast",
+       "promptUz": "Yoningizda Daniel turibdi. Uni döstingiz Azizga taniştiryapsiz. Nima deysiz?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "I’m Daniel."
+        },
+        {
+         "id": "o2",
+         "text": "Who is Daniel?"
+        },
+        {
+         "id": "o3",
+         "text": "This is Daniel."
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Vaziyatga qarang: birinçi marta körişyapsizmi, yana uçraşdingizmi yoki xayrlaşyapsizmi?",
+       "whyUz": "Boşqa odamni taniştirganda This is … deyiladi."
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "id": "a1-ex-m2-meet-r1",
+     "skill": "case",
+     "promptUz": "Savolni tinglang. Qaysi javob mos?",
+     "audioId": "a0-p1-273",
+     "options": [
+      {
+       "id": "o1",
+       "text": "My name is Aziz."
+      },
+      {
+       "id": "o2",
+       "text": "I’m nineteen."
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Savolning boşini eşiting: Where — qayer, What do you do — kasb, How are you — hol-ahvol.",
+     "whyUz": "What is your name? — Ismingiz nima? Javob: My name is Aziz."
+    },
+    {
+     "id": "a1-ex-m2-meet-r2",
+     "skill": "name",
+     "promptUz": "Özingiz haqingizda aytmoqçisiz: «Men şifokorman.» Qaysi gap töğri?",
+     "options": [
+      {
+       "id": "o1",
+       "text": "I’m doctor."
+      },
+      {
+       "id": "o2",
+       "text": "I’m a doctor."
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Kasbdan oldin a yoki an keladi, şahardan oldin from (qayerdan) yoki in (qayerda).",
+     "whyUz": "Kasbdan oldin a keladi: a doctor."
+    },
+    {
+     "id": "a1-ex-m2-meet-r3",
+     "skill": "sound",
+     "promptUz": "Yangi tanişni tinglang. U nimaning yaqinida yaşaydi?",
+     "audioId": "a0-p1-289",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Vokzal"
+      },
+      {
+       "id": "o2",
+       "text": "Bozor"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Yozuvda bitta muhim söz bor. Uni topib, savolga qaytib qarang.",
+     "whyUz": "Near the station — vokzal yaqinida."
+    },
+    {
+     "id": "a1-ex-m2-meet-r4",
+     "skill": "contrast",
+     "promptUz": "Sizga «Nice to meet you» deyişdi. Nima deysiz?",
+     "options": [
+      {
+       "id": "o1",
+       "text": "See you tomorrow."
+      },
+      {
+       "id": "o2",
+       "text": "Nice to meet you too."
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Vaziyatga qarang: birinçi marta körişyapsizmi, yana uçraşdingizmi yoki xayrlaşyapsizmi?",
+     "whyUz": "Too — ham: men ham tanişganimdan xursandman."
+    }
+   ]
+  },
+  {
+   "level": "A1",
+   "moduleUz": "Yangi taniş",
+   "minutesUz": "10–12 daqiqa",
+   "sourceUz": "Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Kokoro-82M). Til mutaxassisi körigi: kutilmoqda.",
+   "id": "a1-m2-ask-family",
+   "titleUz": "Oila haqida söraş",
+   "headingUz": "Oilaviy surat",
+   "upper": "Who?",
+   "lower": "Who?",
+   "goalsUz": {
+    "case": "Oilam haqidagi savolga mos javob bera olaman.",
+    "name": "Suhbatdoşning oilasi haqida töğri savol tuza olaman.",
+    "sound": "Oilaviy surat haqidagi gapda kim haqida gap ketayotganini tuşunaman.",
+    "contrast": "His, her va their sözlarini egasiga qarab tanlay olaman."
+   },
+   "skillsUz": {
+    "case": "Savolga javob",
+    "name": "Savol tuziş",
+    "sound": "Suratdagi odam",
+    "contrast": "His, her, their"
+   },
+   "examples": {
+    "case": {
+     "textUz": "Savolda brother bölsa, javob He bilan boşlanadi.",
+     "clips": [
+      {
+       "audioId": "a0-p1-295",
+       "labelUz": "How old is your brother?"
+      }
+     ]
+    },
+    "name": {
+     "textUz": "Savolda does örtada, fe’l esa qöşimçasiz: live.",
+     "clips": [
+      {
+       "audioId": "a0-p1-296",
+       "labelUz": "Where does your sister live?"
+      }
+     ]
+    },
+    "sound": {
+     "textUz": "Wife — ayoli, ya’ni rafiqasi.",
+     "clips": [
+      {
+       "audioId": "a0-p1-301",
+       "labelUz": "This is my wife. She’s a teacher."
+      }
+     ]
+    },
+    "contrast": {
+     "textUz": "Daniel — erkak: his wife. Sara — ayol: her husband.",
+     "clips": []
+    }
+   },
+   "book": [
+    {
+     "kind": "goal",
+     "titleUz": "Daniel surat körsatdi",
+     "textUz": "Tanaffusda Daniel telefonidagi oilaviy suratni körsatdi. Suratdagilar haqida sörang, keyin özingiz haqingizda ayting. Daniel sizdan şuni söraydi:",
+     "audioId": "a0-p1-294",
+     "phraseEn": "Do you have any brothers or sisters?",
+     "phraseUz": "Aka-uka yoki opa-singlingiz bormi?"
+    },
+    {
+     "kind": "sounds",
+     "titleUz": "Savollar qolipi",
+     "textUz": "Har savolda your dan keyin oila a’zosi keladi.",
+     "noteUz": "2-kunda Have you got …? şaklini öqigansiz. Do you have …? ham xuddi şu ma’noda.",
+     "rows": [
+      {
+       "mark": "yoş",
+       "wordEn": "How old is your brother?",
+       "wordUz": "Ukangiz neça yoşda?",
+       "audioId": "a0-p1-295"
+      },
+      {
+       "mark": "joy",
+       "wordEn": "Where does your sister live?",
+       "wordUz": "Opangiz qayerda yaşaydi?",
+       "audioId": "a0-p1-296"
+      },
+      {
+       "mark": "kasb",
+       "wordEn": "What does your mother do?",
+       "wordUz": "Onangiz nima iş qiladi?",
+       "audioId": "a0-p1-297"
+      }
+     ]
+    },
+    {
+     "kind": "summary",
+     "titleUz": "Esda tuting",
+     "mistakeUz": "Köp uçraydigan xato: Where does your sister lives? Savolda does bor, şuning uçun fe’lga -s qöşilmaydi.",
+     "pointsUz": [
+      "Inglizçada brother — aka ham, uka ham. Sister — opa ham, singil ham.",
+      "Is your father …? — Yes, he is. Do you have …? — Yes, I do.",
+      "His — uning (erkak), her — uning (ayol), their — ularning."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "item",
+     "mode": "sample",
+     "item": {
+      "id": "a1-ex-m2-family-w1",
+      "skill": "case",
+      "promptUz": "Daniel oilangiz haqida sörayapti. Qaysi javob mos?",
+      "audioId": "a0-p1-294",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Yes, I am."
+       },
+       {
+        "id": "o2",
+        "text": "Yes, I have two brothers."
+       },
+       {
+        "id": "o3",
+        "text": "He is ten."
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Kim haqida söralyapti: brother — u (he), sister va mother — u (she). Javob ham şunga mos böladi.",
+      "whyUz": "Do you have any brothers or sisters? — Aka-uka yoki opa-singlingiz bormi? Javob: Yes, I have two brothers."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m2-family-w2",
+      "skill": "sound",
+      "promptUz": "Daniel surat körsatyapti. U kim haqida gapiryapti?",
+      "audioId": "a0-p1-301",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Rafiqasi"
+       },
+       {
+        "id": "o2",
+        "text": "Opasi"
+       },
+       {
+        "id": "o3",
+        "text": "Onasi"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "My sözidan keyingi sözni eşiting: u kim haqidaligini aytadi.",
+      "whyUz": "My wife — rafiqam. Opa — sister, ona — mother."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m2-family-w3",
+      "skill": "name",
+      "promptUz": "Danieldan «Opangiz qayerda yaşaydi?» deb söramoqçisiz. Qaysi savol töğri?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Where your sister lives?"
+       },
+       {
+        "id": "o2",
+        "text": "Where do your sister live?"
+       },
+       {
+        "id": "o3",
+        "text": "Where does your sister live?"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Savol tartibi: söroq sözi, keyin do, does yoki is, keyin odam. He va she bilan does keladi.",
+      "whyUz": "Where + does + your sister + live. Sister — u, şuning uçun does."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m2-family-w4",
+      "skill": "case",
+      "promptUz": "Daniel oilangiz haqida sörayapti. Qaysi javob mos?",
+      "audioId": "a0-p1-295",
+      "options": [
+       {
+        "id": "o1",
+        "text": "She’s twelve."
+       },
+       {
+        "id": "o2",
+        "text": "He’s twelve."
+       },
+       {
+        "id": "o3",
+        "text": "He’s a student."
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Kim haqida söralyapti: brother — u (he), sister va mother — u (she). Javob ham şunga mos böladi.",
+      "whyUz": "How old is your brother? — Ukangiz neça yoşda? Javob: He’s twelve."
+     }
+    },
+    {
+     "kind": "listen",
+     "id": "compare",
+     "titleUz": "Savol va javob",
+     "textUz": "Daniel söraydi, Leyla javob beradi: uning bitta ukasi bor.",
+     "audioIds": [
+      "a0-p1-294",
+      "a0-p1-300"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m2-family-w5",
+      "skill": "contrast",
+      "promptUz": "Boş joyga qaysi söz mos? Daniel has a wife. ___ name is Sara.",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Her"
+       },
+       {
+        "id": "o2",
+        "text": "His"
+       },
+       {
+        "id": "o3",
+        "text": "She"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Egasi erkak — his, ayol — her, ikki yoki undan köp odam — their.",
+      "whyUz": "Ism ayolniki: her name. She — «u», egalikni bildirmaydi."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m2-family-w6",
+      "skill": "sound",
+      "promptUz": "Daniel surat körsatyapti. U kim haqida gapiryapti?",
+      "audioId": "a0-p1-302",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Otasi"
+       },
+       {
+        "id": "o2",
+        "text": "Öğli"
+       },
+       {
+        "id": "o3",
+        "text": "Akasi"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "My sözidan keyingi sözni eşiting: u kim haqidaligini aytadi.",
+      "whyUz": "Brother — aka yoki uka. Ota — father, öğil — son."
+     }
+    },
+    {
+     "kind": "recall",
+     "id": "say-aloud",
+     "titleUz": "Özingiz sörang",
+     "textUz": "Danielga uçta savol bering: ukasi neça yoşda, opasi qayerda yaşaydi, onasi nima iş qiladi. Keyin namunalarni tinglang.",
+     "audioIds": [
+      "a0-p1-295",
+      "a0-p1-296",
+      "a0-p1-297"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m2-family-w7",
+      "skill": "name",
+      "promptUz": "Danieldan «Farzandlaringiz bormi?» deb söramoqçisiz. Qaysi savol töğri?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Do you have any children?"
+       },
+       {
+        "id": "o2",
+        "text": "Are you have any children?"
+       },
+       {
+        "id": "o3",
+        "text": "You do have children any?"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Savol tartibi: söroq sözi, keyin do, does yoki is, keyin odam. He va she bilan does keladi.",
+      "whyUz": "Do + you + have + any children? Have bilan are işlatilmaydi."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m2-family-w8",
+      "skill": "contrast",
+      "promptUz": "Boş joyga qaysi söz mos? Daniel has a brother. ___ brother is a driver.",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Her"
+       },
+       {
+        "id": "o2",
+        "text": "His"
+       },
+       {
+        "id": "o3",
+        "text": "He"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Egasi erkak — his, ayol — her, ikki yoki undan köp odam — their.",
+      "whyUz": "Daniel — erkak, demak uning akasi: his brother."
+     }
+    }
+   ],
+   "test": [
+    {
+     "skill": "case",
+     "items": [
+      {
+       "id": "a1-ex-m2-family-t1",
+       "skill": "case",
+       "promptUz": "Daniel oilangiz haqida sörayapti. Qaysi javob mos?",
+       "audioId": "a0-p1-296",
+       "options": [
+        {
+         "id": "o1",
+         "text": "She lives in Bukhara."
+        },
+        {
+         "id": "o2",
+         "text": "He lives in Bukhara."
+        },
+        {
+         "id": "o3",
+         "text": "She is a nurse."
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Kim haqida söralyapti: brother — u (he), sister va mother — u (she). Javob ham şunga mos böladi.",
+       "whyUz": "Where does your sister live? — Opangiz qayerda yaşaydi? Javob: She lives in Bukhara."
+      },
+      {
+       "id": "a1-ex-m2-family-t1b",
+       "skill": "case",
+       "promptUz": "Daniel oilangiz haqida sörayapti. Qaysi javob mos?",
+       "audioId": "a0-p1-297",
+       "options": [
+        {
+         "id": "o1",
+         "text": "She’s fine, thanks."
+        },
+        {
+         "id": "o2",
+         "text": "He’s a cook."
+        },
+        {
+         "id": "o3",
+         "text": "She’s a cook."
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Kim haqida söralyapti: brother — u (he), sister va mother — u (she). Javob ham şunga mos böladi.",
+       "whyUz": "What does your mother do? — Onangiz nima iş qiladi? Javob: She’s a cook."
+      },
+      {
+       "id": "a1-ex-m2-family-t1c",
+       "skill": "case",
+       "promptUz": "Daniel oilangiz haqida sörayapti. Qaysi javob mos?",
+       "audioId": "a0-p1-298",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Yes, she is."
+        },
+        {
+         "id": "o2",
+         "text": "Yes, he is."
+        },
+        {
+         "id": "o3",
+         "text": "Yes, he does."
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Kim haqida söralyapti: brother — u (he), sister va mother — u (she). Javob ham şunga mos böladi.",
+       "whyUz": "Is your father a doctor? — Otangiz şifokormi? Javob: Yes, he is."
+      }
+     ]
+    },
+    {
+     "skill": "name",
+     "items": [
+      {
+       "id": "a1-ex-m2-family-t2",
+       "skill": "name",
+       "promptUz": "Danieldan «Akangiz neça yoşda?» deb söramoqçisiz. Qaysi savol töğri?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "How old your brother is?"
+        },
+        {
+         "id": "o2",
+         "text": "How old is your brother?"
+        },
+        {
+         "id": "o3",
+         "text": "How old does your brother?"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Savol tartibi: söroq sözi, keyin do, does yoki is, keyin odam. He va she bilan does keladi.",
+       "whyUz": "How old + is + your brother? Yoş be fe’li bilan söraladi."
+      },
+      {
+       "id": "a1-ex-m2-family-t2b",
+       "skill": "name",
+       "promptUz": "Danieldan «Onangiz nima iş qiladi?» deb söramoqçisiz. Qaysi savol töğri?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "What does your mother do?"
+        },
+        {
+         "id": "o2",
+         "text": "What your mother does?"
+        },
+        {
+         "id": "o3",
+         "text": "What do your mother do?"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Savol tartibi: söroq sözi, keyin do, does yoki is, keyin odam. He va she bilan does keladi.",
+       "whyUz": "What + does + your mother + do?"
+      },
+      {
+       "id": "a1-ex-m2-family-t2c",
+       "skill": "name",
+       "promptUz": "Danieldan «Otangiz şifokormi?» deb söramoqçisiz. Qaysi savol töğri?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Does your father a doctor?"
+        },
+        {
+         "id": "o2",
+         "text": "Are your father a doctor?"
+        },
+        {
+         "id": "o3",
+         "text": "Is your father a doctor?"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Savol tartibi: söroq sözi, keyin do, does yoki is, keyin odam. He va she bilan does keladi.",
+       "whyUz": "Kasb be fe’li bilan: your father bitta odam, demak is."
+      }
+     ]
+    },
+    {
+     "skill": "sound",
+     "items": [
+      {
+       "id": "a1-ex-m2-family-t3",
+       "skill": "sound",
+       "promptUz": "Daniel surat körsatyapti. U kim haqida gapiryapti?",
+       "audioId": "a0-p1-303",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Ukasi"
+        },
+        {
+         "id": "o2",
+         "text": "Öğli"
+        },
+        {
+         "id": "o3",
+         "text": "Otasi"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "My sözidan keyingi sözni eşiting: u kim haqidaligini aytadi.",
+       "whyUz": "My son — öğlim. Uka — brother, ota — father."
+      },
+      {
+       "id": "a1-ex-m2-family-t3b",
+       "skill": "sound",
+       "promptUz": "Daniel surat körsatyapti. U kim haqida gapiryapti?",
+       "audioId": "a0-p1-304",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Ota-onasi"
+        },
+        {
+         "id": "o2",
+         "text": "Farzandlari"
+        },
+        {
+         "id": "o3",
+         "text": "Döstlari"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "My sözidan keyingi sözni eşiting: u kim haqidaligini aytadi.",
+       "whyUz": "Parents — ota-ona. Farzandlar — children, döstlar — friends."
+      },
+      {
+       "id": "a1-ex-m2-family-t3c",
+       "skill": "sound",
+       "promptUz": "Daniel surat körsatyapti. U kim haqida gapiryapti?",
+       "audioId": "a0-p1-305",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Opalari"
+        },
+        {
+         "id": "o2",
+         "text": "Öğillari"
+        },
+        {
+         "id": "o3",
+         "text": "Qizlari"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "My sözidan keyingi sözni eşiting: u kim haqidaligini aytadi.",
+       "whyUz": "Daughters — qizlar. Öğillar — sons, opalar — sisters."
+      }
+     ]
+    },
+    {
+     "skill": "contrast",
+     "items": [
+      {
+       "id": "a1-ex-m2-family-t4",
+       "skill": "contrast",
+       "promptUz": "Boş joyga qaysi söz mos? Sara is a teacher. ___ school is in Tashkent.",
+       "options": [
+        {
+         "id": "o1",
+         "text": "His"
+        },
+        {
+         "id": "o2",
+         "text": "She"
+        },
+        {
+         "id": "o3",
+         "text": "Her"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Egasi erkak — his, ayol — her, ikki yoki undan köp odam — their.",
+       "whyUz": "Sara — ayol: her school."
+      },
+      {
+       "id": "a1-ex-m2-family-t4b",
+       "skill": "contrast",
+       "promptUz": "Boş joyga qaysi söz mos? Daniel and Sara have two daughters. ___ daughters are at school.",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Their"
+        },
+        {
+         "id": "o2",
+         "text": "They"
+        },
+        {
+         "id": "o3",
+         "text": "Them"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Egasi erkak — his, ayol — her, ikki yoki undan köp odam — their.",
+       "whyUz": "Ikki kişi: their daughters — ularning qizlari."
+      },
+      {
+       "id": "a1-ex-m2-family-t4c",
+       "skill": "contrast",
+       "promptUz": "Boş joyga qaysi söz mos? Daniel is an engineer. ___ office is near the park.",
+       "options": [
+        {
+         "id": "o1",
+         "text": "He"
+        },
+        {
+         "id": "o2",
+         "text": "His"
+        },
+        {
+         "id": "o3",
+         "text": "Her"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Egasi erkak — his, ayol — her, ikki yoki undan köp odam — their.",
+       "whyUz": "Daniel — erkak: his office."
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "id": "a1-ex-m2-family-r1",
+     "skill": "case",
+     "promptUz": "Daniel oilangiz haqida sörayapti. Qaysi javob mos?",
+     "audioId": "a0-p1-299",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Yes, I do."
+      },
+      {
+       "id": "o2",
+       "text": "Yes, I am."
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Kim haqida söralyapti: brother — u (he), sister va mother — u (she). Javob ham şunga mos böladi.",
+     "whyUz": "Are you married? — Oilalimisiz? Javob: Yes, I am."
+    },
+    {
+     "id": "a1-ex-m2-family-r2",
+     "skill": "name",
+     "promptUz": "Danieldan «Singlingiz bormi?» deb söramoqçisiz. Qaysi savol töğri?",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Do you have a sister?"
+      },
+      {
+       "id": "o2",
+       "text": "Are you have a sister?"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Savol tartibi: söroq sözi, keyin do, does yoki is, keyin odam. He va she bilan does keladi.",
+     "whyUz": "Have bilan do keladi: Do you have …?"
+    },
+    {
+     "id": "a1-ex-m2-family-r3",
+     "skill": "sound",
+     "promptUz": "Daniel surat körsatyapti. U kim haqida gapiryapti?",
+     "audioId": "a0-p1-306",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Onasi"
+      },
+      {
+       "id": "o2",
+       "text": "Buvisi"
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "My sözidan keyingi sözni eşiting: u kim haqidaligini aytadi.",
+     "whyUz": "Grandmother — buvi, mother — ona."
+    },
+    {
+     "id": "a1-ex-m2-family-r4",
+     "skill": "contrast",
+     "promptUz": "Boş joyga qaysi söz mos? My sister is a nurse. ___ name is Leyla.",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Her"
+      },
+      {
+       "id": "o2",
+       "text": "His"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Egasi erkak — his, ayol — her, ikki yoki undan köp odam — their.",
+     "whyUz": "Sister — ayol: her name."
+    }
+   ]
+  },
+  {
+   "level": "A1",
+   "moduleUz": "Yangi taniş",
+   "minutesUz": "10–12 daqiqa",
+   "sourceUz": "Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Kokoro-82M). Til mutaxassisi körigi: kutilmoqda.",
+   "id": "a1-m2-write-about-friend",
+   "titleUz": "Yangi taniş haqida yoziş",
+   "headingUz": "Daftardagi yozuv",
+   "upper": "She",
+   "lower": "She",
+   "goalsUz": {
+    "case": "Odam haqida eşitganimni qisqa yozib ola olaman.",
+    "name": "Qisqa yozuvdan boşqa odam haqida töğri gap tuza olaman.",
+    "sound": "Gapni katta harf va tiniş belgisi bilan töğri yoza olaman.",
+    "contrast": "Ikki fikrni and, but yoki because bilan boğlay olaman."
+   },
+   "skillsUz": {
+    "case": "Eşitib yozib oliş",
+    "name": "Yozuvdan gap tuziş",
+    "sound": "Töğri yozuv",
+    "contrast": "Gaplarni boğlaş"
+   },
+   "examples": {
+    "case": {
+     "textUz": "«She’s from Turkey» — Country: Turkey.",
+     "clips": [
+      {
+       "audioId": "a0-p1-307",
+       "labelUz": "She’s from Turkey."
+      }
+     ]
+    },
+    "name": {
+     "textUz": "Work: hospital — She works in a hospital. Fe’lda -s bor.",
+     "clips": [
+      {
+       "audioId": "a0-p1-308",
+       "labelUz": "She works in a hospital."
+      }
+     ]
+    },
+    "sound": {
+     "textUz": "Leyla, Turkey, English, Monday — doim katta harf bilan.",
+     "clips": []
+    },
+    "contrast": {
+     "textUz": "But ikki qarama-qarşi fikrni boğlaydi.",
+     "clips": [
+      {
+       "audioId": "a0-p1-311",
+       "labelUz": "She likes tea, but she doesn’t like coffee."
+      }
+     ]
+    }
+   },
+   "book": [
+    {
+     "kind": "goal",
+     "titleUz": "Leyla haqida beş gap",
+     "textUz": "Klubga Leyla ham qöşildi. Siz guruh uçun u haqida beş gap yozasiz. Avval qisqa yozib olasiz, keyin gap tuzasiz. Masalan:",
+     "audioId": "a0-p1-307",
+     "phraseEn": "She’s from Turkey.",
+     "phraseUz": "U Turkiyadan."
+    },
+    {
+     "kind": "sounds",
+     "titleUz": "Qisqa yozuv va tayyor gap",
+     "textUz": "Çapda daftardagi qator, öngda undan tuzilgan gap.",
+     "noteUz": "She, he bilan fe’lga -s qöşiladi: I live, lekin she lives.",
+     "rows": [
+      {
+       "mark": "Work",
+       "wordEn": "She works in a hospital.",
+       "wordUz": "U kasalxonada işlaydi.",
+       "audioId": "a0-p1-308"
+      },
+      {
+       "mark": "Home",
+       "wordEn": "She lives with her sister.",
+       "wordUz": "U opasi bilan yaşaydi.",
+       "audioId": "a0-p1-309"
+      },
+      {
+       "mark": "Languages",
+       "wordEn": "She speaks Turkish and English.",
+       "wordUz": "U turkça va inglizça gapiradi.",
+       "audioId": "a0-p1-310"
+      }
+     ]
+    },
+    {
+     "kind": "summary",
+     "titleUz": "Yozib bölgaç tekşiring",
+     "mistakeUz": "Köp uçraydigan xato: She live in Tashkent. She bor joyda fe’l -s oladi: She lives in Tashkent.",
+     "pointsUz": [
+      "Gap katta harf bilan boşlanib, nuqta bilan tugaydi.",
+      "Ism, davlat, şahar, til va hafta kuni katta harf bilan: Leyla, Turkey, English, Monday.",
+      "Ikki gapni and, but yoki because bilan boğlang."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "item",
+     "mode": "sample",
+     "item": {
+      "id": "a1-ex-m2-write-w1",
+      "skill": "case",
+      "promptUz": "Leyla haqidagi gapni tinglang. Daftarga nima deb yozasiz?",
+      "audioId": "a0-p1-307",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Country: Korea"
+       },
+       {
+        "id": "o2",
+        "text": "City: Turkey"
+       },
+       {
+        "id": "o3",
+        "text": "Country: Turkey"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Ikki narsani tekşiring: qaysi qator (City, Work, Likes) va undagi ma’lumot.",
+      "whyUz": "Turkey — davlat, şuning uçun Country qatoriga yoziladi."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m2-write-w2",
+      "skill": "sound",
+      "promptUz": "Qaysi gap töğri yozilgan?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Leyla is from Turkey."
+       },
+       {
+        "id": "o2",
+        "text": "leyla is from Turkey."
+       },
+       {
+        "id": "o3",
+        "text": "Leyla is from turkey."
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Uç narsaga qarang: gap boşi, ism va joy nomlari, oxirgi belgi.",
+      "whyUz": "Ism ham, davlat nomi ham katta harf bilan: Leyla, Turkey."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m2-write-w3",
+      "skill": "name",
+      "promptUz": "Daftarda Leyla haqida yozilgan: «City: Tashkent» Undan qaysi gap töğri tuzilgan?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "She live in Tashkent."
+       },
+       {
+        "id": "o2",
+        "text": "She lives in Tashkent."
+       },
+       {
+        "id": "o3",
+        "text": "He lives in Tashkent."
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "He va she dan keyin fe’lga -s qöşiladi: lives, works, likes. Kasb esa is a … bilan aytiladi.",
+      "whyUz": "Leyla — she, fe’l -s oladi: She lives."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m2-write-w4",
+      "skill": "case",
+      "promptUz": "Leyla haqidagi gapni tinglang. Daftarga nima deb yozasiz?",
+      "audioId": "a0-p1-308",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Work: hospital"
+       },
+       {
+        "id": "o2",
+        "text": "Work: school"
+       },
+       {
+        "id": "o3",
+        "text": "Home: hospital"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Ikki narsani tekşiring: qaysi qator (City, Work, Likes) va undagi ma’lumot.",
+      "whyUz": "Works in a hospital — kasalxonada işlaydi. Bu Work qatori."
+     }
+    },
+    {
+     "kind": "listen",
+     "id": "compare",
+     "titleUz": "Leyla haqida",
+     "textUz": "Uç gapni tinglang. Har birida fe’l oxiridagi -s ga quloq soling: works, lives, speaks.",
+     "audioIds": [
+      "a0-p1-308",
+      "a0-p1-309",
+      "a0-p1-310"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m2-write-w5",
+      "skill": "contrast",
+      "promptUz": "«Leyla çoyni yoqtiradi, lekin qahvani yoqtirmaydi.» Boş joyga qaysi söz mos? Leyla likes tea, ___ she doesn’t like coffee.",
+      "options": [
+       {
+        "id": "o1",
+        "text": "and"
+       },
+       {
+        "id": "o2",
+        "text": "or"
+       },
+       {
+        "id": "o3",
+        "text": "but"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "And — va, but — lekin, or — yoki, because — çunki. Özbekça gapdagi boğlovçini toping.",
+      "whyUz": "Lekin — but: ikkinçi fikr birinçisiga zid."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m2-write-w6",
+      "skill": "sound",
+      "promptUz": "Qaysi gap töğri yozilgan?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "She speaks english."
+       },
+       {
+        "id": "o2",
+        "text": "She speaks English."
+       },
+       {
+        "id": "o3",
+        "text": "she speaks English."
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Uç narsaga qarang: gap boşi, ism va joy nomlari, oxirgi belgi.",
+      "whyUz": "Til nomi katta harf bilan: English. Gap boşi ham katta harf."
+     }
+    },
+    {
+     "kind": "recall",
+     "id": "write-five",
+     "titleUz": "Endi özingiz yozing",
+     "textUz": "Daftaringizga yangi tanişingiz yoki döstingiz haqida beş gap yozing: ismi, qayerdanligi, işi, oilasi, nimani yoqtirişi. Keyin katta harf, nuqta va fe’ldagi -s ni tekşiring. Bu yozuv ilovada tekşirilmaydi. Ikki namuna gap:",
+     "audioIds": [
+      "a0-p1-308",
+      "a0-p1-311"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m2-write-w7",
+      "skill": "name",
+      "promptUz": "Daftarda Leyla haqida yozilgan: «Job: nurse» Undan qaysi gap töğri tuzilgan?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "She’s a nurse."
+       },
+       {
+        "id": "o2",
+        "text": "She a nurse."
+       },
+       {
+        "id": "o3",
+        "text": "She’s nurse."
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "He va she dan keyin fe’lga -s qöşiladi: lives, works, likes. Kasb esa is a … bilan aytiladi.",
+      "whyUz": "Kasb: she + is + a nurse. Qisqasi: She’s a nurse."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m2-write-w8",
+      "skill": "contrast",
+      "promptUz": "«Leyla turkça va inglizça gapiradi.» Boş joyga qaysi söz mos? Leyla speaks Turkish ___ English.",
+      "options": [
+       {
+        "id": "o1",
+        "text": "but"
+       },
+       {
+        "id": "o2",
+        "text": "and"
+       },
+       {
+        "id": "o3",
+        "text": "because"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "And — va, but — lekin, or — yoki, because — çunki. Özbekça gapdagi boğlovçini toping.",
+      "whyUz": "Va — and: ikki fikr qöşib aytiladi."
+     }
+    }
+   ],
+   "test": [
+    {
+     "skill": "case",
+     "items": [
+      {
+       "id": "a1-ex-m2-write-t1",
+       "skill": "case",
+       "promptUz": "Leyla haqidagi gapni tinglang. Daftarga nima deb yozasiz?",
+       "audioId": "a0-p1-309",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Home: alone"
+        },
+        {
+         "id": "o2",
+         "text": "Home: with her sister"
+        },
+        {
+         "id": "o3",
+         "text": "Work: with her sister"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Ikki narsani tekşiring: qaysi qator (City, Work, Likes) va undagi ma’lumot.",
+       "whyUz": "Lives with her sister — opasi yoki singlisi bilan yaşaydi. Bu Home qatori."
+      },
+      {
+       "id": "a1-ex-m2-write-t1b",
+       "skill": "case",
+       "promptUz": "Leyla haqidagi gapni tinglang. Daftarga nima deb yozasiz?",
+       "audioId": "a0-p1-310",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Languages: Turkish, English"
+        },
+        {
+         "id": "o2",
+         "text": "Languages: English"
+        },
+        {
+         "id": "o3",
+         "text": "Country: England"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Ikki narsani tekşiring: qaysi qator (City, Work, Likes) va undagi ma’lumot.",
+       "whyUz": "Ikkita til aytildi: Turkish and English."
+      },
+      {
+       "id": "a1-ex-m2-write-t1c",
+       "skill": "case",
+       "promptUz": "Leyla haqidagi gapni tinglang. Daftarga nima deb yozasiz?",
+       "audioId": "a0-p1-311",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Likes: coffee"
+        },
+        {
+         "id": "o2",
+         "text": "Doesn’t like: tea"
+        },
+        {
+         "id": "o3",
+         "text": "Likes: tea"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Ikki narsani tekşiring: qaysi qator (City, Work, Likes) va undagi ma’lumot.",
+       "whyUz": "Likes tea — çoyni yoqtiradi. Doesn’t like coffee — qahvani yoqtirmaydi."
+      }
+     ]
+    },
+    {
+     "skill": "name",
+     "items": [
+      {
+       "id": "a1-ex-m2-write-t2",
+       "skill": "name",
+       "promptUz": "Daftarda Leyla haqida yozilgan: «Languages: English» Undan qaysi gap töğri tuzilgan?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "She speak English."
+        },
+        {
+         "id": "o2",
+         "text": "He speaks English."
+        },
+        {
+         "id": "o3",
+         "text": "She speaks English."
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "He va she dan keyin fe’lga -s qöşiladi: lives, works, likes. Kasb esa is a … bilan aytiladi.",
+       "whyUz": "Leyla — she, fe’l -s oladi: speaks."
+      },
+      {
+       "id": "a1-ex-m2-write-t2b",
+       "skill": "name",
+       "promptUz": "Daftarda Aziz haqida yozilgan: «Work: bank» Undan qaysi gap töğri tuzilgan?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "He works in a bank."
+        },
+        {
+         "id": "o2",
+         "text": "He work in a bank."
+        },
+        {
+         "id": "o3",
+         "text": "She works in a bank."
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "He va she dan keyin fe’lga -s qöşiladi: lives, works, likes. Kasb esa is a … bilan aytiladi.",
+       "whyUz": "Aziz — he, fe’l -s oladi: works."
+      },
+      {
+       "id": "a1-ex-m2-write-t2c",
+       "skill": "name",
+       "promptUz": "Daftarda Malika haqida yozilgan: «Likes: music» Undan qaysi gap töğri tuzilgan?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "She like music."
+        },
+        {
+         "id": "o2",
+         "text": "She likes music."
+        },
+        {
+         "id": "o3",
+         "text": "She’s like music."
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "He va she dan keyin fe’lga -s qöşiladi: lives, works, likes. Kasb esa is a … bilan aytiladi.",
+       "whyUz": "Likes — fe’l, yonida is kerak emas."
+      }
+     ]
+    },
+    {
+     "skill": "sound",
+     "items": [
+      {
+       "id": "a1-ex-m2-write-t3",
+       "skill": "sound",
+       "promptUz": "Qaysi gap töğri yozilgan?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Daniel lives in tashkent."
+        },
+        {
+         "id": "o2",
+         "text": "daniel lives in Tashkent."
+        },
+        {
+         "id": "o3",
+         "text": "Daniel lives in Tashkent."
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Uç narsaga qarang: gap boşi, ism va joy nomlari, oxirgi belgi.",
+       "whyUz": "Ism ham, şahar nomi ham katta harf bilan."
+      },
+      {
+       "id": "a1-ex-m2-write-t3b",
+       "skill": "sound",
+       "promptUz": "Qaysi gap töğri yozilgan?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Is he from Canada?"
+        },
+        {
+         "id": "o2",
+         "text": "Is he from Canada."
+        },
+        {
+         "id": "o3",
+         "text": "is he from Canada?"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Uç narsaga qarang: gap boşi, ism va joy nomlari, oxirgi belgi.",
+       "whyUz": "Savol söroq belgisi bilan tugaydi, gap boşi katta harf."
+      },
+      {
+       "id": "a1-ex-m2-write-t3c",
+       "skill": "sound",
+       "promptUz": "Qaysi gap töğri yozilgan?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "We meet on sunday."
+        },
+        {
+         "id": "o2",
+         "text": "We meet on Sunday."
+        },
+        {
+         "id": "o3",
+         "text": "we meet on Sunday."
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Uç narsaga qarang: gap boşi, ism va joy nomlari, oxirgi belgi.",
+       "whyUz": "Hafta kuni inglizçada doim katta harf bilan: Sunday."
+      }
+     ]
+    },
+    {
+     "skill": "contrast",
+     "items": [
+      {
+       "id": "a1-ex-m2-write-t4",
+       "skill": "contrast",
+       "promptUz": "«Daniel Kanadadan, lekin Toşkentda yaşaydi.» Boş joyga qaysi söz mos? Daniel is from Canada, ___ he lives in Tashkent.",
+       "options": [
+        {
+         "id": "o1",
+         "text": "but"
+        },
+        {
+         "id": "o2",
+         "text": "or"
+        },
+        {
+         "id": "o3",
+         "text": "because"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "And — va, but — lekin, or — yoki, because — çunki. Özbekça gapdagi boğlovçini toping.",
+       "whyUz": "Lekin — but: ikkinçi fikr birinçisiga zid."
+      },
+      {
+       "id": "a1-ex-m2-write-t4b",
+       "skill": "contrast",
+       "promptUz": "«Aziz inglizça öqiydi, çunki Kanadaga bormoqçi.» Boş joyga qaysi söz mos? Aziz studies English ___ he wants to go to Canada.",
+       "options": [
+        {
+         "id": "o1",
+         "text": "but"
+        },
+        {
+         "id": "o2",
+         "text": "because"
+        },
+        {
+         "id": "o3",
+         "text": "or"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "And — va, but — lekin, or — yoki, because — çunki. Özbekça gapdagi boğlovçini toping.",
+       "whyUz": "Çunki — because. U sababni bildiradi."
+      },
+      {
+       "id": "a1-ex-m2-write-t4c",
+       "skill": "contrast",
+       "promptUz": "«Malika hamşira va kasalxonada işlaydi.» Boş joyga qaysi söz mos? Malika is a nurse ___ she works in a hospital.",
+       "options": [
+        {
+         "id": "o1",
+         "text": "or"
+        },
+        {
+         "id": "o2",
+         "text": "but"
+        },
+        {
+         "id": "o3",
+         "text": "and"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "And — va, but — lekin, or — yoki, because — çunki. Özbekça gapdagi boğlovçini toping.",
+       "whyUz": "Va — and: ikki fikr qöşib aytiladi."
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "id": "a1-ex-m2-write-r1",
+     "skill": "case",
+     "promptUz": "Leyla haqidagi gapni tinglang. Daftarga nima deb yozasiz?",
+     "audioId": "a0-p1-312",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Gets up: 6:00"
+      },
+      {
+       "id": "o2",
+       "text": "Gets up: 7:00"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Ikki narsani tekşiring: qaysi qator (City, Work, Likes) va undagi ma’lumot.",
+     "whyUz": "At six — soat 6 da."
+    },
+    {
+     "id": "a1-ex-m2-write-r2",
+     "skill": "name",
+     "promptUz": "Daftarda Aziz haqida yozilgan: «City: Bukhara» Undan qaysi gap töğri tuzilgan?",
+     "options": [
+      {
+       "id": "o1",
+       "text": "He live in Bukhara."
+      },
+      {
+       "id": "o2",
+       "text": "He lives in Bukhara."
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "He va she dan keyin fe’lga -s qöşiladi: lives, works, likes. Kasb esa is a … bilan aytiladi.",
+     "whyUz": "He bilan fe’l -s oladi: lives."
+    },
+    {
+     "id": "a1-ex-m2-write-r3",
+     "skill": "sound",
+     "promptUz": "Qaysi gap töğri yozilgan?",
+     "options": [
+      {
+       "id": "o1",
+       "text": "I am Aziz."
+      },
+      {
+       "id": "o2",
+       "text": "i am Aziz."
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Uç narsaga qarang: gap boşi, ism va joy nomlari, oxirgi belgi.",
+     "whyUz": "I — «men» doim katta harf bilan yoziladi."
+    },
+    {
+     "id": "a1-ex-m2-write-r4",
+     "skill": "contrast",
+     "promptUz": "«Uyimiz kiçik, lekin çiroyli.» Boş joyga qaysi söz mos? Our house is small, ___ it is nice.",
+     "options": [
+      {
+       "id": "o1",
+       "text": "or"
+      },
+      {
+       "id": "o2",
+       "text": "but"
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "And — va, but — lekin, or — yoki, because — çunki. Özbekça gapdagi boğlovçini toping.",
+     "whyUz": "Lekin — but: ikkinçi fikr birinçisiga zid."
+    }
+   ]
+  },
+  {
+   "level": "A1",
+   "moduleUz": "Yangi taniş",
+   "minutesUz": "10–12 daqiqa",
+   "sourceUz": "Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Kokoro-82M). Til mutaxassisi körigi: kutilmoqda.",
+   "id": "a1-m2-pass-on",
+   "titleUz": "Joy va vaqtni yetkaziş",
+   "headingUz": "Ovozli xabar",
+   "upper": "6:30",
+   "lower": "6:30",
+   "goalsUz": {
+    "case": "Ovozli xabardan uçraşuv vaqtini topa olaman.",
+    "name": "Odam qayerda turganini eşitib tuşunaman.",
+    "sound": "Inglizça xabardagi joy va vaqtni döstimga özbekça yetkaza olaman.",
+    "contrast": "Özbekça xabardagi joy va vaqtni inglizça ayta olaman."
+   },
+   "skillsUz": {
+    "case": "Uçraşuv vaqti",
+    "name": "Qayerda turibdi",
+    "sound": "Özbekça yetkaziş",
+    "contrast": "Inglizça yetkaziş"
+   },
+   "examples": {
+    "case": {
+     "textUz": "Half past six — olti yarim, 6:30.",
+     "clips": [
+      {
+       "audioId": "a0-p1-314",
+       "labelUz": "Let’s meet at half past six."
+      }
+     ]
+    },
+    "name": {
+     "textUz": "In front of — oldida, next to — yonida.",
+     "clips": [
+      {
+       "audioId": "a0-p1-319",
+       "labelUz": "I’m in front of the school."
+      },
+      {
+       "audioId": "a0-p1-320",
+       "labelUz": "I’m next to the bank."
+      }
+     ]
+    },
+    "sound": {
+     "textUz": "Park — joy, five — soat. Soat oldidan at keladi.",
+     "clips": [
+      {
+       "audioId": "a0-p1-325",
+       "labelUz": "Meet me at the park at five."
+      }
+     ]
+    },
+    "contrast": {
+     "textUz": "Tartib: Meet + kim bilan + joy + vaqt.",
+     "clips": [
+      {
+       "audioId": "a0-p1-331",
+       "labelUz": "Meet Daniel at the park at five."
+      }
+     ]
+    }
+   },
+   "book": [
+    {
+     "kind": "goal",
+     "titleUz": "Ikki döst orasida",
+     "textUz": "Aziz inglizça tuşunmaydi, Daniel esa özbekça bilmaydi. Ular siz orqali uçraşuvni kelişişadi. Daniel Azizga şunday dedi:",
+     "audioId": "a0-p1-325",
+     "phraseEn": "Meet me at the park at five.",
+     "phraseUz": "Soat 5 da boğda uçraşaylik."
+    },
+    {
+     "kind": "sounds",
+     "titleUz": "Soatni eşitiş",
+     "textUz": "Past — ötdi, to — qoldi.",
+     "noteUz": "Half past six — olti yarim. Half sözini eşitib, soatni bittaga oşirib yubormang.",
+     "rows": [
+      {
+       "mark": "6:30",
+       "wordEn": "Let’s meet at half past six.",
+       "wordUz": "Olti yarimda uçraşaylik.",
+       "audioId": "a0-p1-314"
+      },
+      {
+       "mark": "5:15",
+       "wordEn": "Let’s meet at a quarter past five.",
+       "wordUz": "Beşdan çorak ötganda uçraşaylik.",
+       "audioId": "a0-p1-316"
+      },
+      {
+       "mark": "7:45",
+       "wordEn": "Let’s meet at a quarter to eight.",
+       "wordUz": "Sakkizga çorak qolganda uçraşaylik.",
+       "audioId": "a0-p1-317"
+      }
+     ]
+    },
+    {
+     "kind": "summary",
+     "titleUz": "Esda tuting",
+     "mistakeUz": "Köp uçraydigan xato: at Sunday, on five. Soat bilan at, kun bilan on keladi: on Sunday at five.",
+     "pointsUz": [
+      "Yetkazişda uç narsa: qayerda, qaysi kun, soat neçada.",
+      "Me sözini almaştiring: Meet me … — Meet Daniel …",
+      "Aniq eşitmagan bölsangiz, qayta sörang: Can you say that again, please?"
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "item",
+     "mode": "sample",
+     "item": {
+      "id": "a1-ex-m2-pass-w1",
+      "skill": "case",
+      "promptUz": "Danielning ovozli xabarini tinglang. Soat neçada uçraşasiz?",
+      "audioId": "a0-p1-313",
+      "options": [
+       {
+        "id": "o1",
+        "text": "5:00"
+       },
+       {
+        "id": "o2",
+        "text": "6:00"
+       },
+       {
+        "id": "o3",
+        "text": "7:00"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Half past six — 6:30. A quarter past five — 5:15. A quarter to eight — 7:45.",
+      "whyUz": "At six — soat 6 da."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m2-pass-w2",
+      "skill": "sound",
+      "promptUz": "Danielning xabarini tinglang. Azizga qanday aytasiz?",
+      "audioId": "a0-p1-325",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Soat 5 da boğda"
+       },
+       {
+        "id": "o2",
+        "text": "Soat 9 da boğda"
+       },
+       {
+        "id": "o3",
+        "text": "Soat 5 da bozorda"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Uç narsani alohida eşiting: qayerda, qaysi kun, soat neçada.",
+      "whyUz": "The park — boğ, at five — soat 5 da."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m2-pass-w3",
+      "skill": "name",
+      "promptUz": "Daniel telefon qildi. U qayerda turibdi?",
+      "audioId": "a0-p1-319",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Maktab orqasida"
+       },
+       {
+        "id": "o2",
+        "text": "Maktab içida"
+       },
+       {
+        "id": "o3",
+        "text": "Maktab oldida"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Joy sözidan oldingi predlogni eşiting: in front of — oldida, behind — orqasida, next to — yonida, in — içida.",
+      "whyUz": "In front of — oldida. Orqasida — behind, içida — in."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m2-pass-w4",
+      "skill": "case",
+      "promptUz": "Danielning ovozli xabarini tinglang. Soat neçada uçraşasiz?",
+      "audioId": "a0-p1-314",
+      "options": [
+       {
+        "id": "o1",
+        "text": "6:30"
+       },
+       {
+        "id": "o2",
+        "text": "5:30"
+       },
+       {
+        "id": "o3",
+        "text": "6:15"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Half past six — 6:30. A quarter past five — 5:15. A quarter to eight — 7:45.",
+      "whyUz": "Half past six — oltidan yarim soat ötdi, 6:30."
+     }
+    },
+    {
+     "kind": "listen",
+     "id": "compare",
+     "titleUz": "Me örniga ism",
+     "textUz": "Birinçi gapni Daniel aytdi, ikkinçisini siz Azizga yetkazasiz. Farqi bitta sözda: me va Daniel.",
+     "audioIds": [
+      "a0-p1-325",
+      "a0-p1-331"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m2-pass-w5",
+      "skill": "contrast",
+      "promptUz": "Aziz yozdi: «Soat 5 da maktab oldida kutaman.» Danielga qanday aytasiz?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Meet Aziz behind the school at five."
+       },
+       {
+        "id": "o2",
+        "text": "Meet Aziz in front of the school at five."
+       },
+       {
+        "id": "o3",
+        "text": "Meet Aziz in front of the school at nine."
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Uç narsani tekşiring: joy, kun va soat. Uçalasi ham özbekça xabardagidek böliş kerak.",
+      "whyUz": "Maktab oldida — in front of the school, soat 5 da — at five."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m2-pass-w6",
+      "skill": "sound",
+      "promptUz": "Danielning xabarini tinglang. Azizga qanday aytasiz?",
+      "audioId": "a0-p1-326",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Şanba kuni soat 3 da kafega"
+       },
+       {
+        "id": "o2",
+        "text": "Yakşanba kuni soat 2 da kafega"
+       },
+       {
+        "id": "o3",
+        "text": "Yakşanba kuni soat 3 da kafega"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Uç narsani alohida eşiting: qayerda, qaysi kun, soat neçada.",
+      "whyUz": "Sunday — yakşanba, at three — soat 3 da. Şanba — Saturday."
+     }
+    },
+    {
+     "kind": "recall",
+     "id": "say-aloud",
+     "titleUz": "Özingiz yetkazing",
+     "textUz": "Aziz yozdi: «Soat 5 da maktab oldida kutaman.» Buni Danielga inglizça, ovoz çiqarib ayting. Joy va soat aytildimi? Keyin namunani tinglang.",
+     "audioIds": [
+      "a0-p1-332"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m2-pass-w7",
+      "skill": "name",
+      "promptUz": "Daniel telefon qildi. U qayerda turibdi?",
+      "audioId": "a0-p1-320",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Bank yonida"
+       },
+       {
+        "id": "o2",
+        "text": "Bank içida"
+       },
+       {
+        "id": "o3",
+        "text": "Bank orqasida"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Joy sözidan oldingi predlogni eşiting: in front of — oldida, behind — orqasida, next to — yonida, in — içida.",
+      "whyUz": "Next to — yonida."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m2-pass-w8",
+      "skill": "contrast",
+      "promptUz": "Aziz yozdi: «Şanba kuni soat 10 da bozorda uçraşaylik.» Danielga qanday aytasiz?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Meet Aziz at the market on Sunday at ten."
+       },
+       {
+        "id": "o2",
+        "text": "Meet Aziz at the market on Saturday at ten."
+       },
+       {
+        "id": "o3",
+        "text": "Meet Aziz at the market on Saturday at two."
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Uç narsani tekşiring: joy, kun va soat. Uçalasi ham özbekça xabardagidek böliş kerak.",
+      "whyUz": "Şanba — Saturday, kun bilan on. Soat 10 da — at ten."
+     }
+    }
+   ],
+   "test": [
+    {
+     "skill": "case",
+     "items": [
+      {
+       "id": "a1-ex-m2-pass-t1",
+       "skill": "case",
+       "promptUz": "Danielning ovozli xabarini tinglang. Soat neçada uçraşasiz?",
+       "audioId": "a0-p1-315",
+       "options": [
+        {
+         "id": "o1",
+         "text": "3:30"
+        },
+        {
+         "id": "o2",
+         "text": "4:15"
+        },
+        {
+         "id": "o3",
+         "text": "4:30"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Half past six — 6:30. A quarter past five — 5:15. A quarter to eight — 7:45.",
+       "whyUz": "Half past four — törtdan yarim soat ötdi, 4:30."
+      },
+      {
+       "id": "a1-ex-m2-pass-t1b",
+       "skill": "case",
+       "promptUz": "Danielning ovozli xabarini tinglang. Soat neçada uçraşasiz?",
+       "audioId": "a0-p1-316",
+       "options": [
+        {
+         "id": "o1",
+         "text": "5:15"
+        },
+        {
+         "id": "o2",
+         "text": "5:45"
+        },
+        {
+         "id": "o3",
+         "text": "5:30"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Half past six — 6:30. A quarter past five — 5:15. A quarter to eight — 7:45.",
+       "whyUz": "A quarter past five — beşdan 15 daqiqa ötdi, 5:15."
+      },
+      {
+       "id": "a1-ex-m2-pass-t1c",
+       "skill": "case",
+       "promptUz": "Danielning ovozli xabarini tinglang. Soat neçada uçraşasiz?",
+       "audioId": "a0-p1-317",
+       "options": [
+        {
+         "id": "o1",
+         "text": "8:15"
+        },
+        {
+         "id": "o2",
+         "text": "7:45"
+        },
+        {
+         "id": "o3",
+         "text": "8:45"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Half past six — 6:30. A quarter past five — 5:15. A quarter to eight — 7:45.",
+       "whyUz": "A quarter to eight — sakkizga 15 daqiqa qoldi, 7:45."
+      }
+     ]
+    },
+    {
+     "skill": "name",
+     "items": [
+      {
+       "id": "a1-ex-m2-pass-t2",
+       "skill": "name",
+       "promptUz": "Daniel telefon qildi. U qayerda turibdi?",
+       "audioId": "a0-p1-321",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Avtobus bekatida"
+        },
+        {
+         "id": "o2",
+         "text": "Avtobus içida"
+        },
+        {
+         "id": "o3",
+         "text": "Vokzalda"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Joy sözidan oldingi predlogni eşiting: in front of — oldida, behind — orqasida, next to — yonida, in — içida.",
+       "whyUz": "Bus stop — avtobus bekati. Avtobus içida — on the bus."
+      },
+      {
+       "id": "a1-ex-m2-pass-t2b",
+       "skill": "name",
+       "promptUz": "Daniel telefon qildi. U qayerda turibdi?",
+       "audioId": "a0-p1-322",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Vokzal oldida"
+        },
+        {
+         "id": "o2",
+         "text": "Vokzal içida"
+        },
+        {
+         "id": "o3",
+         "text": "Vokzal orqasida"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Joy sözidan oldingi predlogni eşiting: in front of — oldida, behind — orqasida, next to — yonida, in — içida.",
+       "whyUz": "Behind — orqasida."
+      },
+      {
+       "id": "a1-ex-m2-pass-t2c",
+       "skill": "name",
+       "promptUz": "Daniel telefon qildi. U qayerda turibdi?",
+       "audioId": "a0-p1-323",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Kutubxona yonida"
+        },
+        {
+         "id": "o2",
+         "text": "Kutubxona içida"
+        },
+        {
+         "id": "o3",
+         "text": "Kutubxona orqasida"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Joy sözidan oldingi predlogni eşiting: in front of — oldida, behind — orqasida, next to — yonida, in — içida.",
+       "whyUz": "In — içida, library — kutubxona."
+      }
+     ]
+    },
+    {
+     "skill": "sound",
+     "items": [
+      {
+       "id": "a1-ex-m2-pass-t3",
+       "skill": "sound",
+       "promptUz": "Danielning xabarini tinglang. Azizga qanday aytasiz?",
+       "audioId": "a0-p1-327",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Soat 7 da vokzalda"
+        },
+        {
+         "id": "o2",
+         "text": "Soat 11 da vokzalda"
+        },
+        {
+         "id": "o3",
+         "text": "Soat 7 da bekatda"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Uç narsani alohida eşiting: qayerda, qaysi kun, soat neçada.",
+       "whyUz": "Station — vokzal, at seven — soat 7 da."
+      },
+      {
+       "id": "a1-ex-m2-pass-t3b",
+       "skill": "sound",
+       "promptUz": "Danielning xabarini tinglang. Malikaga qanday aytasiz?",
+       "audioId": "a0-p1-328",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Duşanba kuni soat 2 da ofisga"
+        },
+        {
+         "id": "o2",
+         "text": "Duşanba kuni soat 10 da ofisga"
+        },
+        {
+         "id": "o3",
+         "text": "Yakşanba kuni soat 10 da ofisga"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Uç narsani alohida eşiting: qayerda, qaysi kun, soat neçada.",
+       "whyUz": "Monday — duşanba, at ten — soat 10 da."
+      },
+      {
+       "id": "a1-ex-m2-pass-t3c",
+       "skill": "sound",
+       "promptUz": "Danielning xabarini tinglang. Azizga qanday aytasiz?",
+       "audioId": "a0-p1-329",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Dars payşanba kuni soat 4 da"
+        },
+        {
+         "id": "o2",
+         "text": "Dars juma kuni soat 5 da"
+        },
+        {
+         "id": "o3",
+         "text": "Dars juma kuni soat 4 da"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Uç narsani alohida eşiting: qayerda, qaysi kun, soat neçada.",
+       "whyUz": "Friday — juma, at four — soat 4 da. Payşanba — Thursday."
+      }
+     ]
+    },
+    {
+     "skill": "contrast",
+     "items": [
+      {
+       "id": "a1-ex-m2-pass-t4",
+       "skill": "contrast",
+       "promptUz": "Malika yozdi: «Soat 7 da vokzalda kutaman.» Danielga qanday aytasiz?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Meet Malika at the station at six."
+        },
+        {
+         "id": "o2",
+         "text": "Meet Malika at the bus stop at seven."
+        },
+        {
+         "id": "o3",
+         "text": "Meet Malika at the station at seven."
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Uç narsani tekşiring: joy, kun va soat. Uçalasi ham özbekça xabardagidek böliş kerak.",
+       "whyUz": "Vokzal — station, soat 7 da — at seven."
+      },
+      {
+       "id": "a1-ex-m2-pass-t4b",
+       "skill": "contrast",
+       "promptUz": "Aziz yozdi: «Juma kuni soat 3 da kutubxonada kutaman.» Danielga qanday aytasiz?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Meet Aziz at the library on Friday at three."
+        },
+        {
+         "id": "o2",
+         "text": "Meet Aziz at the library on Monday at three."
+        },
+        {
+         "id": "o3",
+         "text": "Meet Aziz at the market on Friday at three."
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Uç narsani tekşiring: joy, kun va soat. Uçalasi ham özbekça xabardagidek böliş kerak.",
+       "whyUz": "Juma — Friday, kutubxona — library."
+      },
+      {
+       "id": "a1-ex-m2-pass-t4c",
+       "skill": "contrast",
+       "promptUz": "Aziz yozdi: «Soat 6 da bank yonida kutaman.» Danielga qanday aytasiz?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Meet Aziz behind the bank at six."
+        },
+        {
+         "id": "o2",
+         "text": "Meet Aziz next to the bank at six."
+        },
+        {
+         "id": "o3",
+         "text": "Meet Aziz next to the bank at seven."
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Uç narsani tekşiring: joy, kun va soat. Uçalasi ham özbekça xabardagidek böliş kerak.",
+       "whyUz": "Yonida — next to, soat 6 da — at six."
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "id": "a1-ex-m2-pass-r1",
+     "skill": "case",
+     "promptUz": "Danielning ovozli xabarini tinglang. Soat neçada uçraşasiz?",
+     "audioId": "a0-p1-318",
+     "options": [
+      {
+       "id": "o1",
+       "text": "5:00"
+      },
+      {
+       "id": "o2",
+       "text": "9:00"
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Half past six — 6:30. A quarter past five — 5:15. A quarter to eight — 7:45.",
+     "whyUz": "Nine — töqqiz. Beş — five."
+    },
+    {
+     "id": "a1-ex-m2-pass-r2",
+     "skill": "name",
+     "promptUz": "Daniel telefon qildi. U qayerda turibdi?",
+     "audioId": "a0-p1-324",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Bozorda"
+      },
+      {
+       "id": "o2",
+       "text": "Maktabda"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Joy sözidan oldingi predlogni eşiting: in front of — oldida, behind — orqasida, next to — yonida, in — içida.",
+     "whyUz": "Market — bozor, maktab — school."
+    },
+    {
+     "id": "a1-ex-m2-pass-r3",
+     "skill": "sound",
+     "promptUz": "Danielning xabarini tinglang. Azizga qanday aytasiz?",
+     "audioId": "a0-p1-330",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Soat 10 da bankka"
+      },
+      {
+       "id": "o2",
+       "text": "Soat 2 da bankka"
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Uç narsani alohida eşiting: qayerda, qaysi kun, soat neçada.",
+     "whyUz": "At two — soat 2 da. 10 — ten."
+    },
+    {
+     "id": "a1-ex-m2-pass-r4",
+     "skill": "contrast",
+     "promptUz": "Malika yozdi: «Soat 4 da kafeda kutaman.» Danielga qanday aytasiz?",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Meet Malika at the café at four."
+      },
+      {
+       "id": "o2",
+       "text": "Meet Malika at the café at five."
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Uç narsani tekşiring: joy, kun va soat. Uçalasi ham özbekça xabardagidek böliş kerak.",
+     "whyUz": "Soat 4 da — at four."
+    }
+   ]
+  },
+  {
+   "level": "A1",
+   "moduleUz": "Yangi taniş",
+   "minutesUz": "10–12 daqiqa",
+   "sourceUz": "Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Kokoro-82M). Til mutaxassisi körigi: kutilmoqda.",
+   "id": "a1-m2-final",
+   "titleUz": "«Yangi taniş» yakuniy darsi",
+   "headingUz": "Yakuniy dars",
+   "upper": "A1",
+   "lower": "A1",
+   "goalsUz": {
+    "case": "Yangi odamning savollariga özim javob bera olaman.",
+    "name": "Yangi odamdan işi va oilasi haqida söray olaman.",
+    "sound": "Eşitganim asosida u haqida töğri gap yoza olaman.",
+    "contrast": "U aytgan joy va vaqtni boşqa kişiga yetkaza olaman."
+   },
+   "skillsUz": {
+    "case": "Savolga javob",
+    "name": "Savol beriş",
+    "sound": "U haqida yoziş",
+    "contrast": "Xabarni yetkaziş"
+   },
+   "examples": {
+    "case": {
+     "textUz": "Where do you live? savoliga I live in … deb javob beriladi.",
+     "clips": [
+      {
+       "audioId": "a0-p1-335",
+       "labelUz": "Where do you live?"
+      }
+     ]
+    },
+    "name": {
+     "textUz": "Özi haqida: do you. Uning akasi haqida: does your brother.",
+     "clips": [
+      {
+       "audioId": "a0-p1-282",
+       "labelUz": "What do you do?"
+      },
+      {
+       "audioId": "a0-p1-297",
+       "labelUz": "What does your mother do?"
+      }
+     ]
+    },
+    "sound": {
+     "textUz": "I live … dan He lives … hosil böladi.",
+     "clips": [
+      {
+       "audioId": "a0-p1-337",
+       "labelUz": "I live in Samarkand."
+      }
+     ]
+    },
+    "contrast": {
+     "textUz": "The bus stop — bekat, eight — sakkiz.",
+     "clips": [
+      {
+       "audioId": "a0-p1-343",
+       "labelUz": "Meet me at the bus stop at eight."
+      }
+     ]
+    }
+   },
+   "book": [
+    {
+     "kind": "goal",
+     "titleUz": "Kenji bilan tanişing",
+     "textUz": "Bu safar yordamsiz: Yaponiyadan kelgan Kenji bilan tanişasiz, u haqida yozasiz va xabarini Malikaga yetkazasiz. Erkin yozuvingiz va gapirişingiz bu yerda baholanmaydi.",
+     "audioId": "a0-p1-333",
+     "phraseEn": "Hi! I’m Kenji. I’m from Japan.",
+     "phraseUz": "Salom! Men Kenjiman. Yaponiyadanman."
+    },
+    {
+     "kind": "summary",
+     "titleUz": "Testdan oldin",
+     "mistakeUz": "Savolda does bölsa, fe’lga -s qöşilmaydi. Darak gapda esa qöşiladi: He lives in Samarkand.",
+     "pointsUz": [
+      "Kasb: What do you do? Yaşaş joyi: Where do you live?",
+      "Ism, şahar va davlat nomi katta harf bilan.",
+      "Xabarda uç narsa: qayerda, qaysi kun, soat neçada."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "item",
+     "mode": "sample",
+     "item": {
+      "id": "a1-ex-m2-final-w1",
+      "skill": "case",
+      "promptUz": "Kenji sizni tanimoqçi. Savolni tinglang: qaysi javob mos?",
+      "audioId": "a0-p1-335",
+      "options": [
+       {
+        "id": "o1",
+        "text": "I live in Fergana."
+       },
+       {
+        "id": "o2",
+        "text": "I’m a student."
+       },
+       {
+        "id": "o3",
+        "text": "Yes, I do."
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Savolning boşini tinglang: Where — joy, What … do — kasb, Do you have — bor yoki yöq.",
+      "whyUz": "Where do you live? — Qayerda yaşaysiz? Javob: I live in Fergana."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m2-final-w2",
+      "skill": "sound",
+      "promptUz": "Kenjini tinglang. U haqida qaysi gap mazmunan ham, yozilişi ham töğri?",
+      "audioId": "a0-p1-334",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Kenji is from japan."
+       },
+       {
+        "id": "o2",
+        "text": "kenji is from Japan."
+       },
+       {
+        "id": "o3",
+        "text": "Kenji is from Japan."
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Kenji özi haqida I bilan gapiradi. Siz u haqida he bilan yozasiz, fe’l şunga qarab özgaradi.",
+      "whyUz": "Ism ham, davlat nomi ham katta harf bilan."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m2-final-w3",
+      "skill": "name",
+      "promptUz": "Kenjidan «Kasbingiz nima?» deb söramoqçisiz. Qaysi savol töğri?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "What you do?"
+       },
+       {
+        "id": "o2",
+        "text": "What do you do?"
+       },
+       {
+        "id": "o3",
+        "text": "What does you do?"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Kasb va yaşaş joyi do yoki does bilan, yoş esa is bilan söraladi.",
+      "whyUz": "What + do + you + do? You bilan do keladi."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m2-final-w4",
+      "skill": "case",
+      "promptUz": "Kenji sizni tanimoqçi. Savolni tinglang: qaysi javob mos?",
+      "audioId": "a0-p1-282",
+      "options": [
+       {
+        "id": "o1",
+        "text": "I’m fine, thanks."
+       },
+       {
+        "id": "o2",
+        "text": "I’m from Fergana."
+       },
+       {
+        "id": "o3",
+        "text": "I’m a student."
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Savolning boşini tinglang: Where — joy, What … do — kasb, Do you have — bor yoki yöq.",
+      "whyUz": "What do you do? — Kasbingiz nima? Javob: I’m a student."
+     }
+    },
+    {
+     "kind": "listen",
+     "id": "compare",
+     "titleUz": "Suhbat boşi",
+     "textUz": "Kenji özini taniştirdi, Leyla unga javob qaytardi.",
+     "audioIds": [
+      "a0-p1-333",
+      "a0-p1-291",
+      "a0-p1-279"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m2-final-w5",
+      "skill": "contrast",
+      "promptUz": "Kenjining ovozli xabarini tinglang. Malikaga qanday aytasiz?",
+      "audioId": "a0-p1-341",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Soat 11 da muzeyda"
+       },
+       {
+        "id": "o2",
+        "text": "Soat 7 da muzeyda"
+       },
+       {
+        "id": "o3",
+        "text": "Soat 11 da bozorda"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Joy, kun va soatni alohida eşiting. Half past — yarim.",
+      "whyUz": "Museum — muzey, eleven — 11."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m2-final-w6",
+      "skill": "sound",
+      "promptUz": "Kenjini tinglang. U haqida qaysi gap mazmunan ham, yozilişi ham töğri?",
+      "audioId": "a0-p1-336",
+      "options": [
+       {
+        "id": "o1",
+        "text": "He work in a school."
+       },
+       {
+        "id": "o2",
+        "text": "He works in a school."
+       },
+       {
+        "id": "o3",
+        "text": "He works in a hospital."
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Kenji özi haqida I bilan gapiradi. Siz u haqida he bilan yozasiz, fe’l şunga qarab özgaradi.",
+      "whyUz": "He bilan fe’l -s oladi: works. School — maktab."
+     }
+    },
+    {
+     "kind": "recall",
+     "id": "role-play",
+     "titleUz": "Rolli suhbat",
+     "textUz": "Kenji bilan gaplaşayotganingizni tasavvur qiling. Ikki savoliga javob bering, keyin özingiz ikkita savol bering. Özingizni tekşiring: tuşunarli aytdimmi, gaplar tugallanganmi, savolim tartibi töğrimi? Kenjining savollari:",
+     "audioIds": [
+      "a0-p1-335",
+      "a0-p1-282"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m2-final-w7",
+      "skill": "name",
+      "promptUz": "Kenjidan «Ukangiz qayerda yaşaydi?» deb söramoqçisiz. Qaysi savol töğri?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Where does your brother live?"
+       },
+       {
+        "id": "o2",
+        "text": "Where does your brother lives?"
+       },
+       {
+        "id": "o3",
+        "text": "Where your brother live?"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Kasb va yaşaş joyi do yoki does bilan, yoş esa is bilan söraladi.",
+      "whyUz": "Does bor, şuning uçun live qöşimçasiz."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a1-ex-m2-final-w8",
+      "skill": "contrast",
+      "promptUz": "Kenjining ovozli xabarini tinglang. Malikaga qanday aytasiz?",
+      "audioId": "a0-p1-342",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Yakşanba kuni 9:30 da boğga"
+       },
+       {
+        "id": "o2",
+        "text": "Şanba kuni 9:30 da boğga"
+       },
+       {
+        "id": "o3",
+        "text": "Şanba kuni 8:30 da boğga"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Joy, kun va soatni alohida eşiting. Half past — yarim.",
+      "whyUz": "Saturday — şanba, half past nine — 9:30."
+     }
+    }
+   ],
+   "test": [
+    {
+     "skill": "case",
+     "items": [
+      {
+       "id": "a1-ex-m2-final-t1",
+       "skill": "case",
+       "promptUz": "Kenji sizni tanimoqçi. Savolni tinglang: qaysi javob mos?",
+       "audioId": "a0-p1-281",
+       "options": [
+        {
+         "id": "o1",
+         "text": "I’m a driver."
+        },
+        {
+         "id": "o2",
+         "text": "I’m from Fergana."
+        },
+        {
+         "id": "o3",
+         "text": "I’m fine, thanks."
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Savolning boşini tinglang: Where — joy, What … do — kasb, Do you have — bor yoki yöq.",
+       "whyUz": "Where are you from? — Qayerdansiz? Javob: I’m from Fergana."
+      },
+      {
+       "id": "a1-ex-m2-final-t1b",
+       "skill": "case",
+       "promptUz": "Kenji sizni tanimoqçi. Savolni tinglang: qaysi javob mos?",
+       "audioId": "a0-p1-294",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Yes, I have a sister."
+        },
+        {
+         "id": "o2",
+         "text": "Yes, I am."
+        },
+        {
+         "id": "o3",
+         "text": "She’s ten."
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Savolning boşini tinglang: Where — joy, What … do — kasb, Do you have — bor yoki yöq.",
+       "whyUz": "Do you have any brothers or sisters? — Aka-uka yoki opa-singlingiz bormi? Javob: Yes, I have a sister."
+      },
+      {
+       "id": "a1-ex-m2-final-t1c",
+       "skill": "case",
+       "promptUz": "Kenji sizni tanimoqçi. Savolni tinglang: qaysi javob mos?",
+       "audioId": "a0-p1-297",
+       "options": [
+        {
+         "id": "o1",
+         "text": "He’s a driver."
+        },
+        {
+         "id": "o2",
+         "text": "She’s from Fergana."
+        },
+        {
+         "id": "o3",
+         "text": "She’s a teacher."
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Savolning boşini tinglang: Where — joy, What … do — kasb, Do you have — bor yoki yöq.",
+       "whyUz": "What does your mother do? — Onangiz nima iş qiladi? Javob: She’s a teacher."
+      }
+     ]
+    },
+    {
+     "skill": "name",
+     "items": [
+      {
+       "id": "a1-ex-m2-final-t2",
+       "skill": "name",
+       "promptUz": "Kenjidan «Opangiz nima iş qiladi?» deb söramoqçisiz. Qaysi savol töğri?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "What does your sister do?"
+        },
+        {
+         "id": "o2",
+         "text": "What do your sister do?"
+        },
+        {
+         "id": "o3",
+         "text": "What your sister does?"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Kasb va yaşaş joyi do yoki does bilan, yoş esa is bilan söraladi.",
+       "whyUz": "Your sister — u, şuning uçun does: What does your sister do?"
+      },
+      {
+       "id": "a1-ex-m2-final-t2b",
+       "skill": "name",
+       "promptUz": "Kenjidan «Öğlingiz neça yoşda?» deb söramoqçisiz. Qaysi savol töğri?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "How old your son is?"
+        },
+        {
+         "id": "o2",
+         "text": "How old does your son?"
+        },
+        {
+         "id": "o3",
+         "text": "How old is your son?"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Kasb va yaşaş joyi do yoki does bilan, yoş esa is bilan söraladi.",
+       "whyUz": "Yoş is bilan söraladi: How old is your son?"
+      },
+      {
+       "id": "a1-ex-m2-final-t2c",
+       "skill": "name",
+       "promptUz": "Kenjidan «Toşkentda yaşaysizmi?» deb söramoqçisiz. Qaysi savol töğri?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Are you live in Tashkent?"
+        },
+        {
+         "id": "o2",
+         "text": "Do you live in Tashkent?"
+        },
+        {
+         "id": "o3",
+         "text": "You do live Tashkent?"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Kasb va yaşaş joyi do yoki does bilan, yoş esa is bilan söraladi.",
+       "whyUz": "Live — fe’l, savol do bilan: Do you live …?"
+      }
+     ]
+    },
+    {
+     "skill": "sound",
+     "items": [
+      {
+       "id": "a1-ex-m2-final-t3",
+       "skill": "sound",
+       "promptUz": "Kenjini tinglang. U haqida qaysi gap mazmunan ham, yozilişi ham töğri?",
+       "audioId": "a0-p1-337",
+       "options": [
+        {
+         "id": "o1",
+         "text": "She lives in Samarkand."
+        },
+        {
+         "id": "o2",
+         "text": "He live in Samarkand."
+        },
+        {
+         "id": "o3",
+         "text": "He lives in Samarkand."
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Kenji özi haqida I bilan gapiradi. Siz u haqida he bilan yozasiz, fe’l şunga qarab özgaradi.",
+       "whyUz": "Kenji — he: He lives in Samarkand."
+      },
+      {
+       "id": "a1-ex-m2-final-t3b",
+       "skill": "sound",
+       "promptUz": "Kenjini tinglang. U haqida qaysi gap mazmunan ham, yozilişi ham töğri?",
+       "audioId": "a0-p1-338",
+       "options": [
+        {
+         "id": "o1",
+         "text": "He has two sons."
+        },
+        {
+         "id": "o2",
+         "text": "He have two sons."
+        },
+        {
+         "id": "o3",
+         "text": "He has two sisters."
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Kenji özi haqida I bilan gapiradi. Siz u haqida he bilan yozasiz, fe’l şunga qarab özgaradi.",
+       "whyUz": "He bilan have özgaradi: has. Sons — öğillar."
+      },
+      {
+       "id": "a1-ex-m2-final-t3c",
+       "skill": "sound",
+       "promptUz": "Kenjini tinglang. U haqida qaysi gap mazmunan ham, yozilişi ham töğri?",
+       "audioId": "a0-p1-339",
+       "options": [
+        {
+         "id": "o1",
+         "text": "He like green tea."
+        },
+        {
+         "id": "o2",
+         "text": "He likes green tea."
+        },
+        {
+         "id": "o3",
+         "text": "He doesn’t like green tea."
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Kenji özi haqida I bilan gapiradi. Siz u haqida he bilan yozasiz, fe’l şunga qarab özgaradi.",
+       "whyUz": "He likes — u yoqtiradi. Doesn’t like — yoqtirmaydi."
+      }
+     ]
+    },
+    {
+     "skill": "contrast",
+     "items": [
+      {
+       "id": "a1-ex-m2-final-t4",
+       "skill": "contrast",
+       "promptUz": "Kenjining ovozli xabarini tinglang. Malikaga qanday aytasiz?",
+       "audioId": "a0-p1-343",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Soat 8 da vokzalda"
+        },
+        {
+         "id": "o2",
+         "text": "Soat 8 da bekatda"
+        },
+        {
+         "id": "o3",
+         "text": "Soat 3 da bekatda"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Joy, kun va soatni alohida eşiting. Half past — yarim.",
+       "whyUz": "Bus stop — bekat, eight — sakkiz. Vokzal — station."
+      },
+      {
+       "id": "a1-ex-m2-final-t4b",
+       "skill": "contrast",
+       "promptUz": "Kenjining ovozli xabarini tinglang. Malikaga qanday aytasiz?",
+       "audioId": "a0-p1-344",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Payşanba kuni soat 2 da kutubxonaga"
+        },
+        {
+         "id": "o2",
+         "text": "Seşanba kuni soat 10 da kutubxonaga"
+        },
+        {
+         "id": "o3",
+         "text": "Seşanba kuni soat 2 da kutubxonaga"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Joy, kun va soatni alohida eşiting. Half past — yarim.",
+       "whyUz": "Tuesday — seşanba, Thursday — payşanba. At two — soat 2 da."
+      },
+      {
+       "id": "a1-ex-m2-final-t4c",
+       "skill": "contrast",
+       "promptUz": "Kenjining ovozli xabarini tinglang. Malikaga qanday aytasiz?",
+       "audioId": "a0-p1-345",
+       "options": [
+        {
+         "id": "o1",
+         "text": "5:30 da bank oldida"
+        },
+        {
+         "id": "o2",
+         "text": "5:30 da bank orqasida"
+        },
+        {
+         "id": "o3",
+         "text": "4:30 da bank oldida"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Joy, kun va soatni alohida eşiting. Half past — yarim.",
+       "whyUz": "In front of — oldida, half past five — 5:30."
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "id": "a1-ex-m2-final-r1",
+     "skill": "case",
+     "promptUz": "Kenji sizni tanimoqçi. Savolni tinglang: qaysi javob mos?",
+     "audioId": "a0-p1-284",
+     "options": [
+      {
+       "id": "o1",
+       "text": "I’m fine, thanks."
+      },
+      {
+       "id": "o2",
+       "text": "I’m from Fergana."
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Savolning boşini tinglang: Where — joy, What … do — kasb, Do you have — bor yoki yöq.",
+     "whyUz": "How are you? — Qalaysiz? Javob: I’m fine, thanks."
+    },
+    {
+     "id": "a1-ex-m2-final-r2",
+     "skill": "name",
+     "promptUz": "Kenjidan «Qizingiz bormi?» deb söramoqçisiz. Qaysi savol töğri?",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Are you have a daughter?"
+      },
+      {
+       "id": "o2",
+       "text": "Do you have a daughter?"
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Kasb va yaşaş joyi do yoki does bilan, yoş esa is bilan söraladi.",
+     "whyUz": "Have bilan do keladi."
+    },
+    {
+     "id": "a1-ex-m2-final-r3",
+     "skill": "sound",
+     "promptUz": "Kenjini tinglang. U haqida qaysi gap mazmunan ham, yozilişi ham töğri?",
+     "audioId": "a0-p1-340",
+     "options": [
+      {
+       "id": "o1",
+       "text": "He speak Japanese and English."
+      },
+      {
+       "id": "o2",
+       "text": "He speaks Japanese and English."
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Kenji özi haqida I bilan gapiradi. Siz u haqida he bilan yozasiz, fe’l şunga qarab özgaradi.",
+     "whyUz": "He bilan fe’l -s oladi: speaks."
+    },
+    {
+     "id": "a1-ex-m2-final-r4",
+     "skill": "contrast",
+     "promptUz": "Kenjining ovozli xabarini tinglang. Malikaga qanday aytasiz?",
+     "audioId": "a0-p1-346",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Soat 1 da kafega"
+      },
+      {
+       "id": "o2",
+       "text": "Soat 9 da kafega"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Joy, kun va soatni alohida eşiting. Half past — yarim.",
+     "whyUz": "At one — soat 1 da. 9 — nine."
+    }
+   ]
   }
  ],
  "audio": [
@@ -21036,6 +24575,944 @@
    "voice": "synthetic",
    "voiceLabelUz": "Sintezlangan ovoz",
    "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-280",
+   "src": "audio/a0-p1-280-k.mp3",
+   "kind": "sentence",
+   "transcript": "Hi! I’m Daniel.",
+   "ipa": "ˈhaɪ aɪm ˈdænjəl",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-281",
+   "src": "audio/a0-p1-281-k.mp3",
+   "kind": "sentence",
+   "transcript": "Where are you from?",
+   "ipa": "ˈwɛr ɑr juː ˈfrʌm",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-282",
+   "src": "audio/a0-p1-282-k.mp3",
+   "kind": "sentence",
+   "transcript": "What do you do?",
+   "ipa": "ˈwʌt duː juː ˈduː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-283",
+   "src": "audio/a0-p1-283-k.mp3",
+   "kind": "sentence",
+   "transcript": "Do you live in Tashkent?",
+   "ipa": "duː juː ˈlɪv ɪn tæʃˈkɛnt",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-284",
+   "src": "audio/a0-p1-284-k.mp3",
+   "kind": "sentence",
+   "transcript": "How are you?",
+   "ipa": "ˈhaʊ ˈɑr juː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-285",
+   "src": "audio/a0-p1-285-k.mp3",
+   "kind": "sentence",
+   "transcript": "Do you speak English?",
+   "ipa": "duː juː ˈspiːk ˈɪŋɡlɪʃ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-286",
+   "src": "audio/a0-p1-286-k.mp3",
+   "kind": "sentence",
+   "transcript": "I’m from Canada.",
+   "ipa": "aɪm frʌm ˈkænədə",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-287",
+   "src": "audio/a0-p1-287-k.mp3",
+   "kind": "sentence",
+   "transcript": "I’m an engineer.",
+   "ipa": "aɪm ən ɛndʒəˈnɪr",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-288",
+   "src": "audio/a0-p1-288-k.mp3",
+   "kind": "sentence",
+   "transcript": "Yes, I live near the park.",
+   "ipa": "ˈjɛs aɪ ˈlɪv nɪr ðə ˈpɑrk",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-289",
+   "src": "audio/a0-p1-289-k.mp3",
+   "kind": "sentence",
+   "transcript": "I live near the station.",
+   "ipa": "aɪ ˈlɪv nɪr ðə ˈsteɪʃən",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-290",
+   "src": "audio/a0-p1-290-k.mp3",
+   "kind": "sentence",
+   "transcript": "I’m from Korea, but I live in Tashkent.",
+   "ipa": "aɪm frʌm kəˈriːə bʌt aɪ ˈlɪv ɪn tæʃˈkɛnt",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-291",
+   "src": "audio/a0-p1-291-k.mp3",
+   "kind": "sentence",
+   "transcript": "I’m Leyla. I’m from Turkey.",
+   "ipa": "aɪm ˈleɪlə aɪm frʌm ˈtɜrkiː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-292",
+   "src": "audio/a0-p1-292-k.mp3",
+   "kind": "sentence",
+   "transcript": "I’m a nurse.",
+   "ipa": "aɪm ə ˈnɜrs",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-293",
+   "src": "audio/a0-p1-293-k.mp3",
+   "kind": "sentence",
+   "transcript": "Nice to see you again.",
+   "ipa": "ˈnaɪs tə ˈsiː juː əˈɡɛn",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-294",
+   "src": "audio/a0-p1-294-k.mp3",
+   "kind": "sentence",
+   "transcript": "Do you have any brothers or sisters?",
+   "ipa": "duː juː ˈhæv ˈɛniː ˈbrʌðɚz ɔr ˈsɪstɚz",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-295",
+   "src": "audio/a0-p1-295-k.mp3",
+   "kind": "sentence",
+   "transcript": "How old is your brother?",
+   "ipa": "ˈhaʊ ˈoʊld ɪz jʊr ˈbrʌðɚ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-296",
+   "src": "audio/a0-p1-296-k.mp3",
+   "kind": "sentence",
+   "transcript": "Where does your sister live?",
+   "ipa": "ˈwɛr dʌz jʊr ˈsɪstɚ ˈlɪv",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-297",
+   "src": "audio/a0-p1-297-k.mp3",
+   "kind": "sentence",
+   "transcript": "What does your mother do?",
+   "ipa": "ˈwʌt dʌz jʊr ˈmʌðɚ ˈduː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-298",
+   "src": "audio/a0-p1-298-k.mp3",
+   "kind": "sentence",
+   "transcript": "Is your father a doctor?",
+   "ipa": "ɪz jʊr ˈfɑðɚ ə ˈdɑktɚ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-299",
+   "src": "audio/a0-p1-299-k.mp3",
+   "kind": "sentence",
+   "transcript": "Are you married?",
+   "ipa": "ɑr juː ˈmæriːd",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-300",
+   "src": "audio/a0-p1-300-k.mp3",
+   "kind": "sentence",
+   "transcript": "I have one brother.",
+   "ipa": "aɪ ˈhæv ˈwʌn ˈbrʌðɚ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-301",
+   "src": "audio/a0-p1-301-k.mp3",
+   "kind": "sentence",
+   "transcript": "This is my wife. She’s a teacher.",
+   "ipa": "ðɪs ɪz maɪ ˈwaɪf ʃiːz ə ˈtiːtʃɚ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-302",
+   "src": "audio/a0-p1-302-k.mp3",
+   "kind": "sentence",
+   "transcript": "This is my brother. He’s a driver.",
+   "ipa": "ðɪs ɪz maɪ ˈbrʌðɚ hiːz ə ˈdraɪvɚ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-303",
+   "src": "audio/a0-p1-303-k.mp3",
+   "kind": "sentence",
+   "transcript": "My son is five years old.",
+   "ipa": "maɪ ˈsʌn ɪz ˈfaɪv ˈjɪrz ˈoʊld",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-304",
+   "src": "audio/a0-p1-304-k.mp3",
+   "kind": "sentence",
+   "transcript": "My parents live in Canada.",
+   "ipa": "maɪ ˈpɛrənts ˈlɪv ɪn ˈkænədə",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-305",
+   "src": "audio/a0-p1-305-k.mp3",
+   "kind": "sentence",
+   "transcript": "We have two daughters.",
+   "ipa": "wiː ˈhæv ˈtuː ˈdɔtɚz",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-306",
+   "src": "audio/a0-p1-306-k.mp3",
+   "kind": "sentence",
+   "transcript": "My grandmother is eighty.",
+   "ipa": "maɪ ˈɡrænmʌðɚ ɪz ˈeɪtiː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-307",
+   "src": "audio/a0-p1-307-k.mp3",
+   "kind": "sentence",
+   "transcript": "She’s from Turkey.",
+   "ipa": "ʃiːz frʌm ˈtɜrkiː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-308",
+   "src": "audio/a0-p1-308-k.mp3",
+   "kind": "sentence",
+   "transcript": "She works in a hospital.",
+   "ipa": "ʃiː ˈwɜrks ɪn ə ˈhɑspɪtəl",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-309",
+   "src": "audio/a0-p1-309-k.mp3",
+   "kind": "sentence",
+   "transcript": "She lives with her sister.",
+   "ipa": "ʃiː ˈlɪvz wɪð hɚ ˈsɪstɚ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-310",
+   "src": "audio/a0-p1-310-k.mp3",
+   "kind": "sentence",
+   "transcript": "She speaks Turkish and English.",
+   "ipa": "ʃiː ˈspiːks ˈtɜrkɪʃ ænd ˈɪŋɡlɪʃ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-311",
+   "src": "audio/a0-p1-311-k.mp3",
+   "kind": "sentence",
+   "transcript": "She likes tea, but she doesn’t like coffee.",
+   "ipa": "ʃiː ˈlaɪks ˈtiː bʌt ʃiː ˈdʌzənt ˈlaɪk ˈkɔfiː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-312",
+   "src": "audio/a0-p1-312-k.mp3",
+   "kind": "sentence",
+   "transcript": "She gets up at six.",
+   "ipa": "ʃiː ˈɡɛts ˈʌp æt ˈsɪks",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-313",
+   "src": "audio/a0-p1-313-k.mp3",
+   "kind": "sentence",
+   "transcript": "Let’s meet at six.",
+   "ipa": "ˈlɛts ˈmiːt æt ˈsɪks",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-314",
+   "src": "audio/a0-p1-314-k.mp3",
+   "kind": "sentence",
+   "transcript": "Let’s meet at half past six.",
+   "ipa": "ˈlɛts ˈmiːt æt ˈhæf ˈpæst ˈsɪks",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-315",
+   "src": "audio/a0-p1-315-k.mp3",
+   "kind": "sentence",
+   "transcript": "Let’s meet at half past four.",
+   "ipa": "ˈlɛts ˈmiːt æt ˈhæf ˈpæst ˈfɔr",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-316",
+   "src": "audio/a0-p1-316-k.mp3",
+   "kind": "sentence",
+   "transcript": "Let’s meet at a quarter past five.",
+   "ipa": "ˈlɛts ˈmiːt æt ə ˈkwɔrtɚ ˈpæst ˈfaɪv",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-317",
+   "src": "audio/a0-p1-317-k.mp3",
+   "kind": "sentence",
+   "transcript": "Let’s meet at a quarter to eight.",
+   "ipa": "ˈlɛts ˈmiːt æt ə ˈkwɔrtɚ tə ˈeɪt",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-318",
+   "src": "audio/a0-p1-318-k.mp3",
+   "kind": "sentence",
+   "transcript": "Let’s meet at nine.",
+   "ipa": "ˈlɛts ˈmiːt æt ˈnaɪn",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-319",
+   "src": "audio/a0-p1-319-k.mp3",
+   "kind": "sentence",
+   "transcript": "I’m in front of the school.",
+   "ipa": "aɪm ɪn ˈfrʌnt əv ðə ˈskuːl",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-320",
+   "src": "audio/a0-p1-320-k.mp3",
+   "kind": "sentence",
+   "transcript": "I’m next to the bank.",
+   "ipa": "aɪm ˈnɛkst tə ðə ˈbæŋk",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-321",
+   "src": "audio/a0-p1-321-k.mp3",
+   "kind": "sentence",
+   "transcript": "I’m at the bus stop.",
+   "ipa": "aɪm æt ðə ˈbʌs ˈstɑp",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-322",
+   "src": "audio/a0-p1-322-k.mp3",
+   "kind": "sentence",
+   "transcript": "I’m behind the station.",
+   "ipa": "aɪm bɪˈhaɪnd ðə ˈsteɪʃən",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-323",
+   "src": "audio/a0-p1-323-k.mp3",
+   "kind": "sentence",
+   "transcript": "I’m in the library.",
+   "ipa": "aɪm ɪn ðə ˈlaɪbrɛriː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-324",
+   "src": "audio/a0-p1-324-k.mp3",
+   "kind": "sentence",
+   "transcript": "I’m at the market.",
+   "ipa": "aɪm æt ðə ˈmɑrkɪt",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-325",
+   "src": "audio/a0-p1-325-k.mp3",
+   "kind": "sentence",
+   "transcript": "Meet me at the park at five.",
+   "ipa": "ˈmiːt miː æt ðə ˈpɑrk æt ˈfaɪv",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-326",
+   "src": "audio/a0-p1-326-k.mp3",
+   "kind": "sentence",
+   "transcript": "Come to the café on Sunday at three.",
+   "ipa": "ˈkʌm tə ðə kæˈfeɪ ɔn ˈsʌndeɪ æt ˈθriː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-327",
+   "src": "audio/a0-p1-327-k.mp3",
+   "kind": "sentence",
+   "transcript": "Meet me at the station at seven.",
+   "ipa": "ˈmiːt miː æt ðə ˈsteɪʃən æt ˈsɛvən",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-328",
+   "src": "audio/a0-p1-328-k.mp3",
+   "kind": "sentence",
+   "transcript": "Come to my office on Monday at ten.",
+   "ipa": "ˈkʌm tə maɪ ˈɔfɪs ɔn ˈmʌndeɪ æt ˈtɛn",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-329",
+   "src": "audio/a0-p1-329-k.mp3",
+   "kind": "sentence",
+   "transcript": "The lesson is on Friday at four.",
+   "ipa": "ðə ˈlɛsən ɪz ɔn ˈfraɪdeɪ æt ˈfɔr",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-330",
+   "src": "audio/a0-p1-330-k.mp3",
+   "kind": "sentence",
+   "transcript": "Come to the bank at two.",
+   "ipa": "ˈkʌm tə ðə ˈbæŋk æt ˈtuː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-331",
+   "src": "audio/a0-p1-331-k.mp3",
+   "kind": "sentence",
+   "transcript": "Meet Daniel at the park at five.",
+   "ipa": "ˈmiːt ˈdænjəl æt ðə ˈpɑrk æt ˈfaɪv",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-332",
+   "src": "audio/a0-p1-332-k.mp3",
+   "kind": "sentence",
+   "transcript": "Meet Aziz in front of the school at five.",
+   "ipa": "ˈmiːt əˈziːz ɪn ˈfrʌnt əv ðə ˈskuːl æt ˈfaɪv",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-333",
+   "src": "audio/a0-p1-333-k.mp3",
+   "kind": "sentence",
+   "transcript": "Hi! I’m Kenji. I’m from Japan.",
+   "ipa": "ˈhaɪ aɪm ˈkɛndʒiː aɪm frʌm dʒəˈpæn",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-334",
+   "src": "audio/a0-p1-334-k.mp3",
+   "kind": "sentence",
+   "transcript": "I’m from Japan.",
+   "ipa": "aɪm frʌm dʒəˈpæn",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-335",
+   "src": "audio/a0-p1-335-k.mp3",
+   "kind": "sentence",
+   "transcript": "Where do you live?",
+   "ipa": "ˈwɛr duː juː ˈlɪv",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-336",
+   "src": "audio/a0-p1-336-k.mp3",
+   "kind": "sentence",
+   "transcript": "I work in a school.",
+   "ipa": "aɪ ˈwɜrk ɪn ə ˈskuːl",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-337",
+   "src": "audio/a0-p1-337-k.mp3",
+   "kind": "sentence",
+   "transcript": "I live in Samarkand.",
+   "ipa": "aɪ ˈlɪv ɪn ˈsæmɚkænd",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-338",
+   "src": "audio/a0-p1-338-k.mp3",
+   "kind": "sentence",
+   "transcript": "I have two sons.",
+   "ipa": "aɪ ˈhæv ˈtuː ˈsʌnz",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-339",
+   "src": "audio/a0-p1-339-k.mp3",
+   "kind": "sentence",
+   "transcript": "I like green tea.",
+   "ipa": "aɪ ˈlaɪk ˈɡriːn ˈtiː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-340",
+   "src": "audio/a0-p1-340-k.mp3",
+   "kind": "sentence",
+   "transcript": "I speak Japanese and English.",
+   "ipa": "aɪ ˈspiːk dʒæpəˈniːz ænd ˈɪŋɡlɪʃ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-341",
+   "src": "audio/a0-p1-341-k.mp3",
+   "kind": "sentence",
+   "transcript": "Meet me at the museum at eleven.",
+   "ipa": "ˈmiːt miː æt ðə mjuːˈziːəm æt ɪˈlɛvən",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-342",
+   "src": "audio/a0-p1-342-k.mp3",
+   "kind": "sentence",
+   "transcript": "Come to the park on Saturday at half past nine.",
+   "ipa": "ˈkʌm tə ðə ˈpɑrk ɔn ˈsætɚdeɪ æt ˈhæf ˈpæst ˈnaɪn",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-343",
+   "src": "audio/a0-p1-343-k.mp3",
+   "kind": "sentence",
+   "transcript": "Meet me at the bus stop at eight.",
+   "ipa": "ˈmiːt miː æt ðə ˈbʌs ˈstɑp æt ˈeɪt",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-344",
+   "src": "audio/a0-p1-344-k.mp3",
+   "kind": "sentence",
+   "transcript": "Come to the library on Tuesday at two.",
+   "ipa": "ˈkʌm tə ðə ˈlaɪbrɛriː ɔn ˈtuːzdeɪ æt ˈtuː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-345",
+   "src": "audio/a0-p1-345-k.mp3",
+   "kind": "sentence",
+   "transcript": "Meet me in front of the bank at half past five.",
+   "ipa": "ˈmiːt miː ɪn ˈfrʌnt əv ðə ˈbæŋk æt ˈhæf ˈpæst ˈfaɪv",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-346",
+   "src": "audio/a0-p1-346-k.mp3",
+   "kind": "sentence",
+   "transcript": "Come to the café at one.",
+   "ipa": "ˈkʌm tə ðə kæˈfeɪ æt ˈwʌn",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
    "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
    "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
   }

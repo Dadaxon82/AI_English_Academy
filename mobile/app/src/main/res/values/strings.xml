@@ -500,9 +500,12 @@
 <!-- Harf darslari (A0.1 Alifbo): veb `src/pages/LetterLesson.tsx` va `src/components/letters` bilan bir xil matn. -->
     <string name="letters_title">Harf darsi</string>
     <string name="letters_badge">Alifbo</string>
+    <string name="letters_badge_short">Qisqa dars</string>
     <string name="letters_open">%1$s: darsni oçiş</string>
     <string name="letters_card_title">Alifbo, tovuşlar va birinçi muloqot</string>
     <string name="letters_card_body">Harfni taniş, nomini eşitib ajratiş va qisqa sözlarni öqiş. Bu darslar tavsiya: oçiq kunlaringiz va natijalaringiz özgarmaydi.</string>
+    <string name="letters_card_title_a1">Qisqa muloqot darslari</string>
+    <string name="letters_card_body_a1">Yangi odam bilan tanişiş, oilasi haqida söraş, xabarni yetkaziş. Yetti kunlik darslardan keyin qulay. Bu darslar tavsiya: oçiq kunlaringiz va natijalaringiz özgarmaydi.</string>
     <string name="letters_action_start">Boşlaş</string>
     <string name="letters_action_continue">Davom ettiriş</string>
     <string name="letters_action_result">Natijani köriş</string>
@@ -511,8 +514,8 @@
     <string name="letters_due">Takrorlaş vaqti keldi</string>
     <string name="letters_due_body">Oldin xato bölgan %1$d ta könikma uçun yangi savol tayyor.</string>
     <string name="letters_due_start">Takrorlaşni boşlaş</string>
-    <string name="letters_not_found">Bu harf darsi topilmadi</string>
-    <string name="letters_not_found_hint">Öquv yöliga qaytib, A0 darajasidagi alifbo darsini oçing.</string>
+    <string name="letters_not_found">Bu dars topilmadi</string>
+    <string name="letters_not_found_hint">Öquv yöliga qaytib, darslar röyxatidan birini tanlang.</string>
     <string name="letters_part_book">Darslik</string>
     <string name="letters_part_practice">Maşq daftari</string>
     <string name="letters_part_test">Mavzu testi</string>

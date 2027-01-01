@@ -15,6 +15,7 @@ import com.dadaxon.aienglishacademy.data.AttemptRecord
 import com.dadaxon.aienglishacademy.data.Exercise
 import com.dadaxon.aienglishacademy.data.Skills
 import com.dadaxon.aienglishacademy.data.Source
+import com.dadaxon.aienglishacademy.data.Levels
 import com.dadaxon.aienglishacademy.databinding.FragmentShellBinding
 import com.dadaxon.aienglishacademy.domain.LearningEvents
 import com.dadaxon.aienglishacademy.domain.LessonStep
@@ -232,7 +233,7 @@ class ErrorLogFragment : Fragment() {
             b.rows.addView(
                 Rows.row(
                     ctx,
-                    getString(R.string.letters_badge) + " · " + df.format(Date(a.at)),
+                    getString(if (lesson.level == Levels.A0) R.string.letters_badge else R.string.letters_badge_short) + " · " + df.format(Date(a.at)),
                     item.promptUz + "\n" + getString(R.string.errlog_given, a.answerGiven) + "\n" +
                         getString(R.string.errlog_expected, letters.optionLabel(key)),
                 ),

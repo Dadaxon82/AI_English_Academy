@@ -162,9 +162,10 @@ export function letterDone(passedTests: Readonly<Record<string, number>>, lesson
   return passedTests[letterDoneKey(lessonId)] !== undefined
 }
 
-/** Alifboda navbatdagi dars: birinchi yakunlanmagani, hammasi tugagan bo'lsa birinchisi. */
-export function nextLetterLesson(passedTests: Readonly<Record<string, number>>): LetterLesson {
-  return LETTER_LESSONS.find((l) => !letterDone(passedTests, l.id)) ?? LETTER_LESSONS[0]!
+/** Darajada navbatdagi qisqa dars: birinchi yakunlanmagani, hammasi tugagan bo'lsa birinchisi. */
+export function nextLetterLesson(passedTests: Readonly<Record<string, number>>, level: LetterLesson['level'] = 'A0'): LetterLesson {
+  const lessons = LETTER_LESSONS.filter((l) => l.level === level)
+  return lessons.find((l) => !letterDone(passedTests, l.id)) ?? lessons[0]!
 }
 
 export interface AnswerInput {
@@ -213,7 +214,7 @@ export function completesTask(states: readonly SkillState[], skill: LetterSkill)
 }
 
 /** Xatolar daftari uchun: harf savolining matni, to'g'ri javobi, izohi va darsi. */
-export function letterQuestion(itemId: string): { promptUz: string; expected: string; whyUz: string; to: string } | null {
+export function letterQuestion(itemId: string): { promptUz: string; expected: string; whyUz: string; to: string; badgeUz: string } | null {
   const hit = findLetterItem(itemId)
   if (!hit) return null
   const { item, lesson } = hit
@@ -222,5 +223,6 @@ export function letterQuestion(itemId: string): { promptUz: string; expected: st
     expected: optionLabel(item.options.find((o) => o.id === item.answerId)!),
     whyUz: item.whyUz,
     to: `/alphabet/${lesson.id}`,
+    badgeUz: lesson.level === 'A0' ? 'Alifbo' : 'Qisqa dars',
   }
 }

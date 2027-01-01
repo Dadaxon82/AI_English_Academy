@@ -39,7 +39,7 @@ export default function PathMap({
   layout,
   focus,
   grown,
-  alphabet,
+  shortLesson,
   onSelect,
   onVisible,
 }: {
@@ -47,8 +47,8 @@ export default function PathMap({
   focus: PathNode | null
   /** B1 va undan yuqori: boşqa qahramonlar. */
   grown: boolean
-  /** A0 birinçi kunida alifbo tuguni. */
-  alphabet?: { label: string; done: boolean; onOpen: () => void }
+  /** Qisqa darslar tuguni: A0 da alifbo 1-kunda, A1 da muloqot 7-kunda. */
+  shortLesson?: { dayNumber: number; tagUz: string; art: string; label: string; done: boolean; onOpen: () => void }
   onSelect: (node: PathNode) => void
   onVisible: (dayId: string) => void
 }) {
@@ -90,12 +90,12 @@ export default function PathMap({
         <span aria-hidden className="path-spot pointer-events-none h-[14%]" style={at([62, 735], [112, 745])}>
           <Hero name={cast[1]} className="h-full" />
         </span>
-        {alphabet && u.dayNumber === 1 && (
+        {shortLesson?.dayNumber === u.dayNumber && (
           <div className="path-spot grid justify-items-center" style={at([92, 205], [150, 215])}>
-            <button type="button" onClick={alphabet.onOpen} className="path-node" aria-label={`${alphabet.label}${alphabet.done ? ' — yakunlangan' : ''}`}>
-              <img src={uiArt(alphabet.done ? 'node-check-gold.svg' : 'node-abc-gold.svg')} alt="" className="size-16" />
+            <button type="button" onClick={shortLesson.onOpen} className="path-node" aria-label={`${shortLesson.label}${shortLesson.done ? ' — yakunlangan' : ''}`}>
+              <img src={uiArt(shortLesson.done ? 'node-check-gold.svg' : `node-${shortLesson.art}-gold.svg`)} alt="" className="size-16" />
             </button>
-            <span aria-hidden className="path-label">Alifbo</span>
+            <span aria-hidden className="path-label">{shortLesson.tagUz}</span>
           </div>
         )}
         {nodes.map((n, i) => {

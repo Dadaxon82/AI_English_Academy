@@ -45,4 +45,5 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Harf darslari audiosi: Kokoro-82M yozuvlari'
+          git pull --rebase -q
           git push

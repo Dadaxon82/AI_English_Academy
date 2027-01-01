@@ -234,7 +234,7 @@ export default function LearningPath() {
         </InfoBanner>
       )}
 
-      {shownLevel === 'A0' && <LetterLessonCard />}
+      {shownLevel === 'A0' && <LetterLessonCard level="A0" />}
 
       {/* ---------- Yo'l xaritasi (Duolingo uslubida, yilonsimon) ---------- */}
       <Card as="section" className="grid gap-3">
@@ -372,6 +372,8 @@ export default function LearningPath() {
           />
         )
       })}
+
+      {shownLevel === 'A1' && <LetterLessonCard level="A1" />}
     </div>
   )
 }

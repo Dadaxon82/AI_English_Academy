@@ -1,6 +1,7 @@
 package com.dadaxon.aienglishacademy.ui
 
 import android.content.Context
+import com.dadaxon.aienglishacademy.data.Levels
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -179,7 +180,8 @@ class SectionsFragment : Fragment() {
         }
 
         // Alifbo darslari A1+ o'quvchiga ham ochiq: darajasini o'zgartirmasdan kiradi.
-        if (s.id == "a0-1") LetterLessonFragment.addCards(this, col)
+        if (s.id == "a0-1") LetterLessonFragment.addCards(this, col, Levels.A0)
+        if (s.id == "a1-2") LetterLessonFragment.addCards(this, col, Levels.A1)
 
         // Tugmalar — veb'dagi holatlar (kontenti yo'q bo'limda tugma yo'q).
         when {
