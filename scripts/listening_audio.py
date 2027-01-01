@@ -21,8 +21,9 @@ ROOT = Path(__file__).resolve().parents[1]
 AUDIO = ROOT / 'public/audio'
 TIMES = ROOT / 'src/content/listening-times.json'
 RATE = 24000
-GAP = 0.55
-SPEED = {'A0': 0.8, 'A1': 0.88}
+GAP = 0.8
+# Model sekinlaştirilsa ham daqiqasiga 200 sözdan oşadi, boşlovçiga bu tez. Modelning özi va ffmpeg birga sekinlaştiradi.
+SPEED = {'A0': (0.72, 0.75), 'A1': (0.74, 0.8)}
 F1, F2, M1, M2 = 'af_bella', 'af_heart', 'am_michael', 'am_puck'
 VOICES = {
     'Woman': F1, 'Nurse': F2, 'Kamila': F2, 'Teacher Nurina': F1, 'Madina': F2, 'Aziza': F1, 'Malika': F2, 'Mother': F1, 'Dilnoza': F1,
@@ -31,9 +32,9 @@ VOICES = {
 }
 # Özbekça ismlar Kokoro belgilarida: modelning öz luğatida yöq
 NAMES = {
-    'Nurina': 'nʊɹˈinə', 'Samir': 'səmˈɪɹ', 'Bekzod': 'bˈɛkzɑd', 'Madina': 'mədˈinə', 'Nilufar': 'nɪlufˈɑɹ', 'Sanjar': 'sɑnʤˈɑɹ',
+    'Nurina': 'nʊɹˈinə', 'Samir': 'səmˈɪɹ', 'Bekzod': 'bˈɛkzOd', 'Madina': 'mədˈinə', 'Nilufar': 'nɪlufˈɑɹ', 'Sanjar': 'sɑnʤˈɑɹ',
     'Farrukh': 'fɑɹˈuk', 'Dilnoza': 'dɪlnˈOzə', 'Aziza': 'əzˈizə', 'Malika': 'məlˈikə', 'Sardor': 'sɑɹdˈɔɹ', 'Tashkent': 'tæʃkˈɛnt',
-    'Boni': 'bˈOni', 'Rustam': 'ɹustˈɑm', 'Otabek': 'ˈOtəbɛk', 'Javlon': 'ʤɑvlˈɑn', 'Usmonov': 'usmˈɑnəf', 'Gulnora': 'ɡulnˈɔɹə',
+    'Boni': 'bˈOni', 'Rustam': 'ɹustˈɑm', 'Otabek': 'ˈOtəbɛk', 'Javlon': 'ʤɑvlˈɔn', 'Usmonov': 'usmˈɑnəf', 'Gulnora': 'ɡulnˈɔɹə',
     'Saidova': 'sɑˈidəvə', 'Anvar': 'ɑnvˈɑɹ', 'Dilbar': 'dɪlbˈɑɹ', 'Akmal': 'ɑkmˈɑl', 'Lola': 'lˈOlə',
 }
 NUMBERS = dict(zip('0 1 2 3 4 5 6 7 8 9 10 11 12 15 18'.split(), 'zero one two three four five six seven eight nine ten eleven twelve fifteen eighteen'.split()))
@@ -50,7 +51,7 @@ def spoken(text):
 def words(text):
     """Soliştiriş uçun: faqat sözlar, raqam söz bilan, ismlar hisobga olinmaydi (Whisper ularni har xil yozadi)."""
     text = re.sub(r'\b(' + '|'.join(NAMES) + r')\b', ' ', text.replace('’', "'"))
-    text = text.lower().replace('favorite', 'favourite').replace("o'clock", 'oclock').replace(':00', ' oclock').replace(':30', ' thirty').replace('-', ' ')
+    text = text.lower().replace('favorite', 'favourite').replace('okay', 'ok').replace('mom', 'mum').replace("o'clock", 'oclock').replace(':00', ' oclock').replace(':30', ' thirty').replace('-', ' ')
     return [NUMBERS.get(w, w) for w in re.findall(r"[a-z']+|\d+", text)]
 
 
@@ -86,10 +87,15 @@ def main(registry):
         def say(text, voice, speed):
             return trim(np.concatenate([r.audio.numpy() for r in kokoro(spoken(text), voice=voice, speed=speed)]))
 
-        def best(text, voice, speed):
+        def slow(x, tempo):
+            raw = ['-f', 'f32le', '-ar', str(RATE), '-ac', '1']
+            done = subprocess.run(['ffmpeg', '-v', 'error', *raw, '-i', '-', '-af', f'atempo={tempo}', *raw, '-'], input=x.astype('<f4').tobytes(), capture_output=True, check=True)
+            return np.frombuffer(done.stdout, '<f4')
+
+        def best(text, voice, speed, tempo):
             tries = []
             for s in (speed, speed - 0.06, speed + 0.06):
-                x = say(text, voice, s)
+                x = slow(say(text, voice, s), tempo)
                 heard = ear({'raw': np.interp(np.arange(0, len(x), 1.5), np.arange(len(x)), x).astype('float32'), 'sampling_rate': 16000})['text']
                 tries.append((distance(words(text), words(heard)), s, heard, x))
                 if tries[-1][0] == 0:
@@ -103,7 +109,7 @@ def main(registry):
             at, parts, marks = 0.15, [np.zeros(int(RATE * 0.15))], []
             print(t['id'], flush=True)
             for line in t['lines']:
-                takes = [best(line['text'], VOICES[w], SPEED[t['level']]) for w in line['who']]
+                takes = [best(line['text'], VOICES[w], *SPEED[t['level']]) for w in line['who']]
                 x = np.zeros(max(map(len, takes)))
                 for y in takes:
                     x[:len(y)] += y / len(takes)
@@ -113,7 +119,8 @@ def main(registry):
             raw = np.concatenate(parts).astype('<f4').tobytes()
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(RATE), '-ac', '1', '-i', '-', '-b:a', '48k', str(AUDIO / f"{t['id']}.mp3")], input=raw, check=True)
             times[t['id']] = marks
-            print(f"  TAYYOR {at:.1f} s, {len(marks)} gap", flush=True)
+            pace = sum(len(l['text'].split()) for l in t['lines']) / sum(b - a for a, b in marks) * 60
+            print(f"  TAYYOR {at:.1f} s, {len(marks)} gap, daqiqasiga {pace:.0f} söz", flush=True)
     done = [t for t in tasks if (AUDIO / f"{t['id']}.mp3").exists()]
     TIMES.write_text('{\n' + ',\n'.join(f'  "{t["id"]}": {json.dumps(times[t["id"]])}' for t in done) + '\n}\n')
     items = [{'id': t['id'], 'src': f"/audio/{t['id']}.mp3", 'title': t['title'], 'durationSec': times[t['id']][-1][1], 'license': t['license'],
@@ -122,7 +129,7 @@ def main(registry):
 
 
 def test():
-    assert spoken('J-A-V. It’s Bekzod.') == "J, A, V. It's [Bekzod](/bˈɛkzɑd/)."
+    assert spoken('J-A-V. It’s Bekzod.') == "J, A, V. It's [Bekzod](/bˈɛkzOd/)."
     assert spoken('nine-four, zero-eight') == 'nine four, zero eight'
     assert words('I am 12, Samir. At 8:00') == words("I am twelve. At eight o’clock")
     assert distance(['a', 'b', 'c'], ['a', 'c']) == 1 and distance([], ['a']) == 1
