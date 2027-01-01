@@ -30,7 +30,8 @@ jobs:
           python-version: '3.12'
       - name: Reyestr
         run: |
-          npx --yes esbuild@0.25 src/content/listening-registry.ts --bundle --format=cjs --platform=node --outfile="$RUNNER_TEMP/listening.cjs"
+          npm ci --silent
+          npx esbuild src/content/listening-registry.ts --bundle --format=cjs --platform=node --outfile="$RUNNER_TEMP/listening.cjs"
           node -e "require(process.argv[1]).listeningRegistry().then((r) => process.stdout.write(JSON.stringify(r)))" "$RUNNER_TEMP/listening.cjs" > "$RUNNER_TEMP/listening.json"
       - run: |
           pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
