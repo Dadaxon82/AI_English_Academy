@@ -124,7 +124,8 @@ aniq. **Birinchi navbatda inson eshitishi kerak:** `a0-p1-403` (library), `-353`
 Vaqt, yo'l raqami va yo'nalish so'raladigan 42 savolda kalit yozuv matni bilan avtomatik solishtirilgan. E'lonlardagi vaqtlar o'quv
 misoli, darsning o'zida ham shunday yozilgan.
 
-**Ovoz.** Yozuvlar yaratilyapti, hali tekshirilmagan.
+**Ovoz.** 62 yangi gap (`a0-p1-421`…`-482`), shu ikki ovozda. Nutq tanuvchi model barchasini kutilgan so'zlarga yaqin eshitdi; soat va
+platforma raqamlari alohida ko'rib chiqildi. Inson qulog'i bilan hali tekshirilmagan.
 
 ## Barcha darajalar
 
