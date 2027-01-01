@@ -12,8 +12,8 @@ import type { MockExamSpec, AudioAsset } from './types'
 
 const examAudio: AudioAsset = {
   id: 'a1-mock-audio-01',
-  src: '/audio/a1-mock-audio-01.wav',
-  fileAvailable: true,
+  src: '',
+  fileAvailable: false,
   source: 'original',
   attribution: 'AI English Academy (original, synthesized for practice)',
   license: 'CC0 — created for this project',

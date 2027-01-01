@@ -74,7 +74,7 @@ function withRecording<T extends { audio?: AudioAsset }>(x: T): T {
   const times = x.audio && (listeningTimes as Record<string, number[][]>)[x.audio.id]
   if (!x.audio || !times) return x
   const transcript = x.audio.transcript.map((s, i) => ({ ...s, start: times[i]![0]!, end: times[i]![1]! }))
-  return { ...x, audio: { ...x.audio, src: `/audio/${x.audio.id}.mp3`, fileAvailable: true, durationSec: times.at(-1)![1]!, transcript } }
+  return { ...x, audio: { ...x.audio, src: `/audio/${x.audio.id}.mp3`, fileAvailable: true, source: 'generated-tts', attribution: 'AI English Academy. Ovoz sintezlangan: Kokoro-82M', durationSec: times.at(-1)![1]!, transcript } }
 }
 
 /**

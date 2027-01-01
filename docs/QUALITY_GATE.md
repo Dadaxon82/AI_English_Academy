@@ -85,8 +85,10 @@ narx gaplaridagi thousand som.
 | 7 | ha | «My brother and I» uchun «they» deyilgan edi (to'g'risi we); yozma ish «station» so'zini majbur qilardi | inson tekshiruvi kerak |
 | Imtihon | ha | yozma topshiriq bu modulda o'rgatilmagan zamonlarni so'rardi (Past Simple, Present Continuous) | inson tekshiruvi kerak |
 
-**Ochiq qolgan:** 7 ta tinglash matnidagi vaqt belgilari yozuvga mos emas (masalan, 5-kunda matn 66 soniya deydi, yozuv 105 soniya).
-Yozuvlar eski, bitta mashina ovozida; qayta yozilganda vaqt ham tuzatiladi.
+**Tinglash yozuvlari (A0 va A1).** 15 suhbat Kokoro-82M bilan qayta yozildi: har so'zlovchining o'z ovozi bor, tezlik A0 da
+daqiqasiga 85–125, A1 da 119–147 so'z (ism yorliqlarisiz). Gaplarning vaqti yozuvdan olingan; ilgari matndagi vaqt yozuvga to'g'ri
+kelmasdi. Nutq tanuvchi model (Whisper) ismlardan boshqa hamma so'zni to'g'ri eshitdi. **Inson eshitishi kerak:** o'zbekcha ismlar
+(Javlon, Gulnora Saidova, Bekzod, Dilnoza, Farrukh) va sekinlashtirilgan ovozning tabiiyligi. A2–C1 suhbatlarida yozuv hali yo'q.
 
 ## Barcha darajalar
 
@@ -100,6 +102,6 @@ ular Xatolar ro'yxatida matnsiz chiqardi. Endi havola kontent yig'ilganda qo'yil
 ## Hali tekshirilmagan
 
 - Ingliz tilida so'zlashuvchi yoki o'qituvchi A0 matnlarini o'qimagan.
-- A0 tinglash darslarida yozuv yo'q: suhbat qurilma ovozi bilan o'qiladi, matni ochiq turadi.
+- Tinglash yozuvlarini hech kim quloq bilan eshitib tasdiqlamagan.
 - Harf darslari yozuvlarini hech kim quloq bilan eshitib tasdiqlamagan.
 - Mikrofon va haqiqiy telefondagi ko'rinish.

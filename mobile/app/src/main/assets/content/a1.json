@@ -7604,64 +7604,64 @@
    "level": "A1",
    "audio": {
     "id": "a1-l1-audio-file-01",
-    "src": "/audio/a1-l1-audio-file-01.wav",
+    "src": "/audio/a1-l1-audio-file-01.mp3",
     "fileAvailable": true,
-    "source": "original",
-    "attribution": "AI English Academy (original, synthesized for practice)",
+    "source": "generated-tts",
+    "attribution": "AI English Academy. Ovoz sintezlangan: Kokoro-82M",
     "license": "CC0 — created for this project",
     "offlineAllowed": true,
     "level": "A1",
     "title": "First Day in the Classroom",
-    "durationSec": 50,
+    "durationSec": 53.84,
     "transcript": [
      {
-      "start": 0,
-      "end": 5.2,
+      "start": 0.15,
+      "end": 5.43,
       "text": "Teacher Nurina: Good morning, class! I am Nurina. I am your English teacher."
      },
      {
-      "start": 5.6,
-      "end": 10.4,
+      "start": 6.23,
+      "end": 10.91,
       "text": "Teacher Nurina: Welcome to our classroom. My name is on the board."
      },
      {
-      "start": 10.8,
-      "end": 16.4,
+      "start": 11.71,
+      "end": 17.22,
       "text": "Teacher Nurina: Today we meet new friends. Please say your name and your number."
      },
      {
-      "start": 16.6,
-      "end": 20.2,
+      "start": 18.02,
+      "end": 21.36,
       "text": "Samir: Hello, my name is Samir. I am eleven."
      },
      {
-      "start": 20.4,
-      "end": 24.4,
+      "start": 22.16,
+      "end": 25.64,
       "text": "Samir: My number is seven. I am in Class Seven."
      },
      {
-      "start": 24.6,
-      "end": 29.4,
+      "start": 26.44,
+      "end": 31.92,
       "text": "Bekzod: Hi Samir, I am Bekzod. I am twelve years old."
      },
      {
-      "start": 29.6,
-      "end": 34.4,
+      "start": 32.72,
+      "end": 37.01,
       "text": "Bekzod: I have a blue pen and two books in my bag."
      },
      {
-      "start": 34.6,
-      "end": 40.2,
+      "start": 37.81,
+      "end": 42.84,
       "text": "Samir: I have one pencil and ten books. Ten books is a lot!"
      },
      {
-      "start": 40.4,
-      "end": 45.6,
+      "start": 43.64,
+      "end": 49.45,
       "text": "Teacher Nurina: Goodbye now. See you tomorrow, class. See you at eight o'clock."
      },
      {
-      "start": 45.8,
-      "end": 49.4,
+      "start": 50.25,
+      "end": 53.84,
       "text": "Samir and Bekzod: See you tomorrow, teacher. Goodbye!"
      }
     ]
@@ -7799,67 +7799,67 @@
    "level": "A1",
    "audio": {
     "id": "a1-l2-audio-file-01",
-    "src": "/audio/a1-l2-audio-file-01.wav",
+    "src": "/audio/a1-l2-audio-file-01.mp3",
     "fileAvailable": true,
-    "source": "original",
-    "attribution": "AI English Academy (original, synthesized for practice)",
+    "source": "generated-tts",
+    "attribution": "AI English Academy. Ovoz sintezlangan: Kokoro-82M",
     "license": "CC0 — created for this project",
     "transcript": [
      {
-      "start": 0,
-      "end": 4.2,
+      "start": 0.15,
+      "end": 3.65,
       "text": "Madina: Is this a photo of your family, Sardor?"
      },
      {
-      "start": 4.6,
-      "end": 10.8,
+      "start": 4.45,
+      "end": 10.61,
       "text": "Sardor: Yes, it is. This is my mother, my father, my sister and my brother."
      },
      {
-      "start": 11.2,
-      "end": 16.4,
+      "start": 11.41,
+      "end": 15.19,
       "text": "Sardor: My father is tall and he has got short black hair."
      },
      {
-      "start": 16.8,
-      "end": 23,
+      "start": 15.99,
+      "end": 21.21,
       "text": "Sardor: My mother is short. She has got long hair and she is very kind."
      },
      {
-      "start": 23.4,
-      "end": 27.2,
+      "start": 22.01,
+      "end": 24.85,
       "text": "Madina: Who is the girl in the green dress?"
      },
      {
-      "start": 27.6,
-      "end": 34.2,
+      "start": 25.65,
+      "end": 32.52,
       "text": "Sardor: That is my sister, Nilufar. She is fifteen and she is tall like my father."
      },
      {
-      "start": 34.6,
-      "end": 38.4,
+      "start": 33.32,
+      "end": 36.8,
       "text": "Madina: And the little boy? Is he your brother?"
      },
      {
-      "start": 38.8,
-      "end": 46.6,
-      "text": "Sardor: Yes, his name is Sanjay. He is three years old and he has got a small red ball."
+      "start": 37.6,
+      "end": 44.83,
+      "text": "Sardor: Yes, his name is Sanjar. He is three years old and he has got a small red ball."
      },
      {
-      "start": 47,
-      "end": 50.4,
+      "start": 45.63,
+      "end": 48.73,
       "text": "Madina: Your family is big and very nice!"
      },
      {
-      "start": 50.8,
-      "end": 54,
+      "start": 49.53,
+      "end": 51.82,
       "text": "Sardor: Thank you. I love my family."
      }
     ],
     "offlineAllowed": true,
     "level": "A1",
     "title": "A Photo of My Family",
-    "durationSec": 54
+    "durationSec": 51.82
    },
    "transcriptPolicy": "after-first-listen",
    "exercises": [
@@ -7994,59 +7994,59 @@
    "level": "A1",
    "audio": {
     "id": "a1-l3-audio-file-01",
-    "src": "/audio/a1-l3-audio-file-01.wav",
+    "src": "/audio/a1-l3-audio-file-01.mp3",
     "fileAvailable": true,
-    "source": "original",
-    "attribution": "AI English Academy (original, synthesized for practice)",
+    "source": "generated-tts",
+    "attribution": "AI English Academy. Ovoz sintezlangan: Kokoro-82M",
     "license": "CC0 — created for this project",
     "offlineAllowed": true,
     "level": "A1",
     "title": "A Day in My Life",
-    "durationSec": 58,
+    "durationSec": 77.73,
     "transcript": [
      {
-      "start": 0,
-      "end": 6.4,
+      "start": 0.15,
+      "end": 7.51,
       "text": "Hello, I am Bekzod and I am twelve. Let me tell you about my day."
      },
      {
-      "start": 6.8,
-      "end": 14,
+      "start": 8.31,
+      "end": 16.48,
       "text": "I wake up at six thirty in the morning and I get up fast, because I am never late."
      },
      {
-      "start": 14.4,
-      "end": 21.6,
+      "start": 17.28,
+      "end": 27.28,
       "text": "I brush my teeth, wash my face and have breakfast. I usually eat bread and drink hot tea."
      },
      {
-      "start": 22,
-      "end": 28.8,
+      "start": 28.08,
+      "end": 36.46,
       "text": "I go to school with my friend. School starts at eight o’clock and we have six lessons."
      },
      {
-      "start": 29.2,
-      "end": 34,
+      "start": 37.26,
+      "end": 45.15,
       "text": "My favourite day is Friday, because we have an English lesson on Friday."
      },
      {
-      "start": 34.4,
-      "end": 41.2,
+      "start": 45.95,
+      "end": 54.13,
       "text": "At twelve o’clock we have lunch at school. School finishes at two and I go home."
      },
      {
-      "start": 41.6,
-      "end": 46.4,
+      "start": 54.93,
+      "end": 61.47,
       "text": "In the evening I do my homework and I play tennis with my sister."
      },
      {
-      "start": 46.8,
-      "end": 52.4,
+      "start": 62.27,
+      "end": 69.36,
       "text": "At nine o’clock I go to bed, and I sleep nine hours every night."
      },
      {
-      "start": 52.8,
-      "end": 58,
+      "start": 70.16,
+      "end": 77.73,
       "text": "On Saturday and Sunday I get up late. I am very happy on the weekend!"
      }
     ]
@@ -8185,84 +8185,84 @@
    "level": "A1",
    "audio": {
     "id": "a1-l-audio-04-file",
-    "src": "/audio/a1-l-audio-04-file.wav",
+    "src": "/audio/a1-l-audio-04-file.mp3",
     "fileAvailable": true,
-    "source": "original",
-    "attribution": "AI English Academy (original, synthesized for practice)",
+    "source": "generated-tts",
+    "attribution": "AI English Academy. Ovoz sintezlangan: Kokoro-82M",
     "license": "CC0 — created for this project",
     "offlineAllowed": true,
     "level": "A1",
     "title": "A Tour of Aziza’s Home",
-    "durationSec": 82,
+    "durationSec": 76.85,
     "transcript": [
      {
-      "start": 0,
-      "end": 6,
+      "start": 0.15,
+      "end": 5.56,
       "text": "Aziza: Hello Madina! Welcome to my home. Come in, please."
      },
      {
-      "start": 6.4,
-      "end": 12,
+      "start": 6.36,
+      "end": 11.12,
       "text": "Aziza: This is the living room. There is a big sofa here."
      },
      {
-      "start": 12.4,
-      "end": 17.6,
+      "start": 11.92,
+      "end": 15.54,
       "text": "Madina: What a nice room! Is there a TV in it?"
      },
      {
-      "start": 18,
-      "end": 24,
+      "start": 16.34,
+      "end": 22.73,
       "text": "Aziza: Yes, there is. The TV is next to the window, under the picture."
      },
      {
-      "start": 24.4,
-      "end": 30,
+      "start": 23.53,
+      "end": 28.71,
       "text": "Aziza: And there are two chairs next to the small table near the door."
      },
      {
-      "start": 30.4,
-      "end": 35.8,
+      "start": 29.51,
+      "end": 35.35,
       "text": "Aziza: This is the kitchen. There are four chairs and a big table in it."
      },
      {
-      "start": 36.2,
-      "end": 41.6,
+      "start": 36.15,
+      "end": 39.79,
       "text": "Madina: I am hungry! Is the food ready now?"
      },
      {
-      "start": 42,
-      "end": 47.6,
+      "start": 40.59,
+      "end": 45.83,
       "text": "Aziza: No, not now. My mother cooks dinner at seven o’clock."
      },
      {
-      "start": 48,
-      "end": 53.4,
+      "start": 46.63,
+      "end": 51.5,
       "text": "Aziza: Now come and see my bedroom. It is small but clean."
      },
      {
-      "start": 53.8,
-      "end": 59.4,
+      "start": 52.3,
+      "end": 58.31,
       "text": "Aziza: There is a bed, a desk and a lamp. My books are on the desk."
      },
      {
-      "start": 59.8,
-      "end": 65,
+      "start": 59.11,
+      "end": 63.35,
       "text": "Aziza: My cat is under the bed. Her name is Boni."
      },
      {
-      "start": 65.4,
-      "end": 70.6,
+      "start": 64.15,
+      "end": 68,
       "text": "Madina: What a lovely home! Can I come tomorrow too?"
      },
      {
-      "start": 71,
-      "end": 76.4,
+      "start": 68.8,
+      "end": 73.15,
       "text": "Aziza: Yes! We can do homework together in my room."
      },
      {
-      "start": 76.8,
-      "end": 81.4,
+      "start": 73.95,
+      "end": 76.85,
       "text": "Madina: Great. See you tomorrow. Goodbye!"
      }
     ]
@@ -8394,84 +8394,84 @@
    "level": "A1",
    "audio": {
     "id": "a1-l-audio-05-file",
-    "src": "/audio/a1-l-audio-05-file.wav",
+    "src": "/audio/a1-l-audio-05-file.mp3",
     "fileAvailable": true,
-    "source": "original",
-    "attribution": "AI English Academy (original, synthesized for practice)",
+    "source": "generated-tts",
+    "attribution": "AI English Academy. Ovoz sintezlangan: Kokoro-82M",
     "license": "CC0 — created for this project",
     "offlineAllowed": true,
     "level": "A1",
     "title": "Breakfast in the Kitchen",
-    "durationSec": 66,
+    "durationSec": 78.83,
     "transcript": [
      {
-      "start": 0,
-      "end": 4,
+      "start": 0.15,
+      "end": 5.88,
       "text": "Malika: Good morning! I am hungry. Is there any bread for breakfast?"
      },
      {
-      "start": 4.4,
-      "end": 9.6,
+      "start": 6.68,
+      "end": 11.92,
       "text": "Mother: Yes, there is some bread on the table. There are two eggs too."
      },
      {
-      "start": 10,
-      "end": 13.4,
+      "start": 12.71,
+      "end": 16.27,
       "text": "Malika: Great! Is there any cheese in the fridge?"
      },
      {
-      "start": 13.8,
-      "end": 18.4,
+      "start": 17.07,
+      "end": 22.34,
       "text": "Mother: No, there isn’t any cheese. We can buy some after school."
      },
      {
-      "start": 18.8,
-      "end": 23.2,
+      "start": 23.14,
+      "end": 27.18,
       "text": "Malika: OK. I want tea with sugar. Can I have some honey?"
      },
      {
-      "start": 23.6,
-      "end": 28.8,
+      "start": 27.98,
+      "end": 32.94,
       "text": "Mother: Yes, there is a little honey in the green cup on the table."
      },
      {
-      "start": 29.2,
-      "end": 34,
+      "start": 33.74,
+      "end": 37.83,
       "text": "Sanjar: I don’t like eggs. I want a banana and some water, please."
      },
      {
-      "start": 34.4,
-      "end": 39.6,
+      "start": 38.63,
+      "end": 44.48,
       "text": "Malika: Bananas are good. There are four bananas in the bag near the door."
      },
      {
-      "start": 40,
-      "end": 43,
+      "start": 45.28,
+      "end": 48.19,
       "text": "Sanjar: Thanks! Are there any tomatoes for a salad?"
      },
      {
-      "start": 43.4,
-      "end": 48.6,
+      "start": 48.99,
+      "end": 55,
       "text": "Mother: No, there aren’t any tomatoes. But there is some rice in the box."
      },
      {
-      "start": 49,
-      "end": 53.8,
+      "start": 55.8,
+      "end": 60.6,
       "text": "Sanjar: I like cooking rice. I can make rice and eggs for lunch."
      },
      {
-      "start": 54.2,
-      "end": 57.4,
+      "start": 61.4,
+      "end": 66.15,
       "text": "Malika: Nice! Let’s clean the kitchen after breakfast together."
      },
      {
-      "start": 57.8,
-      "end": 62,
+      "start": 66.95,
+      "end": 73.6,
       "text": "Mother: Good plan. Eat slowly, the school bus comes at half past seven."
      },
      {
-      "start": 62.4,
-      "end": 65.8,
+      "start": 74.4,
+      "end": 78.83,
       "text": "Malika and Sanjar: OK, Mum. The food is delicious. Thank you!"
      }
     ]
@@ -8603,79 +8603,79 @@
    "level": "A1",
    "audio": {
     "id": "a1-l-audio-06-file",
-    "src": "/audio/a1-l-audio-06-file.wav",
+    "src": "/audio/a1-l-audio-06-file.mp3",
     "fileAvailable": true,
-    "source": "original",
-    "attribution": "AI English Academy (original, synthesized for practice)",
+    "source": "generated-tts",
+    "attribution": "AI English Academy. Ovoz sintezlangan: Kokoro-82M",
     "license": "CC0 — created for this project",
     "offlineAllowed": true,
     "level": "A1",
     "title": "Weekend Plans",
-    "durationSec": 72,
+    "durationSec": 82.26,
     "transcript": [
      {
-      "start": 0,
-      "end": 4.4,
+      "start": 0.15,
+      "end": 3.52,
       "text": "Sardor: Hi Farrukh! What are you going to do this weekend?"
      },
      {
-      "start": 4.8,
-      "end": 10.6,
+      "start": 4.32,
+      "end": 10.99,
       "text": "Farrukh: On Saturday I am going to play football with my brothers in the park."
      },
      {
-      "start": 11,
-      "end": 15.6,
+      "start": 11.79,
+      "end": 16.32,
       "text": "Sardor: Nice! Can I come too? I can play football very well."
      },
      {
-      "start": 16,
-      "end": 21.6,
+      "start": 17.12,
+      "end": 23.11,
       "text": "Farrukh: Of course! We are going to play from nine to eleven in the morning."
      },
      {
-      "start": 22,
-      "end": 25,
+      "start": 23.91,
+      "end": 26.02,
       "text": "Sardor: What time do we meet, and where?"
      },
      {
-      "start": 25.4,
-      "end": 30.8,
+      "start": 26.82,
+      "end": 32.39,
       "text": "Farrukh: Let’s meet at nine o’clock, next to the big blue gate."
      },
      {
-      "start": 31.2,
-      "end": 36,
+      "start": 33.19,
+      "end": 37.64,
       "text": "Sardor: OK. I can bring water and some apples for everyone."
      },
      {
-      "start": 36.4,
-      "end": 42.2,
+      "start": 38.44,
+      "end": 46.02,
       "text": "Farrukh: Great! Can you bring my guitar too? I am going to play music in the park."
      },
      {
-      "start": 42.6,
-      "end": 47.8,
+      "start": 46.82,
+      "end": 51.48,
       "text": "Sardor: Yes, I can. My bike is big, so I can take it with me."
      },
      {
-      "start": 48.2,
-      "end": 54.2,
+      "start": 52.28,
+      "end": 60.16,
       "text": "Farrukh: Thanks! On Sunday I am going to watch a film with my cousin. Do you want to come?"
      },
      {
-      "start": 54.6,
-      "end": 60.6,
+      "start": 60.96,
+      "end": 66.27,
       "text": "Sardor: I am going to ride a bike with my father on Sunday, but thank you!"
      },
      {
-      "start": 61,
-      "end": 67,
+      "start": 67.07,
+      "end": 77.78,
       "text": "Farrukh: No problem. Football on Saturday, music in the park, a film on Sunday. What a nice weekend!"
      },
      {
-      "start": 67.4,
-      "end": 71.2,
+      "start": 78.58,
+      "end": 82.26,
       "text": "Sardor: See you on Saturday at nine. Bye, Farrukh!"
      }
     ]
@@ -8807,84 +8807,84 @@
    "level": "A1",
    "audio": {
     "id": "a1-l-audio-07-file",
-    "src": "/audio/a1-l-audio-07-file.wav",
+    "src": "/audio/a1-l-audio-07-file.mp3",
     "fileAvailable": true,
-    "source": "original",
-    "attribution": "AI English Academy (original, synthesized for practice)",
+    "source": "generated-tts",
+    "attribution": "AI English Academy. Ovoz sintezlangan: Kokoro-82M",
     "license": "CC0 — created for this project",
     "offlineAllowed": true,
     "level": "A1",
     "title": "Asking the Way in Tashkent",
-    "durationSec": 70,
+    "durationSec": 80.16,
     "transcript": [
      {
-      "start": 0,
-      "end": 4.4,
+      "start": 0.15,
+      "end": 3.97,
       "text": "Tourist: Excuse me! How do I get to the airport, please?"
      },
      {
-      "start": 4.8,
-      "end": 10,
+      "start": 4.77,
+      "end": 10.7,
       "text": "Local: The airport is far. You can take the metro to the station."
      },
      {
-      "start": 10.4,
-      "end": 12.4,
+      "start": 11.5,
+      "end": 13.42,
       "text": "Tourist: Is the station near here?"
      },
      {
-      "start": 12.8,
-      "end": 21.6,
+      "start": 14.22,
+      "end": 25.19,
       "text": "Local: Yes, it is. Go straight ahead and turn left at the crossing. The station is next to the big blue gate."
      },
      {
-      "start": 22,
-      "end": 26,
+      "start": 25.99,
+      "end": 29.92,
       "text": "Tourist: Thank you! What time does the metro finish at night?"
      },
      {
-      "start": 26.4,
-      "end": 32,
+      "start": 30.72,
+      "end": 36.42,
       "text": "Local: It finishes at eleven o’clock, so you have a lot of time."
      },
      {
-      "start": 32.4,
-      "end": 34.4,
+      "start": 37.22,
+      "end": 39.24,
       "text": "Tourist: Are tickets cheap here?"
      },
      {
-      "start": 34.8,
-      "end": 39.6,
+      "start": 40.04,
+      "end": 46.51,
       "text": "Local: Yes. A metro ticket and a bus ticket cost about the same."
      },
      {
-      "start": 40,
-      "end": 46.4,
+      "start": 47.31,
+      "end": 53.53,
       "text": "Tourist: Great! Yesterday I was on a bus for three hours. That was a long day."
      },
      {
-      "start": 46.8,
-      "end": 52.8,
+      "start": 54.33,
+      "end": 62.15,
       "text": "Local: Tashkent is big. The metro is fast and clean, so take it to the station."
      },
      {
-      "start": 53.2,
-      "end": 56,
+      "start": 62.95,
+      "end": 65.25,
       "text": "Tourist: OK. Where do I buy a ticket?"
      },
      {
-      "start": 56.4,
-      "end": 62,
+      "start": 66.05,
+      "end": 72.3,
       "text": "Local: At the small window next to the gate. The man there can help you."
      },
      {
-      "start": 62.4,
-      "end": 66,
+      "start": 73.1,
+      "end": 76.38,
       "text": "Tourist: Thanks a lot! Have a nice day. Goodbye!"
      },
      {
-      "start": 66.4,
-      "end": 68.8,
+      "start": 77.18,
+      "end": 80.16,
       "text": "Local: Goodbye, and enjoy Tashkent!"
      }
     ]
@@ -10950,69 +10950,69 @@
     "formatNote": "Audio — loyihada original yaratilgan fayl. Rasmiy audio emas.",
     "audio": {
      "id": "a1-mock-audio-01",
-     "src": "/audio/a1-mock-audio-01.wav",
+     "src": "/audio/a1-mock-audio-01.mp3",
      "fileAvailable": true,
-     "source": "original",
-     "attribution": "AI English Academy (original, synthesized for practice)",
+     "source": "generated-tts",
+     "attribution": "AI English Academy. Ovoz sintezlangan: Kokoro-82M",
      "license": "CC0 — created for this project",
      "offlineAllowed": true,
      "level": "A1",
      "title": "A phone call about a picnic",
-     "durationSec": 75,
+     "durationSec": 58.27,
      "transcript": [
       {
-       "start": 0,
-       "end": 6,
+       "start": 0.15,
+       "end": 5.18,
        "text": "Hello, Dilnoza! This is Sardor. Are you free on Saturday?"
       },
       {
-       "start": 6,
-       "end": 12,
+       "start": 5.98,
+       "end": 10.22,
        "text": "Hi, Sardor! Yes, I am. What are you doing?"
       },
       {
-       "start": 12,
-       "end": 19,
+       "start": 11.02,
+       "end": 16.33,
        "text": "My family is going to the park for a picnic. Do you want to come?"
       },
       {
-       "start": 19,
-       "end": 25,
+       "start": 17.13,
+       "end": 20.8,
        "text": "That sounds great! What time do we meet?"
       },
       {
-       "start": 25,
-       "end": 33,
+       "start": 21.6,
+       "end": 25.97,
        "text": "Let's meet at nine o'clock, at the main gate of the park."
       },
       {
-       "start": 33,
-       "end": 40,
+       "start": 26.77,
+       "end": 32.18,
        "text": "OK. I'm bringing fruit and water. Can your brother come too?"
       },
       {
-       "start": 40,
-       "end": 48,
+       "start": 32.98,
+       "end": 38.77,
        "text": "Yes, he can. He is making a cake for everyone on Friday evening."
       },
       {
-       "start": 48,
-       "end": 55,
-       "text": "Perfect! What's the weather like on Friday? Is it going to rain?"
+       "start": 39.57,
+       "end": 43.97,
+       "text": "Perfect! Is it going to rain on Saturday?"
       },
       {
-       "start": 55,
-       "end": 63,
-       "text": "The radio says it will be sunny all weekend, so we're lucky."
+       "start": 44.77,
+       "end": 48.97,
+       "text": "No, it isn't. It is going to be sunny all weekend."
       },
       {
-       "start": 63,
-       "end": 71,
+       "start": 49.77,
+       "end": 55.3,
        "text": "Wonderful. See you on Saturday then. Goodbye, Sardor!"
       },
       {
-       "start": 71,
-       "end": 75,
+       "start": 56.1,
+       "end": 58.27,
        "text": "Bye, Dilnoza! See you at nine."
       }
      ]

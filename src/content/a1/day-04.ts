@@ -482,8 +482,8 @@ export const listeningDay4: ListeningTask = {
   level: 'A1',
   audio: {
     id: 'a1-l-audio-04-file',
-    src: '/audio/a1-l-audio-04-file.wav',
-    fileAvailable: true,
+    src: '',
+    fileAvailable: false,
     source: 'original',
     attribution: 'AI English Academy (original, synthesized for practice)',
     license: 'CC0 — created for this project',
