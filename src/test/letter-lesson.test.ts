@@ -4,7 +4,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { LETTER_ART, LETTER_AUDIO, LETTER_ITEM_PREFIX, LETTER_LESSONS, LETTER_SKILLS, allLetterItems, findLetterAudio, findLetterItem, ipaOf, lessonAudioIds, type LetterItem, type LetterLesson } from '../content/a0/letters'
+import { LETTER_ART, LETTER_AUDIO, LETTER_LESSONS, LETTER_SKILLS, allLetterItems, findLetterAudio, findLetterItem, ipaOf, lessonAudioIds, type LetterItem, type LetterLesson } from '../content/a0/letters'
 import { findExercise } from '../content'
 import { eventOf, letterDoneKey } from '../lib/learningEvents'
 import { answerRecord, completesTask, dueSkills, firstWrongOption, letterDone, letterQuestion, newAttemptId, newRun, nextLetterLesson, nextPosition, optionLabel, optionsInOrder, practiceStepFor, practiceSummary, reshuffle, skillStates } from '../lib/letterLesson'
@@ -39,7 +39,7 @@ describe.each(LETTER_LESSONS.map((l) => [l.titleUz, l] as const))('kontent: %s',
   it('har savolda barqaror ID, bitta kalit, yordam va izoh bor', () => {
     expect(new Set(items.map((i) => i.id)).size).toBe(items.length)
     for (const i of items) {
-      expect(i.id.startsWith(LETTER_ITEM_PREFIX), i.id).toBe(true)
+      expect(i.id).toMatch(/^(a0-ex-p|a1-ex-m)\d-/)
       expect(i.id).not.toContain(':')
       expect(i.options.map((o) => o.id), i.id).toEqual(i.options.map((_, n) => `o${n + 1}`))
       expect(i.options.filter((o) => o.id === i.answerId), i.id).toHaveLength(1)
@@ -88,9 +88,9 @@ describe.each(LETTER_LESSONS.map((l) => [l.titleUz, l] as const))('kontent: %s',
   it('audio reyestri to‘liq: fayl, transkript, IPA, manba, huquq; nomi neytral', () => {
     expect(new Set(LETTER_AUDIO.map((a) => a.id)).size).toBe(LETTER_AUDIO.length)
     for (const a of LETTER_AUDIO) {
-      expect(a.src).toMatch(/^audio\/a0-p1-\d{2,3}-k\.wav$/)
+      expect(a.src).toMatch(/^audio\/a0-p1-\d{2,3}-k\.(wav|mp3)$/)
       expect(existsSync(`public/${a.src}`), a.src).toBe(true)
-      expect(readFileSync(`public/${a.src}`).subarray(0, 4).toString(), a.src).toBe('RIFF')
+      expect(readFileSync(`public/${a.src}`).toString('latin1', 0, 4), a.src).toMatch(/^(RIFF|ID3|\xff[\xe2-\xfb])/)
       for (const v of [a.transcript, a.ipa, a.source, a.rights, a.voiceLabelUz, a.offlineUz]) expect(v.length, a.id).toBeGreaterThan(0)
     }
     expect([...new Set(LETTER_LESSONS.flatMap(lessonAudioIds))].sort()).toEqual(LETTER_AUDIO.map((a) => a.id).sort())
