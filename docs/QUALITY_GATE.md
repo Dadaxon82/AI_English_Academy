@@ -146,6 +146,18 @@ platforma raqamlari alohida ko'rib chiqildi. Inson qulog'i bilan hali tekshirilm
 tanuvchi model (Whisper) ismlar va joy nomlaridan boshqa hamma so'zni to'g'ri eshitdi. **Inson eshitishi kerak:** Dilshod, Anvar, Nigora,
 Khorezm, Fergana va «som». Matn endi A1 dagidek birinchi eshitishdan keyin ochiladi, «Hozir oçiş» tugmasi qoladi.
 
+## A2 «Uchrashuvni kelishish» (A2.M2)
+
+| Dars | Savol | Matn va kalit (AI o'qib chiqdi) | Holat |
+|---|---|---|---|
+| `a2-m2-voice-message`, `-suggest-time`, `-reply`, `-pass-on`, `-final` | har birida 7 mashq va 1 namuna, 12 test savoli, 4 tiklanish savoli | ha | inson tekshiruvi kerak |
+
+Kun, soat va joy so'raladigan 18 savolda kalit yozuv matni bilan avtomatik solishtirilgan: rad etilgan vaqt (masalan, «not at five»)
+variantlarda bo'lsa ham kalit bo'la olmaydi. Erkin yozuv va og'zaki javob baholanmaydi.
+
+**Ovoz.** 60 yangi gap (`a0-p1-483`…`-542`), shu ikki ovozda, ko'pi ikki-uch gapli ovozli xabar. Nutq tanuvchi model natijasi ish
+jurnalida; inson qulog'i bilan hali tekshirilmagan.
+
 ## Barcha darajalar
 
 Daraja imtihoni va sakrash testi savollarida variantlar aralashtirilmagan edi: to'g'ri javob deyarli doim birinchi yoki ikkinchi

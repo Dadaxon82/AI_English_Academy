@@ -140,7 +140,7 @@ tanlanishi **loyiha egasi qarori**. Mavjud o'quvchiga A0.1 faqat tavsiya qilinad
 | Modul | Darslar | Holat |
 |---|---|---|
 | **A2.M1 Boshlang'ich 7 kun** | `a2-day-01` … `a2-day-07` | Mavjud, tekshirildi va tuzatildi (2027-01-01), yozuvlari bor. Inson tekshiruvi kerak. Sinov imtihoni yo'q |
-| **A2.M2 Uchrashuvni kelishish** | `a2-m2-voice-message`, `-suggest-time`, `-reply`, `-pass-on`, `-final` | Yangi |
+| **A2.M2 Uchrashuvni kelishish** | `a2-m2-voice-message`, `-suggest-time`, `-reply`, `-pass-on`, `-final` | Tayyor, inson tekshiruvi kerak (2027-01-01) |
 | **A2.M3 Kecha nima bo'ldi** | `a2-m3-tell`, `-ask-details`, `-diary`, `-pass-on`, `-final` | Yangi |
 | **A2.M4 Shifokor, bank, sayohat** | `a2-m4-clinic`, `-bank`, `-hotel`, `-pass-on`, `-final` | Yangi |
 | **A2 sinov imtihoni** | `a2-mock` (A1 dagi tuzilishda) | Yangi |
@@ -289,11 +289,11 @@ uchun tasdiq kerak.
 |---|---:|---:|---:|---:|
 | A0 | 7 | 7 | 23 | 23 |
 | A1 | 7 | 7 | 15 | 15 |
-| A2 | 7 | 7 | 15 va sinov imtihoni | 0 |
+| A2 | 7 | 7 | 15 va sinov imtihoni | 5 |
 | B1 | 7 | 7 | 15 va sinov imtihoni | 0 |
 | B2 | 7 | 7 | 15 va sinov imtihoni | 0 |
 | C1 | 7 | 7 | 15 va sinov imtihoni | 0 |
-| **Jami** | **42** | **42** | **98 va 5 sinov imtihoni** | **38** |
+| **Jami** | **42** | **42** | **98 va 5 sinov imtihoni** | **43** |
 
 Mavjud darslarning hammasi «Qayta ishlanadi» deb belgilandi, chunki javob kalitining o'rni barcha darajalarda taxmin
 qilinadigan bo'lib chiqdi. ID, matn va natijalar saqlanadi.
