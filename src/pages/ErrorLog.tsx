@@ -159,7 +159,7 @@ export default function ErrorLog() {
                 <div key={exId} className="rounded-xl border p-3 grid gap-1.5">
                   <div className="flex flex-wrap items-center gap-2 text-xs">
                     <Chip tone="bad">{list.length} marta</Chip>
-                    <Chip>{letter ? 'Alifbo' : skillLabelUz(list[0]!.skill)}</Chip>
+                    <Chip>{letter?.badgeUz ?? skillLabelUz(list[0]!.skill)}</Chip>
                     <Chip>{list[0]!.level}</Chip>
                     <span className="muted font-mono text-[11px]">{exId}</span>
                     <span className="flex-1" />
@@ -227,7 +227,7 @@ export default function ErrorLog() {
             {errors.slice(0, 200).map((a) => (
               <div key={a.id} className="rounded-xl border p-3 grid gap-1.5">
                 <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <Chip>{letterQuestion(a.exerciseId) ? 'Alifbo' : skillLabelUz(a.skill)}</Chip>
+                  <Chip>{letterQuestion(a.exerciseId)?.badgeUz ?? skillLabelUz(a.skill)}</Chip>
                   <Chip>{a.level}</Chip>
                   <Chip>{a.difficulty}/5</Chip>
                   <Chip tone={a.source === 'mock_exam' ? 'brand' : 'default'}>{sourceLabelUz(a.source)}</Chip>

@@ -90,6 +90,19 @@ daqiqasiga 85–125, A1 da 119–147 so'z (ism yorliqlarisiz). Gaplarning vaqti 
 kelmasdi. Nutq tanuvchi model (Whisper) ismlardan boshqa hamma so'zni to'g'ri eshitdi. **Inson eshitishi kerak:** o'zbekcha ismlar
 (Javlon, Gulnora Saidova, Bekzod, Dilnoza, Farrukh) va sekinlashtirilgan ovozning tabiiyligi. A2–C1 suhbatlarida yozuv hali yo'q.
 
+## A1 «Yangi tanish» (A1.M2)
+
+| Dars | Savol | Matn va kalit (AI o'qib chiqdi) | Holat |
+|---|---|---|---|
+| `a1-m2-meet`, `-ask-family`, `-write-about-friend`, `-pass-on`, `-final` | har birida 7 mashq va 1 namuna, 12 test savoli, 4 tiklanish savoli | ha | inson tekshiruvi kerak |
+
+Joy, kun va soat so'raladigan 18 savolda kalit yozuv matni bilan avtomatik solishtirilgan: qolgan variantlarning hech biri mos kelmaydi.
+Erkin yozuv (beshta gap) va rolli suhbat shu darslarda bor, lekin ilova ularni baholamaydi. Bu darsning o'zida ham yozilgan.
+
+**Ovoz.** 67 gap, ikki ovoz: ayol (`af_bella`) va erkak (`am_michael`). Nutq tanuvchi model barchasini eshitdi va kutilgan
+fonemalarga yaqin deb baholadi. **Birinchi navbatda inson eshitishi kerak:** «Let’s meet …» gaplari (`a0-p1-313` … `-317`, model
+ba'zisida «Let’s» oxiridagi s ni eshitmadi) va `a0-p1-323` «library».
+
 ## Barcha darajalar
 
 Daraja imtihoni va sakrash testi savollarida variantlar aralashtirilmagan edi: to'g'ri javob deyarli doim birinchi yoki ikkinchi

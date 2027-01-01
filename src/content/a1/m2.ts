@@ -300,11 +300,11 @@ const write: LetterLesson = {
     ask(toSentence('w3', 'Leyla', 'City: Tashkent', ['She live in Tashkent.', 'She lives in Tashkent.', 'He lives in Tashkent.'], 2, 'Leyla — she, fe’l -s oladi: She lives.')),
     ask(note('w4', 'She works in a hospital.', ['Work: hospital', 'Work: school', 'Home: hospital'], 1, 'Works in a hospital — kasalxonada işlaydi. Bu Work qatori.')),
     { kind: 'listen', id: 'compare', titleUz: 'Leyla haqida', textUz: 'Uç gapni tinglang. Har birida fe’l oxiridagi -s ga quloq soling: works, lives, speaks.', audioIds: ['She works in a hospital.', 'She lives with her sister.', 'She speaks Turkish and English.'].map(clip) },
-    ask(link('w5', 'Leyla çoyni yoqtiradi, lekin qahvani yoqtirmaydi.', 'Leyla likes tea, ___ she doesn’t like coffee.', ['and', 'or', 'but'], 3, 'Lekin — but.')),
+    ask(link('w5', 'Leyla çoyni yoqtiradi, lekin qahvani yoqtirmaydi.', 'Leyla likes tea, ___ she doesn’t like coffee.', ['and', 'or', 'but'], 3, 'Lekin — but: ikkinçi fikr birinçisiga zid.')),
     ask(spelling('w6', ['She speaks english.', 'She speaks English.', 'she speaks English.'], 2, 'Til nomi katta harf bilan: English. Gap boşi ham katta harf.')),
     { kind: 'recall', id: 'write-five', titleUz: 'Endi özingiz yozing', textUz: 'Daftaringizga yangi tanişingiz yoki döstingiz haqida beş gap yozing: ismi, qayerdanligi, işi, oilasi, nimani yoqtirişi. Keyin katta harf, nuqta va fe’ldagi -s ni tekşiring. Bu yozuv ilovada tekşirilmaydi. Ikki namuna gap:', audioIds: ['She works in a hospital.', 'She likes tea, but she doesn’t like coffee.'].map(clip) },
     ask(toSentence('w7', 'Leyla', 'Job: nurse', ['She’s a nurse.', 'She a nurse.', 'She’s nurse.'], 1, 'Kasb: she + is + a nurse. Qisqasi: She’s a nurse.')),
-    ask(link('w8', 'Leyla turkça va inglizça gapiradi.', 'Leyla speaks Turkish ___ English.', ['but', 'and', 'because'], 2, 'Va — and.')),
+    ask(link('w8', 'Leyla turkça va inglizça gapiradi.', 'Leyla speaks Turkish ___ English.', ['but', 'and', 'because'], 2, 'Va — and: ikki fikr qöşib aytiladi.')),
   ],
   test: [
     {
@@ -334,9 +334,9 @@ const write: LetterLesson = {
     {
       skill: 'contrast',
       items: [
-        link('t4', 'Daniel Kanadadan, lekin Toşkentda yaşaydi.', 'Daniel is from Canada, ___ he lives in Tashkent.', ['but', 'or', 'because'], 1, 'Lekin — but.'),
+        link('t4', 'Daniel Kanadadan, lekin Toşkentda yaşaydi.', 'Daniel is from Canada, ___ he lives in Tashkent.', ['but', 'or', 'because'], 1, 'Lekin — but: ikkinçi fikr birinçisiga zid.'),
         link('t4b', 'Aziz inglizça öqiydi, çunki Kanadaga bormoqçi.', 'Aziz studies English ___ he wants to go to Canada.', ['but', 'because', 'or'], 2, 'Çunki — because. U sababni bildiradi.'),
-        link('t4c', 'Malika hamşira va kasalxonada işlaydi.', 'Malika is a nurse ___ she works in a hospital.', ['or', 'but', 'and'], 3, 'Va — and.'),
+        link('t4c', 'Malika hamşira va kasalxonada işlaydi.', 'Malika is a nurse ___ she works in a hospital.', ['or', 'but', 'and'], 3, 'Va — and: ikki fikr qöşib aytiladi.'),
       ],
     },
   ],
@@ -344,7 +344,7 @@ const write: LetterLesson = {
     note('r1', 'She gets up at six.', ['Gets up: 6:00', 'Gets up: 7:00'], 1, 'At six — soat 6 da.'),
     toSentence('r2', 'Aziz', 'City: Bukhara', ['He live in Bukhara.', 'He lives in Bukhara.'], 2, 'He bilan fe’l -s oladi: lives.'),
     spelling('r3', ['I am Aziz.', 'i am Aziz.'], 1, 'I — «men» doim katta harf bilan yoziladi.'),
-    link('r4', 'Uyimiz kiçik, lekin çiroyli.', 'Our house is small, ___ it is nice.', ['or', 'but'], 2, 'Lekin — but.'),
+    link('r4', 'Uyimiz kiçik, lekin çiroyli.', 'Our house is small, ___ it is nice.', ['or', 'but'], 2, 'Lekin — but: ikkinçi fikr birinçisiga zid.'),
   ],
 }
 

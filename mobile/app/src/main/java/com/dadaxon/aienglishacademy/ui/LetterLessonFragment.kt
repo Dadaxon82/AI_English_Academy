@@ -42,6 +42,7 @@ import com.dadaxon.aienglishacademy.data.LetterPracticeStep
 import com.dadaxon.aienglishacademy.data.LetterRun
 import com.dadaxon.aienglishacademy.data.LetterSkills
 import com.dadaxon.aienglishacademy.data.LetterSoundRow
+import com.dadaxon.aienglishacademy.data.Levels
 import com.dadaxon.aienglishacademy.databinding.FragmentShellBinding
 import com.dadaxon.aienglishacademy.domain.BonusKind
 import com.dadaxon.aienglishacademy.domain.Completes
@@ -920,14 +921,14 @@ class LetterLessonFragment : Fragment() {
             if (bold) setSpan(StyleSpan(Typeface.BOLD), 0, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
         }
 
-        /** Alifbo darslari ro'yxati (veb `LetterLessonCard.tsx`): hech bir kunni qulflamaydi. */
-        fun addCards(f: Fragment, host: ViewGroup) {
+        /** Darajaning qisqa darslari ro'yxati (veb `LetterLessonCard.tsx`): hech bir kunni qulflamaydi. */
+        fun addCards(f: Fragment, host: ViewGroup, level: String) {
             val ctx = f.requireContext()
             val data = f.container().store.state.value.data
-            val lessons = f.container().content.letters().lessons
+            val lessons = f.container().content.letters().lessons.filter { it.level == level }
             if (lessons.isEmpty()) return
-            host.addView(Rows.sectionTitle(ctx, f.getString(R.string.letters_card_title)))
-            host.addView(Rows.small(ctx, f.getString(R.string.letters_card_body)))
+            host.addView(Rows.sectionTitle(ctx, f.getString(if (level == Levels.A0) R.string.letters_card_title else R.string.letters_card_title_a1)))
+            host.addView(Rows.small(ctx, f.getString(if (level == Levels.A0) R.string.letters_card_body else R.string.letters_card_body_a1)))
             var module = ""
             for (l in lessons) {
                 if (l.moduleUz != module) host.addView(Rows.small(ctx, l.moduleUz).apply { setTypeface(typeface, Typeface.BOLD) })

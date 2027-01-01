@@ -24,7 +24,7 @@ export default function PathHome() {
   const unit = layout.units.find((u) => u.dayId === (seen ?? focus?.dayId)) ?? layout.units[0]
   const section = currentSectionInfo(data)?.section
   const part = section?.days.some((d) => d.id === unit?.dayId) ? section.part : unit && unit.dayNumber > 4 ? 2 : 1
-  const letter = nextLetterLesson(data.path.passedTests)
+  const short = level === 'A0' || level === 'A1' ? nextLetterLesson(data.path.passedTests, level) : undefined
 
   return (
     <div className="relative -mx-3 sm:mx-auto w-auto sm:w-full sm:max-w-[42.5rem] sm:rounded-3xl overflow-clip">
@@ -54,9 +54,9 @@ export default function PathHome() {
         layout={layout}
         focus={focus}
         grown={level === 'B1' || level === 'B2' || level === 'C1'}
-        alphabet={
-          level === 'A0'
-            ? { label: letter.titleUz, done: letterDone(data.path.passedTests, letter.id), onOpen: () => nav(`/alphabet/${letter.id}`) }
+        shortLesson={
+          short
+            ? { ...(level === 'A0' ? { dayNumber: 1, tagUz: 'Alifbo', art: 'abc' } : { dayNumber: 7, tagUz: 'Muloqot', art: 'mic' }), label: short.titleUz, done: letterDone(data.path.passedTests, short.id), onOpen: () => nav(`/alphabet/${short.id}`) }
             : undefined
         }
         onSelect={(n) => nav(n.isTest ? `/path?test=${n.dayId}` : `/lesson/${n.dayId}/${n.skill}`)}

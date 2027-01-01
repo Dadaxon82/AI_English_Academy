@@ -312,7 +312,7 @@ export default function Dashboard() {
               return (
                 <li key={a.id} className="rounded-xl border-l-4 !border-l-[var(--bad)] bg-[var(--panel-2)] px-3.5 py-2.5 text-sm grid gap-1">
                   <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <Chip>{letter ? 'Alifbo' : skillLabelUz(a.skill)}</Chip>
+                    <Chip>{letter?.badgeUz ?? skillLabelUz(a.skill)}</Chip>
                     <span className="muted">{new Date(a.at).toLocaleString('uz')}</span>
                   </div>
                   <p className="text-xs muted">{text ?? 'Maşq'}</p>

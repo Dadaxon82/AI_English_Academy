@@ -237,6 +237,33 @@ describe('A0.3: narx va yakuniy test', () => {
   })
 })
 
+describe('A1 «Yangi taniş»: eşitilgan joy, kun va vaqt', () => {
+  const HOURS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
+  const WORDS: [RegExp, RegExp][] = [
+    [/Monday/, /Duşanba/], [/Tuesday/, /Seşanba/], [/Friday/, /juma/], [/Saturday/, /Şanba/], [/Sunday/, /Yakşanba/],
+    [/park/, /boğ/], [/café/, /kafe/], [/station/, /vokzal/i], [/office/, /ofis/], [/the bank/, /bank/i], [/museum/, /muzey/], [/bus stop/, /bekat/], [/library/, /kutubxona/i],
+    [/in front of/, /oldida/], [/behind/, /orqasida/], [/next to/, /yonida/],
+  ]
+  /** «at half past five» -> 5:30. */
+  const clock = (said: string) => {
+    const [, part, h] = /at (half past |a quarter past |a quarter to )?(\w+)\.$/.exec(said)!
+    const hour = HOURS.indexOf(h!) + 1
+    return part?.startsWith('half') ? `${hour}:30` : part?.endsWith('past ') ? `${hour}:15` : part ? `${hour - 1}:45` : `${hour}:00`
+  }
+
+  it('kalit yozuvga har jihatdan mos, qolgan variantlarning birortasi mos emas', () => {
+    const items = LETTER_LESSONS.filter((l) => /^a1-m2-(pass-on|final)$/.test(l.id)).flatMap(allLetterItems)
+    const timed = items.filter((i) => / at (half|a quarter|\w+\.$)/.test(findLetterAudio(i.audioId)?.transcript ?? ''))
+    expect(timed).toHaveLength(18)
+    for (const i of timed) {
+      const said = findLetterAudio(i.audioId)!.transcript
+      const hour = (o: string) => (/\d+:\d\d/.exec(o)?.[0] ?? `${/soat (\d+)/i.exec(o)![1]}:00`)
+      const fits = (o: string) => hour(o) === clock(said) && (i.skill === 'case' || WORDS.every(([en, uz]) => !en.test(said) || uz.test(o)))
+      expect(i.options.filter((o) => fits(o.text!)).map((o) => o.id), i.id).toEqual([i.answerId])
+    }
+  })
+})
+
 describe('urinish va variantlar tartibi', () => {
   it('tartib bir marta aralashadi, qayta ochilganda o‘zgarmaydi, kalit ID bo‘yicha qoladi', () => {
     const orders = new Set<string>()
@@ -276,10 +303,12 @@ describe('urinish va variantlar tartibi', () => {
 
 describe('dars yo‘li', () => {
   it('navbatdagi harf darsi: birinchi yakunlanmagani, hammasi tugasa birinchisi', () => {
-    const done = (n: number) => Object.fromEntries(LETTER_LESSONS.slice(0, n).map((l) => [letterDoneKey(l.id), 100]))
+    const a0 = LETTER_LESSONS.filter((l) => l.level === 'A0')
+    const done = (n: number) => Object.fromEntries(a0.slice(0, n).map((l) => [letterDoneKey(l.id), 100]))
     expect(nextLetterLesson({}).id).toBe('a0-p1-letter-a')
     expect(nextLetterLesson(done(2)).id).toBe('a0-p1-letter-i')
-    expect(nextLetterLesson(done(LETTER_LESSONS.length)).id).toBe('a0-p1-letter-a')
+    expect(nextLetterLesson(done(a0.length)).id).toBe('a0-p1-letter-a')
+    expect(nextLetterLesson({}, 'A1').id).toBe('a1-m2-meet')
   })
 
   it('darslik → mashq → test → natija', () => {
@@ -376,7 +405,8 @@ describe('takrorlash', () => {
 describe('xatolar daftari', () => {
   it('harf savolining matni, to‘g‘ri javobi va darsi topiladi', () => {
     const t3 = findLetterItem('a0-ex-p1-t3')!.item
-    expect(letterQuestion(t3.id)).toEqual({ promptUz: t3.promptUz, expected: '/æ/', whyUz: t3.whyUz, to: '/alphabet/a0-p1-letter-a' })
+    expect(letterQuestion(t3.id)).toEqual({ promptUz: t3.promptUz, expected: '/æ/', whyUz: t3.whyUz, to: '/alphabet/a0-p1-letter-a', badgeUz: 'Alifbo' })
+    expect(letterQuestion('a1-ex-m2-meet-t1')).toMatchObject({ to: '/alphabet/a1-m2-meet', badgeUz: 'Qisqa dars' })
     expect(letterQuestion('a1-ex-1')).toBeNull()
   })
 })

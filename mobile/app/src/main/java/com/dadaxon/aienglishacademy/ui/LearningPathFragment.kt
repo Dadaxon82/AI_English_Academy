@@ -84,7 +84,7 @@ class LearningPathFragment : Fragment() {
             return
         }
         if (level == Levels.A0) {
-            LetterLessonFragment.addCards(this, b.pathTop)
+            LetterLessonFragment.addCards(this, b.pathTop, level)
             b.pathTop.visibility = View.VISIBLE
         }
 
@@ -124,6 +124,8 @@ class LearningPathFragment : Fragment() {
         road.layoutParams = FrameLayout.LayoutParams(px(RoadView.WIDTH), px(height))
         b.pathScene.layoutParams = b.pathScene.layoutParams.apply { width = px(RoadView.WIDTH) }
         placeHeroes(currentSlot, slot)
+
+        if (level == Levels.A1) LetterLessonFragment.addCards(this, b.pathBottom, level)
 
         // Mock imtihon — daraja oxirida (veb: `mockExam` bo'limi).
         bundle.mockExam?.let { spec ->

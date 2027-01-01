@@ -66,8 +66,8 @@ export default function LetterLesson() {
   if (!lesson)
     return (
       <EmptyState
-        title="Bu harf darsi topilmadi"
-        body="Öquv yöliga qaytib, A0 darajasidagi alifbo darsini oçing."
+        title="Bu dars topilmadi"
+        body="Öquv yöliga qaytib, darslar röyxatidan birini tanlang."
         action={
           <Link to="/path" className="underline font-semibold">
             Öquv yöli
