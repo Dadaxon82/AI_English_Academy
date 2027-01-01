@@ -17,7 +17,7 @@ export interface LetterExample {
 export const LETTER_SKILLS = ['case', 'name', 'sound', 'contrast'] as const
 export type LetterSkill = (typeof LETTER_SKILLS)[number]
 
-export type LetterAudioKind = 'letter-name' | 'sound' | 'word' | 'phrase' | 'spelling'
+export type LetterAudioKind = 'letter-name' | 'sound' | 'word' | 'phrase' | 'spelling' | 'sentence'
 
 /** Audio reyestri yozuvi. Fayl nomi javobni oshkor qilmaydi. */
 export interface LetterAudio {
@@ -42,6 +42,8 @@ export interface LetterOption {
   /** Ekrandagi matn. Tovush variantida bo'lmaydi: o'rniga «1-tovuş» yoziladi. */
   text?: string
   audioId?: string
+  /** Variant rasmi: `LETTER_ART` dagi söz. Matni ham doim yoziladi. */
+  art?: string
 }
 
 export interface LetterItem {

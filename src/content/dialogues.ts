@@ -398,7 +398,7 @@ export const DIALOGUES: readonly Dialogue[] = [
         uz: 'U avtobusdan qimmatroqmi?',
         gap: { answer: 'more', options: ['more', 'most', 'much'], skill: 'grammar', whyUz: 'Uzun sifat bilan qiyos: more + sifat + than → more expensive than.' },
       },
-      { speaker: 'a', en: 'A little. A return ticket is 200,000 sums.', uz: 'Biroz. Borib-keliş çiptasi 200 000 söm.' },
+      { speaker: 'a', en: 'A little. A return ticket is 200,000 som.', uz: 'Biroz. Borib-keliş çiptasi 200 000 söm.' },
       {
         speaker: 'b',
         en: 'OK, one ___ ticket, please.',

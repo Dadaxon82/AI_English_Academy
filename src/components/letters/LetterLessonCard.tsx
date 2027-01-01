@@ -37,7 +37,7 @@ export default function LetterLessonCard() {
   return (
     <Card as="section" className="grid gap-3">
       <div className="grid gap-1">
-        <h2 className="text-lg font-extrabold">Alifbo: harf va tovuş</h2>
+        <h2 className="text-lg font-extrabold">Alifbo, tovuşlar va birinçi muloqot</h2>
         <p className="text-sm muted">Harfni taniş, nomini eşitib ajratiş va qisqa sözlarni öqiş. Bu darslar tavsiya: oçiq kunlaringiz va natijalaringiz özgarmaydi.</p>
       </div>
       {[...new Set(LETTER_LESSONS.map((l) => l.moduleUz))].map((module) => (

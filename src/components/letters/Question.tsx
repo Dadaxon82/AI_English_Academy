@@ -11,6 +11,7 @@ import { CHUNKY_GO, CHUNKY_NO, CHUNKY_OFF, CHUNKY_OK, chunkyPlain } from '../chu
 import { NumBadge } from '../exercise/inputs'
 import { cardCls, cardOn, chunkyBtn } from '../exercise/styles'
 import { MascotExerciseFeedback, MascotSpeechBubble } from '../Mascot'
+import LetterArt from './LetterArt'
 import { ClipButton, ClipControls, ClipIconButton } from './ClipButton'
 
 /** Berilgan javobning ekrandagi natijasi. */
@@ -167,6 +168,7 @@ export default function Question({ item, options, clips, badgeUz, noteUz, outcom
                 onChange={() => setChoice(o.id)}
               />
               <NumBadge n={i + 1} />
+              {o.art && <LetterArt word={o.art} className="size-14 shrink-0" />}
               <span className="flex-1 text-center text-lg" lang={o.text ? 'en' : undefined}>
                 {o.text ?? `${i + 1}-tovuş`}
                 {outcome?.reveal && !o.text && <span> {optionLabel(o)}</span>}

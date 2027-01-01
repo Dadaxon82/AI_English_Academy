@@ -20,8 +20,8 @@ const UZ: Record<string, string> = {
   den: 'in, uya', fan: 'ventilyator', fish: 'baliq', fix: 'tuzatmoq', fox: 'tulki', fun: 'maroqli', hand: 'qöl', hat: 'şlyapa', hen: 'tovuq', hot: 'issiq',
   hut: 'kulba', jam: 'murabbo', leg: 'oyoq', lunch: 'tuşlik', man: 'erkak kişi', map: 'xarita', math: 'matematika', men: 'erkaklar', milk: 'sut', mud: 'loy',
   net: 'tör', not: 'emas', pan: 'tova', pen: 'ruçka', pin: 'töğnoğiç', pot: 'qozon', red: 'qizil', run: 'yugurmoq', she: 'u, ayol kişi',
-  sheep: 'qöy', shelf: 'tokça', ship: 'kema', shut: 'yopmoq', shop: 'döqon', sing: 'kuylamoq', sink: 'rakovina', six: 'olti', sun: 'quyoş',
-  ten: 'ön', thank: 'raxmat aytmoq', that: 'ana u', then: 'keyin', they: 'ular', thin: 'ingiçka', thing: 'narsa', think: 'öylamoq', this: 'bu', three: 'uç',
+  sheep: 'qöy', shelf: 'tokça', ship: 'kema', shut: 'yopmoq', shop: 'dökon', sing: 'kuylamoq', sink: 'rakovina', six: 'olti', sun: 'quyoş',
+  ten: 'ön', thank: 'rahmat aytmoq', that: 'ana u', then: 'keyin', they: 'ular', thin: 'ingiçka', thing: 'narsa', think: 'öylamoq', this: 'bu', three: 'uç',
   tin: 'qalay', top: 'tepa', tree: 'daraxt', up: 'yuqoriga', vest: 'jilet', wash: 'yuvmoq', watch: 'qöl soati', west: 'ğarb', wet: 'höl',
 }
 const meaning = (en: string) => `${cap(en)} (${UZ[en]})`
@@ -272,7 +272,7 @@ export const shCh = soundLesson({
     sound: ['Uç boşlanişni soliştiring: sh, ch, s.', 'she chair sun'],
     contrast: ['Avval sh li, keyin ch li sözni tinglang.', 'wash watch'],
   },
-  goal: { titleUz: 'Ikki harf — bitta tovuş', textUz: 'Şahnoza telefoniga yangi inglizça söz yozmoqçi: döqon. Inglizçada «ş» uçun bitta harf yöq, u ikki harf bilan yoziladi:', word: 'shop' },
+  goal: { titleUz: 'Ikki harf — bitta tovuş', textUz: 'Şahnoza telefoniga yangi inglizça söz yozmoqçi: dökon. Inglizçada «ş» uçun bitta harf yöq, u ikki harf bilan yoziladi:', word: 'shop' },
   cards: [
     sounds('sh — özbekça «ş»', 'Ikki harf birga bitta tovuş beradi.', 's va h ni alohida öqimang. Tovuş söz boşida ham, oxirida ham bir xil.', [['sh', 'ship'], ['sh', 'shut'], ['sh', 'fish']]),
     sounds('ch — özbekça «ç»', 'Bu ham bitta tovuş.', 'Söz oxirida köpinça tch yoziladi, tovuşi öşa: watch, catch.', [['ch', 'chair'], ['ch', 'lunch'], ['tch', 'watch']]),

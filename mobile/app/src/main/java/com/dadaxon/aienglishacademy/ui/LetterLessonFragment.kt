@@ -61,6 +61,10 @@ import java.util.Locale
 
 /** Dars so'zlarining rasmlari: fayllarni `scripts/export-content-mobile.mjs` yasaydi. */
 private val LETTER_ART = mapOf(
+    "tea" to R.drawable.ic_letter_tea,
+    "coffee" to R.drawable.ic_letter_coffee,
+    "soup" to R.drawable.ic_letter_soup,
+    "banana" to R.drawable.ic_letter_banana,
     "ship" to R.drawable.ic_letter_ship,
     "chair" to R.drawable.ic_letter_chair,
     "three" to R.drawable.ic_letter_three,
@@ -491,17 +495,21 @@ class LetterLessonFragment : Fragment() {
         if (ids.isNotEmpty()) addClipControls(host, ids)
     }
 
+    /** Sözning kiçik rasmi, bölsa. Matni yonida turadi, şuning uçun ekran öquvçi uni ötkazib yuboradi. */
+    private fun ViewGroup.addArt(word: String?) {
+        val art = LETTER_ART[word] ?: return
+        addView(
+            ImageView(context).apply {
+                setImageResource(art)
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+                layoutParams = LinearLayout.LayoutParams(Rows.dp(context, 48), Rows.dp(context, 48)).apply { marginEnd = Rows.dp(context, 12) }
+            },
+        )
+    }
+
     /** Söz, tarjimasi va transkripsiyasi; rasmi bölsa çapda turadi. */
     private fun soundRow(ctx: Context, r: LetterSoundRow) = row(ctx).apply {
-        LETTER_ART[r.wordEn]?.let { art ->
-            addView(
-                ImageView(ctx).apply {
-                    setImageResource(art)
-                    importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-                    layoutParams = LinearLayout.LayoutParams(Rows.dp(ctx, 48), Rows.dp(ctx, 48)).apply { marginEnd = Rows.dp(ctx, 12) }
-                },
-            )
-        }
+        addArt(r.wordEn)
         addView(
             column(ctx).apply {
                 layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
@@ -623,6 +631,7 @@ class LetterLessonFragment : Fragment() {
                     row(ctx).apply {
                         top(0)
                         o.audioId?.let { addView(clipIcon(it, name)) }
+                        addArt(o.art)
                         addView(radio)
                         if (right || mine) {
                             addView(Rows.small(ctx, getString(if (right || outcome?.correct == true) R.string.letters_mark_right else R.string.letters_mark_wrong)).apply {

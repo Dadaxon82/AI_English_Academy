@@ -32,7 +32,7 @@ data class LetterAudio(
 )
 
 /** Variant: matni yoki (tovush variantida) faqat audiosi bor. Javob [id] bo'yicha tekshiriladi. */
-data class LetterOption(val id: String, val text: String?, val audioId: String?)
+data class LetterOption(val id: String, val text: String?, val audioId: String?, /** Variant rasmi: dars sözi. */ val art: String?)
 
 data class LetterItem(
     val id: String,

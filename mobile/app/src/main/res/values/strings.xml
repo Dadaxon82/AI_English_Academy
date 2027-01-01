@@ -501,7 +501,7 @@
     <string name="letters_title">Harf darsi</string>
     <string name="letters_badge">Alifbo</string>
     <string name="letters_open">%1$s: darsni oçiş</string>
-    <string name="letters_card_title">Alifbo: harf va tovuş</string>
+    <string name="letters_card_title">Alifbo, tovuşlar va birinçi muloqot</string>
     <string name="letters_card_body">Harfni taniş, nomini eşitib ajratiş va qisqa sözlarni öqiş. Bu darslar tavsiya: oçiq kunlaringiz va natijalaringiz özgarmaydi.</string>
     <string name="letters_action_start">Boşlaş</string>
     <string name="letters_action_continue">Davom ettiriş</string>

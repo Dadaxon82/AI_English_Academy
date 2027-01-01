@@ -237,7 +237,7 @@ export const setFgh = consonantLesson({
     { upper: 'G', lower: 'g', nameIpa: 'dʒiː', word: w('goat', 'eçki'), noteUz: 'Harf nomi «j» tovuşi bilan boşlanadi, lekin goat sözida g özbekça «g»dek eşitiladi.', imageAltUz: 'Eçki rasmi', lows: ['q', 'y'], ups: ['C', 'O'], more: [w('garden', 'boğ')] },
     { upper: 'H', lower: 'h', nameIpa: 'eɪtʃ', word: w('house', 'uy, hovli'), noteUz: 'Yengil nafas bilan aytiladi, özbekça «h»ga yaqin. «x»dek qattiq emas.', imageAltUz: 'Uy rasmi', lows: ['n', 'b'], ups: ['N', 'K'], more: [w('hat', 'şlyapa'), w('hand', 'qöl')] },
   ],
-  goalUz: 'Hasan onlayn döqondan buyurtma beryapti. Operator ismini harflab söradi, Hasan birinçi harfni şunday aytdi:',
+  goalUz: 'Hasan onlayn dökondan buyurtma beryapti. Operator ismini harflab söradi, Hasan birinçi harfni şunday aytdi:',
   shapeGoalUz: 'f, g va h ni öxşaş harflardan ajrata olaman.',
   shapeUz: 'g ning dumi çapga burilgan, q niki töğri. h ning çap çiziği n nikidan baland.',
   namesNoteUz: 'F nomi qisqa «e» bilan boşlanadi: /ɛf/. H nomi — /eɪtʃ/: A nomiga «ç» qöşilgandek. G nomi — /dʒiː/.',
