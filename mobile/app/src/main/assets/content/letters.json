@@ -27757,6 +27757,3501 @@
      "whyUz": "Late oldidan I’m keladi: I’m late."
     }
    ]
+  },
+  {
+   "level": "A2",
+   "moduleUz": "Uçraşuvni kelişiş",
+   "minutesUz": "10–12 daqiqa",
+   "sourceUz": "Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Kokoro-82M). Til mutaxassisi körigi: kutilmoqda.",
+   "id": "a2-m2-voice-message",
+   "titleUz": "Ovozli xabarni tuşuniş",
+   "headingUz": "Yangi ovozli xabar",
+   "upper": "Voice",
+   "lower": "Voice",
+   "goalsUz": {
+    "case": "Ovozli xabar nima uçun yuborilganini tuşunaman.",
+    "name": "Xabardan uçraşuv kuni va soatini topa olaman.",
+    "sound": "Uçraşuv joyini, joy özgarsa ham, tuşunaman.",
+    "contrast": "Xabarda mendan nima söralganini ayta olaman."
+   },
+   "skillsUz": {
+    "case": "Xabar maqsadi",
+    "name": "Kun va soat",
+    "sound": "Uçraşuv joyi",
+    "contrast": "Iltimos"
+   },
+   "examples": {
+    "case": {
+     "textUz": "Sorry va can’t — reja özgaradi.",
+     "clips": [
+      {
+       "audioId": "a0-p1-486",
+       "labelUz": "Hi, it’s Emma. I’m sorry, I can’t come today. Can we meet tomorrow at the same time?"
+      }
+     ]
+    },
+    "name": {
+     "textUz": "Half past five — beş yarim, 5:30.",
+     "clips": [
+      {
+       "audioId": "a0-p1-499",
+       "labelUz": "Hi, it’s Emma. I’m free on Monday after five. Can we meet at half past five?"
+      }
+     ]
+    },
+    "sound": {
+     "textUz": "Birinçi joy yopiq, yangi joy let’s meet dan keyin keladi.",
+     "clips": [
+      {
+       "audioId": "a0-p1-492",
+       "labelUz": "Hi, it’s Daniel. The café is closed today. Let’s meet at the park at five."
+      }
+     ]
+    },
+    "contrast": {
+     "textUz": "Please wait for me — meni kuting.",
+     "clips": [
+      {
+       "audioId": "a0-p1-488",
+       "labelUz": "Hi, it’s Daniel. My train is late. Please wait for me at the café."
+      }
+     ]
+    }
+   },
+   "book": [
+    {
+     "kind": "goal",
+     "titleUz": "Darsda edingiz, xabar keldi",
+     "textUz": "Danieldan ovozli xabar bor. Har sözni tuşuniş şart emas. Uç savolga javob qidiring: nima uçun, qaçon, qayerda?",
+     "audioId": "a0-p1-485",
+     "phraseEn": "Hi, it’s Daniel. Can we meet on Friday at six? Let’s meet at the café near the station.",
+     "phraseUz": "Salom, bu Daniel. Juma kuni soat oltida uçraşa olamizmi? Vokzal yaqinidagi kafeda uçraşaylik."
+    },
+    {
+     "kind": "sounds",
+     "titleUz": "Reja özgarganda",
+     "textUz": "Xabarda ikkita vaqt yoki ikkita joy bölsa, qaysi biri kuçda qolganini toping.",
+     "noteUz": "Not at five — beşda emas. Can’t yoki closed dan keyin yangi taklif keladi.",
+     "rows": [
+      {
+       "mark": "vaqt",
+       "wordEn": "Hello, it’s Emma. The lesson is at four, not at five. Please don’t be late.",
+       "wordUz": "Dars soat törtda, beşda emas. Iltimos, keçikmang.",
+       "audioId": "a0-p1-487"
+      },
+      {
+       "mark": "joy",
+       "wordEn": "Hi, it’s Daniel. The café is closed today. Let’s meet at the park at five.",
+       "wordUz": "Kafe bugun yopiq. Soat beşda boğda uçraşaylik.",
+       "audioId": "a0-p1-492"
+      }
+     ]
+    },
+    {
+     "kind": "summary",
+     "titleUz": "Esda tuting",
+     "mistakeUz": "Köp uçraydigan xato: birinçi eşitilgan vaqtni yozib qöyiş. Oxirigaça tinglang, vaqt özgargan bölişi mumkin.",
+     "pointsUz": [
+      "Quarter past two — 2:15, half past two — 2:30, quarter to three — 2:45.",
+      "At the same time — öşa vaqtning özida.",
+      "Ikkinçi marta tinglaganda faqat yetişmagan ma’lumotni qidiring."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "item",
+     "mode": "sample",
+     "item": {
+      "id": "a2-ex-m2-voice-w1",
+      "skill": "case",
+      "promptUz": "Ovozli xabarni tinglang. Asosiy maqsad nima?",
+      "audioId": "a0-p1-485",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Uçraşuvga taklif qilyapti"
+       },
+       {
+        "id": "o2",
+        "text": "Uçraşuvga kela olmasligini aytyapti"
+       },
+       {
+        "id": "o3",
+        "text": "Yordam uçun rahmat aytyapti"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Ism va salomdan keyingi gapni tinglang: sorry, thank you, would you like yoki let’s bormi?",
+      "whyUz": "Can we meet on Friday? — juma kuni uçraşa olamizmi? Bu taklif."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a2-ex-m2-voice-w2",
+      "skill": "sound",
+      "promptUz": "Ovozli xabarni tinglang. Qayerga borasiz?",
+      "audioId": "a0-p1-492",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Kafega"
+       },
+       {
+        "id": "o2",
+        "text": "Boğga"
+       },
+       {
+        "id": "o3",
+        "text": "Muzeyga"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Joy nomi at yoki in dan keyin keladi. Not dan keyingi joy — u yer emas.",
+      "whyUz": "The café is closed — kafe yopiq. Let’s meet at the park — boğda uçraşaylik."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a2-ex-m2-voice-w3",
+      "skill": "name",
+      "promptUz": "Ovozli xabarni tinglang. Kun va soatni toping.",
+      "audioId": "a0-p1-491",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Payşanba, 3:30"
+       },
+       {
+        "id": "o2",
+        "text": "Seşanba, 3:30"
+       },
+       {
+        "id": "o3",
+        "text": "Seşanba, 2:30"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Avval kunni, keyin soatni eşiting. Half past — yarim, quarter past — 15 daqiqa ötdi, quarter to — 15 daqiqa kam.",
+      "whyUz": "Tuesday — seşanba, half past three — 3:30."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a2-ex-m2-voice-w4",
+      "skill": "case",
+      "promptUz": "Ovozli xabarni tinglang. Asosiy maqsad nima?",
+      "audioId": "a0-p1-486",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Uçraşuvni ertaga köçirmoqçi"
+       },
+       {
+        "id": "o2",
+        "text": "Uçraşuvdan keyin rahmat aytyapti"
+       },
+       {
+        "id": "o3",
+        "text": "Uçraşuv joyini özgartirmoqçi"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Ism va salomdan keyingi gapni tinglang: sorry, thank you, would you like yoki let’s bormi?",
+      "whyUz": "I can’t come today — bugun kela olmaydi. Can we meet tomorrow? — ertaga uçraşsak-çi?"
+     }
+    },
+    {
+     "kind": "listen",
+     "id": "compare",
+     "titleUz": "Ikki xabarni soliştiring",
+     "textUz": "Birinçisida vaqt özgardi, ikkinçisida joy. Nima özgarganini özbekça ayting.",
+     "audioIds": [
+      "a0-p1-487",
+      "a0-p1-498"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a2-ex-m2-voice-w5",
+      "skill": "contrast",
+      "promptUz": "Ovozli xabarni tinglang. Sizdan nima iltimos qilindi?",
+      "audioId": "a0-p1-491",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Kutubxonadan kitob oliş"
+       },
+       {
+        "id": "o2",
+        "text": "Keçikmaslik"
+       },
+       {
+        "id": "o3",
+        "text": "Kitobni olib keliş"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Please dan keyingi fe’lni eşiting: u sizdan nima qilişni sörayapti.",
+      "whyUz": "Please bring your book — kitobingizni olib keling."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a2-ex-m2-voice-w6",
+      "skill": "sound",
+      "promptUz": "Ovozli xabarni tinglang. Qayerga borasiz?",
+      "audioId": "a0-p1-498",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Muzeyga"
+       },
+       {
+        "id": "o2",
+        "text": "Boğga"
+       },
+       {
+        "id": "o3",
+        "text": "Uyga"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Joy nomi at yoki in dan keyin keladi. Not dan keyingi joy — u yer emas.",
+      "whyUz": "We can’t meet at the park — boğ bölmaydi. Let’s meet at the museum — muzeyda uçraşaylik."
+     }
+    },
+    {
+     "kind": "recall",
+     "id": "retell",
+     "titleUz": "Özbekça aytib bering",
+     "textUz": "Xabarni bir marta tinglang va döstingizga ikki gapda aytib bering: nima uçun qönğiroq qilişdi va nima qiliş kerak? Keyin yana tinglab, tekşiring.",
+     "audioIds": [
+      "a0-p1-495"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a2-ex-m2-voice-w7",
+      "skill": "name",
+      "promptUz": "Ovozli xabarni tinglang. Kun va soatni toping.",
+      "audioId": "a0-p1-494",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Çorşanba, 2:15"
+       },
+       {
+        "id": "o2",
+        "text": "Çorşanba, 1:45"
+       },
+       {
+        "id": "o3",
+        "text": "Juma, 2:15"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Avval kunni, keyin soatni eşiting. Half past — yarim, quarter past — 15 daqiqa ötdi, quarter to — 15 daqiqa kam.",
+      "whyUz": "Wednesday — çorşanba, quarter past two — 2 dan 15 daqiqa ötdi."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a2-ex-m2-voice-w8",
+      "skill": "contrast",
+      "promptUz": "Ovozli xabarni tinglang. Sizdan nima iltimos qilindi?",
+      "audioId": "a0-p1-494",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Çorşanba kuni qönğiroq qiliş"
+       },
+       {
+        "id": "o2",
+        "text": "Ertaga ertalab qönğiroq qiliş"
+       },
+       {
+        "id": "o3",
+        "text": "Ertaga ertalab uçraşuvga keliş"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Please dan keyingi fe’lni eşiting: u sizdan nima qilişni sörayapti.",
+      "whyUz": "Please call me tomorrow morning — ertaga ertalab menga qönğiroq qiling."
+     }
+    }
+   ],
+   "test": [
+    {
+     "skill": "case",
+     "items": [
+      {
+       "id": "a2-ex-m2-voice-t1",
+       "skill": "case",
+       "promptUz": "Ovozli xabarni tinglang. Asosiy maqsad nima?",
+       "audioId": "a0-p1-489",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Uyga keçki ovqatga taklif qilyapti"
+        },
+        {
+         "id": "o2",
+         "text": "Keçki ovqat uçun rahmat aytyapti"
+        },
+        {
+         "id": "o3",
+         "text": "Keçki ovqatga kela olmaydi"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Ism va salomdan keyingi gapni tinglang: sorry, thank you, would you like yoki let’s bormi?",
+       "whyUz": "Would you like to come? — kelişni xohlaysizmi? Bu taklif."
+      },
+      {
+       "id": "a2-ex-m2-voice-t1b",
+       "skill": "case",
+       "promptUz": "Ovozli xabarni tinglang. Asosiy maqsad nima?",
+       "audioId": "a0-p1-490",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Şanba kuni yordam sörayapti"
+        },
+        {
+         "id": "o2",
+         "text": "Işga taklif qilyapti"
+        },
+        {
+         "id": "o3",
+         "text": "Şanba örniga yakşanbani taklif qilyapti"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Ism va salomdan keyingi gapni tinglang: sorry, thank you, would you like yoki let’s bormi?",
+       "whyUz": "I can’t come on Saturday — şanba kela olmaydi. Are you free on Sunday? — yakşanba böşmisiz?"
+      },
+      {
+       "id": "a2-ex-m2-voice-t1c",
+       "skill": "case",
+       "promptUz": "Ovozli xabarni tinglang. Asosiy maqsad nima?",
+       "audioId": "a0-p1-493",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Yordam sörayapti"
+        },
+        {
+         "id": "o2",
+         "text": "Yordam uçun rahmat aytyapti"
+        },
+        {
+         "id": "o3",
+         "text": "Uçraşuvni bekor qilyapti"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Ism va salomdan keyingi gapni tinglang: sorry, thank you, would you like yoki let’s bormi?",
+       "whyUz": "Thank you for your help — yordamingiz uçun rahmat."
+      }
+     ]
+    },
+    {
+     "skill": "name",
+     "items": [
+      {
+       "id": "a2-ex-m2-voice-t2",
+       "skill": "name",
+       "promptUz": "Ovozli xabarni tinglang. Kun va soatni toping.",
+       "audioId": "a0-p1-489",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Şanba, 7:00"
+        },
+        {
+         "id": "o2",
+         "text": "Yakşanba, 7:00"
+        },
+        {
+         "id": "o3",
+         "text": "Yakşanba, 11:00"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Avval kunni, keyin soatni eşiting. Half past — yarim, quarter past — 15 daqiqa ötdi, quarter to — 15 daqiqa kam.",
+       "whyUz": "Sunday — yakşanba, at seven — soat yettida."
+      },
+      {
+       "id": "a2-ex-m2-voice-t2b",
+       "skill": "name",
+       "promptUz": "Ovozli xabarni tinglang. Kun va soatni toping.",
+       "audioId": "a0-p1-499",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Duşanba, 5:30"
+        },
+        {
+         "id": "o2",
+         "text": "Duşanba, 4:30"
+        },
+        {
+         "id": "o3",
+         "text": "Juma, 5:30"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Avval kunni, keyin soatni eşiting. Half past — yarim, quarter past — 15 daqiqa ötdi, quarter to — 15 daqiqa kam.",
+       "whyUz": "Monday — duşanba, half past five — 5:30."
+      },
+      {
+       "id": "a2-ex-m2-voice-t2c",
+       "skill": "name",
+       "promptUz": "Ovozli xabarni tinglang. Kun va soatni toping.",
+       "audioId": "a0-p1-485",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Juma, 7:00"
+        },
+        {
+         "id": "o2",
+         "text": "Payşanba, 6:00"
+        },
+        {
+         "id": "o3",
+         "text": "Juma, 6:00"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Avval kunni, keyin soatni eşiting. Half past — yarim, quarter past — 15 daqiqa ötdi, quarter to — 15 daqiqa kam.",
+       "whyUz": "Friday — juma, at six — soat oltida."
+      }
+     ]
+    },
+    {
+     "skill": "sound",
+     "items": [
+      {
+       "id": "a2-ex-m2-voice-t3",
+       "skill": "sound",
+       "promptUz": "Ovozli xabarni tinglang. Qayerga borasiz?",
+       "audioId": "a0-p1-501",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Bekatga"
+        },
+        {
+         "id": "o2",
+         "text": "Köprikka"
+        },
+        {
+         "id": "o3",
+         "text": "Bozorga"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Joy nomi at yoki in dan keyin keladi. Not dan keyingi joy — u yer emas.",
+       "whyUz": "Let’s meet at the market, not at the bus stop — bekatda emas, bozorda."
+      },
+      {
+       "id": "a2-ex-m2-voice-t3b",
+       "skill": "sound",
+       "promptUz": "Ovozli xabarni tinglang. Qayerga borasiz?",
+       "audioId": "a0-p1-500",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Kinoteatrga"
+        },
+        {
+         "id": "o2",
+         "text": "Muzeyga"
+        },
+        {
+         "id": "o3",
+         "text": "Kafega"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Joy nomi at yoki in dan keyin keladi. Not dan keyingi joy — u yer emas.",
+       "whyUz": "Let’s meet at the cinema — kinoteatrda uçraşaylik."
+      },
+      {
+       "id": "a2-ex-m2-voice-t3c",
+       "skill": "sound",
+       "promptUz": "Ovozli xabarni tinglang. Qayerga borasiz?",
+       "audioId": "a0-p1-497",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Ikkinçi xonaga"
+        },
+        {
+         "id": "o2",
+         "text": "Beşinçi xonaga"
+        },
+        {
+         "id": "o3",
+         "text": "Beşinçi qavatga"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Joy nomi at yoki in dan keyin keladi. Not dan keyingi joy — u yer emas.",
+       "whyUz": "In room five, on the second floor — beşinçi xona, ikkinçi qavat."
+      }
+     ]
+    },
+    {
+     "skill": "contrast",
+     "items": [
+      {
+       "id": "a2-ex-m2-voice-t4",
+       "skill": "contrast",
+       "promptUz": "Ovozli xabarni tinglang. Sizdan nima iltimos qilindi?",
+       "audioId": "a0-p1-497",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Kitob olib keliş"
+        },
+        {
+         "id": "o2",
+         "text": "Noutbuk olib keliş"
+        },
+        {
+         "id": "o3",
+         "text": "Noutbukni uyda qoldiriş"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Please dan keyingi fe’lni eşiting: u sizdan nima qilişni sörayapti.",
+       "whyUz": "Please bring your laptop — noutbukingizni olib keling."
+      },
+      {
+       "id": "a2-ex-m2-voice-t4b",
+       "skill": "contrast",
+       "promptUz": "Ovozli xabarni tinglang. Sizdan nima iltimos qilindi?",
+       "audioId": "a0-p1-495",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Yiğilişni usiz boşlaş"
+        },
+        {
+         "id": "o2",
+         "text": "Uni yigirma daqiqa kutiş"
+        },
+        {
+         "id": "o3",
+         "text": "Yiğilişni ertaga köçiriş"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Please dan keyingi fe’lni eşiting: u sizdan nima qilişni sörayapti.",
+       "whyUz": "Please start the meeting without me — yiğilişni mensiz boşlang."
+      },
+      {
+       "id": "a2-ex-m2-voice-t4c",
+       "skill": "contrast",
+       "promptUz": "Ovozli xabarni tinglang. Sizdan nima iltimos qilindi?",
+       "audioId": "a0-p1-487",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Soat beşda keliş"
+        },
+        {
+         "id": "o2",
+         "text": "Qönğiroq qiliş"
+        },
+        {
+         "id": "o3",
+         "text": "Keçikmaslik"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Please dan keyingi fe’lni eşiting: u sizdan nima qilişni sörayapti.",
+       "whyUz": "Please don’t be late — iltimos, keçikmang."
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "id": "a2-ex-m2-voice-r1",
+     "skill": "case",
+     "promptUz": "Ovozli xabarni tinglang. Asosiy maqsad nima?",
+     "audioId": "a0-p1-495",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Keçikişini aytyapti"
+      },
+      {
+       "id": "o2",
+       "text": "Uyga taklif qilyapti"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Ism va salomdan keyingi gapni tinglang: sorry, thank you, would you like yoki let’s bormi?",
+     "whyUz": "I’m going to be twenty minutes late — 20 daqiqa keçikaman."
+    },
+    {
+     "id": "a2-ex-m2-voice-r2",
+     "skill": "name",
+     "promptUz": "Ovozli xabarni tinglang. Kun va soatni toping.",
+     "audioId": "a0-p1-500",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Şanba, 7:00"
+      },
+      {
+       "id": "o2",
+       "text": "Yakşanba, 7:00"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Avval kunni, keyin soatni eşiting. Half past — yarim, quarter past — 15 daqiqa ötdi, quarter to — 15 daqiqa kam.",
+     "whyUz": "Saturday — şanba. Film 7:45 da, uçraşuv esa at seven — 7:00 da."
+    },
+    {
+     "id": "a2-ex-m2-voice-r3",
+     "skill": "sound",
+     "promptUz": "Ovozli xabarni tinglang. Qayerga borasiz?",
+     "audioId": "a0-p1-493",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Kutubxonaga"
+      },
+      {
+       "id": "o2",
+       "text": "Muzeyga"
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Joy nomi at yoki in dan keyin keladi. Not dan keyingi joy — u yer emas.",
+     "whyUz": "See you at the museum — muzeyda körişguniça."
+    },
+    {
+     "id": "a2-ex-m2-voice-r4",
+     "skill": "contrast",
+     "promptUz": "Ovozli xabarni tinglang. Sizdan nima iltimos qilindi?",
+     "audioId": "a0-p1-488",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Uni kafeda kutiş"
+      },
+      {
+       "id": "o2",
+       "text": "Uni vokzalda kutiş"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Please dan keyingi fe’lni eşiting: u sizdan nima qilişni sörayapti.",
+     "whyUz": "Please wait for me at the café — meni kafeda kuting."
+    }
+   ]
+  },
+  {
+   "level": "A2",
+   "moduleUz": "Uçraşuvni kelişiş",
+   "minutesUz": "10–12 daqiqa",
+   "sourceUz": "Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Kokoro-82M). Til mutaxassisi körigi: kutilmoqda.",
+   "id": "a2-m2-suggest-time",
+   "titleUz": "Boşqa vaqtni taklif qiliş",
+   "headingUz": "Kundalik oldida",
+   "upper": "Plan",
+   "lower": "Plan",
+   "goalsUz": {
+    "case": "Taklif qilingan vaqt menga mosligini tekşirib, javob bera olaman.",
+    "name": "Kun, vaqt yoki joyni özim taklif qila olaman.",
+    "sound": "Döstim rozi bölganini yoki rad etganini tuşunaman.",
+    "contrast": "Muloyim rad etib, sababini va boşqa vaqtni ayta olaman."
+   },
+   "skillsUz": {
+    "case": "Kundalikka qarab javob",
+    "name": "Taklif qiliş",
+    "sound": "Rozimi yoki yöqmi",
+    "contrast": "Muloyim javob"
+   },
+   "examples": {
+    "case": {
+     "textUz": "Avval savoldagi kun va soatni ajrating.",
+     "clips": [
+      {
+       "audioId": "a0-p1-502",
+       "labelUz": "Are you free on Friday at three?"
+      },
+      {
+       "audioId": "a0-p1-507",
+       "labelUz": "What about Wednesday at two?"
+      }
+     ]
+    },
+    "name": {
+     "textUz": "Shall we + fe’l. How about + kun yoki fe’l-ing.",
+     "clips": [
+      {
+       "audioId": "a0-p1-505",
+       "labelUz": "Shall we meet at six?"
+      },
+      {
+       "audioId": "a0-p1-504",
+       "labelUz": "How about Sunday morning?"
+      }
+     ]
+    },
+    "sound": {
+     "textUz": "I’m afraid I can’t — afsuski, qila olmayman. Bu yerda «qörqaman» degani emas.",
+     "clips": [
+      {
+       "audioId": "a0-p1-510",
+       "labelUz": "I’m afraid I can’t. I’m working all day."
+      }
+     ]
+    },
+    "contrast": {
+     "textUz": "Uzr + sabab + yangi taklif.",
+     "clips": [
+      {
+       "audioId": "a0-p1-508",
+       "labelUz": "Sorry, I’m busy on Friday. How about Saturday?"
+      }
+     ]
+    }
+   },
+   "book": [
+    {
+     "kind": "goal",
+     "titleUz": "Ikkalangizga ham qulay vaqt",
+     "textUz": "Emma bilan uçraşmoqçisiz, lekin har biringizning öz işi bor. Suhbatni şu savoldan boşlaysiz:",
+     "audioId": "a0-p1-483",
+     "phraseEn": "Are you free on Friday?",
+     "phraseUz": "Juma kuni böşmisiz?"
+    },
+    {
+     "kind": "sounds",
+     "titleUz": "Kelişuv uç qadamda",
+     "textUz": "Taklif, rad etiş va yangi taklif. Oxirida ikkalangiz bir vaqtni aytasiz.",
+     "noteUz": "Can we make it five? — soat beşga kelişsak bölmaydimi?",
+     "rows": [
+      {
+       "mark": "taklif",
+       "wordEn": "Shall we meet at six?",
+       "wordUz": "Soat oltida uçraşsak-çi?",
+       "audioId": "a0-p1-505"
+      },
+      {
+       "mark": "yangi taklif",
+       "wordEn": "Six is too late for me. Can we make it five?",
+       "wordUz": "Olti men uçun juda keç. Beşda bölsa-çi?",
+       "audioId": "a0-p1-511"
+      },
+      {
+       "mark": "rozilik",
+       "wordEn": "Sure, five o’clock is fine. See you then.",
+       "wordUz": "Albatta, beş bölaveradi. Öşanda körişamiz.",
+       "audioId": "a0-p1-509"
+      }
+     ]
+    },
+    {
+     "kind": "summary",
+     "titleUz": "Esda tuting",
+     "mistakeUz": "Köp uçraydigan xato: How about to meet on Sunday? Töğrisi: How about meeting on Sunday?",
+     "pointsUz": [
+      "Faqat No desangiz, qöpol eşitiladi. Sabab va yangi vaqt qöşing.",
+      "Kun bilan on, soat bilan at: on Friday at three.",
+      "Oxirida vaqtni qaytaring: So, Saturday at five."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "item",
+     "mode": "sample",
+     "item": {
+      "id": "a2-ex-m2-suggest-w1",
+      "skill": "case",
+      "promptUz": "Kundaligingizda: «Juma, 2:00–4:00 — iş». Taklifni tinglang. Qaysi javob mos?",
+      "audioId": "a0-p1-502",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Yes, three is fine for me."
+       },
+       {
+        "id": "o2",
+        "text": "Sorry, I’m working then. Is five OK?"
+       },
+       {
+        "id": "o3",
+        "text": "I was free last Friday."
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Avval taklifdagi kun va soatni eşiting, keyin kundalikka qarang: öşa payt böşmisiz?",
+      "whyUz": "Juma soat uçda işdasiz, şuning uçun uzr sörab, boşqa vaqt aytasiz."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a2-ex-m2-suggest-w2",
+      "skill": "sound",
+      "promptUz": "Siz soat beşni taklif qildingiz. Javobni tinglang. Döstingiz nima dedi?",
+      "audioId": "a0-p1-509",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Soat beşga rozi böldi"
+       },
+       {
+        "id": "o2",
+        "text": "Soat beş noqulayligini aytdi"
+       },
+       {
+        "id": "o3",
+        "text": "Boşqa kunni taklif qildi"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Sorry, I’m afraid — rad etiş. Sure, great — rozilik. How about yoki Can we make it — yangi taklif.",
+      "whyUz": "Sure — albatta, five o’clock is fine — beş bölaveradi."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a2-ex-m2-suggest-w3",
+      "skill": "name",
+      "promptUz": "Taklif qilmoqçisiz: «Soat beşda uçraşsak-çi?» Qaysi gap töğri?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Shall we to meet at five?"
+       },
+       {
+        "id": "o2",
+        "text": "Shall we meet at five?"
+       },
+       {
+        "id": "o3",
+        "text": "Shall we meeting at five?"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Shall we, let’s, can we dan keyin fe’l özgarmaydi. How about dan keyin -ing. Would you like dan keyin to.",
+      "whyUz": "Shall we dan keyin fe’l qöşimçasiz: meet."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a2-ex-m2-suggest-w4",
+      "skill": "case",
+      "promptUz": "Kundaligingizda: «Yakşanba — kun böyi böş». Taklifni tinglang. Qaysi javob mos?",
+      "audioId": "a0-p1-504",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Sunday morning is fine."
+       },
+       {
+        "id": "o2",
+        "text": "Sorry, I’m busy on Sunday."
+       },
+       {
+        "id": "o3",
+        "text": "Sorry, I have to work then."
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Avval taklifdagi kun va soatni eşiting, keyin kundalikka qarang: öşa payt böşmisiz?",
+      "whyUz": "Yakşanba böşsiz, demak rozi bölasiz."
+     }
+    },
+    {
+     "kind": "listen",
+     "id": "compare",
+     "titleUz": "Ikki xil rad etiş",
+     "textUz": "Birinçisida yangi kun bor, ikkinçisida faqat sabab. Qaysi biridan keyin suhbatni davom ettiriş osonroq?",
+     "audioIds": [
+      "a0-p1-508",
+      "a0-p1-510"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a2-ex-m2-suggest-w5",
+      "skill": "contrast",
+      "promptUz": "Juma kuni kela olmaysiz, işlaysiz. Qaysi javob muloyim va töğri?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "No, I can’t."
+       },
+       {
+        "id": "o2",
+        "text": "I’m sorry, I can’t come on Friday. I have to work."
+       },
+       {
+        "id": "o3",
+        "text": "Friday? I don’t want to come."
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Muloyim javobda uç narsa bor: uzr yoki rahmat, sabab va yangi taklif. Kun va joyni ham tekşiring.",
+      "whyUz": "Uzr bor: I’m sorry. Sabab bor: I have to work."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a2-ex-m2-suggest-w6",
+      "skill": "sound",
+      "promptUz": "Siz şanbani taklif qildingiz. Javobni tinglang. Döstingiz nima dedi?",
+      "audioId": "a0-p1-513",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Rozi böldi"
+       },
+       {
+        "id": "o2",
+        "text": "Tekşirib, keyin qönğiroq qilişini aytdi"
+       },
+       {
+        "id": "o3",
+        "text": "Şanba kuni işlaşini aytdi"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Sorry, I’m afraid — rad etiş. Sure, great — rozilik. How about yoki Can we make it — yangi taklif.",
+      "whyUz": "Let me check and call you back — tekşirib, sizga qayta qönğiroq qilaman."
+     }
+    },
+    {
+     "kind": "recall",
+     "id": "say-aloud",
+     "titleUz": "Özingiz kelişing",
+     "textUz": "Ovoz çiqarib uç gap ayting: kun va vaqt taklif qiling, keyin uzr sörab rad eting, oxirida yangi vaqt ayting. Namuna bilan soliştiring.",
+     "audioIds": [
+      "a0-p1-502",
+      "a0-p1-508"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a2-ex-m2-suggest-w7",
+      "skill": "name",
+      "promptUz": "Taklif qilmoqçisiz: «Şanba kuni böşmisiz?» Qaysi gap töğri?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Do you free on Saturday?"
+       },
+       {
+        "id": "o2",
+        "text": "Are you free in Saturday?"
+       },
+       {
+        "id": "o3",
+        "text": "Are you free on Saturday?"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Shall we, let’s, can we dan keyin fe’l özgarmaydi. How about dan keyin -ing. Would you like dan keyin to.",
+      "whyUz": "Free — sifat, şuning uçun are. Kun bilan on: on Saturday."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a2-ex-m2-suggest-w8",
+      "skill": "contrast",
+      "promptUz": "Soat oltiga ulgurmaysiz, yettida bora olasiz. Qaysi javob muloyim va töğri?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "I don’t like six o’clock."
+       },
+       {
+        "id": "o2",
+        "text": "I’m sorry, I can’t come at seven. Is six OK?"
+       },
+       {
+        "id": "o3",
+        "text": "I’m sorry, I can’t come at six. Is seven OK?"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Muloyim javobda uç narsa bor: uzr yoki rahmat, sabab va yangi taklif. Kun va joyni ham tekşiring.",
+      "whyUz": "Olti bölmaydi, yetti böladi: can’t come at six, is seven OK?"
+     }
+    }
+   ],
+   "test": [
+    {
+     "skill": "case",
+     "items": [
+      {
+       "id": "a2-ex-m2-suggest-t1",
+       "skill": "case",
+       "promptUz": "Kundaligingizda: «Ertaga, 9:00–11:00 — imtihon». Taklifni tinglang. Qaysi javob mos?",
+       "audioId": "a0-p1-503",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Ten is fine for me."
+        },
+        {
+         "id": "o2",
+         "text": "Yes, see you at ten."
+        },
+        {
+         "id": "o3",
+         "text": "Sorry, I have an exam then. Is twelve OK?"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Avval taklifdagi kun va soatni eşiting, keyin kundalikka qarang: öşa payt böşmisiz?",
+       "whyUz": "Ertaga soat önda imtihondasiz. Soat ön ikkida esa böşsiz."
+      },
+      {
+       "id": "a2-ex-m2-suggest-t1b",
+       "skill": "case",
+       "promptUz": "Kundaligingizda: «Bugun, 5:00 dan keyin — böş». Taklifni tinglang. Qaysi javob mos?",
+       "audioId": "a0-p1-505",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Yes, six is fine."
+        },
+        {
+         "id": "o2",
+         "text": "Sorry, I’m busy at six."
+        },
+        {
+         "id": "o3",
+         "text": "Sorry, I’m only free in the morning."
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Avval taklifdagi kun va soatni eşiting, keyin kundalikka qarang: öşa payt böşmisiz?",
+       "whyUz": "Soat beşdan keyin böşsiz, olti sizga mos."
+      },
+      {
+       "id": "a2-ex-m2-suggest-t1c",
+       "skill": "case",
+       "promptUz": "Kundaligingizda: «Çorşanba, 2:00 — şifokor qabuli». Taklifni tinglang. Qaysi javob mos?",
+       "audioId": "a0-p1-507",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Yes, I’m free at two."
+        },
+        {
+         "id": "o2",
+         "text": "Sorry, I have a doctor’s appointment then."
+        },
+        {
+         "id": "o3",
+         "text": "Wednesday at two is perfect."
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Avval taklifdagi kun va soatni eşiting, keyin kundalikka qarang: öşa payt böşmisiz?",
+       "whyUz": "Çorşanba soat ikkida şifokor qabulidasiz: a doctor’s appointment."
+      }
+     ]
+    },
+    {
+     "skill": "name",
+     "items": [
+      {
+       "id": "a2-ex-m2-suggest-t2",
+       "skill": "name",
+       "promptUz": "Taklif qilmoqçisiz: «Yakşanba kuni uçraşsak-çi?» Qaysi gap töğri?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "How about meet on Sunday?"
+        },
+        {
+         "id": "o2",
+         "text": "How about to meet on Sunday?"
+        },
+        {
+         "id": "o3",
+         "text": "How about meeting on Sunday?"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Shall we, let’s, can we dan keyin fe’l özgarmaydi. How about dan keyin -ing. Would you like dan keyin to.",
+       "whyUz": "How about dan keyin fe’l -ing bilan: meeting."
+      },
+      {
+       "id": "a2-ex-m2-suggest-t2b",
+       "skill": "name",
+       "promptUz": "Taklif qilmoqçisiz: «Birga tuşlik qilişni xohlaysizmi?» Qaysi gap töğri?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Would you like to have lunch together?"
+        },
+        {
+         "id": "o2",
+         "text": "Would you like have lunch together?"
+        },
+        {
+         "id": "o3",
+         "text": "Do you would like to have lunch together?"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Shall we, let’s, can we dan keyin fe’l özgarmaydi. How about dan keyin -ing. Would you like dan keyin to.",
+       "whyUz": "Would you like + to + fe’l: to have lunch."
+      },
+      {
+       "id": "a2-ex-m2-suggest-t2c",
+       "skill": "name",
+       "promptUz": "Taklif qilmoqçisiz: «Keling, kafeda uçraşamiz.» Qaysi gap töğri?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Let’s to meet at the café."
+        },
+        {
+         "id": "o2",
+         "text": "Let’s meet at the café."
+        },
+        {
+         "id": "o3",
+         "text": "Let’s meeting at the café."
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Shall we, let’s, can we dan keyin fe’l özgarmaydi. How about dan keyin -ing. Would you like dan keyin to.",
+       "whyUz": "Let’s dan keyin fe’l qöşimçasiz: meet."
+      }
+     ]
+    },
+    {
+     "skill": "sound",
+     "items": [
+      {
+       "id": "a2-ex-m2-suggest-t3",
+       "skill": "sound",
+       "promptUz": "Siz jumani taklif qildingiz. Javobni tinglang. Döstingiz nima dedi?",
+       "audioId": "a0-p1-508",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Jumaga rozi böldi"
+        },
+        {
+         "id": "o2",
+         "text": "Uçraşişni xohlamadi"
+        },
+        {
+         "id": "o3",
+         "text": "Şanbani taklif qildi"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Sorry, I’m afraid — rad etiş. Sure, great — rozilik. How about yoki Can we make it — yangi taklif.",
+       "whyUz": "I’m busy on Friday — juma band. How about Saturday? — şanba-çi?"
+      },
+      {
+       "id": "a2-ex-m2-suggest-t3b",
+       "skill": "sound",
+       "promptUz": "Siz soat oltini taklif qildingiz. Javobni tinglang. Döstingiz nima dedi?",
+       "audioId": "a0-p1-511",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Beşni taklif qildi"
+        },
+        {
+         "id": "o2",
+         "text": "Oltiga rozi böldi"
+        },
+        {
+         "id": "o3",
+         "text": "Yettini taklif qildi"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Sorry, I’m afraid — rad etiş. Sure, great — rozilik. How about yoki Can we make it — yangi taklif.",
+       "whyUz": "Too late — juda keç. Can we make it five? — beşda bölsa-çi?"
+      },
+      {
+       "id": "a2-ex-m2-suggest-t3c",
+       "skill": "sound",
+       "promptUz": "Siz bugun uçraşişni taklif qildingiz. Javobni tinglang. Döstingiz nima dedi?",
+       "audioId": "a0-p1-510",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Kun böyi böş ekan"
+        },
+        {
+         "id": "o2",
+         "text": "Kela olmaydi, kun böyi işlaydi"
+        },
+        {
+         "id": "o3",
+         "text": "Işdan keyin keladi"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Sorry, I’m afraid — rad etiş. Sure, great — rozilik. How about yoki Can we make it — yangi taklif.",
+       "whyUz": "I’m afraid I can’t — afsuski, kela olmayman. All day — kun böyi."
+      }
+     ]
+    },
+    {
+     "skill": "contrast",
+     "items": [
+      {
+       "id": "a2-ex-m2-suggest-t4",
+       "skill": "contrast",
+       "promptUz": "Ertaga bandsiz, payşanba kuni böşsiz. Qaysi javob muloyim va töğri?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "I’m sorry, I’m busy tomorrow. Are you free on Thursday?"
+        },
+        {
+         "id": "o2",
+         "text": "I’m busy tomorrow. Find another day."
+        },
+        {
+         "id": "o3",
+         "text": "I’m sorry, I’m busy on Thursday. Are you free tomorrow?"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Muloyim javobda uç narsa bor: uzr yoki rahmat, sabab va yangi taklif. Kun va joyni ham tekşiring.",
+       "whyUz": "Ertaga band — busy tomorrow, payşanba — Thursday. Uzr ham bor."
+      },
+      {
+       "id": "a2-ex-m2-suggest-t4b",
+       "skill": "contrast",
+       "promptUz": "Emma yakşanba kuni tuşlikka çaqirdi, siz xursandsiz va borasiz. Qaysi javob muloyim va töğri?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Lunch again? OK, I’ll come."
+        },
+        {
+         "id": "o2",
+         "text": "That sounds great, thank you. See you on Sunday!"
+        },
+        {
+         "id": "o3",
+         "text": "Thank you, but I’m busy on Sunday."
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Muloyim javobda uç narsa bor: uzr yoki rahmat, sabab va yangi taklif. Kun va joyni ham tekşiring.",
+       "whyUz": "That sounds great — ajoyib. Rahmat va kun ham aytilgan."
+      },
+      {
+       "id": "a2-ex-m2-suggest-t4c",
+       "skill": "contrast",
+       "promptUz": "Kafe uzoq, sizga boğ qulay. Qaysi javob muloyim va töğri?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Your café is too far. I’m not coming."
+        },
+        {
+         "id": "o2",
+         "text": "The park is a bit far for me. Can we meet at the café?"
+        },
+        {
+         "id": "o3",
+         "text": "The café is a bit far for me. Can we meet at the park?"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Muloyim javobda uç narsa bor: uzr yoki rahmat, sabab va yangi taklif. Kun va joyni ham tekşiring.",
+       "whyUz": "A bit far — biroz uzoq. Kafe örniga boğ taklif qilinadi."
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "id": "a2-ex-m2-suggest-r1",
+     "skill": "case",
+     "promptUz": "Kundaligingizda: «Duşanba, 12:00–2:00 — böş». Taklifni tinglang. Qaysi javob mos?",
+     "audioId": "a0-p1-506",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Yes, I’d love to. Is one o’clock OK?"
+      },
+      {
+       "id": "o2",
+       "text": "Sorry, I’m working at lunchtime."
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Avval taklifdagi kun va soatni eşiting, keyin kundalikka qarang: öşa payt böşmisiz?",
+     "whyUz": "Tuşlik payti böşsiz: I’d love to — jon deb."
+    },
+    {
+     "id": "a2-ex-m2-suggest-r2",
+     "skill": "name",
+     "promptUz": "Taklif qilmoqçisiz: «Soat oltida uçraşa olamizmi?» Qaysi gap töğri?",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Can we meet at six?"
+      },
+      {
+       "id": "o2",
+       "text": "Can we to meet at six?"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Shall we, let’s, can we dan keyin fe’l özgarmaydi. How about dan keyin -ing. Would you like dan keyin to.",
+     "whyUz": "Can we dan keyin fe’l to siz keladi."
+    },
+    {
+     "id": "a2-ex-m2-suggest-r3",
+     "skill": "sound",
+     "promptUz": "Siz yakşanbani taklif qildingiz. Javobni tinglang. Döstingiz nima dedi?",
+     "audioId": "a0-p1-512",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Rad etdi"
+      },
+      {
+       "id": "o2",
+       "text": "Rozi böldi"
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Sorry, I’m afraid — rad etiş. Sure, great — rozilik. How about yoki Can we make it — yangi taklif.",
+     "whyUz": "That sounds great — ajoyib, ya’ni rozi."
+    },
+    {
+     "id": "a2-ex-m2-suggest-r4",
+     "skill": "contrast",
+     "promptUz": "Tuşlikka bora olmaysiz, imtihoningiz bor. Qaysi javob muloyim va töğri?",
+     "options": [
+      {
+       "id": "o1",
+       "text": "I’m sorry, I can’t. I have an exam."
+      },
+      {
+       "id": "o2",
+       "text": "Lunch? No."
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Muloyim javobda uç narsa bor: uzr yoki rahmat, sabab va yangi taklif. Kun va joyni ham tekşiring.",
+     "whyUz": "Uzr va sabab: I’m sorry, I have an exam."
+    }
+   ]
+  },
+  {
+   "level": "A2",
+   "moduleUz": "Uçraşuvni kelişiş",
+   "minutesUz": "10–12 daqiqa",
+   "sourceUz": "Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Kokoro-82M). Til mutaxassisi körigi: kutilmoqda.",
+   "id": "a2-m2-reply",
+   "titleUz": "Xabarga yozma javob",
+   "headingUz": "Javob kutilyapti",
+   "upper": "Reply",
+   "lower": "Reply",
+   "goalsUz": {
+    "case": "Xabarda mendan nima söralganini öqib tuşunaman.",
+    "name": "Gaplarni because, so va but bilan boğlay olaman.",
+    "sound": "Ovozli xabardagi savolga mos yozma javob tanlay olaman.",
+    "contrast": "Javobimdagi gaplarni töğri tuza olaman."
+   },
+   "skillsUz": {
+    "case": "Iltimosni tuşuniş",
+    "name": "Gaplarni boğlaş",
+    "sound": "Ovozli xabarga javob",
+    "contrast": "Gapni töğri tuziş"
+   },
+   "examples": {
+    "case": {
+     "textUz": "Could you …? — iltimosning muloyim şakli: … qila olasizmi? Avval iltimosni toping, keyin javob yozing.",
+     "clips": []
+    },
+    "name": {
+     "textUz": "I’m ill, so I can’t come — kasalman, şuning uçun kela olmayman. I can’t come because I’m ill — kela olmayman, çunki kasalman.",
+     "clips": []
+    },
+    "sound": {
+     "textUz": "What time — javobda soat böliş kerak.",
+     "clips": [
+      {
+       "audioId": "a0-p1-516",
+       "labelUz": "Hello, it’s Emma. What time does your train arrive? I can meet you at the station."
+      }
+     ]
+    },
+    "contrast": {
+     "textUz": "Keçikiş: I’m going to be ten minutes late. Ulgurmaslik: I missed the bus.",
+     "clips": []
+    }
+   },
+   "book": [
+    {
+     "kind": "goal",
+     "titleUz": "Javob qisqa, lekin töliq",
+     "textUz": "Daniel sizni kafeda topolmayapti. U bitta savol berdi, javobda aynan şu savolga javob böliş kerak. Xabarni tinglang:",
+     "audioId": "a0-p1-515",
+     "phraseEn": "Hi, it’s Daniel. I’m at the café, but I can’t see you. Where are you?",
+     "phraseUz": "Salom, bu Daniel. Men kafedaman, lekin sizni körmayapman. Qayerdasiz?"
+    },
+    {
+     "kind": "sounds",
+     "titleUz": "Savol va javob",
+     "textUz": "Xabardagi savolni toping va javobni şunga moslang.",
+     "noteUz": "Javob tartibi: salom, savolga javob, sabab yoki qöşimça savol, xayrlaşiş.",
+     "rows": [
+      {
+       "mark": "boraman",
+       "wordEn": "Hi, it’s Emma. Are you coming to the club on Friday? We’re going to watch a film.",
+       "wordUz": "Juma kuni klubga kelasizmi? Biz film körmoqçimiz.",
+       "audioId": "a0-p1-514"
+      },
+      {
+       "mark": "yordam",
+       "wordEn": "Hi, it’s Daniel. Can you help me on Saturday? I’m moving to a new flat.",
+       "wordUz": "Şanba kuni yordam bera olasizmi? Yangi kvartiraga köçyapman.",
+       "audioId": "a0-p1-517"
+      }
+     ]
+    },
+    {
+     "kind": "summary",
+     "titleUz": "Esda tuting",
+     "mistakeUz": "Köp uçraydigan xato: I’ll call you when I will arrive. When dan keyin will kelmaydi: when I arrive.",
+     "pointsUz": [
+      "So dan oldin sabab, because dan keyin sabab keladi.",
+      "Hamma savolga javob berdingizmi? Yuborişdan oldin xabarni yana öqing.",
+      "See you then — öşanda körişamiz."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "item",
+     "mode": "sample",
+     "item": {
+      "id": "a2-ex-m2-reply-w1",
+      "skill": "case",
+      "promptUz": "Danieldan xabar: «I can’t find the café. Can you send me the address?» U nima iltimos qilyapti?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Manzilni yuborişni"
+       },
+       {
+        "id": "o2",
+        "text": "Kafega olib borişni"
+       },
+       {
+        "id": "o3",
+        "text": "Kafeni topib, kutişni"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Xabardagi savolni toping: can you, could you yoki please dan keyin iltimos keladi.",
+      "whyUz": "Send me the address — menga manzilni yuboring."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a2-ex-m2-reply-w2",
+      "skill": "sound",
+      "promptUz": "Ovozli xabarni tinglang. Qaysi yozma javob unga mos?",
+      "audioId": "a0-p1-515",
+      "options": [
+       {
+        "id": "o1",
+        "text": "I’m at the bus stop. I’ll be there in five minutes."
+       },
+       {
+        "id": "o2",
+        "text": "I’m fine, thanks. And you?"
+       },
+       {
+        "id": "o3",
+        "text": "The café is very nice."
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Savol sözini eşiting: where — joy, what time — vaqt. Javobingizda aynan şu böliş kerak.",
+      "whyUz": "Where are you? — qayerdasiz? Javobda joy bor: at the bus stop."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a2-ex-m2-reply-w3",
+      "skill": "name",
+      "promptUz": "Javob yozyapsiz: «I can’t come today ___ I have a fever.» Böş joyga qaysi söz mos?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "so"
+       },
+       {
+        "id": "o2",
+        "text": "but"
+       },
+       {
+        "id": "o3",
+        "text": "because"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Because — sabab: çunki. So — natija: şuning uçun. But — qarama-qarşi: lekin.",
+      "whyUz": "Isitma — kela olmaslikning sababi: because."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a2-ex-m2-reply-w4",
+      "skill": "case",
+      "promptUz": "Danieldan xabar: «I’m going to be late. Can you buy my ticket, too?» U nima iltimos qilyapti?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Çiptasini sotişni"
+       },
+       {
+        "id": "o2",
+        "text": "Unga ham çipta olişni"
+       },
+       {
+        "id": "o3",
+        "text": "Unga pul yuborişni"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Xabardagi savolni toping: can you, could you yoki please dan keyin iltimos keladi.",
+      "whyUz": "Buy my ticket, too — mening çiptamni ham oling."
+     }
+    },
+    {
+     "kind": "listen",
+     "id": "compare",
+     "titleUz": "Qaysi savolga javob kerak?",
+     "textUz": "Birinçi xabar vaqtni, ikkinçisi yordamni sörayapti. Tinglab, savol sözlarini toping.",
+     "audioIds": [
+      "a0-p1-516",
+      "a0-p1-517"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a2-ex-m2-reply-w5",
+      "skill": "contrast",
+      "promptUz": "Xabaringizga qöşmoqçisiz: «Ön daqiqaga keçikaman.» Qaysi gap töğri?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "I’m going to be ten minutes late."
+       },
+       {
+        "id": "o2",
+        "text": "I’m going to late ten minutes."
+       },
+       {
+        "id": "o3",
+        "text": "I going to be ten minutes late."
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "I’m bormi, fe’l töğri şakldami? Didn’t va have to dan keyin boşlanğiç şakl keladi.",
+      "whyUz": "I’m going to be + ten minutes late."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a2-ex-m2-reply-w6",
+      "skill": "sound",
+      "promptUz": "Ovozli xabarni tinglang. Qaysi yozma javob unga mos?",
+      "audioId": "a0-p1-514",
+      "options": [
+       {
+        "id": "o1",
+        "text": "The club was good last Friday."
+       },
+       {
+        "id": "o2",
+        "text": "Yes, I’m coming. What time does it start?"
+       },
+       {
+        "id": "o3",
+        "text": "I’m watching a film now."
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Savol sözini eşiting: where — joy, what time — vaqt. Javobingizda aynan şu böliş kerak.",
+      "whyUz": "Are you coming? savoliga: Yes, I’m coming. Keyin özingiz aniqlaştirasiz."
+     }
+    },
+    {
+     "kind": "recall",
+     "id": "write-message",
+     "titleUz": "Endi özingiz yozing",
+     "textUz": "Emmaga tört gapli xabar yozing: uzr sörang, nega kela olmasligingizni because bilan ayting, boşqa kun va soatni taklif qiling, savol bilan tugating. Bu yozuv ilovada tekşirilmaydi. Keyin bu xabarga javob yozib köring:",
+     "audioIds": [
+      "a0-p1-486"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a2-ex-m2-reply-w7",
+      "skill": "name",
+      "promptUz": "Javob yozyapsiz: «I missed the bus, ___ I’m going to be late.» Böş joyga qaysi söz mos?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "so"
+       },
+       {
+        "id": "o2",
+        "text": "because"
+       },
+       {
+        "id": "o3",
+        "text": "but"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Because — sabab: çunki. So — natija: şuning uçun. But — qarama-qarşi: lekin.",
+      "whyUz": "Avtobusdan qolişning natijasi — keçikiş: so."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a2-ex-m2-reply-w8",
+      "skill": "contrast",
+      "promptUz": "Xabaringizga qöşmoqçisiz: «Juma kuni işlaşim kerak.» Qaysi gap töğri?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "I have work on Friday to."
+       },
+       {
+        "id": "o2",
+        "text": "I have to work on Friday."
+       },
+       {
+        "id": "o3",
+        "text": "I has to work on Friday."
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "I’m bormi, fe’l töğri şakldami? Didn’t va have to dan keyin boşlanğiç şakl keladi.",
+      "whyUz": "I have to + fe’l: I have to work."
+     }
+    }
+   ],
+   "test": [
+    {
+     "skill": "case",
+     "items": [
+      {
+       "id": "a2-ex-m2-reply-t1",
+       "skill": "case",
+       "promptUz": "Danieldan xabar: «I don’t feel well today. Can we move the meeting to Monday?» U nima iltimos qilyapti?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Duşanba kuni şifokorga olib borişni"
+        },
+        {
+         "id": "o2",
+         "text": "Yiğilişni duşanbaga köçirişni"
+        },
+        {
+         "id": "o3",
+         "text": "Bugun ertaroq uçraşişni"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Xabardagi savolni toping: can you, could you yoki please dan keyin iltimos keladi.",
+       "whyUz": "Move the meeting to Monday — yiğilişni duşanbaga köçiriş."
+      },
+      {
+       "id": "a2-ex-m2-reply-t1b",
+       "skill": "case",
+       "promptUz": "Danieldan xabar: «I left my book at your house. Could you bring it to the lesson?» U nima iltimos qilyapti?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Kitobini darsga olib kelişni"
+        },
+        {
+         "id": "o2",
+         "text": "Kitobni uyida qoldirişni"
+        },
+        {
+         "id": "o3",
+         "text": "Unga yangi kitob olişni"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Xabardagi savolni toping: can you, could you yoki please dan keyin iltimos keladi.",
+       "whyUz": "Bring it to the lesson — uni darsga olib keling. It — my book."
+      },
+      {
+       "id": "a2-ex-m2-reply-t1c",
+       "skill": "case",
+       "promptUz": "Danieldan xabar: «My phone is broken. Please write to me by email.» U nima iltimos qilyapti?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Telefonini tuzatişni"
+        },
+        {
+         "id": "o2",
+         "text": "Unga qönğiroq qilişni"
+        },
+        {
+         "id": "o3",
+         "text": "Unga elektron xat yozişni"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Xabardagi savolni toping: can you, could you yoki please dan keyin iltimos keladi.",
+       "whyUz": "Write to me by email — menga elektron poçta orqali yozing."
+      }
+     ]
+    },
+    {
+     "skill": "name",
+     "items": [
+      {
+       "id": "a2-ex-m2-reply-t2",
+       "skill": "name",
+       "promptUz": "Javob yozyapsiz: «I can’t come on Friday, ___ I’m free on Saturday.» Böş joyga qaysi söz mos?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "because"
+        },
+        {
+         "id": "o2",
+         "text": "but"
+        },
+        {
+         "id": "o3",
+         "text": "so"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Because — sabab: çunki. So — natija: şuning uçun. But — qarama-qarşi: lekin.",
+       "whyUz": "Juma bölmaydi, lekin şanba böladi: but."
+      },
+      {
+       "id": "a2-ex-m2-reply-t2b",
+       "skill": "name",
+       "promptUz": "Javob yozyapsiz: «I’m late ___ my bus didn’t come.» Böş joyga qaysi söz mos?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "because"
+        },
+        {
+         "id": "o2",
+         "text": "so"
+        },
+        {
+         "id": "o3",
+         "text": "but"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Because — sabab: çunki. So — natija: şuning uçun. But — qarama-qarşi: lekin.",
+       "whyUz": "Avtobus kelmagani — keçikiş sababi: because."
+      },
+      {
+       "id": "a2-ex-m2-reply-t2c",
+       "skill": "name",
+       "promptUz": "Javob yozyapsiz: «The café is closed, ___ let’s meet at the park.» Böş joyga qaysi söz mos?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "but"
+        },
+        {
+         "id": "o2",
+         "text": "because"
+        },
+        {
+         "id": "o3",
+         "text": "so"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Because — sabab: çunki. So — natija: şuning uçun. But — qarama-qarşi: lekin.",
+       "whyUz": "Kafe yopiq, şuning uçun boğda uçraşamiz: so."
+      }
+     ]
+    },
+    {
+     "skill": "sound",
+     "items": [
+      {
+       "id": "a2-ex-m2-reply-t3",
+       "skill": "sound",
+       "promptUz": "Ovozli xabarni tinglang. Qaysi yozma javob unga mos?",
+       "audioId": "a0-p1-516",
+       "options": [
+        {
+         "id": "o1",
+         "text": "It’s a fast train."
+        },
+        {
+         "id": "o2",
+         "text": "The station is near my house."
+        },
+        {
+         "id": "o3",
+         "text": "It arrives at half past nine. Thank you!"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Savol sözini eşiting: where — joy, what time — vaqt. Javobingizda aynan şu böliş kerak.",
+       "whyUz": "What time does your train arrive? Javobda soat bor: at half past nine."
+      },
+      {
+       "id": "a2-ex-m2-reply-t3b",
+       "skill": "sound",
+       "promptUz": "Ovozli xabarni tinglang. Qaysi yozma javob unga mos?",
+       "audioId": "a0-p1-517",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Of course. What time shall I come?"
+        },
+        {
+         "id": "o2",
+         "text": "Yes, I moved last year."
+        },
+        {
+         "id": "o3",
+         "text": "Your flat is very nice."
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Savol sözini eşiting: where — joy, what time — vaqt. Javobingizda aynan şu böliş kerak.",
+       "whyUz": "Can you help me? savoliga Of course — albatta deb javob beriladi."
+      },
+      {
+       "id": "a2-ex-m2-reply-t3c",
+       "skill": "sound",
+       "promptUz": "Ovozli xabarni tinglang. Qaysi yozma javob unga mos?",
+       "audioId": "a0-p1-496",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Yes, I saw it last Saturday."
+        },
+        {
+         "id": "o2",
+         "text": "I’d love to! Where shall we meet?"
+        },
+        {
+         "id": "o3",
+         "text": "Two tickets, please."
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Savol sözini eşiting: where — joy, what time — vaqt. Javobingizda aynan şu böliş kerak.",
+       "whyUz": "Would you like to come? — I’d love to! — jon deb."
+      }
+     ]
+    },
+    {
+     "skill": "contrast",
+     "items": [
+      {
+       "id": "a2-ex-m2-reply-t4",
+       "skill": "contrast",
+       "promptUz": "Xabaringizga qöşmoqçisiz: «Poyezdga ulgurmadim.» Qaysi gap töğri?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "I didn’t caught the train."
+        },
+        {
+         "id": "o2",
+         "text": "I didn’t catch the train."
+        },
+        {
+         "id": "o3",
+         "text": "I not caught the train."
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "I’m bormi, fe’l töğri şakldami? Didn’t va have to dan keyin boşlanğiç şakl keladi.",
+       "whyUz": "Didn’t dan keyin boşlanğiç şakl: catch."
+      },
+      {
+       "id": "a2-ex-m2-reply-t4b",
+       "skill": "contrast",
+       "promptUz": "Xabaringizga qöşmoqçisiz: «Yetib borgaç, qönğiroq qilaman.» Qaysi gap töğri?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "I’ll call you when I will arrive."
+        },
+        {
+         "id": "o2",
+         "text": "I call you when I’ll arrive."
+        },
+        {
+         "id": "o3",
+         "text": "I’ll call you when I arrive."
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "I’m bormi, fe’l töğri şakldami? Didn’t va have to dan keyin boşlanğiç şakl keladi.",
+       "whyUz": "When dan keyin will işlatilmaydi: when I arrive."
+      },
+      {
+       "id": "a2-ex-m2-reply-t4c",
+       "skill": "contrast",
+       "promptUz": "Xabaringizga qöşmoqçisiz: «Men sizni kutyapman.» Qaysi gap töğri?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "I’m waiting for you."
+        },
+        {
+         "id": "o2",
+         "text": "I’m waiting you."
+        },
+        {
+         "id": "o3",
+         "text": "I waiting for you."
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "I’m bormi, fe’l töğri şakldami? Didn’t va have to dan keyin boşlanğiç şakl keladi.",
+       "whyUz": "I’m waiting + for + you: wait for — kutmoq."
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "id": "a2-ex-m2-reply-r1",
+     "skill": "case",
+     "promptUz": "Danieldan xabar: «Could you tell Emma about the new time?» U nima iltimos qilyapti?",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Emmaga yangi vaqtni aytişni"
+      },
+      {
+       "id": "o2",
+       "text": "Emmadan vaqtni söraşni"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Xabardagi savolni toping: can you, could you yoki please dan keyin iltimos keladi.",
+     "whyUz": "Tell Emma — Emmaga ayting, about the new time — yangi vaqt haqida."
+    },
+    {
+     "id": "a2-ex-m2-reply-r2",
+     "skill": "name",
+     "promptUz": "Javob yozyapsiz: «I’d like to come, ___ I have an exam.» Böş joyga qaysi söz mos?",
+     "options": [
+      {
+       "id": "o1",
+       "text": "so"
+      },
+      {
+       "id": "o2",
+       "text": "but"
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Because — sabab: çunki. So — natija: şuning uçun. But — qarama-qarşi: lekin.",
+     "whyUz": "Borgim bor, lekin imtihon: but."
+    },
+    {
+     "id": "a2-ex-m2-reply-r3",
+     "skill": "sound",
+     "promptUz": "Ovozli xabarni tinglang. Qaysi yozma javob unga mos?",
+     "audioId": "a0-p1-489",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Thank you, I’d love to come!"
+      },
+      {
+       "id": "o2",
+       "text": "I had dinner at seven."
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Savol sözini eşiting: where — joy, what time — vaqt. Javobingizda aynan şu böliş kerak.",
+     "whyUz": "Would you like to come? — taklif. Javob: I’d love to come."
+    },
+    {
+     "id": "a2-ex-m2-reply-r4",
+     "skill": "contrast",
+     "promptUz": "Xabaringizga qöşmoqçisiz: «Xabaringiz uçun rahmat.» Qaysi gap töğri?",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Thanks your message."
+      },
+      {
+       "id": "o2",
+       "text": "Thanks for your message."
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "I’m bormi, fe’l töğri şakldami? Didn’t va have to dan keyin boşlanğiç şakl keladi.",
+     "whyUz": "Thanks + for + nima uçun."
+    }
+   ]
+  },
+  {
+   "level": "A2",
+   "moduleUz": "Uçraşuvni kelişiş",
+   "minutesUz": "10–12 daqiqa",
+   "sourceUz": "Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Kokoro-82M). Til mutaxassisi körigi: kutilmoqda.",
+   "id": "a2-m2-pass-on",
+   "titleUz": "Eşitganini boşqaga yetkaziş",
+   "headingUz": "Siz orqali",
+   "upper": "News",
+   "lower": "News",
+   "goalsUz": {
+    "case": "E’londagi özgarişni özbekça yetkaza olaman.",
+    "name": "Özbekça yozuvdagi qoidani mehmonga inglizça tuşuntira olaman.",
+    "sound": "Ob-havo xabarini yaqinlarimga aytib bera olaman.",
+    "contrast": "Birovning gapini he says bilan uçinçi odamga yetkaza olaman."
+   },
+   "skillsUz": {
+    "case": "E’lonni özbekça aytiş",
+    "name": "Qoidani inglizça aytiş",
+    "sound": "Ob-havoni yetkaziş",
+    "contrast": "Gapni yetkaziş"
+   },
+   "examples": {
+    "case": {
+     "textUz": "Thirty minutes late — 30 daqiqa keçikadi.",
+     "clips": [
+      {
+       "audioId": "a0-p1-518",
+       "labelUz": "The train to Khiva is thirty minutes late."
+      }
+     ]
+    },
+    "name": {
+     "textUz": "You can — mumkin, you mustn’t — mumkin emas, you don’t have to — şart emas.",
+     "clips": []
+    },
+    "sound": {
+     "textUz": "It’s going to rain — yomğir yoğadi, take an umbrella — soyabon oling.",
+     "clips": [
+      {
+       "audioId": "a0-p1-524",
+       "labelUz": "It’s going to rain this afternoon. Take an umbrella."
+      }
+     ]
+    },
+    "contrast": {
+     "textUz": "I’m busy — he’s busy: gapirgan odam Daniel, şuning uçun he.",
+     "clips": [
+      {
+       "audioId": "a0-p1-530",
+       "labelUz": "Daniel says he’s busy on Friday."
+      }
+     ]
+    }
+   },
+   "book": [
+    {
+     "kind": "goal",
+     "titleUz": "Siz köprik bölasiz",
+     "textUz": "Daniel sizga «I’m busy on Friday» dedi. Endi buni Emmaga aytasiz. I qolsa, Emma sizni band deb öylaydi:",
+     "audioId": "a0-p1-530",
+     "phraseEn": "Daniel says he’s busy on Friday.",
+     "phraseUz": "Daniel juma kuni band ekanini aytyapti."
+    },
+    {
+     "kind": "sounds",
+     "titleUz": "Nimani yetkaziş kerak?",
+     "textUz": "Hamma sözni emas, tinglovçiga kerak ma’lumotni ayting: nima özgardi va u nima qiladi.",
+     "noteUz": "Not at six — oltida emas. Yangi vaqt: at five.",
+     "rows": [
+      {
+       "mark": "özgariş",
+       "wordEn": "The museum closes at five today, not at six.",
+       "wordUz": "Muzey bugun oltida emas, beşda yopiladi.",
+       "audioId": "a0-p1-520"
+      },
+      {
+       "mark": "ob-havo",
+       "wordEn": "It’s going to rain this afternoon. Take an umbrella.",
+       "wordUz": "Tuşdan keyin yomğir yoğadi. Soyabon oling.",
+       "audioId": "a0-p1-524"
+      }
+     ]
+    },
+    {
+     "kind": "summary",
+     "titleUz": "Esda tuting",
+     "mistakeUz": "Köp uçraydigan xato: Daniel says he have a ticket. He bilan has: Daniel says he has a ticket.",
+     "pointsUz": [
+      "I — he yoki she, my — his yoki her.",
+      "You don’t have to pay — tölaş şart emas, taqiq emas.",
+      "Son va vaqtni yetkazgaç, qaytarib tekşiring."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "item",
+     "mode": "sample",
+     "item": {
+      "id": "a2-ex-m2-pass-w1",
+      "skill": "case",
+      "promptUz": "E’lonni tinglang. Yoningizdagi yölovçiga özbekça nima deysiz?",
+      "audioId": "a0-p1-518",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Xiva poyezdi 30 daqiqa keçikadi"
+       },
+       {
+        "id": "o2",
+        "text": "Xiva poyezdi 13 daqiqa keçikadi"
+       },
+       {
+        "id": "o3",
+        "text": "Xiva poyezdi bugun yurmaydi"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Bitta asosiy özgarişni toping: vaqt, yöl raqami yoki kun. Özbekça variantda aynan şu böliş kerak.",
+      "whyUz": "Thirty minutes late — 30 daqiqa keçikadi. Thirteen — 13."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a2-ex-m2-pass-w2",
+      "skill": "sound",
+      "promptUz": "Ob-havo xabarini tinglang. Yaqinlaringizga nima deysiz?",
+      "audioId": "a0-p1-524",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Ertalab yomğir yoğadi, uyda qoling"
+       },
+       {
+        "id": "o2",
+        "text": "Tuşdan keyin yomğir yoğadi, soyabon oling"
+       },
+       {
+        "id": "o3",
+        "text": "Tuşdan keyin quyoş çiqadi, soyabon kerak emas"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Kun yoki payt, keyin ob-havo sözini eşiting: rain — yomğir, snow — qor, wind — şamol, cloudy — bulutli.",
+      "whyUz": "This afternoon — bugun tuşdan keyin, umbrella — soyabon."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a2-ex-m2-pass-w3",
+      "skill": "name",
+      "promptUz": "Yozuv özbekça: «Yiğiliş ertaga soat 10 ga köçirildi.» Emmaga inglizça qanday aytasiz?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "The meeting is now tomorrow at ten."
+       },
+       {
+        "id": "o2",
+        "text": "The meeting was yesterday at ten."
+       },
+       {
+        "id": "o3",
+        "text": "The meeting is today at ten."
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Can — mumkin, mustn’t — mumkin emas, don’t have to — şart emas.",
+      "whyUz": "Ertaga — tomorrow, soat 10 da — at ten."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a2-ex-m2-pass-w4",
+      "skill": "case",
+      "promptUz": "E’lonni tinglang. Yoningizdagi yölovçiga özbekça nima deysiz?",
+      "audioId": "a0-p1-520",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Muzey bugun 6 gaça işlaydi"
+       },
+       {
+        "id": "o2",
+        "text": "Muzey bugun 5 da oçiladi"
+       },
+       {
+        "id": "o3",
+        "text": "Muzey bugun 5 da yopiladi"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Bitta asosiy özgarişni toping: vaqt, yöl raqami yoki kun. Özbekça variantda aynan şu böliş kerak.",
+      "whyUz": "Closes at five — beşda yopiladi, not at six — oltida emas."
+     }
+    },
+    {
+     "kind": "listen",
+     "id": "compare",
+     "titleUz": "Ikki xabar, ikki odam",
+     "textUz": "Birinçisini bobongizga özbekça, ikkinçisini Emmaga inglizça aytib bering. Har biriga bitta gap yetadi.",
+     "audioIds": [
+      "a0-p1-525",
+      "a0-p1-530"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a2-ex-m2-pass-w5",
+      "skill": "contrast",
+      "promptUz": "Daniel aytdi: «I’m going to be late.» Buni Emmaga qanday yetkazasiz?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Daniel says I’m going to be late."
+       },
+       {
+        "id": "o2",
+        "text": "Daniel says he’s going to be late."
+       },
+       {
+        "id": "o3",
+        "text": "Daniel say he’s going to be late."
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "I ni he ga, my ni his ga aylantiring. He bilan fe’lga -s qöşiladi: has, lives, doesn’t.",
+      "whyUz": "I’m — he’s. Daniel bilan fe’lga -s: says."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a2-ex-m2-pass-w6",
+      "skill": "sound",
+      "promptUz": "Ob-havo xabarini tinglang. Yaqinlaringizga nima deysiz?",
+      "audioId": "a0-p1-526",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Ertaga kun böyi sovuq böladi"
+       },
+       {
+        "id": "o2",
+        "text": "Ertaga ertalab iliq, tuşdan keyin sovuq böladi"
+       },
+       {
+        "id": "o3",
+        "text": "Ertaga ertalab sovuq, tuşdan keyin iliq böladi"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Kun yoki payt, keyin ob-havo sözini eşiting: rain — yomğir, snow — qor, wind — şamol, cloudy — bulutli.",
+      "whyUz": "Morning — cold, afternoon — warm: sovuq, keyin iliq."
+     }
+    },
+    {
+     "kind": "recall",
+     "id": "relay",
+     "titleUz": "Oğzaki yetkazing",
+     "textUz": "E’lonni tinglang, yozuvga qaramang. Uni avval özbekça, keyin inglizça öz sözingiz bilan bitta gapda ayting. Bu topşiriq baholanmaydi.",
+     "audioIds": [
+      "a0-p1-521"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a2-ex-m2-pass-w7",
+      "skill": "name",
+      "promptUz": "Yozuv özbekça: «Kutubxona yakşanba kuni işlamaydi.» Emmaga inglizça qanday aytasiz?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "The library isn’t open on Sunday."
+       },
+       {
+        "id": "o2",
+        "text": "The library is only open on Sunday."
+       },
+       {
+        "id": "o3",
+        "text": "The library isn’t open on Saturday."
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Can — mumkin, mustn’t — mumkin emas, don’t have to — şart emas.",
+      "whyUz": "Işlamaydi — isn’t open, yakşanba — Sunday."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a2-ex-m2-pass-w8",
+      "skill": "contrast",
+      "promptUz": "Daniel aytdi: «I can’t find my keys.» Buni Emmaga qanday yetkazasiz?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Daniel says he can’t find my keys."
+       },
+       {
+        "id": "o2",
+        "text": "Daniel says he can’t find his keys."
+       },
+       {
+        "id": "o3",
+        "text": "Daniel says I can’t find his keys."
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "I ni he ga, my ni his ga aylantiring. He bilan fe’lga -s qöşiladi: has, lives, doesn’t.",
+      "whyUz": "I — he, my — his: kalit Danielniki."
+     }
+    }
+   ],
+   "test": [
+    {
+     "skill": "case",
+     "items": [
+      {
+       "id": "a2-ex-m2-pass-t1",
+       "skill": "case",
+       "promptUz": "E’lonni tinglang. Yoningizdagi yölovçiga özbekça nima deysiz?",
+       "audioId": "a0-p1-519",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Buxoro avtobusi 2 soatdan keyin jönaydi"
+        },
+        {
+         "id": "o2",
+         "text": "Buxoro avtobusi 2-yöldan jönaydi"
+        },
+        {
+         "id": "o3",
+         "text": "Buxoro avtobusi 10-yöldan jönaydi"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Bitta asosiy özgarişni toping: vaqt, yöl raqami yoki kun. Özbekça variantda aynan şu böliş kerak.",
+       "whyUz": "From platform two — ikkinçi yöldan."
+      },
+      {
+       "id": "a2-ex-m2-pass-t1b",
+       "skill": "case",
+       "promptUz": "E’lonni tinglang. Yoningizdagi yölovçiga özbekça nima deysiz?",
+       "audioId": "a0-p1-521",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Soat 9 dagi poyezdga çipta qolmagan"
+        },
+        {
+         "id": "o2",
+         "text": "Soat 9 dagi poyezd keçikadi"
+        },
+        {
+         "id": "o3",
+         "text": "Çiptalar soat 9 dan sotiladi"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Bitta asosiy özgarişni toping: vaqt, yöl raqami yoki kun. Özbekça variantda aynan şu böliş kerak.",
+       "whyUz": "No more tickets — çipta qolmagan, the nine o’clock train — soat 9 dagi poyezd."
+      },
+      {
+       "id": "a2-ex-m2-pass-t1c",
+       "skill": "case",
+       "promptUz": "E’lonni tinglang. Yoningizdagi yölovçiga özbekça nima deysiz?",
+       "audioId": "a0-p1-522",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Duşanba va çorşanba dars bor"
+        },
+        {
+         "id": "o2",
+         "text": "Çorşanba dars yöq, duşanba bor"
+        },
+        {
+         "id": "o3",
+         "text": "Duşanba dars yöq, çorşanba bor"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Bitta asosiy özgarişni toping: vaqt, yöl raqami yoki kun. Özbekça variantda aynan şu böliş kerak.",
+       "whyUz": "No lesson on Monday — duşanba dars yöq. Wednesday — çorşanba."
+      }
+     ]
+    },
+    {
+     "skill": "name",
+     "items": [
+      {
+       "id": "a2-ex-m2-pass-t2",
+       "skill": "name",
+       "promptUz": "Yozuv özbekça: «Çiptani internetdan olişingiz mumkin.» Emmaga inglizça qanday aytasiz?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "You must buy tickets at the station."
+        },
+        {
+         "id": "o2",
+         "text": "You can buy tickets online."
+        },
+        {
+         "id": "o3",
+         "text": "You can’t buy tickets online."
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Can — mumkin, mustn’t — mumkin emas, don’t have to — şart emas.",
+       "whyUz": "Mumkin — can, internetdan — online."
+      },
+      {
+       "id": "a2-ex-m2-pass-t2b",
+       "skill": "name",
+       "promptUz": "Yozuv özbekça: «Bu yerga maşina qöyiş mumkin emas.» Emmaga inglizça qanday aytasiz?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "You don’t have to park here."
+        },
+        {
+         "id": "o2",
+         "text": "You can park here."
+        },
+        {
+         "id": "o3",
+         "text": "You mustn’t park here."
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Can — mumkin, mustn’t — mumkin emas, don’t have to — şart emas.",
+       "whyUz": "Mumkin emas — mustn’t. Don’t have to — şart emas."
+      },
+      {
+       "id": "a2-ex-m2-pass-t2c",
+       "skill": "name",
+       "promptUz": "Yozuv özbekça: «Kiriş uçun pul tölaş şart emas.» Emmaga inglizça qanday aytasiz?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "You don’t have to pay."
+        },
+        {
+         "id": "o2",
+         "text": "You mustn’t pay."
+        },
+        {
+         "id": "o3",
+         "text": "You have to pay."
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Can — mumkin, mustn’t — mumkin emas, don’t have to — şart emas.",
+       "whyUz": "Şart emas — don’t have to. Mustn’t esa taqiq böladi."
+      }
+     ]
+    },
+    {
+     "skill": "sound",
+     "items": [
+      {
+       "id": "a2-ex-m2-pass-t3",
+       "skill": "sound",
+       "promptUz": "Ob-havo xabarini tinglang. Yaqinlaringizga nima deysiz?",
+       "audioId": "a0-p1-525",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Ertaga issiq, 35 daraja böladi"
+        },
+        {
+         "id": "o2",
+         "text": "Ertaga issiq, 25 daraja böladi"
+        },
+        {
+         "id": "o3",
+         "text": "Bugun issiq, 35 daraja böladi"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Kun yoki payt, keyin ob-havo sözini eşiting: rain — yomğir, snow — qor, wind — şamol, cloudy — bulutli.",
+       "whyUz": "Tomorrow — ertaga, thirty-five degrees — 35 daraja."
+      },
+      {
+       "id": "a2-ex-m2-pass-t3b",
+       "skill": "sound",
+       "promptUz": "Ob-havo xabarini tinglang. Yaqinlaringizga nima deysiz?",
+       "audioId": "a0-p1-527",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Şanba kuni toğda yomğir yoğadi"
+        },
+        {
+         "id": "o2",
+         "text": "Yakşanba kuni toğda kuçli şamol böladi"
+        },
+        {
+         "id": "o3",
+         "text": "Yakşanba kuni şaharda kuçli şamol böladi"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Kun yoki payt, keyin ob-havo sözini eşiting: rain — yomğir, snow — qor, wind — şamol, cloudy — bulutli.",
+       "whyUz": "Strong winds — kuçli şamol, in the mountains — toğda, Sunday — yakşanba."
+      },
+      {
+       "id": "a2-ex-m2-pass-t3c",
+       "skill": "sound",
+       "promptUz": "Ob-havo xabarini tinglang. Yaqinlaringizga nima deysiz?",
+       "audioId": "a0-p1-529",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Şanba kuni bulutli, yomğir yoğadi"
+        },
+        {
+         "id": "o2",
+         "text": "Şanba kuni quyoşli, yomğir yoğmaydi"
+        },
+        {
+         "id": "o3",
+         "text": "Şanba kuni bulutli, lekin yomğir yoğmaydi"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Kun yoki payt, keyin ob-havo sözini eşiting: rain — yomğir, snow — qor, wind — şamol, cloudy — bulutli.",
+       "whyUz": "Cloudy — bulutli, it won’t rain — yomğir yoğmaydi."
+      }
+     ]
+    },
+    {
+     "skill": "contrast",
+     "items": [
+      {
+       "id": "a2-ex-m2-pass-t4",
+       "skill": "contrast",
+       "promptUz": "Daniel aytdi: «I don’t like coffee.» Buni Emmaga qanday yetkazasiz?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Daniel says he don’t like coffee."
+        },
+        {
+         "id": "o2",
+         "text": "Daniel says he doesn’t like coffee."
+        },
+        {
+         "id": "o3",
+         "text": "Daniel says I don’t like coffee."
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "I ni he ga, my ni his ga aylantiring. He bilan fe’lga -s qöşiladi: has, lives, doesn’t.",
+       "whyUz": "I don’t — he doesn’t."
+      },
+      {
+       "id": "a2-ex-m2-pass-t4b",
+       "skill": "contrast",
+       "promptUz": "Daniel aytdi: «My train is late.» Buni Emmaga qanday yetkazasiz?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Daniel says his train is late."
+        },
+        {
+         "id": "o2",
+         "text": "Daniel says my train is late."
+        },
+        {
+         "id": "o3",
+         "text": "Daniel says he train is late."
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "I ni he ga, my ni his ga aylantiring. He bilan fe’lga -s qöşiladi: has, lives, doesn’t.",
+       "whyUz": "My — his: poyezd Danielniki."
+      },
+      {
+       "id": "a2-ex-m2-pass-t4c",
+       "skill": "contrast",
+       "promptUz": "Daniel aytdi: «I have two tickets.» Buni Emmaga qanday yetkazasiz?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Daniel says he have two tickets."
+        },
+        {
+         "id": "o2",
+         "text": "Daniel says I have two tickets."
+        },
+        {
+         "id": "o3",
+         "text": "Daniel says he has two tickets."
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "I ni he ga, my ni his ga aylantiring. He bilan fe’lga -s qöşiladi: has, lives, doesn’t.",
+       "whyUz": "I have — he has."
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "id": "a2-ex-m2-pass-r1",
+     "skill": "case",
+     "promptUz": "E’lonni tinglang. Yoningizdagi yölovçiga özbekça nima deysiz?",
+     "audioId": "a0-p1-523",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Sumkalarni bu yerda qoldirmang"
+      },
+      {
+       "id": "o2",
+       "text": "Sumkalarni şu yerda qoldiring"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Bitta asosiy özgarişni toping: vaqt, yöl raqami yoki kun. Özbekça variantda aynan şu böliş kerak.",
+     "whyUz": "Don’t leave — qoldirmang, here — bu yerda."
+    },
+    {
+     "id": "a2-ex-m2-pass-r2",
+     "skill": "name",
+     "promptUz": "Yozuv özbekça: «Pasportingizni olib keling.» Emmaga inglizça qanday aytasiz?",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Take my passport, please."
+      },
+      {
+       "id": "o2",
+       "text": "Please bring your passport."
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Can — mumkin, mustn’t — mumkin emas, don’t have to — şart emas.",
+     "whyUz": "Olib keling — bring, pasportingiz — your passport."
+    },
+    {
+     "id": "a2-ex-m2-pass-r3",
+     "skill": "sound",
+     "promptUz": "Ob-havo xabarini tinglang. Yaqinlaringizga nima deysiz?",
+     "audioId": "a0-p1-528",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Bugun keçasi qor yoğadi, ehtiyot bölib haydang"
+      },
+      {
+       "id": "o2",
+       "text": "Bugun keçasi yomğir yoğadi, maşinada bormang"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Kun yoki payt, keyin ob-havo sözini eşiting: rain — yomğir, snow — qor, wind — şamol, cloudy — bulutli.",
+     "whyUz": "Snow — qor, drive carefully — ehtiyot bölib haydang."
+    },
+    {
+     "id": "a2-ex-m2-pass-r4",
+     "skill": "contrast",
+     "promptUz": "Daniel aytdi: «I live near the park.» Buni Emmaga qanday yetkazasiz?",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Daniel says he lives near the park."
+      },
+      {
+       "id": "o2",
+       "text": "Daniel says he live near the park."
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "I ni he ga, my ni his ga aylantiring. He bilan fe’lga -s qöşiladi: has, lives, doesn’t.",
+     "whyUz": "I live — he lives."
+    }
+   ]
+  },
+  {
+   "level": "A2",
+   "moduleUz": "Uçraşuvni kelişiş",
+   "minutesUz": "10–12 daqiqa",
+   "sourceUz": "Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Kokoro-82M). Til mutaxassisi körigi: kutilmoqda.",
+   "id": "a2-m2-final",
+   "titleUz": "«Uçraşuvni kelişiş» yakuniy darsi",
+   "headingUz": "Yakuniy dars",
+   "upper": "A2",
+   "lower": "A2",
+   "goalsUz": {
+    "case": "Vaqt özgargan ovozli xabardan kerakli vaqtni topa olaman.",
+    "name": "Uçraşuv haqida özim savol bera olaman.",
+    "sound": "E’londagi özgarişni hamrohimga ayta olaman.",
+    "contrast": "Vaziyatga mos, töliq javob xabarini tanlay olaman."
+   },
+   "skillsUz": {
+    "case": "Kelişilgan vaqt",
+    "name": "Savol beriş",
+    "sound": "E’lonni yetkaziş",
+    "contrast": "Töliq javob"
+   },
+   "examples": {
+    "case": {
+     "textUz": "Quarter past two — 2:15. Kuni: on Wednesday.",
+     "clips": [
+      {
+       "audioId": "a0-p1-494",
+       "labelUz": "Hi, it’s Daniel. Our meeting is on Wednesday at quarter past two. Please call me tomorrow morning."
+      }
+     ]
+    },
+    "name": {
+     "textUz": "Shall we …? Are you free …? Can we …?",
+     "clips": [
+      {
+       "audioId": "a0-p1-505",
+       "labelUz": "Shall we meet at six?"
+      },
+      {
+       "audioId": "a0-p1-483",
+       "labelUz": "Are you free on Friday?"
+      }
+     ]
+    },
+    "sound": {
+     "textUz": "No more tickets — çipta qolmagan.",
+     "clips": [
+      {
+       "audioId": "a0-p1-521",
+       "labelUz": "There are no more tickets for the nine o’clock train."
+      }
+     ]
+    },
+    "contrast": {
+     "textUz": "Uzr, sabab, yangi taklif.",
+     "clips": [
+      {
+       "audioId": "a0-p1-484",
+       "labelUz": "I can’t come today. Can we meet tomorrow?"
+      }
+     ]
+    }
+   },
+   "book": [
+    {
+     "kind": "goal",
+     "titleUz": "Hammasi birga",
+     "textUz": "Ovozli xabar keladi, vaqt mos kelmaydi, siz boşqa vaqtni taklif qilasiz va hamrohingizga aytasiz. Erkin yozuvingiz va gapirişingiz bu yerda baholanmaydi. Boşlaymiz:",
+     "audioId": "a0-p1-484",
+     "phraseEn": "I can’t come today. Can we meet tomorrow?",
+     "phraseUz": "Bugun kela olmayman. Ertaga uçraşa olamizmi?"
+    },
+    {
+     "kind": "summary",
+     "titleUz": "Testdan oldin",
+     "mistakeUz": "Ikki vaqt aytilsa, oxirigaça tinglang: I can’t come at four. Can we meet at half past six?",
+     "pointsUz": [
+      "Half past six — 6:30, quarter past seven — 7:15.",
+      "Shall we meet, how about meeting, would you like to meet.",
+      "Daniel says he … : I örniga he, my örniga his."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "item",
+     "mode": "sample",
+     "item": {
+      "id": "a2-ex-m2-final-w1",
+      "skill": "case",
+      "promptUz": "Ovozli xabarni tinglang. Qaysi vaqtni kundaligingizga yozasiz?",
+      "audioId": "a0-p1-531",
+      "options": [
+       {
+        "id": "o1",
+        "text": "6:30"
+       },
+       {
+        "id": "o2",
+        "text": "4:00"
+       },
+       {
+        "id": "o3",
+        "text": "5:30"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Xabarda ikkita vaqt bölişi mumkin. Can’t, not yoki but dan keyin qaysi biri qolganini tinglang.",
+      "whyUz": "At four — bölmaydi. Half past six — 6:30."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a2-ex-m2-final-w2",
+      "skill": "sound",
+      "promptUz": "E’lonni tinglang. Hamrohingizga nima deysiz?",
+      "audioId": "a0-p1-537",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Samarqand avtobusi 20 daqiqadan keyin yetib boradi"
+       },
+       {
+        "id": "o2",
+        "text": "Samarqand avtobusi 20 daqiqa keçikadi"
+       },
+       {
+        "id": "o3",
+        "text": "Samarqand avtobusi 12 daqiqa keçikadi"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "E’londa avval kim yoki nima haqida, keyin nima özgargani aytiladi. Closed, no seats, late sözlarini eşiting.",
+      "whyUz": "Twenty minutes late — 20 daqiqa keçikadi."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a2-ex-m2-final-w3",
+      "skill": "name",
+      "promptUz": "Xabar yozyapsiz: «Çorşanba kuni böşmisiz?» Qaysi savol töğri?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Are you free on Wednesday?"
+       },
+       {
+        "id": "o2",
+        "text": "Do you free on Wednesday?"
+       },
+       {
+        "id": "o3",
+        "text": "Are you free at Wednesday?"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Söroqda yordamçi fe’l egadan oldin: shall we, can you, are you. How about dan keyin -ing.",
+      "whyUz": "Are you free + on + kun."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a2-ex-m2-final-w4",
+      "skill": "case",
+      "promptUz": "Ovozli xabarni tinglang. Qaysi vaqtni kundaligingizga yozasiz?",
+      "audioId": "a0-p1-535",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Ertaga, 9:00"
+       },
+       {
+        "id": "o2",
+        "text": "Ertaga, 10:00"
+       },
+       {
+        "id": "o3",
+        "text": "Bugun, 10:00"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Xabarda ikkita vaqt bölişi mumkin. Can’t, not yoki but dan keyin qaysi biri qolganini tinglang.",
+      "whyUz": "Isn’t at nine — töqqizda emas. It starts at ten — önda boşlanadi."
+     }
+    },
+    {
+     "kind": "listen",
+     "id": "compare",
+     "titleUz": "Reja ikki marta özgardi",
+     "textUz": "Avval kafe yopiq çiqdi, keyin yomğir haqida xabar keldi. Oxirida qayerda uçraşişadi?",
+     "audioIds": [
+      "a0-p1-492",
+      "a0-p1-498"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a2-ex-m2-final-w5",
+      "skill": "contrast",
+      "promptUz": "Emma jumani taklif qildi. Siz juma kuni işlaysiz, şanba böşsiz. Qaysi xabarni yuborasiz?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "I’m sorry, I have to work on Friday. How about Saturday?"
+       },
+       {
+        "id": "o2",
+        "text": "I’m sorry, I have to work on Saturday. How about Friday?"
+       },
+       {
+        "id": "o3",
+        "text": "I’m free on Friday. See you then."
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Har variantni vaziyat bilan soliştiring: uzr, sabab va yangi kun örnidami?",
+      "whyUz": "Juma — iş: have to work on Friday. Yangi taklif: Saturday."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a2-ex-m2-final-w6",
+      "skill": "sound",
+      "promptUz": "E’lonni tinglang. Hamrohingizga nima deysiz?",
+      "audioId": "a0-p1-538",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Kutubxona bugun 9 gaça oçiq"
+       },
+       {
+        "id": "o2",
+        "text": "Kutubxona ertaga yopiq"
+       },
+       {
+        "id": "o3",
+        "text": "Kutubxona bugun yopiq, ertaga 9 da oçiladi"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "E’londa avval kim yoki nima haqida, keyin nima özgargani aytiladi. Closed, no seats, late sözlarini eşiting.",
+      "whyUz": "Closed today — bugun yopiq, opens tomorrow at nine — ertaga 9 da oçiladi."
+     }
+    },
+    {
+     "kind": "recall",
+     "id": "role-play",
+     "titleUz": "Ovozli xabarga javob",
+     "textUz": "Bu xabarga 20–30 soniyalik ovozli javob ayting: salomlaşing, bu vaqt nega bölmasligini ayting va boşqa vaqtni taklif qiling. Özingizni tekşiring: sabab bormi, yangi kun va soat aniqmi?",
+     "audioIds": [
+      "a0-p1-485"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a2-ex-m2-final-w7",
+      "skill": "name",
+      "promptUz": "Xabar yozyapsiz: «Soat yettida uçraşsak-çi?» Qaysi savol töğri?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Shall we meeting at seven?"
+       },
+       {
+        "id": "o2",
+        "text": "Shall we meet at seven?"
+       },
+       {
+        "id": "o3",
+        "text": "We shall to meet at seven?"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Söroqda yordamçi fe’l egadan oldin: shall we, can you, are you. How about dan keyin -ing.",
+      "whyUz": "Shall we + meet: fe’l qöşimçasiz."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a2-ex-m2-final-w8",
+      "skill": "contrast",
+      "promptUz": "Keçikyapsiz, avtobus kelmadi. Daniel sizni kutyapti. Qaysi xabarni yuborasiz?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Sorry, I’m late. I don’t like the bus."
+       },
+       {
+        "id": "o2",
+        "text": "The bus is here. I’m not late."
+       },
+       {
+        "id": "o3",
+        "text": "Sorry, my bus didn’t come. I’ll be there in twenty minutes."
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Har variantni vaziyat bilan soliştiring: uzr, sabab va yangi kun örnidami?",
+      "whyUz": "Uzr, sabab va qaçon yetib borişingiz bor."
+     }
+    }
+   ],
+   "test": [
+    {
+     "skill": "case",
+     "items": [
+      {
+       "id": "a2-ex-m2-final-t1",
+       "skill": "case",
+       "promptUz": "Ovozli xabarni tinglang. Qaysi vaqtni kundaligingizga yozasiz?",
+       "audioId": "a0-p1-532",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Juma ertalab, 3:00"
+        },
+        {
+         "id": "o2",
+         "text": "Juma, 2:00"
+        },
+        {
+         "id": "o3",
+         "text": "Juma tuşdan keyin, 3:00"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Xabarda ikkita vaqt bölişi mumkin. Can’t, not yoki but dan keyin qaysi biri qolganini tinglang.",
+       "whyUz": "Not in the morning — ertalab emas. At three — soat uçda, ya’ni tuşdan keyin."
+      },
+      {
+       "id": "a2-ex-m2-final-t1b",
+       "skill": "case",
+       "promptUz": "Ovozli xabarni tinglang. Qaysi vaqtni kundaligingizga yozasiz?",
+       "audioId": "a0-p1-533",
+       "options": [
+        {
+         "id": "o1",
+         "text": "7:15"
+        },
+        {
+         "id": "o2",
+         "text": "8:00"
+        },
+        {
+         "id": "o3",
+         "text": "6:45"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Xabarda ikkita vaqt bölişi mumkin. Can’t, not yoki but dan keyin qaysi biri qolganini tinglang.",
+       "whyUz": "Film 8:00 da, uçraşuv esa quarter past seven — 7:15 da."
+      },
+      {
+       "id": "a2-ex-m2-final-t1c",
+       "skill": "case",
+       "promptUz": "Ovozli xabarni tinglang. Qaysi vaqtni kundaligingizga yozasiz?",
+       "audioId": "a0-p1-534",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Seşanba, 2:00"
+        },
+        {
+         "id": "o2",
+         "text": "Payşanba, 2:00"
+        },
+        {
+         "id": "o3",
+         "text": "Payşanba, 12:00"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Xabarda ikkita vaqt bölişi mumkin. Can’t, not yoki but dan keyin qaysi biri qolganini tinglang.",
+       "whyUz": "Thursday at two is better — payşanba soat ikki qulayroq."
+      }
+     ]
+    },
+    {
+     "skill": "name",
+     "items": [
+      {
+       "id": "a2-ex-m2-final-t2",
+       "skill": "name",
+       "promptUz": "Xabar yozyapsiz: «Seşanba kuni uçraşsak-çi?» Qaysi savol töğri?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "How about to meet on Tuesday?"
+        },
+        {
+         "id": "o2",
+         "text": "How about meeting on Tuesday?"
+        },
+        {
+         "id": "o3",
+         "text": "How about meet on Tuesday?"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Söroqda yordamçi fe’l egadan oldin: shall we, can you, are you. How about dan keyin -ing.",
+       "whyUz": "How about + meeting."
+      },
+      {
+       "id": "a2-ex-m2-final-t2b",
+       "skill": "name",
+       "promptUz": "Xabar yozyapsiz: «Qayerda uçraşamiz?» Qaysi savol töğri?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Where shall we meet?"
+        },
+        {
+         "id": "o2",
+         "text": "Where we shall meet?"
+        },
+        {
+         "id": "o3",
+         "text": "Where shall we to meet?"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Söroqda yordamçi fe’l egadan oldin: shall we, can you, are you. How about dan keyin -ing.",
+       "whyUz": "Where + shall + we + meet."
+      },
+      {
+       "id": "a2-ex-m2-final-t2c",
+       "skill": "name",
+       "promptUz": "Xabar yozyapsiz: «Ertaga kelişni xohlaysizmi?» Qaysi savol töğri?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Would you like come tomorrow?"
+        },
+        {
+         "id": "o2",
+         "text": "Do you would like to come tomorrow?"
+        },
+        {
+         "id": "o3",
+         "text": "Would you like to come tomorrow?"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Söroqda yordamçi fe’l egadan oldin: shall we, can you, are you. How about dan keyin -ing.",
+       "whyUz": "Would you like + to come."
+      }
+     ]
+    },
+    {
+     "skill": "sound",
+     "items": [
+      {
+       "id": "a2-ex-m2-final-t3",
+       "skill": "sound",
+       "promptUz": "E’lonni tinglang. Hamrohingizga nima deysiz?",
+       "audioId": "a0-p1-540",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Juma kungi avtobusda joy yöq, şanba kuni borsa böladi"
+        },
+        {
+         "id": "o2",
+         "text": "Şanba kungi avtobusda joy yöq, juma kuni borsa böladi"
+        },
+        {
+         "id": "o3",
+         "text": "Juma kungi avtobus keçikadi"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "E’londa avval kim yoki nima haqida, keyin nima özgargani aytiladi. Closed, no seats, late sözlarini eşiting.",
+       "whyUz": "No seats on the Friday bus — juma avtobusida joy yöq."
+      },
+      {
+       "id": "a2-ex-m2-final-t3b",
+       "skill": "sound",
+       "promptUz": "E’lonni tinglang. Hamrohingizga nima deysiz?",
+       "audioId": "a0-p1-541",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Dars bugun 3-xonada"
+        },
+        {
+         "id": "o2",
+         "text": "Dars bugun 8-xonada"
+        },
+        {
+         "id": "o3",
+         "text": "Dars bugun soat 8 da"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "E’londa avval kim yoki nima haqida, keyin nima özgargani aytiladi. Closed, no seats, late sözlarini eşiting.",
+       "whyUz": "In room eight — sakkizinçi xonada, not in room three — uçinçida emas."
+      },
+      {
+       "id": "a2-ex-m2-final-t3c",
+       "skill": "sound",
+       "promptUz": "E’lonni tinglang. Hamrohingizga nima deysiz?",
+       "audioId": "a0-p1-542",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Şifokor bugun qabul qilmaydi"
+        },
+        {
+         "id": "o2",
+         "text": "Şifokor 2 daqiqadan keyin qabul qiladi"
+        },
+        {
+         "id": "o3",
+         "text": "Şu yerda kuting, şifokor 10 daqiqadan keyin qabul qiladi"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "E’londa avval kim yoki nima haqida, keyin nima özgargani aytiladi. Closed, no seats, late sözlarini eşiting.",
+       "whyUz": "Wait here — şu yerda kuting, in ten minutes — 10 daqiqadan keyin."
+      }
+     ]
+    },
+    {
+     "skill": "contrast",
+     "items": [
+      {
+       "id": "a2-ex-m2-final-t4",
+       "skill": "contrast",
+       "promptUz": "Daniel boğni taklif qildi. Yomğir yoğyapti, siz kafeni afzal körasiz. Qaysi xabarni yuborasiz?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "It’s raining. I’m not going anywhere."
+        },
+        {
+         "id": "o2",
+         "text": "It’s raining, so how about meeting at the café?"
+        },
+        {
+         "id": "o3",
+         "text": "The café is closed, so let’s meet at the park."
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Har variantni vaziyat bilan soliştiring: uzr, sabab va yangi kun örnidami?",
+       "whyUz": "So — şuning uçun. How about meeting at the café? — kafe taklif qilindi."
+      },
+      {
+       "id": "a2-ex-m2-final-t4b",
+       "skill": "contrast",
+       "promptUz": "Emma ertaga soat beşga çaqirdi. Siz beşgaça darsdasiz, oltida böşsiz. Qaysi xabarni yuborasiz?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "I have a lesson until five. Can we meet at six?"
+        },
+        {
+         "id": "o2",
+         "text": "I have a lesson at six. Can we meet at five?"
+        },
+        {
+         "id": "o3",
+         "text": "I’m free all day tomorrow. Five is fine."
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Har variantni vaziyat bilan soliştiring: uzr, sabab va yangi kun örnidami?",
+       "whyUz": "Until five — beşgaça. Yangi taklif: at six."
+      },
+      {
+       "id": "a2-ex-m2-final-t4c",
+       "skill": "contrast",
+       "promptUz": "Daniel: «I can’t come today.» Siz buni Emmaga aytasiz. Qaysi xabarni yuborasiz?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Daniel says I can’t come today."
+        },
+        {
+         "id": "o2",
+         "text": "Daniel can come today, but he’s late."
+        },
+        {
+         "id": "o3",
+         "text": "Daniel says he can’t come today."
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Har variantni vaziyat bilan soliştiring: uzr, sabab va yangi kun örnidami?",
+       "whyUz": "I — he: gap Daniel haqida."
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "id": "a2-ex-m2-final-r1",
+     "skill": "case",
+     "promptUz": "Ovozli xabarni tinglang. Qaysi vaqtni kundaligingizga yozasiz?",
+     "audioId": "a0-p1-536",
+     "options": [
+      {
+       "id": "o1",
+       "text": "5:00"
+      },
+      {
+       "id": "o2",
+       "text": "6:00"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Xabarda ikkita vaqt bölişi mumkin. Can’t, not yoki but dan keyin qaysi biri qolganini tinglang.",
+     "whyUz": "Can you come at five? — beşda keling. Oltida esa u ketadi."
+    },
+    {
+     "id": "a2-ex-m2-final-r2",
+     "skill": "name",
+     "promptUz": "Xabar yozyapsiz: «Yakşanba kuni böşmisiz?» Qaysi savol töğri?",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Are you free on Sunday?"
+      },
+      {
+       "id": "o2",
+       "text": "Is you free on Sunday?"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Söroqda yordamçi fe’l egadan oldin: shall we, can you, are you. How about dan keyin -ing.",
+     "whyUz": "You bilan are: Are you free?"
+    },
+    {
+     "id": "a2-ex-m2-final-r3",
+     "skill": "sound",
+     "promptUz": "E’lonni tinglang. Hamrohingizga nima deysiz?",
+     "audioId": "a0-p1-539",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Ertaga şamolli va sovuq"
+      },
+      {
+       "id": "o2",
+       "text": "Ertaga şamolli, lekin sovuq emas"
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "E’londa avval kim yoki nima haqida, keyin nima özgargani aytiladi. Closed, no seats, late sözlarini eşiting.",
+     "whyUz": "Windy — şamolli, it won’t be cold — sovuq bölmaydi."
+    },
+    {
+     "id": "a2-ex-m2-final-r4",
+     "skill": "contrast",
+     "promptUz": "Emma uyiga taklif qildi, siz borasiz. Qaysi xabarni yuborasiz?",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Thank you, I’d love to come. What time?"
+      },
+      {
+       "id": "o2",
+       "text": "Thank you, but I can’t come."
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Har variantni vaziyat bilan soliştiring: uzr, sabab va yangi kun örnidami?",
+     "whyUz": "I’d love to come — jon deb boraman."
+    }
+   ]
   }
  ],
  "audio": [
@@ -34458,6 +37953,846 @@
    "kind": "sentence",
    "transcript": "Turn left at the park.",
    "ipa": "ˈtɜrn ˈlɛft æt ðə ˈpɑrk",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-483",
+   "src": "audio/a0-p1-483-k.mp3",
+   "kind": "sentence",
+   "transcript": "Are you free on Friday?",
+   "ipa": "ɑr juː ˈfriː ɔn ˈfraɪdeɪ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-484",
+   "src": "audio/a0-p1-484-k.mp3",
+   "kind": "sentence",
+   "transcript": "I can’t come today. Can we meet tomorrow?",
+   "ipa": "aɪ ˈkænt ˈkʌm təˈdeɪ. kæn wiː ˈmiːt təˈmɑroʊ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-485",
+   "src": "audio/a0-p1-485-k.mp3",
+   "kind": "sentence",
+   "transcript": "Hi, it’s Daniel. Can we meet on Friday at six? Let’s meet at the café near the station.",
+   "ipa": "ˈhaɪ, ɪts ˈdænjəl. kæn wiː ˈmiːt ɔn ˈfraɪdeɪ æt ˈsɪks? ˈlɛts ˈmiːt æt ðə kæˈfeɪ nɪr ðə ˈsteɪʃən",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-486",
+   "src": "audio/a0-p1-486-k.mp3",
+   "kind": "sentence",
+   "transcript": "Hi, it’s Emma. I’m sorry, I can’t come today. Can we meet tomorrow at the same time?",
+   "ipa": "ˈhaɪ, ɪts ˈɛmə. aɪm ˈsɑriː, aɪ ˈkænt ˈkʌm təˈdeɪ. kæn wiː ˈmiːt təˈmɑroʊ æt ðə ˈseɪm ˈtaɪm",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-487",
+   "src": "audio/a0-p1-487-k.mp3",
+   "kind": "sentence",
+   "transcript": "Hello, it’s Emma. The lesson is at four, not at five. Please don’t be late.",
+   "ipa": "hɛˈloʊ, ɪts ˈɛmə. ðə ˈlɛsən ɪz æt ˈfɔr, ˈnɑt æt ˈfaɪv. ˈpliːz ˈdoʊnt biː ˈleɪt",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-488",
+   "src": "audio/a0-p1-488-k.mp3",
+   "kind": "sentence",
+   "transcript": "Hi, it’s Daniel. My train is late. Please wait for me at the café.",
+   "ipa": "ˈhaɪ, ɪts ˈdænjəl. maɪ ˈtreɪn ɪz ˈleɪt. ˈpliːz ˈweɪt fɔr miː æt ðə kæˈfeɪ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-489",
+   "src": "audio/a0-p1-489-k.mp3",
+   "kind": "sentence",
+   "transcript": "Hi, it’s Emma. We’re having dinner at home on Sunday at seven. Would you like to come?",
+   "ipa": "ˈhaɪ, ɪts ˈɛmə. wɪr ˈhævɪŋ ˈdɪnɚ æt ˈhoʊm ɔn ˈsʌndeɪ æt ˈsɛvən. wʊd juː ˈlaɪk tə ˈkʌm",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-490",
+   "src": "audio/a0-p1-490-k.mp3",
+   "kind": "sentence",
+   "transcript": "Hello, it’s Daniel. I can’t come on Saturday, because I have to work. Are you free on Sunday?",
+   "ipa": "hɛˈloʊ, ɪts ˈdænjəl. aɪ ˈkænt ˈkʌm ɔn ˈsætɚdeɪ, bɪˈkʌz aɪ hæv tə ˈwɜrk. ɑr juː ˈfriː ɔn ˈsʌndeɪ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-491",
+   "src": "audio/a0-p1-491-k.mp3",
+   "kind": "sentence",
+   "transcript": "Hi, it’s Emma. Let’s meet at the library on Tuesday at half past three. Please bring your book.",
+   "ipa": "ˈhaɪ, ɪts ˈɛmə. ˈlɛts ˈmiːt æt ðə ˈlaɪbrɛriː ɔn ˈtuːzdeɪ æt ˈhæf ˈpæst ˈθriː. ˈpliːz ˈbrɪŋ jʊr ˈbʊk",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-492",
+   "src": "audio/a0-p1-492-k.mp3",
+   "kind": "sentence",
+   "transcript": "Hi, it’s Daniel. The café is closed today. Let’s meet at the park at five.",
+   "ipa": "ˈhaɪ, ɪts ˈdænjəl. ðə kæˈfeɪ ɪz ˈkloʊzd təˈdeɪ. ˈlɛts ˈmiːt æt ðə ˈpɑrk æt ˈfaɪv",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-493",
+   "src": "audio/a0-p1-493-k.mp3",
+   "kind": "sentence",
+   "transcript": "Hello, it’s Emma. Thank you for your help yesterday. See you on Thursday at the museum.",
+   "ipa": "hɛˈloʊ, ɪts ˈɛmə. ˈθæŋk juː fɔr jʊr ˈhɛlp ˈjɛstɚdeɪ. ˈsiː juː ɔn ˈθɜrzdeɪ æt ðə mjuːˈziːəm",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-494",
+   "src": "audio/a0-p1-494-k.mp3",
+   "kind": "sentence",
+   "transcript": "Hi, it’s Daniel. Our meeting is on Wednesday at quarter past two. Please call me tomorrow morning.",
+   "ipa": "ˈhaɪ, ɪts ˈdænjəl. ˈaʊɚ ˈmiːtɪŋ ɪz ɔn ˈwɛnzdeɪ æt ˈkwɔrtɚ ˈpæst ˈtuː. ˈpliːz ˈkɔl miː təˈmɑroʊ ˈmɔrnɪŋ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-495",
+   "src": "audio/a0-p1-495-k.mp3",
+   "kind": "sentence",
+   "transcript": "Hi, it’s Emma. I’m going to be twenty minutes late. Please start the meeting without me.",
+   "ipa": "ˈhaɪ, ɪts ˈɛmə. aɪm ˈɡoʊɪŋ tə biː ˈtwɛntiː ˈmɪnɪts ˈleɪt. ˈpliːz ˈstɑrt ðə ˈmiːtɪŋ wɪˈðaʊt miː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-496",
+   "src": "audio/a0-p1-496-k.mp3",
+   "kind": "sentence",
+   "transcript": "Hello, it’s Daniel. I have two tickets for the film on Saturday. Would you like to come with me?",
+   "ipa": "hɛˈloʊ, ɪts ˈdænjəl. aɪ hæv ˈtuː ˈtɪkɪts fɔr ðə ˈfɪlm ɔn ˈsætɚdeɪ. wʊd juː ˈlaɪk tə ˈkʌm wɪð miː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-497",
+   "src": "audio/a0-p1-497-k.mp3",
+   "kind": "sentence",
+   "transcript": "Hi, it’s Emma. The meeting is in room five, on the second floor. Please bring your laptop.",
+   "ipa": "ˈhaɪ, ɪts ˈɛmə. ðə ˈmiːtɪŋ ɪz ɪn ˈruːm ˈfaɪv, ɔn ðə ˈsɛkənd ˈflɔr. ˈpliːz ˈbrɪŋ jʊr ˈlæptɑp",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-498",
+   "src": "audio/a0-p1-498-k.mp3",
+   "kind": "sentence",
+   "transcript": "Hi, it’s Daniel. We can’t meet at the park, because it’s going to rain. Let’s meet at the museum.",
+   "ipa": "ˈhaɪ, ɪts ˈdænjəl. wiː ˈkænt ˈmiːt æt ðə ˈpɑrk, bɪˈkʌz ɪts ˈɡoʊɪŋ tə ˈreɪn. ˈlɛts ˈmiːt æt ðə mjuːˈziːəm",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-499",
+   "src": "audio/a0-p1-499-k.mp3",
+   "kind": "sentence",
+   "transcript": "Hi, it’s Emma. I’m free on Monday after five. Can we meet at half past five?",
+   "ipa": "ˈhaɪ, ɪts ˈɛmə. aɪm ˈfriː ɔn ˈmʌndeɪ ˈæftɚ ˈfaɪv. kæn wiː ˈmiːt æt ˈhæf ˈpæst ˈfaɪv",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-500",
+   "src": "audio/a0-p1-500-k.mp3",
+   "kind": "sentence",
+   "transcript": "Hello, it’s Daniel. The film starts at quarter to eight on Saturday. Let’s meet at the cinema at seven.",
+   "ipa": "hɛˈloʊ, ɪts ˈdænjəl. ðə ˈfɪlm ˈstɑrts æt ˈkwɔrtɚ tə ˈeɪt ɔn ˈsætɚdeɪ. ˈlɛts ˈmiːt æt ðə ˈsɪnəmə æt ˈsɛvən",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-501",
+   "src": "audio/a0-p1-501-k.mp3",
+   "kind": "sentence",
+   "transcript": "Hi, it’s Daniel. I’m near the bridge now. Let’s meet at the market, not at the bus stop.",
+   "ipa": "ˈhaɪ, ɪts ˈdænjəl. aɪm nɪr ðə ˈbrɪdʒ ˈnaʊ. ˈlɛts ˈmiːt æt ðə ˈmɑrkɪt, ˈnɑt æt ðə ˈbʌs ˈstɑp",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-502",
+   "src": "audio/a0-p1-502-k.mp3",
+   "kind": "sentence",
+   "transcript": "Are you free on Friday at three?",
+   "ipa": "ɑr juː ˈfriː ɔn ˈfraɪdeɪ æt ˈθriː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-503",
+   "src": "audio/a0-p1-503-k.mp3",
+   "kind": "sentence",
+   "transcript": "Can we meet tomorrow at ten?",
+   "ipa": "kæn wiː ˈmiːt təˈmɑroʊ æt ˈtɛn",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-504",
+   "src": "audio/a0-p1-504-k.mp3",
+   "kind": "sentence",
+   "transcript": "How about Sunday morning?",
+   "ipa": "ˈhaʊ əˈbaʊt ˈsʌndeɪ ˈmɔrnɪŋ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-505",
+   "src": "audio/a0-p1-505-k.mp3",
+   "kind": "sentence",
+   "transcript": "Shall we meet at six?",
+   "ipa": "ʃæl wiː ˈmiːt æt ˈsɪks",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-506",
+   "src": "audio/a0-p1-506-k.mp3",
+   "kind": "sentence",
+   "transcript": "Would you like to have lunch on Monday?",
+   "ipa": "wʊd juː ˈlaɪk tə hæv ˈlʌntʃ ɔn ˈmʌndeɪ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-507",
+   "src": "audio/a0-p1-507-k.mp3",
+   "kind": "sentence",
+   "transcript": "What about Wednesday at two?",
+   "ipa": "ˈwʌt əˈbaʊt ˈwɛnzdeɪ æt ˈtuː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-508",
+   "src": "audio/a0-p1-508-k.mp3",
+   "kind": "sentence",
+   "transcript": "Sorry, I’m busy on Friday. How about Saturday?",
+   "ipa": "ˈsɑriː, aɪm ˈbɪziː ɔn ˈfraɪdeɪ. ˈhaʊ əˈbaʊt ˈsætɚdeɪ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-509",
+   "src": "audio/a0-p1-509-k.mp3",
+   "kind": "sentence",
+   "transcript": "Sure, five o’clock is fine. See you then.",
+   "ipa": "ˈʃʊr, ˈfaɪv əˈklɑk ɪz ˈfaɪn. ˈsiː juː ˈðɛn",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-510",
+   "src": "audio/a0-p1-510-k.mp3",
+   "kind": "sentence",
+   "transcript": "I’m afraid I can’t. I’m working all day.",
+   "ipa": "aɪm əˈfreɪd aɪ ˈkænt. aɪm ˈwɜrkɪŋ ˈɔl ˈdeɪ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-511",
+   "src": "audio/a0-p1-511-k.mp3",
+   "kind": "sentence",
+   "transcript": "Six is too late for me. Can we make it five?",
+   "ipa": "ˈsɪks ɪz ˈtuː ˈleɪt fɔr miː. kæn wiː ˈmeɪk ɪt ˈfaɪv",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-512",
+   "src": "audio/a0-p1-512-k.mp3",
+   "kind": "sentence",
+   "transcript": "That sounds great. I’ll see you on Sunday.",
+   "ipa": "ˈðæt ˈsaʊndz ˈɡreɪt. aɪl ˈsiː juː ɔn ˈsʌndeɪ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-513",
+   "src": "audio/a0-p1-513-k.mp3",
+   "kind": "sentence",
+   "transcript": "I’m not sure. Let me check and call you back.",
+   "ipa": "aɪm ˈnɑt ˈʃʊr. ˈlɛt miː ˈtʃɛk ænd ˈkɔl juː ˈbæk",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-514",
+   "src": "audio/a0-p1-514-k.mp3",
+   "kind": "sentence",
+   "transcript": "Hi, it’s Emma. Are you coming to the club on Friday? We’re going to watch a film.",
+   "ipa": "ˈhaɪ, ɪts ˈɛmə. ɑr juː ˈkʌmɪŋ tə ðə ˈklʌb ɔn ˈfraɪdeɪ? wɪr ˈɡoʊɪŋ tə ˈwɑtʃ ə ˈfɪlm",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-515",
+   "src": "audio/a0-p1-515-k.mp3",
+   "kind": "sentence",
+   "transcript": "Hi, it’s Daniel. I’m at the café, but I can’t see you. Where are you?",
+   "ipa": "ˈhaɪ, ɪts ˈdænjəl. aɪm æt ðə kæˈfeɪ, bʌt aɪ ˈkænt ˈsiː juː. ˈwɛr ɑr juː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-516",
+   "src": "audio/a0-p1-516-k.mp3",
+   "kind": "sentence",
+   "transcript": "Hello, it’s Emma. What time does your train arrive? I can meet you at the station.",
+   "ipa": "hɛˈloʊ, ɪts ˈɛmə. ˈwʌt ˈtaɪm dʌz jʊr ˈtreɪn əˈraɪv? aɪ kæn ˈmiːt juː æt ðə ˈsteɪʃən",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-517",
+   "src": "audio/a0-p1-517-k.mp3",
+   "kind": "sentence",
+   "transcript": "Hi, it’s Daniel. Can you help me on Saturday? I’m moving to a new flat.",
+   "ipa": "ˈhaɪ, ɪts ˈdænjəl. kæn juː ˈhɛlp miː ɔn ˈsætɚdeɪ? aɪm ˈmuːvɪŋ tə ə ˈnuː ˈflæt",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-518",
+   "src": "audio/a0-p1-518-k.mp3",
+   "kind": "sentence",
+   "transcript": "The train to Khiva is thirty minutes late.",
+   "ipa": "ðə ˈtreɪn tə ˈkiːvə ɪz ˈθɜrtiː ˈmɪnɪts ˈleɪt",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-519",
+   "src": "audio/a0-p1-519-k.mp3",
+   "kind": "sentence",
+   "transcript": "The bus to Bukhara now leaves from platform two.",
+   "ipa": "ðə ˈbʌs tə buːˈkɑrə ˈnaʊ ˈliːvz frʌm ˈplætfɔrm ˈtuː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-520",
+   "src": "audio/a0-p1-520-k.mp3",
+   "kind": "sentence",
+   "transcript": "The museum closes at five today, not at six.",
+   "ipa": "ðə mjuːˈziːəm ˈkloʊzɪz æt ˈfaɪv təˈdeɪ, ˈnɑt æt ˈsɪks",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-521",
+   "src": "audio/a0-p1-521-k.mp3",
+   "kind": "sentence",
+   "transcript": "There are no more tickets for the nine o’clock train.",
+   "ipa": "ðɛr ɑr ˈnoʊ ˈmɔr ˈtɪkɪts fɔr ðə ˈnaɪn əˈklɑk ˈtreɪn",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-522",
+   "src": "audio/a0-p1-522-k.mp3",
+   "kind": "sentence",
+   "transcript": "There is no lesson on Monday. See you on Wednesday.",
+   "ipa": "ðɛr ɪz ˈnoʊ ˈlɛsən ɔn ˈmʌndeɪ. ˈsiː juː ɔn ˈwɛnzdeɪ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-523",
+   "src": "audio/a0-p1-523-k.mp3",
+   "kind": "sentence",
+   "transcript": "Please don’t leave your bags here.",
+   "ipa": "ˈpliːz ˈdoʊnt ˈliːv jʊr ˈbæɡz ˈhɪr",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-524",
+   "src": "audio/a0-p1-524-k.mp3",
+   "kind": "sentence",
+   "transcript": "It’s going to rain this afternoon. Take an umbrella.",
+   "ipa": "ɪts ˈɡoʊɪŋ tə ˈreɪn ˈðɪs ˌæftɚˈnuːn. ˈteɪk ən ʌmˈbrɛlə",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-525",
+   "src": "audio/a0-p1-525-k.mp3",
+   "kind": "sentence",
+   "transcript": "It will be sunny and hot tomorrow, about thirty-five degrees.",
+   "ipa": "ɪt wɪl biː ˈsʌniː ænd ˈhɑt təˈmɑroʊ, əˈbaʊt ˈθɜrtiː ˈfaɪv dɪˈɡriːz",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-526",
+   "src": "audio/a0-p1-526-k.mp3",
+   "kind": "sentence",
+   "transcript": "Tomorrow morning it will be cold, but the afternoon will be warm.",
+   "ipa": "təˈmɑroʊ ˈmɔrnɪŋ ɪt wɪl biː ˈkoʊld, bʌt ðə ˌæftɚˈnuːn wɪl biː ˈwɔrm",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-527",
+   "src": "audio/a0-p1-527-k.mp3",
+   "kind": "sentence",
+   "transcript": "There will be strong winds in the mountains on Sunday.",
+   "ipa": "ðɛr wɪl biː ˈstrɔŋ ˈwɪndz ɪn ðə ˈmaʊntənz ɔn ˈsʌndeɪ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-528",
+   "src": "audio/a0-p1-528-k.mp3",
+   "kind": "sentence",
+   "transcript": "It’s going to snow tonight, so please drive carefully.",
+   "ipa": "ɪts ˈɡoʊɪŋ tə ˈsnoʊ təˈnaɪt, ˈsoʊ ˈpliːz ˈdraɪv ˈkɛrfəliː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-529",
+   "src": "audio/a0-p1-529-k.mp3",
+   "kind": "sentence",
+   "transcript": "Saturday will be cloudy, but it won’t rain.",
+   "ipa": "ˈsætɚdeɪ wɪl biː ˈklaʊdiː, bʌt ɪt ˈwoʊnt ˈreɪn",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-530",
+   "src": "audio/a0-p1-530-k.mp3",
+   "kind": "sentence",
+   "transcript": "Daniel says he’s busy on Friday.",
+   "ipa": "ˈdænjəl ˈsɛz hiːz ˈbɪziː ɔn ˈfraɪdeɪ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-531",
+   "src": "audio/a0-p1-531-k.mp3",
+   "kind": "sentence",
+   "transcript": "Hi, it’s Emma. I can’t come at four. Can we meet at half past six?",
+   "ipa": "ˈhaɪ, ɪts ˈɛmə. aɪ ˈkænt ˈkʌm æt ˈfɔr. kæn wiː ˈmiːt æt ˈhæf ˈpæst ˈsɪks",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-532",
+   "src": "audio/a0-p1-532-k.mp3",
+   "kind": "sentence",
+   "transcript": "Hello, it’s Daniel. Friday is fine, but not in the morning. Let’s meet at three.",
+   "ipa": "hɛˈloʊ, ɪts ˈdænjəl. ˈfraɪdeɪ ɪz ˈfaɪn, bʌt ˈnɑt ɪn ðə ˈmɔrnɪŋ. ˈlɛts ˈmiːt æt ˈθriː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-533",
+   "src": "audio/a0-p1-533-k.mp3",
+   "kind": "sentence",
+   "transcript": "Hi, it’s Emma. The film is at eight, so let’s meet at quarter past seven.",
+   "ipa": "ˈhaɪ, ɪts ˈɛmə. ðə ˈfɪlm ɪz æt ˈeɪt, ˈsoʊ ˈlɛts ˈmiːt æt ˈkwɔrtɚ ˈpæst ˈsɛvən",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-534",
+   "src": "audio/a0-p1-534-k.mp3",
+   "kind": "sentence",
+   "transcript": "Hi, it’s Daniel. I’m free on Tuesday and Thursday. Thursday at two is better for me.",
+   "ipa": "ˈhaɪ, ɪts ˈdænjəl. aɪm ˈfriː ɔn ˈtuːzdeɪ ænd ˈθɜrzdeɪ. ˈθɜrzdeɪ æt ˈtuː ɪz ˈbɛtɚ fɔr miː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-535",
+   "src": "audio/a0-p1-535-k.mp3",
+   "kind": "sentence",
+   "transcript": "Hello, it’s Emma. Our lesson isn’t at nine tomorrow. It starts at ten.",
+   "ipa": "hɛˈloʊ, ɪts ˈɛmə. ˈaʊɚ ˈlɛsən ˈɪzənt æt ˈnaɪn təˈmɑroʊ. ɪt ˈstɑrts æt ˈtɛn",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-536",
+   "src": "audio/a0-p1-536-k.mp3",
+   "kind": "sentence",
+   "transcript": "Hi, it’s Daniel. Can you come at five? I’m going to leave at six.",
+   "ipa": "ˈhaɪ, ɪts ˈdænjəl. kæn juː ˈkʌm æt ˈfaɪv? aɪm ˈɡoʊɪŋ tə ˈliːv æt ˈsɪks",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-537",
+   "src": "audio/a0-p1-537-k.mp3",
+   "kind": "sentence",
+   "transcript": "The bus to Samarkand is twenty minutes late.",
+   "ipa": "ðə ˈbʌs tə ˈsæmɚkænd ɪz ˈtwɛntiː ˈmɪnɪts ˈleɪt",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-538",
+   "src": "audio/a0-p1-538-k.mp3",
+   "kind": "sentence",
+   "transcript": "The library is closed today. It opens tomorrow at nine.",
+   "ipa": "ðə ˈlaɪbrɛriː ɪz ˈkloʊzd təˈdeɪ. ɪt ˈoʊpənz təˈmɑroʊ æt ˈnaɪn",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-539",
+   "src": "audio/a0-p1-539-k.mp3",
+   "kind": "sentence",
+   "transcript": "Tomorrow will be windy, but it won’t be cold.",
+   "ipa": "təˈmɑroʊ wɪl biː ˈwɪndiː, bʌt ɪt ˈwoʊnt biː ˈkoʊld",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-540",
+   "src": "audio/a0-p1-540-k.mp3",
+   "kind": "sentence",
+   "transcript": "There are no seats on the Friday bus. You can go on Saturday.",
+   "ipa": "ðɛr ɑr ˈnoʊ ˈsiːts ɔn ðə ˈfraɪdeɪ ˈbʌs. juː kæn ˈɡoʊ ɔn ˈsætɚdeɪ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: am_michael. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-541",
+   "src": "audio/a0-p1-541-k.mp3",
+   "kind": "sentence",
+   "transcript": "The lesson is in room eight today, not in room three.",
+   "ipa": "ðə ˈlɛsən ɪz ɪn ˈruːm ˈeɪt təˈdeɪ, ˈnɑt ɪn ˈruːm ˈθriː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2027-01-01",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-542",
+   "src": "audio/a0-p1-542-k.mp3",
+   "kind": "sentence",
+   "transcript": "Please wait here. The doctor will see you in ten minutes.",
+   "ipa": "ˈpliːz ˈweɪt ˈhɪr. ðə ˈdɑktɚ wɪl ˈsiː juː ɪn ˈtɛn ˈmɪnɪts",
    "wordId": null,
    "accent": "en-US",
    "voice": "synthetic",

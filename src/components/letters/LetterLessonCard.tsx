@@ -1,4 +1,4 @@
-/** O'quv yo'lidagi qisqa darslar kartasi (A0 da alifbo, A1 da muloqot): hech bir kunni qulflamaydi. */
+/** O'quv yo'lidagi qisqa darslar kartasi (A0 da alifbo, A1 va A2 da muloqot): hech bir kunni qulflamaydi. */
 import { Link } from 'react-router-dom'
 import { LETTER_LESSONS, type LetterLesson } from '../../content/a0/letters'
 import { useNow } from '../../lib/clock'
@@ -36,6 +36,7 @@ function Row({ lesson }: { lesson: LetterLesson }) {
 const TEXT: Record<LetterLesson['level'], { title: string; body: string }> = {
   A0: { title: 'Alifbo, tovuşlar va birinçi muloqot', body: 'Harfni taniş, nomini eşitib ajratiş va qisqa sözlarni öqiş.' },
   A1: { title: 'Qisqa muloqot darslari', body: 'Tanişuv, dökon, avtobus va dorixonada gaplaşiş, yöl söraş, qisqa xabar yoziş. Yetti kunlik darslardan keyin qulay.' },
+  A2: { title: 'Qisqa muloqot darslari', body: 'Ovozli xabarni tuşuniş, vaqt taklif qiliş, javob yoziş va yetkaziş. Yetti kunlik darslardan keyin qulay.' },
 }
 
 export default function LetterLessonCard({ level }: { level: LetterLesson['level'] }) {

@@ -39,7 +39,7 @@ describe.each(LETTER_LESSONS.map((l) => [l.titleUz, l] as const))('kontent: %s',
   it('har savolda barqaror ID, bitta kalit, yordam va izoh bor', () => {
     expect(new Set(items.map((i) => i.id)).size).toBe(items.length)
     for (const i of items) {
-      expect(i.id).toMatch(/^(a0-ex-p|a1-ex-m)\d-/)
+      expect(i.id).toMatch(/^(a0-ex-p|a[12]-ex-m)\d-/)
       expect(i.id).not.toContain(':')
       expect(i.options.map((o) => o.id), i.id).toEqual(i.options.map((_, n) => `o${n + 1}`))
       expect(i.options.filter((o) => o.id === i.answerId), i.id).toHaveLength(1)
@@ -308,6 +308,42 @@ describe('A1 «Joy va vaqt»: eşitilgan vaqt, yöl raqami va yönaliş', () => 
   })
 })
 
+describe('A2 «Uçraşuvni kelişiş»: özgargan vaqt va joy', () => {
+  const HOURS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
+  const DAYS: [RegExp, RegExp][] = [[/Monday/, /Duşanba/], [/Tuesday/, /Seşanba/], [/Wednesday/, /Çorşanba/], [/Thursday/, /Payşanba/], [/Friday/, /Juma/], [/Saturday/, /^Şanba/], [/Sunday/, /Yakşanba/], [/tomorrow/, /Ertaga/]]
+  const PLACES: [RegExp, RegExp][] = [[/park/, /Boğ/], [/museum/, /Muzey/], [/market/, /Bozor/], [/cinema/, /Kinoteatr/], [/room five/, /Beşinçi xona/]]
+  /** Kuçda qolmagan vaqt: rad etilgan, film boşlanişi yoki ketiş vaqti. */
+  const GONE = /not at \w+|isn’t at \w+|can’t come at \w+|The film (is|starts) at (quarter to )?\w+|leave at \w+|Tuesday and |Please call me tomorrow morning/g
+  const TIME = / at (half past |quarter past |quarter to )?(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/g
+  const items = LETTER_LESSONS.filter((l) => l.id.startsWith('a2-m2-')).flatMap(allLetterItems)
+  const said = (i: (typeof items)[number]) => findLetterAudio(i.audioId)!.transcript
+
+  it('kun va soat: kuçda qolgan bitta vaqt faqat kalitga mos', () => {
+    const timed = items.filter((i) => /Kun va soatni toping|kundaligingizga yozasiz/.test(i.promptUz))
+    expect(timed).toHaveLength(12)
+    for (const i of timed) {
+      const text = said(i).replace(GONE, '')
+      const times = [...text.matchAll(TIME)]
+      expect(times, said(i)).toHaveLength(1)
+      const hour = HOURS.indexOf(times[0]![2]!) + 1
+      const part = times[0]![1]
+      const clock = part?.startsWith('half') ? `${hour}:30` : part === 'quarter past ' ? `${hour}:15` : part ? `${hour - 1}:45` : `${hour}:00`
+      const fits = (o: string) => ` ${o}`.endsWith(` ${clock}`) && !/ertalab/.test(o) && (!o.includes(',') || DAYS.every(([en, uz]) => !en.test(text) || uz.test(o)))
+      expect(i.options.filter((o) => fits(o.text!)).map((o) => o.id), i.id).toEqual([i.answerId])
+    }
+  })
+
+  it('joy: uçraşuv joyi faqat kalitga mos', () => {
+    const where = items.filter((i) => /Qayerga borasiz/.test(i.promptUz))
+    expect(where).toHaveLength(6)
+    for (const i of where) {
+      const place = /(?:Let’s meet|See you on Thursday|meeting is) (?:at the|in) (room five|\w+)/.exec(said(i))![1]!
+      const uz = PLACES.find(([en]) => en.test(place))![1]
+      expect(i.options.filter((o) => uz.test(o.text!)).map((o) => o.id), i.id).toEqual([i.answerId])
+    }
+  })
+})
+
 describe('urinish va variantlar tartibi', () => {
   it('tartib bir marta aralashadi, qayta ochilganda o‘zgarmaydi, kalit ID bo‘yicha qoladi', () => {
     const orders = new Set<string>()
@@ -353,6 +389,7 @@ describe('dars yo‘li', () => {
     expect(nextLetterLesson(done(2)).id).toBe('a0-p1-letter-i')
     expect(nextLetterLesson(done(a0.length)).id).toBe('a0-p1-letter-a')
     expect(nextLetterLesson({}, 'A1').id).toBe('a1-m2-meet')
+    expect(nextLetterLesson({}, 'A2').id).toBe('a2-m2-voice-message')
   })
 
   it('darslik → mashq → test → natija', () => {

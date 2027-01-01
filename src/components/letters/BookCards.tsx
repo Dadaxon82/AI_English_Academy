@@ -100,7 +100,8 @@ export default function BookCardView({ card, lesson, clips }: { card: BookCard; 
                   </b>{' '}
                   <span className="muted">— {r.wordUz}</span>
                   <span lang="en" className="block text-sm font-semibold text-navy-700 dark:text-navy-200">
-                    {r.mark} <span className="muted">{ipaOf(r.audioId)}</span>
+                    {r.mark}{/* Bir neça gapli xabarda transkripsiya foyda bermaydi. */}
+                    {!/[.?!] /.test(r.wordEn) && <span className="muted"> {ipaOf(r.audioId)}</span>}
                   </span>
                 </p>
                 <ClipIconButton clips={clips} id={r.audioId} label={r.wordEn} />

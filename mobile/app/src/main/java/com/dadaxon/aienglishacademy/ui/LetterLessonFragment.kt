@@ -514,7 +514,9 @@ class LetterLessonFragment : Fragment() {
         addView(
             column(ctx).apply {
                 layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
-                addView(Rows.body(ctx, "${r.mark} ${letters.ipaOf(r.audioId)} · ${r.wordUz}").apply { top(0) })
+                // Bir neça gapli xabarda transkripsiya foyda bermaydi (veb `BookCards` bilan bir xil).
+                val ipa = if (Regex("[.?!] ").containsMatchIn(r.wordEn)) "" else " " + letters.ipaOf(r.audioId)
+                addView(Rows.body(ctx, "${r.mark}$ipa · ${r.wordUz}").apply { top(0) })
                 addView(clipButton(r.audioId, english(r.wordEn)))
             },
         )
@@ -927,8 +929,13 @@ class LetterLessonFragment : Fragment() {
             val data = f.container().store.state.value.data
             val lessons = f.container().content.letters().lessons.filter { it.level == level }
             if (lessons.isEmpty()) return
+            val body = when (level) {
+                Levels.A0 -> R.string.letters_card_body
+                Levels.A1 -> R.string.letters_card_body_a1
+                else -> R.string.letters_card_body_a2
+            }
             host.addView(Rows.sectionTitle(ctx, f.getString(if (level == Levels.A0) R.string.letters_card_title else R.string.letters_card_title_a1)))
-            host.addView(Rows.small(ctx, f.getString(if (level == Levels.A0) R.string.letters_card_body else R.string.letters_card_body_a1)))
+            host.addView(Rows.small(ctx, f.getString(body)))
             var module = ""
             for (l in lessons) {
                 if (l.moduleUz != module) host.addView(Rows.small(ctx, l.moduleUz).apply { setTypeface(typeface, Typeface.BOLD) })

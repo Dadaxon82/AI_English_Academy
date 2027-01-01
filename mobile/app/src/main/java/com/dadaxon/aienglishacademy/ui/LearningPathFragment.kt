@@ -125,7 +125,7 @@ class LearningPathFragment : Fragment() {
         b.pathScene.layoutParams = b.pathScene.layoutParams.apply { width = px(RoadView.WIDTH) }
         placeHeroes(currentSlot, slot)
 
-        if (level == Levels.A1) LetterLessonFragment.addCards(this, b.pathBottom, level)
+        if (level == Levels.A1 || level == Levels.A2) LetterLessonFragment.addCards(this, b.pathBottom, level)
 
         // Mock imtihon — daraja oxirida (veb: `mockExam` bo'limi).
         bundle.mockExam?.let { spec ->

@@ -373,7 +373,7 @@ export default function LearningPath() {
         )
       })}
 
-      {shownLevel === 'A1' && <LetterLessonCard level="A1" />}
+      {(shownLevel === 'A1' || shownLevel === 'A2') && <LetterLessonCard level={shownLevel} />}
     </div>
   )
 }
