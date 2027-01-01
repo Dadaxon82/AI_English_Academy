@@ -134,6 +134,69 @@
       "license": "CC0 — created for this project",
       "attribution": "AI English Academy. Ovoz sintezlangan: Kokoro-82M",
       "available": true
+    },
+    {
+      "id": "a2-l1-audio-file-01",
+      "src": "/audio/a2-l1-audio-file-01.mp3",
+      "title": "How Was Your Weekend?",
+      "durationSec": 54.57,
+      "license": "CC0 — created for this project",
+      "attribution": "AI English Academy (original script)",
+      "available": true
+    },
+    {
+      "id": "a2-l2-audio-file-01",
+      "src": "/audio/a2-l2-audio-file-01.mp3",
+      "title": "My Childhood — a radio interview",
+      "durationSec": 61.75,
+      "license": "CC0 — created for this project",
+      "attribution": "AI English Academy (original script)",
+      "available": true
+    },
+    {
+      "id": "a2-l3-audio-file-01",
+      "src": "/audio/a2-l3-audio-file-01.mp3",
+      "title": "Where Is Better to Live?",
+      "durationSec": 61.3,
+      "license": "CC0 — created for this project",
+      "attribution": "AI English Academy (original script)",
+      "available": true
+    },
+    {
+      "id": "a2-l4-audio-file-01",
+      "src": "/audio/a2-l4-audio-file-01.mp3",
+      "title": "The Weekend Weather Forecast",
+      "durationSec": 55.49,
+      "license": "CC0 — created for this project",
+      "attribution": "AI English Academy (original script)",
+      "available": true
+    },
+    {
+      "id": "a2-l5-audio-file-01",
+      "src": "/audio/a2-l5-audio-file-01.mp3",
+      "title": "At the Airport",
+      "durationSec": 49.77,
+      "license": "CC0 — created for this project",
+      "attribution": "AI English Academy (original script)",
+      "available": true
+    },
+    {
+      "id": "a2-l6-audio-file-01",
+      "src": "/audio/a2-l6-audio-file-01.mp3",
+      "title": "At the Doctor’s",
+      "durationSec": 53.33,
+      "license": "CC0 — created for this project",
+      "attribution": "AI English Academy (original script)",
+      "available": true
+    },
+    {
+      "id": "a2-l7-audio-file-01",
+      "src": "/audio/a2-l7-audio-file-01.mp3",
+      "title": "Shopping at the Market",
+      "durationSec": 50.82,
+      "license": "CC0 — created for this project",
+      "attribution": "AI English Academy (original script)",
+      "available": true
     }
   ]
 }

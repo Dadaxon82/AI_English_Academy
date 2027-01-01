@@ -307,7 +307,7 @@ export const listening: ListeningTask = {
     transcript: [
       { start: 0, end: 4, text: 'Doctor: Good morning, Nigora. What’s the matter?' },
       { start: 4, end: 10, text: 'Nigora: I have a bad cough and a sore throat. I’ve had a fever since Monday.' },
-      { start: 10, end: 15, text: 'Doctor: Let me check your temperature. Hmm, it’s thirty-eight degrees.' },
+      { start: 10, end: 15, text: 'Doctor: Let me check your temperature. It’s thirty-eight degrees.' },
       { start: 15, end: 22, text: 'Doctor: You have the flu. You must stay in bed for three days and you should drink a lot of warm tea.' },
       { start: 22, end: 27, text: 'Nigora: Do I have to take any medicine?' },
       { start: 27, end: 33, text: 'Doctor: Yes. Take these tablets twice a day, after breakfast and after dinner.' },
@@ -369,7 +369,7 @@ export const listening: ListeningTask = {
       passageId: 'a2-l6-audio-01',
       statement: 'Nigora’s temperature is thirty-eight degrees.',
       answer: 'true',
-      evidence: 'it’s thirty-eight degrees.',
+      evidence: 'It’s thirty-eight degrees.',
     },
     {
       ...L,

@@ -100,7 +100,7 @@
       "id": "a2-ex-t1-02",
       "kind": "gap-fill",
       "instructionUz": "Fe’lni Past Simple şaklida yozing.",
-      "explanationUz": "stop → stopped: qisqa unli + bitta undoş bölsa, undoş ikkilanadi.",
+      "explanationUz": "stop → stopped: bir böğinli fe’l bitta unli + bitta undoş bilan tugasa, undoş ikkilanadi.",
       "difficulty": 2,
       "text": "The bus ___ (stop) near the market.",
       "answers": [
@@ -840,7 +840,8 @@
       "accepted": [
        "I will help you",
        "I’ll help you",
-       "I'll help you"
+       "I’m going to help you",
+       "I can help you"
       ]
      },
      {
@@ -1515,12 +1516,12 @@
       "difficulty": 2,
       "question": "Which sentence is correct?",
       "options": [
-       "I bought two waters.",
        "I bought a waters.",
        "I bought two bottles of water.",
-       "I bought two bottle of waters."
+       "I bought two bottle of waters.",
+       "I bought two water."
       ],
-      "answerIndex": 2
+      "answerIndex": 1
      },
      {
       "level": "A2",
@@ -2469,7 +2470,7 @@
   {
    "id": "a2-v4-probably",
    "word": "probably",
-   "translationUz": "ehtimol, balki",
+   "translationUz": "katta ehtimol bilan",
    "explanationEn": "Almost certainly.",
    "ipa": "/ˈprɑːbəbli/",
    "pronunciation": {
@@ -2478,7 +2479,7 @@
     "lang": "en-US"
    },
    "exampleEn": "I will probably stay at home tomorrow.",
-   "exampleUz": "Ertaga ehtimol uyda qolaman.",
+   "exampleUz": "Ertaga katta ehtimol bilan uyda qolaman.",
    "pos": "adverb",
    "topic": "future",
    "level": "A2"
@@ -2579,8 +2580,8 @@
     "ttsText": "flight",
     "lang": "en-US"
    },
-   "exampleEn": "Our flight to Istanbul was four hours long.",
-   "exampleUz": "Istanbulga parvozimiz tört soat davom etdi.",
+   "exampleEn": "Our flight to Istanbul was five hours long.",
+   "exampleUz": "Istanbulga parvozimiz beş soat davom etdi.",
    "pos": "noun",
    "topic": "travel",
    "level": "A2"
@@ -2656,7 +2657,7 @@
   {
    "id": "a2-v5-already",
    "word": "already",
-   "translationUz": "allaqaçon, böldi",
+   "translationUz": "allaqaçon",
    "explanationEn": "Before now, or earlier than expected.",
    "ipa": "/ɔːlˈredi/",
    "pronunciation": {
@@ -2724,8 +2725,8 @@
   {
    "id": "a2-v6-cough",
    "word": "cough",
-   "translationUz": "yötal; yötalmoq",
-   "explanationEn": "To push air out of your throat with a sudden noise.",
+   "translationUz": "yötal",
+   "explanationEn": "A sudden, loud push of air from your throat, often when you are ill.",
    "ipa": "/kɔːf/",
    "pronunciation": {
     "kind": "browser-tts",
@@ -3131,7 +3132,7 @@
    "level": "A2",
    "explanationUz": [
     "Past Simple — ötgan zamonda boşlanib, tugagan iş-harakat uçun işlatiladi: “Keça futbol öynadim” = I played football yesterday. Odatda gapda vaqt körsatkiçi böladi: yesterday, last week, last Saturday, two days ago, in 2020.",
-    "Töğri (regular) fe’llarga -ed qöşiladi va şakl hamma şaxsda bir xil: I played, she played, they played. Imlo qoidalari: e bilan tugasa faqat -d (live → lived); undoş + y bölsa y → i (study → studied); qisqa unli + bitta undoş bölsa undoş ikkilanadi (stop → stopped).",
+    "Töğri (regular) fe’llarga -ed qöşiladi va şakl hamma şaxsda bir xil: I played, she played, they played. Imlo qoidalari: e bilan tugasa faqat -d (live → lived); undoş + y bölsa y → i (study → studied); bir böğinli fe’l bitta unli + bitta undoş bilan tugasa, undoş ikkilanadi (stop → stopped). Urğu boşqa böğinda bölsa, ikkilanmaydi: visit → visited.",
     "Inkor va söroqda yordamçi fe’l did işlatiladi, asosiy fe’l esa BOŞLANĞIÇ şaklga qaytadi: I did not (didn’t) visit my aunt. Did you visit your aunt? — Yes, I did. / No, I didn’t. “Did you visited” deb aytilmaydi — -ed faqat tasdiq gapda.",
     "“Ago” vaqtdan KEYIN keladi: three days ago (uç kun oldin), a week ago. “Last” esa oldin: last Monday, last summer. Özbekçadagi “ötgan şanba” = last Saturday, “ötgan şanbada” deb “in last Saturday” yozilmaydi — old qöşimça kerak emas."
    ],
@@ -3793,7 +3794,10 @@
      "accepted": [
       "Bobom menga varrak yasab berdi",
       "Bobom men uçun varrak yasadi",
-      "Bobom menga varrak yasadi"
+      "Bobom menga varrak yasadi",
+      "Bobom men uçun varrak yasab berdi",
+      "Mening bobom menga varrak yasab berdi",
+      "Mening bobom men uçun varrak yasadi"
      ]
     },
     {
@@ -3937,7 +3941,7 @@
    "level": "A2",
    "explanationUz": [
     "Ikki narsani soliştirganda sifatning QIYOSIY darajasi va than işlatiladi: Tashkent is bigger than Samarkand (Toşkent Samarqanddan kattaroq). Bir böğinli sifatlarga -er qöşiladi: cheap → cheaper, old → older. e bilan tugasa -r: safe → safer. Qisqa unli + undoş: big → bigger, hot → hotter. Undoş + y: easy → easier, noisy → noisier.",
-    "Ikki va undan ortiq böğinli sifatlar oldiga more qöyiladi: expensive → more expensive, modern → more modern, crowded → more crowded. “More cheaper” yoki “expensiver” deyilmaydi — yo -er, yo more, ikkalasi birga emas.",
+    "Uç va undan ortiq böğinli sifatlar hamda ikki böğinlilarning köpi oldiga more qöyiladi: expensive → more expensive, modern → more modern, crowded → more crowded. Ikki böğinli bölsa ham -y bilan tugaganlar va quiet -er oladi: friendly → friendlier, quiet → quieter. “More cheaper” yoki “expensiver” deyilmaydi — yo -er, yo more, ikkalasi birga emas.",
     "Uç va undan ortiq narsa içida eng yuqorisini aytganda ORTTIRMA daraja işlatiladi va oldidan the keladi: the biggest, the cheapest, the most expensive, the most beautiful. Köpinça in yoki of bilan: the biggest city in Uzbekistan, the best day of my life.",
     "Uçta notöğri sifatni yodlang: good → better → the best, bad → worse → the worst, far → farther / further → the farthest. Teng narsalar uçun as … as: My village is as quiet as yours (Qişloğim siznikidek tinç). Inkor: not as big as — unçalik katta emas."
    ],
@@ -4347,7 +4351,7 @@
     },
     {
      "en": "Look at the sky! It is going to rain.",
-     "uz": "Osmonga qarang! Yomğir yoğmoqçi."
+     "uz": "Osmonga qarang! Hozir yomğir yoğadi."
     },
     {
      "en": "Don’t worry, I’ll help you with your bags.",
@@ -4562,7 +4566,9 @@
       "Menimça, ertaga havo quyoşli böladi",
       "Öylaymanki, ertaga quyoşli böladi",
       "Öylaymanki, ertaga havo quyoşli böladi",
-      "Menimça, ertaga kun quyoşli böladi"
+      "Menimça, ertaga kun quyoşli böladi",
+      "Ertaga quyoşli böladi deb öylayman",
+      "Ertaga havo quyoşli böladi deb öylayman"
      ]
     },
     {
@@ -4667,7 +4673,7 @@
      "question": "Matndagi rejalar ketma-ketligi.",
      "items": [
       "They are going to take the night train on Friday.",
-      "They are going to arrive in Urgench on Saturday morning.",
+      "They will arrive in Urgench on Saturday morning.",
       "They will take a taxi to Khiva.",
       "They will stay at a hotel in Itchan Kala."
      ],
@@ -4675,7 +4681,7 @@
       "They will take a taxi to Khiva.",
       "They will stay at a hotel in Itchan Kala.",
       "They are going to take the night train on Friday.",
-      "They are going to arrive in Urgench on Saturday morning."
+      "They will arrive in Urgench on Saturday morning."
      ],
      "explanationUz": "Juma — poyezd → şanba ertalab Urganç → taksi → Içan Qal’adagi mehmonxona.",
      "difficulty": 2
@@ -4751,7 +4757,7 @@
     },
     {
      "en": "Has Jasur packed his suitcase yet? — No, he hasn’t.",
-     "uz": "Jasur çamadonini yiğdimi hali? — Yöq, hali yiğmagan."
+     "uz": "Jasur çamadonini yiğib böldimi? — Yöq, hali yiğmagan."
     }
    ],
    "forms": {
@@ -5002,7 +5008,7 @@
      "skill": "grammar",
      "id": "a2-d5-cat-01",
      "kind": "categorize",
-     "instructionUz": "Vaqt sözlarini qaysi zamon bilan işlatilişiga qarab saralang.",
+     "instructionUz": "Vaqt sözlarini şu darsda qaysi zamon bilan kelganiga qarab saralang.",
      "categories": [
       "Present Perfect",
       "Past Simple"
@@ -5687,7 +5693,11 @@
      "accepted": [
       "There isn’t any milk in the fridge",
       "There isn't any milk in the fridge",
-      "There is no milk in the fridge"
+      "There is no milk in the fridge",
+      "There’s no milk in the fridge",
+      "We don’t have any milk in the fridge",
+      "We have no milk in the fridge",
+      "We haven’t got any milk in the fridge"
      ]
     },
     {
@@ -6457,7 +6467,7 @@
    "estMinutes": 6,
    "provenance": "original",
    "paragraphs": [
-    "Hi everyone! My name is Zarina and this is my travel blog. Next week my family is going to travel to Khiva for the first time. We are going to take the night train from Tashkent on Friday, and we are going to arrive in Urgench on Saturday morning. From there we will take a taxi to Khiva — it is only thirty kilometres.",
+    "Hi everyone! My name is Zarina and this is my travel blog. Next week my family is going to travel to Khiva for the first time. We are going to take the night train from Tashkent on Friday, and we will arrive in Urgench on Saturday morning. From there we will take a taxi to Khiva — it is only thirty kilometres.",
     "We booked a small hotel inside the old city, Itchan Kala. My father wants to see the Kalta Minor minaret, and my mother is going to visit the craft workshops because she loves carpets. My little brother Timur is only six. I think he will be tired after the train, but he will love the camels near the city walls!",
     "The forecast says it will be sunny and hot — about thirty-five degrees. So I am going to pack a hat, sunglasses and a big bottle of water. I won’t take my laptop, because I want to relax. But I promise I will write a new blog post every evening. See you in Khiva!"
    ],
@@ -6658,7 +6668,7 @@
    "provenance": "original",
    "paragraphs": [
     "Laylo is twenty-two and she studies tourism in Samarkand. She has visited six countries, but she has never travelled alone. “My first trip abroad was to Kazakhstan with my university group. We went to Almaty by bus, and I saw snow in the mountains in June. It was an amazing experience,” she says.",
-    "Last year Laylo flew to Turkey with her family. It was her first flight. “I was a bit scared at the airport, but the flight was only four hours. In Istanbul we went sightseeing every day. I have tasted many foreign dishes, but Turkish breakfast is still my favourite.”",
+    "Last year Laylo flew to Turkey with her family. It was her first flight. “I was a bit scared at the airport, but the flight was only five hours. In Istanbul we went sightseeing every day. I have tasted many foreign dishes, but Turkish breakfast is still my favourite.”",
     "Laylo has just finished her third year at university, and she has already bought a ticket to Georgia for August. “I haven’t booked a hotel yet, because I want to stay with a local family,” she explains. She always brings home a small souvenir from each country. Her shelf is almost full!"
    ],
    "glossary": [
@@ -6963,7 +6973,7 @@
      "id": "a2-ex-r6-05",
      "kind": "true-false-notgiven",
      "instructionUz": "Matnda bu haqda ma’lumot bormi?",
-     "explanationUz": "Şoxruxning qaysi sport turini yoqtirişi aytilmagan — notgiven.",
+     "explanationUz": "Şoxrux futbol öynaydimi, matnda aytilmagan — notgiven.",
      "difficulty": 3,
      "tags": [
       "true false notgiven"
@@ -7058,7 +7068,7 @@
    "provenance": "original",
    "paragraphs": [
     "Every Friday my grandmother cooks plov for the whole family, and last week she taught me her recipe. “You don’t need many ingredients,” she said, “but they must be fresh.” For eight people you need a kilo of rice, a kilo of meat, a kilo of yellow carrots, two big onions and a glass of oil. You also need some salt, a little cumin and a head of garlic.",
-    "First, heat the oil in a big kazan and fry the meat until it is brown. Then add the onions and the carrots, cut into long thin pieces. Don’t stir too much — the carrots should stay soft but not break. After that, add water, salt and cumin and cook for forty minutes on a low fire.",
+    "First, heat the oil in a big kazan and fry the meat until it is brown. Then add the onions and the carrots, cut into long thin pieces. Don’t stir too much — the carrots should become soft but not break. After that, add water, salt and cumin and cook for forty minutes on a low heat.",
     "Wash the rice three times and put it on top of the meat and carrots. Add enough water to cover the rice, put the garlic in the middle and close the kazan. Cook for twenty-five minutes. My first plov wasn’t perfect — I put too much water — but my grandmother said it was delicious anyway. Next Friday I am going to try again!"
    ],
    "glossary": [
@@ -7257,10 +7267,10 @@
    "title": "Duşanba kuni ertalab: dam oliş qanday ötdi?",
    "level": "A2",
    "audio": {
-    "src": "",
-    "fileAvailable": false,
-    "source": "original",
-    "attribution": "AI English Academy (original script)",
+    "src": "/audio/a2-l1-audio-file-01.mp3",
+    "fileAvailable": true,
+    "source": "generated-tts",
+    "attribution": "AI English Academy. Ovoz sintezlangan: Kokoro-82M",
     "license": "CC0 — created for this project",
     "offlineAllowed": true,
     "level": "A2",
@@ -7268,65 +7278,66 @@
     "title": "How Was Your Weekend?",
     "transcript": [
      {
-      "start": 0,
-      "end": 4,
+      "start": 0.15,
+      "end": 3.18,
       "text": "Jasur: Hi, Malika! How was your weekend?"
      },
      {
-      "start": 4,
-      "end": 10,
+      "start": 3.98,
+      "end": 9.03,
       "text": "Malika: It was great, thanks. I travelled to Samarkand with my parents."
      },
      {
-      "start": 10,
-      "end": 14,
+      "start": 9.83,
+      "end": 12.59,
       "text": "Jasur: Wow! Did you visit the Registan?"
      },
      {
-      "start": 14,
-      "end": 20,
+      "start": 13.39,
+      "end": 19.62,
       "text": "Malika: Yes, we did. My father explained the history and I took a lot of photos."
      },
      {
-      "start": 20,
-      "end": 25,
+      "start": 20.42,
+      "end": 24.38,
       "text": "Malika: And what about you? Did you play football on Saturday?"
      },
      {
-      "start": 25,
-      "end": 32,
-      "text": "Jasur: No, I didn’t. It rained all morning, so the match stopped after ten minutes."
+      "start": 25.18,
+      "end": 30.99,
+      "text": "Jasur: Only for ten minutes! Then it started to rain, so the match stopped."
      },
      {
-      "start": 32,
-      "end": 38,
+      "start": 31.79,
+      "end": 37.89,
       "text": "Jasur: In the afternoon I helped my mother. We cleaned the kitchen and cooked soup."
      },
      {
-      "start": 38,
-      "end": 44,
+      "start": 38.69,
+      "end": 44.4,
       "text": "Jasur: On Sunday my uncle visited us and we watched a film together."
      },
      {
-      "start": 44,
-      "end": 49,
+      "start": 45.2,
+      "end": 50.8,
       "text": "Malika: That sounds nice. I was tired after the train, but I enjoyed the trip."
      },
      {
-      "start": 49,
-      "end": 53,
+      "start": 51.6,
+      "end": 54.57,
       "text": "Jasur: Show me your photos after the lesson!"
      }
-    ]
+    ],
+    "durationSec": 54.57
    },
-   "transcriptPolicy": "always",
+   "transcriptPolicy": "after-first-listen",
    "exercises": [
     {
      "level": "A2",
      "skill": "listening",
      "id": "a2-ex-l1-01",
      "kind": "multiple-choice",
-     "instructionUz": "Suhbatni öqib (tinglab), savolga javob bering.",
+     "instructionUz": "Suhbatni tinglab, savolga javob bering.",
      "explanationUz": "Malika: “I travelled to Samarkand with my parents.”",
      "difficulty": 1,
      "tags": [
@@ -7369,14 +7380,14 @@
      "id": "a2-ex-l1-03",
      "kind": "gap-fill",
      "instructionUz": "Suhbatdagi sözlar bilan böş joylarni töldiring.",
-     "explanationUz": "Jasur: “It rained all morning, so the match stopped after ten minutes.”",
+     "explanationUz": "Jasur: “Then it started to rain, so the match stopped.”",
      "difficulty": 2,
      "tags": [
       "listening detail"
      ],
-     "text": "It ___ all morning, so the match ___ after ten minutes.",
+     "text": "Then it ___ to rain, so the match ___.",
      "answers": [
-      "rained",
+      "started",
       "stopped"
      ],
      "caseSensitive": false,
@@ -7404,7 +7415,7 @@
      "id": "a2-ex-l1-05",
      "kind": "true-false-notgiven",
      "instructionUz": "Fikr suhbatga köra true, false yoki notgiven?",
-     "explanationUz": "Jasur futbol öynamaganini aytadi: “No, I didn’t.” — fikr xato.",
+     "explanationUz": "Jasur faqat ön daqiqa öynagan: “Only for ten minutes!” — fikr xato.",
      "difficulty": 2,
      "tags": [
       "listening true false"
@@ -7412,7 +7423,7 @@
      "passageId": "a2-l1-audio-01",
      "statement": "Jasur played a long football match on Saturday.",
      "answer": "false",
-     "evidence": "It rained all morning, so the match stopped after ten minutes."
+     "evidence": "Only for ten minutes! Then it started to rain, so the match stopped."
     },
     {
      "level": "A2",
@@ -7451,10 +7462,10 @@
    "title": "Radio: “Mening bolaligim” körsatuvi",
    "level": "A2",
    "audio": {
-    "src": "",
-    "fileAvailable": false,
-    "source": "original",
-    "attribution": "AI English Academy (original script)",
+    "src": "/audio/a2-l2-audio-file-01.mp3",
+    "fileAvailable": true,
+    "source": "generated-tts",
+    "attribution": "AI English Academy. Ovoz sintezlangan: Kokoro-82M",
     "license": "CC0 — created for this project",
     "offlineAllowed": true,
     "level": "A2",
@@ -7462,65 +7473,66 @@
     "title": "My Childhood — a radio interview",
     "transcript": [
      {
-      "start": 0,
-      "end": 5,
+      "start": 0.15,
+      "end": 6.02,
       "text": "Host: Today our guest is the writer Bobur Aliyev. Bobur, where did you grow up?"
      },
      {
-      "start": 5,
-      "end": 11,
+      "start": 6.82,
+      "end": 14.47,
       "text": "Bobur: I grew up in a small village in Khorezm. My parents were teachers at the village school."
      },
      {
-      "start": 11,
-      "end": 15,
+      "start": 15.27,
+      "end": 16.78,
       "text": "Host: Were you a good student?"
      },
      {
-      "start": 15,
-      "end": 22,
+      "start": 17.58,
+      "end": 26.58,
       "text": "Bobur: Not really! I wasn’t good at maths, but I loved reading. I read every book in the school library."
      },
      {
-      "start": 22,
-      "end": 26,
+      "start": 27.38,
+      "end": 29.29,
       "text": "Host: Did you have a favourite book?"
      },
      {
-      "start": 26,
-      "end": 32,
+      "start": 30.09,
+      "end": 38.85,
       "text": "Bobur: Yes, I did. It was a book of old Uzbek stories. My mother gave it to me when I was eight."
      },
      {
-      "start": 32,
-      "end": 37,
+      "start": 39.65,
+      "end": 41.75,
       "text": "Host: What did you do in your free time?"
      },
      {
-      "start": 37,
-      "end": 44,
+      "start": 42.55,
+      "end": 52.59,
       "text": "Bobur: We didn’t have television, so we played outside. In winter we made snowmen and in summer we swam in the canal."
      },
      {
-      "start": 44,
-      "end": 49,
+      "start": 53.39,
+      "end": 55.39,
       "text": "Host: When did you write your first story?"
      },
      {
-      "start": 49,
-      "end": 55,
+      "start": 56.19,
+      "end": 61.75,
       "text": "Bobur: I wrote my first story at twelve. It was about my dog, Böri."
      }
-    ]
+    ],
+    "durationSec": 61.75
    },
-   "transcriptPolicy": "always",
+   "transcriptPolicy": "after-first-listen",
    "exercises": [
     {
      "level": "A2",
      "skill": "listening",
      "id": "a2-ex-l2-01",
      "kind": "multiple-choice",
-     "instructionUz": "Intervyuni öqib (tinglab), savolga javob bering.",
+     "instructionUz": "Intervyuni tinglab, savolga javob bering.",
      "explanationUz": "Bobur: “My parents were teachers at the village school.”",
      "difficulty": 1,
      "tags": [
@@ -7645,10 +7657,10 @@
    "title": "Qayerda yaşaş yaxşiroq? — ikki döst bahsi",
    "level": "A2",
    "audio": {
-    "src": "",
-    "fileAvailable": false,
-    "source": "original",
-    "attribution": "AI English Academy (original script)",
+    "src": "/audio/a2-l3-audio-file-01.mp3",
+    "fileAvailable": true,
+    "source": "generated-tts",
+    "attribution": "AI English Academy. Ovoz sintezlangan: Kokoro-82M",
     "license": "CC0 — created for this project",
     "offlineAllowed": true,
     "level": "A2",
@@ -7656,53 +7668,54 @@
     "title": "Where Is Better to Live?",
     "transcript": [
      {
-      "start": 0,
-      "end": 5,
+      "start": 0.15,
+      "end": 9.1,
       "text": "Nodira: Kamol, my family wants to move to a new flat. Should we choose the centre or the new district?"
      },
      {
-      "start": 5,
-      "end": 11,
+      "start": 9.9,
+      "end": 17.66,
       "text": "Kamol: The centre is more interesting. There are more shops and cafés, and the metro station is closer."
      },
      {
-      "start": 11,
-      "end": 17,
+      "start": 18.46,
+      "end": 24.06,
       "text": "Nodira: Yes, but the flats in the centre are the most expensive in the city."
      },
      {
-      "start": 17,
-      "end": 23,
+      "start": 24.86,
+      "end": 30.67,
       "text": "Kamol: That’s true. The new district is cheaper, and the flats are bigger and more modern."
      },
      {
-      "start": 23,
-      "end": 29,
+      "start": 31.47,
+      "end": 38.02,
       "text": "Nodira: And it is quieter. My little sister needs a park, and there is a big park there."
      },
      {
-      "start": 29,
-      "end": 35,
+      "start": 38.82,
+      "end": 45.24,
       "text": "Kamol: But the bus to the centre takes forty minutes. The traffic is terrible in the morning."
      },
      {
-      "start": 35,
-      "end": 41,
+      "start": 46.04,
+      "end": 51.11,
       "text": "Nodira: My father works near the new district, so for him it is better."
      },
      {
-      "start": 41,
-      "end": 46,
+      "start": 51.91,
+      "end": 57.58,
       "text": "Kamol: Then choose the new district. A bigger flat and a park are more important."
      },
      {
-      "start": 46,
-      "end": 50,
+      "start": 58.38,
+      "end": 61.3,
       "text": "Nodira: I agree. I’ll tell my parents tonight."
      }
-    ]
+    ],
+    "durationSec": 61.3
    },
-   "transcriptPolicy": "always",
+   "transcriptPolicy": "after-first-listen",
    "exercises": [
     {
      "level": "A2",
@@ -7843,10 +7856,10 @@
    "title": "Radio: hafta oxiri ob-havo ma’lumoti",
    "level": "A2",
    "audio": {
-    "src": "",
-    "fileAvailable": false,
-    "source": "original",
-    "attribution": "AI English Academy (original script)",
+    "src": "/audio/a2-l4-audio-file-01.mp3",
+    "fileAvailable": true,
+    "source": "generated-tts",
+    "attribution": "AI English Academy. Ovoz sintezlangan: Kokoro-82M",
     "license": "CC0 — created for this project",
     "offlineAllowed": true,
     "level": "A2",
@@ -7854,48 +7867,49 @@
     "title": "The Weekend Weather Forecast",
     "transcript": [
      {
-      "start": 0,
-      "end": 5,
+      "start": 0.15,
+      "end": 4.73,
       "text": "Presenter: Good evening! Here is the weather forecast for the weekend."
      },
      {
-      "start": 5,
-      "end": 12,
+      "start": 5.53,
+      "end": 12.35,
       "text": "Presenter: On Saturday it will be sunny in Tashkent, with a temperature of twenty-eight degrees."
      },
      {
-      "start": 12,
-      "end": 18,
+      "start": 13.15,
+      "end": 19.52,
       "text": "Presenter: In the mountains it will be cooler — about eighteen degrees — so take a jacket."
      },
      {
-      "start": 18,
-      "end": 25,
+      "start": 20.32,
+      "end": 28.63,
       "text": "Presenter: On Sunday morning it will be cloudy, and in the afternoon it is going to rain in the east of the country."
      },
      {
-      "start": 25,
-      "end": 31,
-      "text": "Presenter: In Fergana there will be strong wind, so please be careful on the roads."
+      "start": 29.43,
+      "end": 35.41,
+      "text": "Presenter: In Fergana there will be strong winds, so please be careful on the roads."
      },
      {
-      "start": 31,
-      "end": 37,
-      "text": "Presenter: In Bukhara and Khiva it will stay hot and dry, with thirty-four degrees."
+      "start": 36.21,
+      "end": 42.66,
+      "text": "Presenter: In Bukhara and Khiva it will stay hot and dry, about thirty-four degrees."
      },
      {
-      "start": 37,
-      "end": 43,
+      "start": 43.46,
+      "end": 49.68,
       "text": "Presenter: Next week the temperature will go down a little. It won’t be as hot as this week."
      },
      {
-      "start": 43,
-      "end": 47,
+      "start": 50.48,
+      "end": 55.49,
       "text": "Presenter: Have a nice weekend, and don’t forget your umbrella on Sunday!"
      }
-    ]
+    ],
+    "durationSec": 55.49
    },
-   "transcriptPolicy": "always",
+   "transcriptPolicy": "after-first-listen",
    "exercises": [
     {
      "level": "A2",
@@ -7924,13 +7938,13 @@
      "id": "a2-ex-l4-02",
      "kind": "multiple-choice",
      "instructionUz": "Qayerda kuçli şamol böladi?",
-     "explanationUz": "“In Fergana there will be strong wind.”",
+     "explanationUz": "“In Fergana there will be strong winds, so please be careful on the roads.”",
      "difficulty": 2,
      "tags": [
       "listening detail"
      ],
      "passageId": "a2-l4-audio-01",
-     "question": "Where will there be strong wind?",
+     "question": "Where will there be strong winds?",
      "options": [
       "In Bukhara",
       "In Khiva",
@@ -8036,10 +8050,10 @@
    "title": "Aeroportda: safar oldidan tekşiruv",
    "level": "A2",
    "audio": {
-    "src": "",
-    "fileAvailable": false,
-    "source": "original",
-    "attribution": "AI English Academy (original script)",
+    "src": "/audio/a2-l5-audio-file-01.mp3",
+    "fileAvailable": true,
+    "source": "generated-tts",
+    "attribution": "AI English Academy. Ovoz sintezlangan: Kokoro-82M",
     "license": "CC0 — created for this project",
     "offlineAllowed": true,
     "level": "A2",
@@ -8047,53 +8061,54 @@
     "title": "At the Airport",
     "transcript": [
      {
-      "start": 0,
-      "end": 5,
+      "start": 0.15,
+      "end": 2.95,
       "text": "Mother: Dilshod, have you got your passport?"
      },
      {
-      "start": 5,
-      "end": 10,
+      "start": 3.75,
+      "end": 7.46,
       "text": "Dilshod: Yes, Mum. I’ve already put it in my bag with the tickets."
      },
      {
-      "start": 10,
-      "end": 15,
+      "start": 8.26,
+      "end": 12.18,
       "text": "Mother: Good. Have you ever flown before? You look nervous."
      },
      {
-      "start": 15,
-      "end": 21,
+      "start": 12.98,
+      "end": 19.68,
       "text": "Dilshod: No, I haven’t. This is my first flight. But my friend Anvar has flown five times!"
      },
      {
-      "start": 21,
-      "end": 26,
+      "start": 20.48,
+      "end": 25.98,
       "text": "Mother: Don’t worry. The flight to Seoul is about seven hours. You can sleep."
      },
      {
-      "start": 26,
-      "end": 32,
+      "start": 26.78,
+      "end": 31.92,
       "text": "Dilshod: Have you called Aunt Gulnora yet? Is she going to meet us at the airport?"
      },
      {
-      "start": 32,
-      "end": 38,
+      "start": 32.72,
+      "end": 39.15,
       "text": "Mother: I’ve just sent her a message. She has already left home, so she’ll be there on time."
      },
      {
-      "start": 38,
-      "end": 44,
+      "start": 39.95,
+      "end": 45.31,
       "text": "Dilshod: Great. I have never eaten real Korean food. I want to try everything!"
      },
      {
-      "start": 44,
-      "end": 49,
+      "start": 46.11,
+      "end": 49.77,
       "text": "Mother: Look, they have just opened our gate. Let’s go!"
      }
-    ]
+    ],
+    "durationSec": 49.77
    },
-   "transcriptPolicy": "always",
+   "transcriptPolicy": "after-first-listen",
    "exercises": [
     {
      "level": "A2",
@@ -8231,10 +8246,10 @@
    "title": "Şifokor qabulida",
    "level": "A2",
    "audio": {
-    "src": "",
-    "fileAvailable": false,
-    "source": "original",
-    "attribution": "AI English Academy (original script)",
+    "src": "/audio/a2-l6-audio-file-01.mp3",
+    "fileAvailable": true,
+    "source": "generated-tts",
+    "attribution": "AI English Academy. Ovoz sintezlangan: Kokoro-82M",
     "license": "CC0 — created for this project",
     "offlineAllowed": true,
     "level": "A2",
@@ -8242,58 +8257,59 @@
     "title": "At the Doctor’s",
     "transcript": [
      {
-      "start": 0,
-      "end": 4,
+      "start": 0.15,
+      "end": 3.38,
       "text": "Doctor: Good morning, Nigora. What’s the matter?"
      },
      {
-      "start": 4,
-      "end": 10,
+      "start": 4.18,
+      "end": 9.39,
       "text": "Nigora: I have a bad cough and a sore throat. I’ve had a fever since Monday."
      },
      {
-      "start": 10,
-      "end": 15,
+      "start": 10.19,
+      "end": 15.08,
       "text": "Doctor: Let me check your temperature. Hmm, it’s thirty-eight degrees."
      },
      {
-      "start": 15,
-      "end": 22,
+      "start": 15.88,
+      "end": 23.63,
       "text": "Doctor: You have the flu. You must stay in bed for three days and you should drink a lot of warm tea."
      },
      {
-      "start": 22,
-      "end": 27,
+      "start": 24.43,
+      "end": 26.58,
       "text": "Nigora: Do I have to take any medicine?"
      },
      {
-      "start": 27,
-      "end": 33,
+      "start": 27.38,
+      "end": 33.81,
       "text": "Doctor: Yes. Take these tablets twice a day, after breakfast and after dinner."
      },
      {
-      "start": 33,
-      "end": 38,
+      "start": 34.61,
+      "end": 38.51,
       "text": "Nigora: I have an exam on Thursday. Can I go to school?"
      },
      {
-      "start": 38,
-      "end": 44,
+      "start": 39.31,
+      "end": 44.94,
       "text": "Doctor: No, you mustn’t go to school this week. I’ll write a note for your teacher."
      },
      {
-      "start": 44,
-      "end": 49,
+      "start": 45.74,
+      "end": 51,
       "text": "Doctor: You don’t have to come back if you feel better. Call me on Friday."
      },
      {
-      "start": 49,
-      "end": 52,
+      "start": 51.8,
+      "end": 53.33,
       "text": "Nigora: Thank you, doctor."
      }
-    ]
+    ],
+    "durationSec": 53.33
    },
-   "transcriptPolicy": "always",
+   "transcriptPolicy": "after-first-listen",
    "exercises": [
     {
      "level": "A2",
@@ -8431,10 +8447,10 @@
    "title": "Bozorda xarid",
    "level": "A2",
    "audio": {
-    "src": "",
-    "fileAvailable": false,
-    "source": "original",
-    "attribution": "AI English Academy (original script)",
+    "src": "/audio/a2-l7-audio-file-01.mp3",
+    "fileAvailable": true,
+    "source": "generated-tts",
+    "attribution": "AI English Academy. Ovoz sintezlangan: Kokoro-82M",
     "license": "CC0 — created for this project",
     "offlineAllowed": true,
     "level": "A2",
@@ -8442,58 +8458,59 @@
     "title": "Shopping at the Market",
     "transcript": [
      {
-      "start": 0,
-      "end": 4,
+      "start": 0.15,
+      "end": 2.55,
       "text": "Seller: Good morning! What would you like?"
      },
      {
-      "start": 4,
-      "end": 9,
+      "start": 3.35,
+      "end": 6.4,
       "text": "Madina: Good morning. How much are the tomatoes?"
      },
      {
-      "start": 9,
-      "end": 14,
+      "start": 7.2,
+      "end": 13.98,
       "text": "Seller: Twelve thousand som a kilo. They are very fresh — I picked them this morning."
      },
      {
-      "start": 14,
-      "end": 19,
+      "start": 14.78,
+      "end": 20.22,
       "text": "Madina: OK, I’ll take two kilos, please. And have you got any cucumbers?"
      },
      {
-      "start": 19,
-      "end": 25,
+      "start": 21.02,
+      "end": 27.35,
       "text": "Seller: Sorry, I haven’t got any cucumbers today. But I have some nice peppers."
      },
      {
-      "start": 25,
-      "end": 30,
+      "start": 28.15,
+      "end": 30.68,
       "text": "Madina: How many peppers are there in a kilo?"
      },
      {
-      "start": 30,
-      "end": 34,
+      "start": 31.48,
+      "end": 34.85,
       "text": "Seller: About six or seven. They aren’t spicy."
      },
      {
-      "start": 34,
-      "end": 39,
+      "start": 35.65,
+      "end": 40.37,
       "text": "Madina: Then a kilo of peppers, please. How much is that altogether?"
      },
      {
-      "start": 39,
-      "end": 45,
+      "start": 41.17,
+      "end": 47.86,
       "text": "Seller: Two kilos of tomatoes and a kilo of peppers — that’s forty thousand som."
      },
      {
-      "start": 45,
-      "end": 50,
+      "start": 48.66,
+      "end": 50.82,
       "text": "Madina: Here you are. Thank you very much!"
      }
-    ]
+    ],
+    "durationSec": 50.82
    },
-   "transcriptPolicy": "always",
+   "transcriptPolicy": "after-first-listen",
    "exercises": [
     {
      "level": "A2",
@@ -8693,10 +8710,6 @@
    ],
    "mustInclude": [
     {
-     "pattern": "when i was",
-     "whyUz": "Bolalikka qaytiş uçun “When I was …” iborasi kerak."
-    },
-    {
      "pattern": "was",
      "whyUz": "Holat va his-tuyğularni was / were bilan tasvirlang."
     }
@@ -8777,8 +8790,8 @@
    "id": "a2-w5-email-experiences",
    "level": "A2",
    "genre": "email",
-   "promptEn": "A new pen friend has asked you: “What interesting things have you done in your life?” Write an email. Tell them about two experiences (places, food, sports …) and one thing you have never done but want to do.",
-   "instructionUz": "Yangi xat döstingiz söradi: “Hayotingizda qanday qiziq işlar qilgansiz?” Javob xati yozing: ikkita tajribangiz (joy, taom, sport …) va hali qilmagan, lekin qilmoqçi bölgan bitta iş haqida. Present Perfect (I have …) bilan boşlab, tafsilotlarni Past Simple bilan yozing.",
+   "promptEn": "A new pen friend has asked you: “What interesting things have you done in your life?” Write an email. Tell them about two experiences (places, food, sports …) and one thing you have never done but want to do. Ask your pen friend a question, too.",
+   "instructionUz": "Yangi xat döstingiz söradi: “Hayotingizda qanday qiziq işlar qilgansiz?” Javob xati yozing: ikkita tajribangiz (joy, taom, sport …) va hali qilmagan, lekin qilmoqçi bölgan bitta iş haqida. Present Perfect (I have …) bilan boşlab, tafsilotlarni Past Simple bilan yozing. Oxirida döstingizga “Have you ever …?” deb savol bering.",
    "minWords": 60,
    "maxWords": 120,
    "minutes": 20,
@@ -8817,7 +8830,7 @@
    "level": "A2",
    "genre": "email",
    "promptEn": "Your friend writes: “I want to be healthier, but I don’t know how. I eat a lot of fast food and I never do sport.” Write a reply with advice. What should your friend do? What mustn’t they do?",
-   "instructionUz": "Döstingiz yozdi: “Soğlomroq bölmoqçiman, lekin qanday qilişni bilmayman. Köp fast-fud yeyman va heç sport qilmayman.” Unga maslahat bilan javob yozing: nima qilişi kerak, nima qilmasligi kerak. should, shouldn’t va must / mustn’t işlating.",
+   "instructionUz": "Döstingiz yozdi: “Soğlomroq bölmoqçiman, lekin qanday qilişni bilmayman. Köp fast-fud yeyman va heç sport qilmayman.” Unga maslahat bilan javob yozing: nima qilişi kerak, nima qilmasligi kerak. should, shouldn’t va must / mustn’t işlating, maslahatingiz sababini because bilan ayting.",
    "minWords": 60,
    "maxWords": 120,
    "minutes": 20,
@@ -9014,7 +9027,7 @@
    "id": "a2-s4-next-holiday",
    "level": "A2",
    "topicUz": "Keyingi ta’til rejalari",
-   "questionEn": "What are you going to do in your next holiday?",
+   "questionEn": "What are you going to do on your next holiday?",
    "hintUz": "“I am going to … First … Then … I think it will be …” tuzilmasidan foydalaning.",
    "minSeconds": 30,
    "targetSeconds": 60,
@@ -9210,7 +9223,7 @@
      "id": "a2-ex-t1-02",
      "kind": "gap-fill",
      "instructionUz": "Fe’lni Past Simple şaklida yozing.",
-     "explanationUz": "stop → stopped: qisqa unli + bitta undoş bölsa, undoş ikkilanadi.",
+     "explanationUz": "stop → stopped: bir böğinli fe’l bitta unli + bitta undoş bilan tugasa, undoş ikkilanadi.",
      "difficulty": 2,
      "text": "The bus ___ (stop) near the market.",
      "answers": [
@@ -9740,7 +9753,8 @@
      "accepted": [
       "I will help you",
       "I’ll help you",
-      "I'll help you"
+      "I’m going to help you",
+      "I can help you"
      ]
     },
     {
@@ -10205,12 +10219,12 @@
      "difficulty": 2,
      "question": "Which sentence is correct?",
      "options": [
-      "I bought two waters.",
       "I bought a waters.",
       "I bought two bottles of water.",
-      "I bought two bottle of waters."
+      "I bought two bottle of waters.",
+      "I bought two water."
      ],
-     "answerIndex": 2
+     "answerIndex": 1
     },
     {
      "level": "A2",

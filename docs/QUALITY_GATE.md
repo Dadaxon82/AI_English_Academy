@@ -142,7 +142,9 @@ platforma raqamlari alohida ko'rib chiqildi. Inson qulog'i bilan hali tekshirilm
 **Yozma ish tahlili (hamma daraja, sayt va Android).** Telefon klaviaturasidagi egri apostrof (didn’t) va qisqartmalar (I've, won't)
 «topilmadi» deb hisoblanib, ball kamayardi. Endi «didn't», «didn’t» va «did not» bir xil.
 
-**Tinglash yozuvlari.** 7 suhbat yaratilyapti, hali tekshirilmagan.
+**Tinglash yozuvlari.** 7 suhbat Kokoro-82M bilan yozildi, har so'zlovchining o'z ovozi bor, tezlik daqiqasiga 137–153 so'z. Nutq
+tanuvchi model (Whisper) ismlar va joy nomlaridan boshqa hamma so'zni to'g'ri eshitdi. **Inson eshitishi kerak:** Dilshod, Anvar, Nigora,
+Khorezm, Fergana va «som». Matn endi A1 dagidek birinchi eshitishdan keyin ochiladi, «Matnni ochish» tugmasi qoladi.
 
 ## Barcha darajalar
 

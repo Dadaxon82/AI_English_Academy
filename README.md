@@ -38,13 +38,13 @@ Loyiha talabnomasi (`AI English Academy_v2.docx`) to'liq bajarilgan:
 <!-- STATS:START -->
 _Avtomatik o‘lchandi (`npm run stats`, 2027-01-01). Qo‘lda tahrirlamang._
 
-**Testlar:** vitest **1113/1113** (76 fayl) · **Kod:** veb 344 fayl / 83145 qator (TS/TSX), mobil 141 fayl / 34089 qator (Kotlin)
+**Testlar:** vitest **1117/1117** (76 fayl) · **Kod:** veb 344 fayl / 83160 qator (TS/TSX), mobil 141 fayl / 34104 qator (Kotlin)
 
 | Daraja | Kun | Lug‘at | Mashq | Turlar | Audio fayl / tinglash | Mock |
 |---|---|---|---|---|---|---|
 | A0 | 7 | 84 + 35 glossariy | 217 | multiple-choice 69, true-false-notgiven 42, gap-fill 30, matching 27, word-order 14, translation 14, short-answer 7, categorize 6, sequence 5, dropdown-cloze 2, multi-select 1 | 7/7 | yo‘q |
 | A1 | 7 | 84 + 35 glossariy | 238 | multiple-choice 62, true-false-notgiven 49, gap-fill 37, translation 22, matching 18, word-order 15, multi-select 7, dropdown-cloze 7, categorize 7, sequence 7, short-answer 7 | 7/7 | bor |
-| A2 | 7 | 84 + 35 glossariy | 238 | multiple-choice 69, gap-fill 42, true-false-notgiven 36, translation 21, matching 21, word-order 14, multi-select 7, dropdown-cloze 7, categorize 7, sequence 7, short-answer 7 | 0/7 | yo‘q |
+| A2 | 7 | 84 + 35 glossariy | 238 | multiple-choice 69, gap-fill 42, true-false-notgiven 36, translation 21, matching 21, word-order 14, multi-select 7, dropdown-cloze 7, categorize 7, sequence 7, short-answer 7 | 7/7 | yo‘q |
 | B1 | 7 | 84 + 35 glossariy | 218 | multiple-choice 72, true-false-notgiven 42, gap-fill 33, translation 21, matching 21, word-order 14, short-answer 7, categorize 3, multi-select 2, dropdown-cloze 2, sequence 1 | 0/7 | yo‘q |
 | B2 | 7 | 84 + 35 glossariy | 217 | multiple-choice 72, true-false-notgiven 42, gap-fill 33, translation 21, matching 21, word-order 14, short-answer 7, categorize 3, dropdown-cloze 2, multi-select 1, sequence 1 | 0/7 | yo‘q |
 | C1 | 7 | 84 + 35 glossariy | 217 | multiple-choice 72, true-false-notgiven 42, gap-fill 32, translation 20, matching 20, word-order 14, short-answer 7, categorize 4, sequence 3, multi-select 2, dropdown-cloze 1 | 0/7 | yo‘q |
