@@ -16,7 +16,7 @@ Loyiha talabnomasi (`AI English Academy_v2.docx`) to'liq bajarilgan:
 - ✅ **14 sahifa**: Dashboard, Learning Path, Vocabulary, Grammar, Reading, Listening, Writing, Speaking, Mock Exam, Progress, Error Log, Settings, Login, 404
 - ✅ Premium **dark/light** mavzu, to'liq **responsiv**; har joyda **loading / empty / success / error** holatlari
 - ✅ **SRS lug'at** (SM-2): har so'z statistikasida tekshiruvlar ikki marta sanalmaydi; Reading matnidan saqlangan glossariy so'zlari ham Lug'at bo'limida qayta ko'rinadi va takrorlanadi
-- ✅ Tinglash uchun **HAQIQIY audio** (`npm run audio:build` — Windows SAPI). Manifestda fayli bo'lmagan audio uchun pleyer umuman ko'rsatilmaydi — soxta tugma yo'q
+- ✅ Tinglash uchun **HAQIQIY audio** (A0 va A1: Kokoro-82M sintezi, GitHub’dagi «Tinglaş audiosi» ishi). Manifestda fayli bo'lmagan audio uchun pleyer umuman ko'rsatilmaydi — soxta tugma yo'q
 - ✅ Speaking audio **rozilik siz serverga yuborilmaydi** (`audio_stored: false`)
 - ✅ **Jonli taymer** — sahifa yangilansa ham vaqt yo'qolmaydi (IndexedDB'da saqlanadi)
 - ✅ **Offline / PWA**: sync navbati, Service Worker; logout'da avval sinxronlanadi (yuborilmagan narsa qolsa tasdiq so'raladi), so'ng kesh tozalanadi
@@ -214,7 +214,7 @@ to'g'ri ishlaydi (quyidagi 5 band — veb va mobil testlarda qoplangan).
 ## 4. Audio va ikonalar
 
 ```bash
-npm run audio:build   # 8 ta HAQIQIY WAV (Windows SAPI) + public/audio/manifest.json
+python scripts/listening_audio.py --test   # yozuvlarni GitHub’dagi «Tinglaş audiosi» yaratadi
 npm run icons:build   # PWA ikonalaria (0 bog'liqlik, sof Node)
 ```
 
@@ -1107,7 +1107,7 @@ src/lib/
 tools/dulo_scan/
   dulo_facts.py  DULO_FAKTLAR.json    # namunaviy APK dan o'lchangan sonlar (qayta ishga tushiriladi)
 scripts/
-  build-audio.mjs  make-icons.mjs  smoke.mjs  render-check.mjs
+  listening_audio.py  make-icons.mjs  smoke.mjs  render-check.mjs
 ```
 
 **Vaqt hisobi (yagona manba):** kundalik sekundlar `activity[kun].seconds`da saqlanadi.

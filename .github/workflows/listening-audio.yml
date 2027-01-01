@@ -1,0 +1,48 @@
+name: Tinglaş audiosi
+
+# Tinglaş darslarining yetişmagan yozuvlarini Kokoro-82M (Apache 2.0) bilan yaratib,
+# şu branchning öziga qöşadi. Matndan farq qilgan gaplar logda: «FARQ».
+on:
+  push:
+    branches: ['claude/**']
+    paths:
+      - scripts/listening_audio.py
+      - .github/workflows/listening-audio.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: listening-audio-${{ github.ref }}
+
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reyestr
+        run: |
+          npx --yes esbuild@0.25 src/content/listening-registry.ts --bundle --format=cjs --platform=node --outfile="$RUNNER_TEMP/listening.cjs"
+          node -e "require(process.argv[1]).listeningRegistry().then((r) => process.stdout.write(JSON.stringify(r)))" "$RUNNER_TEMP/listening.cjs" > "$RUNNER_TEMP/listening.json"
+      - run: |
+          pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng > /dev/null
+          pip install --quiet kokoro==0.9.4 'transformers<5'
+      - run: python scripts/listening_audio.py "$RUNNER_TEMP/listening.json"
+      - name: Yozuvlarni branchga qöşiş
+        run: |
+          git add public/audio src/content/listening-times.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Tinglaş darslari audiosi: Kokoro-82M yozuvlari'
+          git pull --rebase -q
+          git push

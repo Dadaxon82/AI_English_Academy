@@ -524,7 +524,7 @@ export const listeningDay2: ListeningTask = {
       {
         start: 38.8,
         end: 46.6,
-        text: 'Sardor: Yes, his name is Sanjay. He is three years old and he has got a small red ball.',
+        text: 'Sardor: Yes, his name is Sanjar. He is three years old and he has got a small red ball.',
       },
       { start: 47.0, end: 50.4, text: 'Madina: Your family is big and very nice!' },
       { start: 50.8, end: 54.0, text: 'Sardor: Thank you. I love my family.' },

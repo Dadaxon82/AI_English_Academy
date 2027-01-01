@@ -225,7 +225,7 @@ async function main() {
   // 5. Audio manifesti — bo'lmasa ilova pleyerni yashiradi (xato emas, ogohlantirish)
   const audio = await get('/audio/manifest.json')
   if (audio.status !== 200) {
-    console.warn('⚠ /audio/manifest.json yo‘q — audio pleyer yashirinadi (`npm run audio:build` bajaring).')
+    console.warn('⚠ /audio/manifest.json yo‘q — audio pleyer yashirinadi (`scripts/listening_audio.py` yaratadi).')
   } else {
     const json = JSON.parse(audio.body)
     const avail = (json.items ?? []).filter((i) => i.available).length

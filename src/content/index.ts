@@ -7,6 +7,7 @@ import { DIALOGUE_PREFIX, findDialogueExercise } from './dialogues'
 import { SHORT_PREFIX, findShortExercise } from './shorts'
 import { CEFR_LEVELS } from './types'
 import type {
+  AudioAsset,
   AudioMatchingExercise,
   CefrLevel,
   DailyPlanDay,
@@ -39,6 +40,7 @@ import { mockExamA1 } from './mockExamA1'
 import { GRAMMAR_EXTRA, READING_EXTRA } from './a1/new-types'
 import { REMIX_PREFIX, baseExerciseId, remixExercise } from './remix'
 import { diagnosticTest } from './diagnostic'
+import listeningTimes from './listening-times.json'
 
 /** Har bir daraja uchun to'plam. A2/B1/B2/C1 shu strukturada qo'shiladi. */
 export interface LevelBundle {
@@ -67,6 +69,14 @@ function linkSources<T extends { id: string; exercises: Exercise[] }>(xs: T[]): 
   return xs.map((x) => ({ ...x, exercises: x.exercises.map((e) => (needs(e) ? { ...e, passageId: x.id } : e)) }))
 }
 
+/** Yozuvi bor suhbat: fayl manzili va gaplarning haqiqiy vaqti (`scripts/listening_audio.py` yozadi). */
+function withRecording<T extends { audio?: AudioAsset }>(x: T): T {
+  const times = x.audio && (listeningTimes as Record<string, number[][]>)[x.audio.id]
+  if (!x.audio || !times) return x
+  const transcript = x.audio.transcript.map((s, i) => ({ ...s, start: times[i]![0]!, end: times[i]![1]! }))
+  return { ...x, audio: { ...x.audio, src: `/audio/${x.audio.id}.mp3`, fileAvailable: true, durationSec: times.at(-1)![1]!, transcript } }
+}
+
 /**
  * Variantlar tartibi id böyiça aralaştiriladi. Kontent fayllarida töğri javob köpinça
  * bir örinda yozilgan (A0 da doim birinçi, B1–C1 da ikkinçi) va uni topib olsa bölardi.
@@ -89,7 +99,7 @@ function shuffleOptions(b: LevelBundle): LevelBundle {
   const all = <T extends { exercises: Exercise[] }>(xs: T[]): T[] => xs.map((x) => ({ ...x, exercises: x.exercises.map(one) }))
   // Kun ichidagi test daraja imtihoni va sakrash testiga töğridan-töğri beriladi, şuning uçun u ham aralaştiriladi.
   const days = b.days.map((d) => (d.sectionTest ? { ...d, sectionTest: all([d.sectionTest])[0]! } : d))
-  return { ...b, days, grammar: all(b.grammar), reading: linkSources(all(b.reading)), listening: linkSources(all(b.listening)), tests: all(b.tests) }
+  return { ...b, days, grammar: all(b.grammar), reading: linkSources(all(b.reading)), listening: linkSources(all(b.listening)).map(withRecording), tests: all(b.tests), mockExam: b.mockExam && { ...b.mockExam, sections: b.mockExam.sections.map(withRecording) } }
 }
 
 export const a1: LevelBundle = shuffleOptions({
