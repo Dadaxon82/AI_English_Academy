@@ -8258,56 +8258,56 @@
     "transcript": [
      {
       "start": 0.15,
-      "end": 3.38,
+      "end": 3.37,
       "text": "Doctor: Good morning, Nigora. What’s the matter?"
      },
      {
-      "start": 4.18,
-      "end": 9.39,
+      "start": 4.17,
+      "end": 9.38,
       "text": "Nigora: I have a bad cough and a sore throat. I’ve had a fever since Monday."
      },
      {
-      "start": 10.19,
-      "end": 15.08,
-      "text": "Doctor: Let me check your temperature. Hmm, it’s thirty-eight degrees."
+      "start": 10.18,
+      "end": 14.53,
+      "text": "Doctor: Let me check your temperature. It’s thirty-eight degrees."
      },
      {
-      "start": 15.88,
-      "end": 23.63,
+      "start": 15.33,
+      "end": 23.04,
       "text": "Doctor: You have the flu. You must stay in bed for three days and you should drink a lot of warm tea."
      },
      {
-      "start": 24.43,
-      "end": 26.58,
+      "start": 23.84,
+      "end": 25.99,
       "text": "Nigora: Do I have to take any medicine?"
      },
      {
-      "start": 27.38,
-      "end": 33.81,
+      "start": 26.79,
+      "end": 33.22,
       "text": "Doctor: Yes. Take these tablets twice a day, after breakfast and after dinner."
      },
      {
-      "start": 34.61,
-      "end": 38.51,
+      "start": 34.02,
+      "end": 37.91,
       "text": "Nigora: I have an exam on Thursday. Can I go to school?"
      },
      {
-      "start": 39.31,
-      "end": 44.94,
+      "start": 38.71,
+      "end": 44.35,
       "text": "Doctor: No, you mustn’t go to school this week. I’ll write a note for your teacher."
      },
      {
-      "start": 45.74,
-      "end": 51,
+      "start": 45.15,
+      "end": 50.39,
       "text": "Doctor: You don’t have to come back if you feel better. Call me on Friday."
      },
      {
-      "start": 51.8,
-      "end": 53.33,
+      "start": 51.19,
+      "end": 52.71,
       "text": "Nigora: Thank you, doctor."
      }
     ],
-    "durationSec": 53.33
+    "durationSec": 52.71
    },
    "transcriptPolicy": "after-first-listen",
    "exercises": [
@@ -8392,7 +8392,7 @@
      "passageId": "a2-l6-audio-01",
      "statement": "Nigora’s temperature is thirty-eight degrees.",
      "answer": "true",
-     "evidence": "it’s thirty-eight degrees."
+     "evidence": "It’s thirty-eight degrees."
     },
     {
      "level": "A2",
