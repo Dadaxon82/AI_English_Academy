@@ -13,14 +13,14 @@ import { clip } from '../a0/letters/consonants'
 import { ask, maker, sample } from '../a0/letters/talk'
 import type { LetterLesson } from '../a0/letters/types'
 
-const COMMON = {
+export const COMMON = {
   level: 'A1',
   moduleUz: 'Yangi taniş',
   minutesUz: '10–12 daqiqa',
   sourceUz: 'Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Kokoro-82M). Til mutaxassisi körigi: kutilmoqda.',
 } as const
 
-const example = (textUz: string, ...said: string[]) => ({ textUz, clips: said.map((s) => ({ audioId: clip(s), labelUz: s })) })
+export const example = (textUz: string, ...said: string[]) => ({ textUz, clips: said.map((s) => ({ audioId: clip(s), labelUz: s })) })
 
 /* ---------- 1. Yangi odam bilan tanişiş ---------- */
 

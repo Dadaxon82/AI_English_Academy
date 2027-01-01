@@ -18,7 +18,7 @@ function Row({ lesson }: { lesson: LetterLesson }) {
       <span lang="en" aria-hidden className={`grid place-items-center size-14 rounded-2xl bg-navy-50 font-extrabold text-navy-700 dark:bg-navy-900/40 dark:text-navy-200 ${lesson.upper.length > 1 ? 'text-lg' : 'text-2xl'}`}>
         {lesson.upper.length > 1 ? lesson.upper : `${lesson.upper} ${lesson.lower}`}
       </span>
-      <div className="min-w-0 flex-1 grid gap-1">
+      <div className="min-w-36 flex-1 grid gap-1">
         <h3 className="font-extrabold">{lesson.titleUz}</h3>
         <div className="flex flex-wrap gap-1.5">
           <Chip>{lesson.minutesUz}</Chip>
@@ -35,7 +35,7 @@ function Row({ lesson }: { lesson: LetterLesson }) {
 
 const TEXT: Record<LetterLesson['level'], { title: string; body: string }> = {
   A0: { title: 'Alifbo, tovuşlar va birinçi muloqot', body: 'Harfni taniş, nomini eşitib ajratiş va qisqa sözlarni öqiş.' },
-  A1: { title: 'Qisqa muloqot darslari', body: 'Yangi odam bilan tanişiş, oilasi haqida söraş, xabarni yetkaziş. Yetti kunlik darslardan keyin qulay.' },
+  A1: { title: 'Qisqa muloqot darslari', body: 'Tanişuv, dökon, avtobus va dorixonada gaplaşiş, xabarni yetkaziş. Yetti kunlik darslardan keyin qulay.' },
 }
 
 export default function LetterLessonCard({ level }: { level: LetterLesson['level'] }) {

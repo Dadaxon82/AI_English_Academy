@@ -103,6 +103,18 @@ Erkin yozuv (beshta gap) va rolli suhbat shu darslarda bor, lekin ilova ularni b
 fonemalarga yaqin deb baholadi. **Birinchi navbatda inson eshitishi kerak:** «Let’s meet …» gaplari (`a0-p1-313` … `-317`, model
 ba'zisida «Let’s» oxiridagi s ni eshitmadi) va `a0-p1-323` «library».
 
+## A1 «Kundalik ehtiyoj» (A1.M3)
+
+| Dars | Savol | Matn va kalit (AI o'qib chiqdi) | Holat |
+|---|---|---|---|
+| `a1-m3-shop`, `-bus`, `-pharmacy`, `-pass-on`, `-final` | har birida 7 mashq va 1 namuna, 12 test savoli, 4 tiklanish savoli | ha | inson tekshiruvi kerak |
+
+Narx, avtobus raqami, tushish joyi va dori tartibi so'raladigan 42 savolda kalit yozuv matni bilan avtomatik solishtirilgan.
+Dorixona darsida dori nomi va davolash maslahati yo'q, maqsad kartasida «haqiqiy dorini shifokor aytganidek iching» deb yozilgan.
+
+**Ovoz.** 74 yangi gap, shu ikki ovozda. Nutq tanuvchi model barchasini kutilgan so'zlarga yaqin eshitdi; sonlar (thirty, forty, sixteen)
+aniq. **Birinchi navbatda inson eshitishi kerak:** `a0-p1-403` (library), `-353` (seventy), `-374` (next stop).
+
 ## Barcha darajalar
 
 Daraja imtihoni va sakrash testi savollarida variantlar aralashtirilmagan edi: to'g'ri javob deyarli doim birinchi yoki ikkinchi
