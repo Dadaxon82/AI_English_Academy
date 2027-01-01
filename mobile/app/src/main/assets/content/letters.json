@@ -4103,7 +4103,7 @@
     {
      "kind": "goal",
      "titleUz": "Bu harflar qayerda kerak böladi?",
-     "textUz": "Hasan onlayn döqondan buyurtma beryapti. Operator ismini harflab söradi, Hasan birinçi harfni şunday aytdi:",
+     "textUz": "Hasan onlayn dökondan buyurtma beryapti. Operator ismini harflab söradi, Hasan birinçi harfni şunday aytdi:",
      "audioId": "a0-p1-90",
      "phraseEn": "H, as in house.",
      "phraseUz": "H, house sözidagi H."
@@ -13586,10 +13586,10 @@
     {
      "kind": "goal",
      "titleUz": "Ikki harf — bitta tovuş",
-     "textUz": "Şahnoza telefoniga yangi inglizça söz yozmoqçi: döqon. Inglizçada «ş» uçun bitta harf yöq, u ikki harf bilan yoziladi:",
+     "textUz": "Şahnoza telefoniga yangi inglizça söz yozmoqçi: dökon. Inglizçada «ş» uçun bitta harf yöq, u ikki harf bilan yoziladi:",
      "audioId": "a0-p1-209",
      "phraseEn": "shop",
-     "phraseUz": "döqon"
+     "phraseUz": "dökon"
     },
     {
      "kind": "sounds",
@@ -13732,7 +13732,7 @@
       ],
       "answerId": "o3",
       "hintUz": "sh ni «ş», ch ni «ç» deb öqing: ikki harf — bitta tovuş. Keyin yozuvlarni tinglang.",
-      "whyUz": "Bu — shop (döqon). Qolgan yozuvlarda: chop, ship."
+      "whyUz": "Bu — shop (dökon). Qolgan yozuvlarda: chop, ship."
      }
     },
     {
@@ -14136,7 +14136,7 @@
        ],
        "answerId": "o2",
        "hintUz": "sh ni uzoq çözsa böladi, ch esa qisqa portlaş bilan çiqadi. Yozuvda qaysi biri?",
-       "whyUz": "Yozuvda shop (döqon) aytildi."
+       "whyUz": "Yozuvda shop (dökon) aytildi."
       },
       {
        "id": "a0-ex-p2-sh-ch-t4b",
@@ -14242,7 +14242,7 @@
      ],
      "answerId": "o1",
      "hintUz": "Özbekça yozuvda bu qaysi harf bölardi: ş, ç yoki s?",
-     "whyUz": "Shop (döqon) sözi sh bilan boşlanadi."
+     "whyUz": "Shop (dökon) sözi sh bilan boşlanadi."
     },
     {
      "id": "a0-ex-p2-sh-ch-r4",
@@ -14707,7 +14707,7 @@
        ],
        "answerId": "o1",
        "hintUz": "Sözni takrorlang va barmoğingizni tomoğingizga qöying: th da titraş bormi?",
-       "whyUz": "Thank (raxmat aytmoq): th jarangsiz, tomoq titramaydi."
+       "whyUz": "Thank (rahmat aytmoq): th jarangsiz, tomoq titramaydi."
       }
      ]
     },
@@ -15727,6 +15727,1448 @@
      "answerId": "o2",
      "hintUz": "Avval eski sözni ayting, keyin faqat körsatilgan joyini almaştiring.",
      "whyUz": "Hat → hut (kulba). Qolgan harflar joyida qoladi."
+    }
+   ],
+   "sourceUz": "Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Kokoro-82M). Til mutaxassisi körigi: kutilmoqda."
+  },
+  {
+   "id": "a0-p3-mediate-price",
+   "level": "A0",
+   "moduleUz": "A0.3 Birinçi muloqot",
+   "titleUz": "Narxni aytib beriş",
+   "headingUz": "Kafeda",
+   "upper": "som",
+   "lower": "som",
+   "minutesUz": "10–12 daqiqa",
+   "goalsUz": {
+    "case": "Inglizça aytilgan narxni raqam bilan yoza olaman.",
+    "name": "Özbekça taomnomadagi narxni mehmonga inglizça ayta olaman.",
+    "sound": "Nimaning narxi söralganini tuşunaman.",
+    "contrast": "Inglizça eşitgan narxni yaqinimga özbekça yetkaza olaman."
+   },
+   "skillsUz": {
+    "case": "Narxni eşitiş",
+    "name": "Mehmonga inglizça aytiş",
+    "sound": "Savolni tuşuniş",
+    "contrast": "Yaqinlarga özbekça aytiş"
+   },
+   "examples": {
+    "case": {
+     "textUz": "Ten thousand — 10 ming, fifteen thousand — 15 ming.",
+     "clips": [
+      {
+       "audioId": "a0-p1-249",
+       "labelUz": "10 000"
+      },
+      {
+       "audioId": "a0-p1-250",
+       "labelUz": "15 000"
+      }
+     ]
+    },
+    "name": {
+     "textUz": "Gap qolipi: The + narsa + is + narx. Masalan, şarbat haqida:",
+     "clips": [
+      {
+       "audioId": "a0-p1-261",
+       "labelUz": "The juice is …"
+      }
+     ]
+    },
+    "sound": {
+     "textUz": "Savolda oxirgi söz — narsaning nomi.",
+     "clips": [
+      {
+       "audioId": "a0-p1-255",
+       "labelUz": "… the coffee?"
+      }
+     ]
+    },
+    "contrast": {
+     "textUz": "The juice — nima, ten thousand — qança.",
+     "clips": [
+      {
+       "audioId": "a0-p1-261",
+       "labelUz": "The juice is …"
+      }
+     ]
+    }
+   },
+   "book": [
+    {
+     "kind": "goal",
+     "titleUz": "Ikki kişi orasida tarjimon",
+     "textUz": "Emma Samarqandga mehmon bölib keldi va kafeda özbekça taomnomani öqiy olmayapti. Siz unga yordam berasiz. Emma şunday söraydi:",
+     "audioId": "a0-p1-255",
+     "phraseEn": "How much is the coffee?",
+     "phraseUz": "Qahva qança turadi?"
+    },
+    {
+     "kind": "sounds",
+     "titleUz": "Taomnoma",
+     "textUz": "Sözni tinglang va narxiga qarang.",
+     "noteUz": "Narx aytilganda son va thousand (ming) birga keladi. Thousand sözidagi th — jarangsiz, til uçi tişlar orasida.",
+     "rows": [
+      {
+       "mark": "5 000 söm",
+       "wordEn": "tea",
+       "wordUz": "çoy",
+       "audioId": "a0-p1-245"
+      },
+      {
+       "mark": "12 000 söm",
+       "wordEn": "coffee",
+       "wordUz": "qahva",
+       "audioId": "a0-p1-246"
+      },
+      {
+       "mark": "10 000 söm",
+       "wordEn": "juice",
+       "wordUz": "şarbat",
+       "audioId": "a0-p1-94"
+      },
+      {
+       "mark": "18 000 söm",
+       "wordEn": "soup",
+       "wordUz": "şörva",
+       "audioId": "a0-p1-247"
+      },
+      {
+       "mark": "20 000 söm",
+       "wordEn": "fish",
+       "wordUz": "baliq",
+       "audioId": "a0-p1-78"
+      },
+      {
+       "mark": "5 000 söm",
+       "wordEn": "banana",
+       "wordUz": "banan",
+       "audioId": "a0-p1-248"
+      }
+     ]
+    },
+    {
+     "kind": "summary",
+     "titleUz": "Esda tuting",
+     "mistakeUz": "Köp uçraydigan xato: thousands deyiş. Son bilan kelganda -s qöşilmaydi: ten thousand som.",
+     "pointsUz": [
+      "Savol: How much is the tea?",
+      "Javob: The tea is five thousand som. Yoki qisqa: It’s five thousand som.",
+      "Yetkazayotganda ikki narsani adaştirmang: nima va qança."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "item",
+     "mode": "sample",
+     "item": {
+      "id": "a0-ex-p3-price-w1",
+      "skill": "case",
+      "promptUz": "Narxni tinglang. Qança ekan?",
+      "audioId": "a0-p1-249",
+      "options": [
+       {
+        "id": "o1",
+        "text": "5 000 söm"
+       },
+       {
+        "id": "o2",
+        "text": "10 000 söm"
+       },
+       {
+        "id": "o3",
+        "text": "12 000 söm"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Thousand — «ming». Undan oldingi sonni eşiting: five — 5, ten — 10, twelve — 12.",
+      "whyUz": "ten — 10, thousand — ming. Demak, 10 000 söm."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p3-price-w2",
+      "skill": "sound",
+      "promptUz": "Mehmon nimaning narxini söradi?",
+      "audioId": "a0-p1-255",
+      "options": [
+       {
+        "id": "o1",
+        "text": "çoy",
+        "art": "tea"
+       },
+       {
+        "id": "o2",
+        "text": "qahva",
+        "art": "coffee"
+       },
+       {
+        "id": "o3",
+        "text": "şarbat",
+        "art": "juice"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Savolning oxirgi sözini tinglang: How much is the …?",
+      "whyUz": "How much is the coffee? — qahva qança turadi?"
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p3-price-w3",
+      "skill": "name",
+      "promptUz": "Boşqa kafe taomnomasida: «Qahva — 15 000 söm». Mehmonga inglizça qanday aytasiz?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "The coffee is fifteen thousand som."
+       },
+       {
+        "id": "o2",
+        "text": "The coffee is five thousand som."
+       },
+       {
+        "id": "o3",
+        "text": "The tea is fifteen thousand som."
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Avval narsaning nomini, keyin sonni tekşiring. Ikkalasi ham taomnomadagidek böliş kerak.",
+      "whyUz": "The coffee is fifteen thousand som. Avval narsa, keyin is va narx."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p3-price-w4",
+      "skill": "case",
+      "promptUz": "Narxni tinglang. Qança ekan?",
+      "audioId": "a0-p1-250",
+      "options": [
+       {
+        "id": "o1",
+        "text": "5 000 söm"
+       },
+       {
+        "id": "o2",
+        "text": "12 000 söm"
+       },
+       {
+        "id": "o3",
+        "text": "15 000 söm"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Thousand — «ming». Undan oldingi sonni eşiting: five — 5, ten — 10, twelve — 12.",
+      "whyUz": "fifteen — 15, thousand — ming. Demak, 15 000 söm."
+     }
+    },
+    {
+     "kind": "listen",
+     "id": "compare",
+     "titleUz": "Savol va javob",
+     "textUz": "Kafedagi qisqa suhbatni tinglang: şörva qança turadi? 15 ming söm.",
+     "audioIds": [
+      "a0-p1-256",
+      "a0-p1-250"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p3-price-w5",
+      "skill": "contrast",
+      "promptUz": "Ofitsiantni tinglang. Dadangizga qanday aytasiz?",
+      "audioId": "a0-p1-261",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Şarbat 12 000 söm"
+       },
+       {
+        "id": "o2",
+        "text": "Şarbat 10 000 söm"
+       },
+       {
+        "id": "o3",
+        "text": "Çoy 10 000 söm"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Gapda ikkita muhim narsa bor: nima va qança. Ikkalasini alohida eşitib oling.",
+      "whyUz": "The juice — şarbat, ten thousand — 10 ming."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p3-price-w6",
+      "skill": "sound",
+      "promptUz": "Mehmon nimaning narxini söradi?",
+      "audioId": "a0-p1-256",
+      "options": [
+       {
+        "id": "o1",
+        "text": "şörva",
+        "art": "soup"
+       },
+       {
+        "id": "o2",
+        "text": "baliq",
+        "art": "fish"
+       },
+       {
+        "id": "o3",
+        "text": "banan",
+        "art": "banana"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Savolning oxirgi sözini tinglang: How much is the …?",
+      "whyUz": "How much is the soup? — şörva qança turadi?"
+     }
+    },
+    {
+     "kind": "recall",
+     "id": "say-aloud",
+     "titleUz": "Özingiz ayting",
+     "textUz": "Emma söradi: How much is the fish? Taomnomada: «Baliq — 20 000 söm». Javobni ovoz çiqarib ayting, keyin namunani tinglang.",
+     "audioIds": [
+      "a0-p1-262"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p3-price-w7",
+      "skill": "name",
+      "promptUz": "Boşqa kafe taomnomasida: «Çoy — 10 000 söm». Mehmonga inglizça qanday aytasiz?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "The juice is ten thousand som."
+       },
+       {
+        "id": "o2",
+        "text": "The tea is twelve thousand som."
+       },
+       {
+        "id": "o3",
+        "text": "The tea is ten thousand som."
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Avval narsaning nomini, keyin sonni tekşiring. Ikkalasi ham taomnomadagidek böliş kerak.",
+      "whyUz": "The tea is ten thousand som. Avval narsa, keyin is va narx."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p3-price-w8",
+      "skill": "contrast",
+      "promptUz": "Ofitsiantni tinglang. Dadangizga qanday aytasiz?",
+      "audioId": "a0-p1-262",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Baliq 20 000 söm"
+       },
+       {
+        "id": "o2",
+        "text": "Baliq 12 000 söm"
+       },
+       {
+        "id": "o3",
+        "text": "Şörva 20 000 söm"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Gapda ikkita muhim narsa bor: nima va qança. Ikkalasini alohida eşitib oling.",
+      "whyUz": "The fish — baliq, twenty thousand — 20 ming."
+     }
+    }
+   ],
+   "test": [
+    {
+     "skill": "case",
+     "items": [
+      {
+       "id": "a0-ex-p3-price-t1",
+       "skill": "case",
+       "promptUz": "Narxni tinglang. Qança ekan?",
+       "audioId": "a0-p1-251",
+       "options": [
+        {
+         "id": "o1",
+         "text": "20 000 söm"
+        },
+        {
+         "id": "o2",
+         "text": "12 000 söm"
+        },
+        {
+         "id": "o3",
+         "text": "10 000 söm"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Thousand — «ming». Undan oldingi sonni eşiting: five — 5, ten — 10, twelve — 12.",
+       "whyUz": "twelve — 12, thousand — ming. Demak, 12 000 söm."
+      },
+      {
+       "id": "a0-ex-p3-price-t1b",
+       "skill": "case",
+       "promptUz": "Narxni tinglang. Qança ekan?",
+       "audioId": "a0-p1-252",
+       "options": [
+        {
+         "id": "o1",
+         "text": "12 000 söm"
+        },
+        {
+         "id": "o2",
+         "text": "20 000 söm"
+        },
+        {
+         "id": "o3",
+         "text": "10 000 söm"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Thousand — «ming». Undan oldingi sonni eşiting: five — 5, ten — 10, twelve — 12.",
+       "whyUz": "twenty — 20, thousand — ming. Demak, 20 000 söm."
+      },
+      {
+       "id": "a0-ex-p3-price-t1c",
+       "skill": "case",
+       "promptUz": "Narxni tinglang. Qança ekan?",
+       "audioId": "a0-p1-253",
+       "options": [
+        {
+         "id": "o1",
+         "text": "15 000 söm"
+        },
+        {
+         "id": "o2",
+         "text": "20 000 söm"
+        },
+        {
+         "id": "o3",
+         "text": "18 000 söm"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Thousand — «ming». Undan oldingi sonni eşiting: five — 5, ten — 10, twelve — 12.",
+       "whyUz": "eighteen — 18, thousand — ming. Demak, 18 000 söm."
+      }
+     ]
+    },
+    {
+     "skill": "name",
+     "items": [
+      {
+       "id": "a0-ex-p3-price-t2",
+       "skill": "name",
+       "promptUz": "Boşqa kafe taomnomasida: «Baliq — 18 000 söm». Mehmonga inglizça qanday aytasiz?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "The fish is twelve thousand som."
+        },
+        {
+         "id": "o2",
+         "text": "The fish is eighteen thousand som."
+        },
+        {
+         "id": "o3",
+         "text": "The soup is eighteen thousand som."
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Avval narsaning nomini, keyin sonni tekşiring. Ikkalasi ham taomnomadagidek böliş kerak.",
+       "whyUz": "The fish is eighteen thousand som. Avval narsa, keyin is va narx."
+      },
+      {
+       "id": "a0-ex-p3-price-t2b",
+       "skill": "name",
+       "promptUz": "Boşqa kafe taomnomasida: «Banan — 5 000 söm». Mehmonga inglizça qanday aytasiz?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "The banana is five thousand som."
+        },
+        {
+         "id": "o2",
+         "text": "The banana is fifteen thousand som."
+        },
+        {
+         "id": "o3",
+         "text": "The juice is five thousand som."
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Avval narsaning nomini, keyin sonni tekşiring. Ikkalasi ham taomnomadagidek böliş kerak.",
+       "whyUz": "The banana is five thousand som. Avval narsa, keyin is va narx."
+      },
+      {
+       "id": "a0-ex-p3-price-t2c",
+       "skill": "name",
+       "promptUz": "Boşqa kafe taomnomasida: «Şarbat — 12 000 söm». Mehmonga inglizça qanday aytasiz?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "The juice is twenty thousand som."
+        },
+        {
+         "id": "o2",
+         "text": "The coffee is twelve thousand som."
+        },
+        {
+         "id": "o3",
+         "text": "The juice is twelve thousand som."
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Avval narsaning nomini, keyin sonni tekşiring. Ikkalasi ham taomnomadagidek böliş kerak.",
+       "whyUz": "The juice is twelve thousand som. Avval narsa, keyin is va narx."
+      }
+     ]
+    },
+    {
+     "skill": "sound",
+     "items": [
+      {
+       "id": "a0-ex-p3-price-t3",
+       "skill": "sound",
+       "promptUz": "Mehmon nimaning narxini söradi?",
+       "audioId": "a0-p1-257",
+       "options": [
+        {
+         "id": "o1",
+         "text": "qahva",
+         "art": "coffee"
+        },
+        {
+         "id": "o2",
+         "text": "çoy",
+         "art": "tea"
+        },
+        {
+         "id": "o3",
+         "text": "şörva",
+         "art": "soup"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Savolning oxirgi sözini tinglang: How much is the …?",
+       "whyUz": "How much is the tea? — çoy qança turadi?"
+      },
+      {
+       "id": "a0-ex-p3-price-t3b",
+       "skill": "sound",
+       "promptUz": "Mehmon nimaning narxini söradi?",
+       "audioId": "a0-p1-258",
+       "options": [
+        {
+         "id": "o1",
+         "text": "banan",
+         "art": "banana"
+        },
+        {
+         "id": "o2",
+         "text": "şarbat",
+         "art": "juice"
+        },
+        {
+         "id": "o3",
+         "text": "baliq",
+         "art": "fish"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Savolning oxirgi sözini tinglang: How much is the …?",
+       "whyUz": "How much is the banana? — banan qança turadi?"
+      },
+      {
+       "id": "a0-ex-p3-price-t3c",
+       "skill": "sound",
+       "promptUz": "Mehmon nimaning narxini söradi?",
+       "audioId": "a0-p1-259",
+       "options": [
+        {
+         "id": "o1",
+         "text": "banan",
+         "art": "banana"
+        },
+        {
+         "id": "o2",
+         "text": "çoy",
+         "art": "tea"
+        },
+        {
+         "id": "o3",
+         "text": "baliq",
+         "art": "fish"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Savolning oxirgi sözini tinglang: How much is the …?",
+       "whyUz": "How much is the fish? — baliq qança turadi?"
+      }
+     ]
+    },
+    {
+     "skill": "contrast",
+     "items": [
+      {
+       "id": "a0-ex-p3-price-t4",
+       "skill": "contrast",
+       "promptUz": "Ofitsiantni tinglang. Dadangizga qanday aytasiz?",
+       "audioId": "a0-p1-263",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Çoy 12 000 söm"
+        },
+        {
+         "id": "o2",
+         "text": "Qahva 20 000 söm"
+        },
+        {
+         "id": "o3",
+         "text": "Qahva 12 000 söm"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Gapda ikkita muhim narsa bor: nima va qança. Ikkalasini alohida eşitib oling.",
+       "whyUz": "The coffee — qahva, twelve thousand — 12 ming."
+      },
+      {
+       "id": "a0-ex-p3-price-t4b",
+       "skill": "contrast",
+       "promptUz": "Ofitsiantni tinglang. Dadangizga qanday aytasiz?",
+       "audioId": "a0-p1-264",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Şörva 18 000 söm"
+        },
+        {
+         "id": "o2",
+         "text": "Şörva 15 000 söm"
+        },
+        {
+         "id": "o3",
+         "text": "Baliq 18 000 söm"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Gapda ikkita muhim narsa bor: nima va qança. Ikkalasini alohida eşitib oling.",
+       "whyUz": "The soup — şörva, eighteen thousand — 18 ming."
+      },
+      {
+       "id": "a0-ex-p3-price-t4c",
+       "skill": "contrast",
+       "promptUz": "Ofitsiantni tinglang. Dadangizga qanday aytasiz?",
+       "audioId": "a0-p1-265",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Çoy 15 000 söm"
+        },
+        {
+         "id": "o2",
+         "text": "Çoy 5 000 söm"
+        },
+        {
+         "id": "o3",
+         "text": "Banan 5 000 söm"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Gapda ikkita muhim narsa bor: nima va qança. Ikkalasini alohida eşitib oling.",
+       "whyUz": "The tea — çoy, five thousand — 5 ming."
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "id": "a0-ex-p3-price-r1",
+     "skill": "case",
+     "promptUz": "Narxni tinglang. Qança ekan?",
+     "audioId": "a0-p1-254",
+     "options": [
+      {
+       "id": "o1",
+       "text": "5 000 söm"
+      },
+      {
+       "id": "o2",
+       "text": "15 000 söm"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Thousand — «ming». Undan oldingi sonni eşiting: five — 5, ten — 10, twelve — 12.",
+     "whyUz": "five — 5, thousand — ming. Demak, 5 000 söm."
+    },
+    {
+     "id": "a0-ex-p3-price-r2",
+     "skill": "name",
+     "promptUz": "Boşqa kafe taomnomasida: «Şörva — 20 000 söm». Mehmonga inglizça qanday aytasiz?",
+     "options": [
+      {
+       "id": "o1",
+       "text": "The soup is twenty thousand som."
+      },
+      {
+       "id": "o2",
+       "text": "The soup is ten thousand som."
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Avval narsaning nomini, keyin sonni tekşiring. Ikkalasi ham taomnomadagidek böliş kerak.",
+     "whyUz": "The soup is twenty thousand som. Avval narsa, keyin is va narx."
+    },
+    {
+     "id": "a0-ex-p3-price-r3",
+     "skill": "sound",
+     "promptUz": "Mehmon nimaning narxini söradi?",
+     "audioId": "a0-p1-260",
+     "options": [
+      {
+       "id": "o1",
+       "text": "şarbat",
+       "art": "juice"
+      },
+      {
+       "id": "o2",
+       "text": "çoy",
+       "art": "tea"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Savolning oxirgi sözini tinglang: How much is the …?",
+     "whyUz": "How much is the juice? — şarbat qança turadi?"
+    },
+    {
+     "id": "a0-ex-p3-price-r4",
+     "skill": "contrast",
+     "promptUz": "Ofitsiantni tinglang. Dadangizga qanday aytasiz?",
+     "audioId": "a0-p1-266",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Banan 20 000 söm"
+      },
+      {
+       "id": "o2",
+       "text": "Banan 10 000 söm"
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Gapda ikkita muhim narsa bor: nima va qança. Ikkalasini alohida eşitib oling.",
+     "whyUz": "The banana — banan, ten thousand — 10 ming."
+    }
+   ],
+   "sourceUz": "Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Kokoro-82M). Til mutaxassisi körigi: kutilmoqda."
+  },
+  {
+   "id": "a0-p3-final",
+   "level": "A0",
+   "moduleUz": "A0.3 Birinçi muloqot",
+   "titleUz": "A0 yakuniy testi",
+   "headingUz": "Yakuniy test",
+   "upper": "A0",
+   "lower": "A0",
+   "minutesUz": "10–12 daqiqa",
+   "goalsUz": {
+    "case": "Qisqa gapda aytilgan narsaning rasmini topa olaman.",
+    "name": "Eşikdagi va köçadagi oddiy yozuvni tuşunaman.",
+    "sound": "Ism, yoş, kun va rang haqidagi savolga mos javob tanlay olaman.",
+    "contrast": "Anketada ism, familiya, yoş va telefon qatorini ajrata olaman."
+   },
+   "skillsUz": {
+    "case": "Gap va rasm",
+    "name": "Yozuvni tuşuniş",
+    "sound": "Savolga javob",
+    "contrast": "Anketa"
+   },
+   "examples": {
+    "case": {
+     "textUz": "Gapda bitta asosiy söz bor, qolgani yordamçi.",
+     "clips": [
+      {
+       "audioId": "a0-p1-267",
+       "labelUz": "This is my …"
+      }
+     ]
+    },
+    "name": {
+     "textUz": "Open — oçiq, closed — yopiq. Entrance — kiriş, exit — çiqiş.",
+     "clips": []
+    },
+    "sound": {
+     "textUz": "What is your name? savoliga My name is … deb javob beriladi.",
+     "clips": [
+      {
+       "audioId": "a0-p1-273",
+       "labelUz": "What is your name?"
+      }
+     ]
+    },
+    "contrast": {
+     "textUz": "Malika Rahimova: first name — Malika, surname — Rahimova.",
+     "clips": []
+    }
+   },
+   "book": [
+    {
+     "kind": "goal",
+     "titleUz": "A0 dan nimalarni olib çiqasiz?",
+     "textUz": "Test yetti kunlik darslardagi mavzulardan tuzilgan: tanişuv, yoş, rang, oila, ovqat, kun va yozuvlar. Anketani özingiz yoziş va oğzaki tanişuv bu yerda baholanmaydi, ular 1-kun darsida bor. Tanişuv şunday tugaydi:",
+     "audioId": "a0-p1-279",
+     "phraseEn": "Nice to meet you.",
+     "phraseUz": "Tanişganimdan xursandman."
+    },
+    {
+     "kind": "summary",
+     "titleUz": "Testdan oldin",
+     "mistakeUz": "Inglizça anketada first name — ism, surname — familiya. Ularning örnini almaştirib yozmang.",
+     "pointsUz": [
+      "Savolning birinçi sözi javobni körsatadi: What day … — kun, How old … — yoş, Who … — kim.",
+      "Yoş: I am nineteen. «I have» emas.",
+      "Yozuvda taniş sözni qidiring: open, closed, exit, no."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "item",
+     "mode": "sample",
+     "item": {
+      "id": "a0-ex-p3-final-w1",
+      "skill": "case",
+      "promptUz": "Gapni tinglang. Qaysi rasm mos?",
+      "audioId": "a0-p1-267",
+      "options": [
+       {
+        "id": "o1",
+        "text": "kalit",
+        "art": "key"
+       },
+       {
+        "id": "o2",
+        "text": "muşuk",
+        "art": "cat"
+       },
+       {
+        "id": "o3",
+        "text": "avtobus",
+        "art": "bus"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Gapdagi asosiy sözni toping: u köpinça oxirida keladi.",
+      "whyUz": "This is my cat. — Bu mening muşugim."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p3-final-w2",
+      "skill": "sound",
+      "promptUz": "Savolni tinglang. Qaysi javob mos?",
+      "audioId": "a0-p1-273",
+      "options": [
+       {
+        "id": "o1",
+        "text": "I am nineteen."
+       },
+       {
+        "id": "o2",
+        "text": "My name is Aziz."
+       },
+       {
+        "id": "o3",
+        "text": "It is Monday."
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "Savolning boşini tinglang: What is your name — ism, How old — yoş, What day — kun.",
+      "whyUz": "What is your name? — Ismingiz nima? Javob: My name is Aziz."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p3-final-w3",
+      "skill": "name",
+      "promptUz": "Eşikda yozuv bor: «EXIT». U nimani bildiradi?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Kiriş"
+       },
+       {
+        "id": "o2",
+        "text": "Hojatxona"
+       },
+       {
+        "id": "o3",
+        "text": "Çiqiş"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "Yozuvni qismlarga böling va taniş sözni toping. Kim uçun va qayerga osilgan bölişi mumkin?",
+      "whyUz": "Exit — çiqiş. Kiriş — entrance, hojatxona — toilet."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p3-final-w4",
+      "skill": "case",
+      "promptUz": "Gapni tinglang. Qaysi rasm mos?",
+      "audioId": "a0-p1-268",
+      "options": [
+       {
+        "id": "o1",
+        "text": "avtobus",
+        "art": "bus"
+       },
+       {
+        "id": "o2",
+        "text": "uy",
+        "art": "house"
+       },
+       {
+        "id": "o3",
+        "text": "daraxt",
+        "art": "tree"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Gapdagi asosiy sözni toping: u köpinça oxirida keladi.",
+      "whyUz": "Where is the bus? — Avtobus qayerda?"
+     }
+    },
+    {
+     "kind": "listen",
+     "id": "compare",
+     "titleUz": "Ikki savol",
+     "textUz": "Birinçisi ismni, ikkinçisi yoşni söraydi. Farqi savolning boşida.",
+     "audioIds": [
+      "a0-p1-273",
+      "a0-p1-274"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p3-final-w5",
+      "skill": "contrast",
+      "promptUz": "Mehmonxona anketasi. Mehmon: Aziza Karimova, 19 yoş. Qaysi qator töğri töldirilgan?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Surname: Aziza"
+       },
+       {
+        "id": "o2",
+        "text": "Surname: Karimova"
+       },
+       {
+        "id": "o3",
+        "text": "First name: Karimova"
+       }
+      ],
+      "answerId": "o2",
+      "hintUz": "First name — ism, surname — familiya, age — yoş, phone — telefon. Qatorning ikki tomonini soliştiring.",
+      "whyUz": "Surname — familiya: Karimova. First name — ism: Aziza."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p3-final-w6",
+      "skill": "sound",
+      "promptUz": "Savolni tinglang. Qaysi javob mos?",
+      "audioId": "a0-p1-274",
+      "options": [
+       {
+        "id": "o1",
+        "text": "I am nineteen."
+       },
+       {
+        "id": "o2",
+        "text": "I am Aziz."
+       },
+       {
+        "id": "o3",
+        "text": "I have a cat."
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Savolning boşini tinglang: What is your name — ism, How old — yoş, What day — kun.",
+      "whyUz": "How old are you? — Neça yoşdasiz? Javob: I am nineteen."
+     }
+    },
+    {
+     "kind": "recall",
+     "id": "say-aloud",
+     "titleUz": "Tanişing",
+     "textUz": "Özingiz haqingizda uç gap ayting: Hello! My name is … I am … Oxirida esa: Nice to meet you. Namunani tinglab, oxirgi gapni soliştiring.",
+     "audioIds": [
+      "a0-p1-279"
+     ]
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p3-final-w7",
+      "skill": "name",
+      "promptUz": "Eşikda yozuv bor: «CLOSED on Sunday». U nimani bildiradi?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Yakşanba kuni yopiq"
+       },
+       {
+        "id": "o2",
+        "text": "Yakşanba kuni oçiq"
+       },
+       {
+        "id": "o3",
+        "text": "Şanba kuni yopiq"
+       }
+      ],
+      "answerId": "o1",
+      "hintUz": "Yozuvni qismlarga böling va taniş sözni toping. Kim uçun va qayerga osilgan bölişi mumkin?",
+      "whyUz": "Closed — yopiq, Sunday — yakşanba."
+     }
+    },
+    {
+     "kind": "item",
+     "mode": "practice",
+     "item": {
+      "id": "a0-ex-p3-final-w8",
+      "skill": "contrast",
+      "promptUz": "Mehmonxona anketasi. Mehmon: Sardor Umarov, 32 yoş. Qaysi qator töğri töldirilgan?",
+      "options": [
+       {
+        "id": "o1",
+        "text": "Age: Umarov"
+       },
+       {
+        "id": "o2",
+        "text": "Phone: 32"
+       },
+       {
+        "id": "o3",
+        "text": "Age: 32"
+       }
+      ],
+      "answerId": "o3",
+      "hintUz": "First name — ism, surname — familiya, age — yoş, phone — telefon. Qatorning ikki tomonini soliştiring.",
+      "whyUz": "Age — yoş, şuning uçun unga 32 yoziladi."
+     }
+    }
+   ],
+   "test": [
+    {
+     "skill": "case",
+     "items": [
+      {
+       "id": "a0-ex-p3-final-t1",
+       "skill": "case",
+       "promptUz": "Gapni tinglang. Qaysi rasm mos?",
+       "audioId": "a0-p1-269",
+       "options": [
+        {
+         "id": "o1",
+         "text": "banan",
+         "art": "banana"
+        },
+        {
+         "id": "o2",
+         "text": "baliq",
+         "art": "fish"
+        },
+        {
+         "id": "o3",
+         "text": "şörva",
+         "art": "soup"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Gapdagi asosiy sözni toping: u köpinça oxirida keladi.",
+       "whyUz": "I like fish. — Men baliqni yaxşi köraman."
+      },
+      {
+       "id": "a0-ex-p3-final-t1b",
+       "skill": "case",
+       "promptUz": "Gapni tinglang. Qaysi rasm mos?",
+       "audioId": "a0-p1-270",
+       "options": [
+        {
+         "id": "o1",
+         "text": "deraza",
+         "art": "window"
+        },
+        {
+         "id": "o2",
+         "text": "uy",
+         "art": "house"
+        },
+        {
+         "id": "o3",
+         "text": "kalit",
+         "art": "key"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Gapdagi asosiy sözni toping: u köpinça oxirida keladi.",
+       "whyUz": "The key is here. — Kalit şu yerda."
+      },
+      {
+       "id": "a0-ex-p3-final-t1c",
+       "skill": "case",
+       "promptUz": "Gapni tinglang. Qaysi rasm mos?",
+       "audioId": "a0-p1-271",
+       "options": [
+        {
+         "id": "o1",
+         "text": "uy",
+         "art": "house"
+        },
+        {
+         "id": "o2",
+         "text": "daraxt",
+         "art": "tree"
+        },
+        {
+         "id": "o3",
+         "text": "avtobus",
+         "art": "bus"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Gapdagi asosiy sözni toping: u köpinça oxirida keladi.",
+       "whyUz": "This is my house. — Bu mening uyim."
+      }
+     ]
+    },
+    {
+     "skill": "name",
+     "items": [
+      {
+       "id": "a0-ex-p3-final-t2",
+       "skill": "name",
+       "promptUz": "Eşikda yozuv bor: «NO SMOKING». U nimani bildiradi?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Çekiş joyi"
+        },
+        {
+         "id": "o2",
+         "text": "Çekiş mumkin emas"
+        },
+        {
+         "id": "o3",
+         "text": "Kiriş mumkin emas"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Yozuvni qismlarga böling va taniş sözni toping. Kim uçun va qayerga osilgan bölişi mumkin?",
+       "whyUz": "No — mumkin emas, smoking — çekiş."
+      },
+      {
+       "id": "a0-ex-p3-final-t2b",
+       "skill": "name",
+       "promptUz": "Eşikda yozuv bor: «OPEN: Monday to Friday». U nimani bildiradi?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Duşanbadan jumagaça oçiq"
+        },
+        {
+         "id": "o2",
+         "text": "Faqat duşanba kuni oçiq"
+        },
+        {
+         "id": "o3",
+         "text": "Duşanbadan jumagaça yopiq"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Yozuvni qismlarga böling va taniş sözni toping. Kim uçun va qayerga osilgan bölişi mumkin?",
+       "whyUz": "Open — oçiq, Monday to Friday — duşanbadan jumagaça."
+      },
+      {
+       "id": "a0-ex-p3-final-t2c",
+       "skill": "name",
+       "promptUz": "Eşikda yozuv bor: «ENTRANCE». U nimani bildiradi?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Çiqiş"
+        },
+        {
+         "id": "o2",
+         "text": "Kasalxona"
+        },
+        {
+         "id": "o3",
+         "text": "Kiriş"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Yozuvni qismlarga böling va taniş sözni toping. Kim uçun va qayerga osilgan bölişi mumkin?",
+       "whyUz": "Entrance — kiriş. Çiqiş — exit, kasalxona — hospital."
+      }
+     ]
+    },
+    {
+     "skill": "sound",
+     "items": [
+      {
+       "id": "a0-ex-p3-final-t3",
+       "skill": "sound",
+       "promptUz": "Savolni tinglang. Qaysi javob mos?",
+       "audioId": "a0-p1-275",
+       "options": [
+        {
+         "id": "o1",
+         "text": "It is red."
+        },
+        {
+         "id": "o2",
+         "text": "It is Friday."
+        },
+        {
+         "id": "o3",
+         "text": "It is my bag."
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "Savolning boşini tinglang: What is your name — ism, How old — yoş, What day — kun.",
+       "whyUz": "What day is it today? — Bugun qaysi kun? Javob: It is Friday."
+      },
+      {
+       "id": "a0-ex-p3-final-t3b",
+       "skill": "sound",
+       "promptUz": "Savolni tinglang. Qaysi javob mos?",
+       "audioId": "a0-p1-276",
+       "options": [
+        {
+         "id": "o1",
+         "text": "He is my father."
+        },
+        {
+         "id": "o2",
+         "text": "It is ten."
+        },
+        {
+         "id": "o3",
+         "text": "She is a nurse."
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "Savolning boşini tinglang: What is your name — ism, How old — yoş, What day — kun.",
+       "whyUz": "Who is he? — U kim? Javob: He is my father."
+      },
+      {
+       "id": "a0-ex-p3-final-t3c",
+       "skill": "sound",
+       "promptUz": "Savolni tinglang. Qaysi javob mos?",
+       "audioId": "a0-p1-277",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Yes, I am."
+        },
+        {
+         "id": "o2",
+         "text": "No, it is here."
+        },
+        {
+         "id": "o3",
+         "text": "Yes, I do."
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "Savolning boşini tinglang: What is your name — ism, How old — yoş, What day — kun.",
+       "whyUz": "Do you like tea? — Çoyni yaxşi körasizmi? Javob: Yes, I do."
+      }
+     ]
+    },
+    {
+     "skill": "contrast",
+     "items": [
+      {
+       "id": "a0-ex-p3-final-t4",
+       "skill": "contrast",
+       "promptUz": "Mehmonxona anketasi. Mehmon: Bobur Aliyev, 24 yoş. Qaysi qator töğri töldirilgan?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "First name: Aliyev"
+        },
+        {
+         "id": "o2",
+         "text": "First name: Bobur"
+        },
+        {
+         "id": "o3",
+         "text": "Surname: Bobur"
+        }
+       ],
+       "answerId": "o2",
+       "hintUz": "First name — ism, surname — familiya, age — yoş, phone — telefon. Qatorning ikki tomonini soliştiring.",
+       "whyUz": "First name — ism: Bobur. Surname — familiya: Aliyev."
+      },
+      {
+       "id": "a0-ex-p3-final-t4b",
+       "skill": "contrast",
+       "promptUz": "Mehmonxona anketasi. Mehmon: Madina Yusupova, telefoni 90 515 12 07. Qaysi qator töğri töldirilgan?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Phone: 90 515 12 07"
+        },
+        {
+         "id": "o2",
+         "text": "Age: 90"
+        },
+        {
+         "id": "o3",
+         "text": "Phone: Madina"
+        }
+       ],
+       "answerId": "o1",
+       "hintUz": "First name — ism, surname — familiya, age — yoş, phone — telefon. Qatorning ikki tomonini soliştiring.",
+       "whyUz": "Phone — telefon raqami: 90 515 12 07."
+      },
+      {
+       "id": "a0-ex-p3-final-t4c",
+       "skill": "contrast",
+       "promptUz": "Mehmonxona anketasi. Mehmon: Nodir Saidov, 41 yoş. Qaysi qator töğri töldirilgan?",
+       "options": [
+        {
+         "id": "o1",
+         "text": "Age: Saidov"
+        },
+        {
+         "id": "o2",
+         "text": "First name: 41"
+        },
+        {
+         "id": "o3",
+         "text": "Surname: Saidov"
+        }
+       ],
+       "answerId": "o3",
+       "hintUz": "First name — ism, surname — familiya, age — yoş, phone — telefon. Qatorning ikki tomonini soliştiring.",
+       "whyUz": "Surname — familiya: Saidov."
+      }
+     ]
+    }
+   ],
+   "recovery": [
+    {
+     "id": "a0-ex-p3-final-r1",
+     "skill": "case",
+     "promptUz": "Gapni tinglang. Qaysi rasm mos?",
+     "audioId": "a0-p1-272",
+     "options": [
+      {
+       "id": "o1",
+       "text": "çoy",
+       "art": "tea"
+      },
+      {
+       "id": "o2",
+       "text": "qahva",
+       "art": "coffee"
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Gapdagi asosiy sözni toping: u köpinça oxirida keladi.",
+     "whyUz": "Coffee, please. — Qahva, iltimos."
+    },
+    {
+     "id": "a0-ex-p3-final-r2",
+     "skill": "name",
+     "promptUz": "Eşikda yozuv bor: «OPEN». U nimani bildiradi?",
+     "options": [
+      {
+       "id": "o1",
+       "text": "Oçiq"
+      },
+      {
+       "id": "o2",
+       "text": "Yopiq"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "Yozuvni qismlarga böling va taniş sözni toping. Kim uçun va qayerga osilgan bölişi mumkin?",
+     "whyUz": "Open — oçiq. Yopiq — closed."
+    },
+    {
+     "id": "a0-ex-p3-final-r3",
+     "skill": "sound",
+     "promptUz": "Savolni tinglang. Qaysi javob mos?",
+     "audioId": "a0-p1-278",
+     "options": [
+      {
+       "id": "o1",
+       "text": "It is Monday."
+      },
+      {
+       "id": "o2",
+       "text": "It is red."
+      }
+     ],
+     "answerId": "o2",
+     "hintUz": "Savolning boşini tinglang: What is your name — ism, How old — yoş, What day — kun.",
+     "whyUz": "What colour is it? — U qanday rangda? Javob: It is red."
+    },
+    {
+     "id": "a0-ex-p3-final-r4",
+     "skill": "contrast",
+     "promptUz": "Mehmonxona anketasi. Mehmon: Laylo Rustamova, 27 yoş. Qaysi qator töğri töldirilgan?",
+     "options": [
+      {
+       "id": "o1",
+       "text": "First name: Laylo"
+      },
+      {
+       "id": "o2",
+       "text": "First name: Rustamova"
+      }
+     ],
+     "answerId": "o1",
+     "hintUz": "First name — ism, surname — familiya, age — yoş, phone — telefon. Qatorning ikki tomonini soliştiring.",
+     "whyUz": "First name — ism: Laylo."
     }
    ],
    "sourceUz": "Matn va savollar loyiha uçun yozilgan. Ovoz: sintezlangan (Kokoro-82M). Til mutaxassisi körigi: kutilmoqda."
@@ -19100,6 +20542,496 @@
    "transcript": "chin",
    "ipa": "tʃɪn",
    "wordId": "chin",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-245",
+   "src": "audio/a0-p1-245-k.wav",
+   "kind": "word",
+   "transcript": "tea",
+   "ipa": "tiː",
+   "wordId": "tea",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-246",
+   "src": "audio/a0-p1-246-k.wav",
+   "kind": "word",
+   "transcript": "coffee",
+   "ipa": "ˈkɔfi",
+   "wordId": "coffee",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-247",
+   "src": "audio/a0-p1-247-k.wav",
+   "kind": "word",
+   "transcript": "soup",
+   "ipa": "suːp",
+   "wordId": "soup",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-248",
+   "src": "audio/a0-p1-248-k.wav",
+   "kind": "word",
+   "transcript": "banana",
+   "ipa": "bəˈnænə",
+   "wordId": "banana",
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-249",
+   "src": "audio/a0-p1-249-k.wav",
+   "kind": "sentence",
+   "transcript": "It’s ten thousand som.",
+   "ipa": "ɪts ˈtɛn ˈθaʊzənd ˈsoʊm",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-250",
+   "src": "audio/a0-p1-250-k.wav",
+   "kind": "sentence",
+   "transcript": "It’s fifteen thousand som.",
+   "ipa": "ɪts fɪfˈtiːn ˈθaʊzənd ˈsoʊm",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-251",
+   "src": "audio/a0-p1-251-k.wav",
+   "kind": "sentence",
+   "transcript": "It’s twelve thousand som.",
+   "ipa": "ɪts ˈtwɛlv ˈθaʊzənd ˈsoʊm",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-252",
+   "src": "audio/a0-p1-252-k.wav",
+   "kind": "sentence",
+   "transcript": "It’s twenty thousand som.",
+   "ipa": "ɪts ˈtwɛnti ˈθaʊzənd ˈsoʊm",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-253",
+   "src": "audio/a0-p1-253-k.wav",
+   "kind": "sentence",
+   "transcript": "It’s eighteen thousand som.",
+   "ipa": "ɪts eɪˈtiːn ˈθaʊzənd ˈsoʊm",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-254",
+   "src": "audio/a0-p1-254-k.wav",
+   "kind": "sentence",
+   "transcript": "It’s five thousand som.",
+   "ipa": "ɪts ˈfaɪv ˈθaʊzənd ˈsoʊm",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-255",
+   "src": "audio/a0-p1-255-k.wav",
+   "kind": "sentence",
+   "transcript": "How much is the coffee?",
+   "ipa": "ˈhaʊ ˈmʌtʃ ɪz ðə ˈkɔfi",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-256",
+   "src": "audio/a0-p1-256-k.wav",
+   "kind": "sentence",
+   "transcript": "How much is the soup?",
+   "ipa": "ˈhaʊ ˈmʌtʃ ɪz ðə ˈsuːp",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-257",
+   "src": "audio/a0-p1-257-k.wav",
+   "kind": "sentence",
+   "transcript": "How much is the tea?",
+   "ipa": "ˈhaʊ ˈmʌtʃ ɪz ðə ˈtiː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-258",
+   "src": "audio/a0-p1-258-k.wav",
+   "kind": "sentence",
+   "transcript": "How much is the banana?",
+   "ipa": "ˈhaʊ ˈmʌtʃ ɪz ðə bəˈnænə",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-259",
+   "src": "audio/a0-p1-259-k.wav",
+   "kind": "sentence",
+   "transcript": "How much is the fish?",
+   "ipa": "ˈhaʊ ˈmʌtʃ ɪz ðə ˈfɪʃ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-260",
+   "src": "audio/a0-p1-260-k.wav",
+   "kind": "sentence",
+   "transcript": "How much is the juice?",
+   "ipa": "ˈhaʊ ˈmʌtʃ ɪz ðə ˈdʒuːs",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-261",
+   "src": "audio/a0-p1-261-k.wav",
+   "kind": "sentence",
+   "transcript": "The juice is ten thousand som.",
+   "ipa": "ðə ˈdʒuːs ɪz ˈtɛn ˈθaʊzənd ˈsoʊm",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-262",
+   "src": "audio/a0-p1-262-k.wav",
+   "kind": "sentence",
+   "transcript": "The fish is twenty thousand som.",
+   "ipa": "ðə ˈfɪʃ ɪz ˈtwɛnti ˈθaʊzənd ˈsoʊm",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-263",
+   "src": "audio/a0-p1-263-k.wav",
+   "kind": "sentence",
+   "transcript": "The coffee is twelve thousand som.",
+   "ipa": "ðə ˈkɔfi ɪz ˈtwɛlv ˈθaʊzənd ˈsoʊm",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-264",
+   "src": "audio/a0-p1-264-k.wav",
+   "kind": "sentence",
+   "transcript": "The soup is eighteen thousand som.",
+   "ipa": "ðə ˈsuːp ɪz eɪˈtiːn ˈθaʊzənd ˈsoʊm",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-265",
+   "src": "audio/a0-p1-265-k.wav",
+   "kind": "sentence",
+   "transcript": "The tea is five thousand som.",
+   "ipa": "ðə ˈtiː ɪz ˈfaɪv ˈθaʊzənd ˈsoʊm",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-266",
+   "src": "audio/a0-p1-266-k.wav",
+   "kind": "sentence",
+   "transcript": "The banana is ten thousand som.",
+   "ipa": "ðə bəˈnænə ɪz ˈtɛn ˈθaʊzənd ˈsoʊm",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-267",
+   "src": "audio/a0-p1-267-k.wav",
+   "kind": "sentence",
+   "transcript": "This is my cat.",
+   "ipa": "ðɪs ɪz maɪ ˈkæt",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-268",
+   "src": "audio/a0-p1-268-k.wav",
+   "kind": "sentence",
+   "transcript": "Where is the bus?",
+   "ipa": "ˈwɛr ɪz ðə ˈbʌs",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-269",
+   "src": "audio/a0-p1-269-k.wav",
+   "kind": "sentence",
+   "transcript": "I like fish.",
+   "ipa": "aɪ ˈlaɪk ˈfɪʃ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-270",
+   "src": "audio/a0-p1-270-k.wav",
+   "kind": "sentence",
+   "transcript": "The key is here.",
+   "ipa": "ðə ˈkiː ɪz ˈhɪr",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-271",
+   "src": "audio/a0-p1-271-k.wav",
+   "kind": "sentence",
+   "transcript": "This is my house.",
+   "ipa": "ðɪs ɪz maɪ ˈhaʊs",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-272",
+   "src": "audio/a0-p1-272-k.wav",
+   "kind": "sentence",
+   "transcript": "Coffee, please.",
+   "ipa": "ˈkɔfi ˈpliːz",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-273",
+   "src": "audio/a0-p1-273-k.wav",
+   "kind": "sentence",
+   "transcript": "What is your name?",
+   "ipa": "ˈwʌt ɪz jʊr ˈneɪm",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-274",
+   "src": "audio/a0-p1-274-k.wav",
+   "kind": "sentence",
+   "transcript": "How old are you?",
+   "ipa": "ˈhaʊ ˈoʊld ɑr ˈjuː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-275",
+   "src": "audio/a0-p1-275-k.wav",
+   "kind": "sentence",
+   "transcript": "What day is it today?",
+   "ipa": "ˈwʌt ˈdeɪ ɪz ɪt təˈdeɪ",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-276",
+   "src": "audio/a0-p1-276-k.wav",
+   "kind": "sentence",
+   "transcript": "Who is he?",
+   "ipa": "ˈhuː ɪz ˈhiː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-277",
+   "src": "audio/a0-p1-277-k.wav",
+   "kind": "sentence",
+   "transcript": "Do you like tea?",
+   "ipa": "duː juː ˈlaɪk ˈtiː",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-278",
+   "src": "audio/a0-p1-278-k.wav",
+   "kind": "sentence",
+   "transcript": "What colour is it?",
+   "ipa": "ˈwʌt ˈkʌlɚ ɪz ɪt",
+   "wordId": null,
+   "accent": "en-US",
+   "voice": "synthetic",
+   "voiceLabelUz": "Sintezlangan ovoz",
+   "source": "Kokoro-82M (hexgrad), ovoz: af_bella. scripts/letter_audio.py, 2026-12-31",
+   "rights": "Loyiha uçun yaratilgan. Model litsenziyasi: Apache 2.0. Til mutaxassisi körigi: kutilmoqda",
+   "offlineUz": "Android: ilova içida. Veb: dars bir marta oçilgandan keyin qurilmada saqlanadi"
+  },
+  {
+   "id": "a0-p1-279",
+   "src": "audio/a0-p1-279-k.wav",
+   "kind": "sentence",
+   "transcript": "Nice to meet you.",
+   "ipa": "ˈnaɪs tə ˈmiːt juː",
+   "wordId": null,
    "accent": "en-US",
    "voice": "synthetic",
    "voiceLabelUz": "Sintezlangan ovoz",

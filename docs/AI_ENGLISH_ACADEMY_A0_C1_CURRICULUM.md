@@ -91,7 +91,7 @@ darslariga bog'lanmagan. Shuning uchun har darajaga vositachilik va muloqot dars
 | | `a0-p1-mix-1`, `-2`, `-3` (aralash tartibda takror) va `a0-p1-final` (26 harfning hammasi) | **Tayyorlandi** (2026-12-31), til mutaxassisi körigi kutilmoqda |
 | **A0.2 Tovushlar** | `a0-p2-short-vowels` (*cat, pen, sit, dog, sun*), `a0-p2-blend` (bo'lish va birlashtirish), `a0-p2-sh-ch`, `a0-p2-th` (*thin / this*), `a0-p2-final` | **Tayyorlandi** (2027-01-01), til mutaxassisi körigi kutilmoqda |
 | **A0.3 Birinchi muloqot** (boshlang'ich 7 kunlik modul) | `a0-day-01` … `a0-day-07` | Mavjud. Qayta ishlanadi: kalit o'rni, 7 ta matnsiz hukm, 7 ta audio |
-| | `a0-p3-mediate-price` (narxni boshqa kishiga aytib berish), `a0-p3-final` (eshitish, o'qish, yozma va og'zaki yakun) | Yangi |
+| | `a0-p3-mediate-price` (narxni boshqa kishiga aytib berish), `a0-p3-final` (eshitish va o'qish yakuni; yozma va og'zaki vazifa 1-kunda) | **Tayyorlandi** (2027-01-01), til mutaxassisi körigi kutilmoqda |
 
 26 harf uchun 16 dars taklif qilindi: har harfga alohida dars ochilsa 26 dars va takrorlar kerak bo'lardi. Qaysi variant
 tanlanishi **loyiha egasi qarori**. Mavjud o'quvchiga A0.1 faqat tavsiya qilinadi, ochilgan kunlari qayta qulflanmaydi.
@@ -287,13 +287,13 @@ uchun tasdiq kerak.
 
 | Daraja | Mavjud dars kuni | Qayta ishlanadigan | Taklif qilingan yangi dars | Shundan tayyor |
 |---|---:|---:|---:|---:|
-| A0 | 7 | 7 | 23 | 1 |
+| A0 | 7 | 7 | 23 | 23 |
 | A1 | 7 | 7 | 15 | 0 |
 | A2 | 7 | 7 | 15 va sinov imtihoni | 0 |
 | B1 | 7 | 7 | 15 va sinov imtihoni | 0 |
 | B2 | 7 | 7 | 15 va sinov imtihoni | 0 |
 | C1 | 7 | 7 | 15 va sinov imtihoni | 0 |
-| **Jami** | **42** | **42** | **98 va 5 sinov imtihoni** | **1** |
+| **Jami** | **42** | **42** | **98 va 5 sinov imtihoni** | **23** |
 
 Mavjud darslarning hammasi «Qayta ishlanadi» deb belgilandi, chunki javob kalitining o'rni barcha darajalarda taxmin
 qilinadigan bo'lib chiqdi. ID, matn va natijalar saqlanadi.

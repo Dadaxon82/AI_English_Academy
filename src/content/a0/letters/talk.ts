@@ -48,7 +48,7 @@ const which = (no: string, word: string, options: string) =>
 /** Taomnoma özbekça, aytiş inglizça. */
 const toEnglish = (no: string, word: string, uz: string, n: number, options: [string, number][]) => {
   const say = ([w, x]: [string, number]) => `The ${w} is ${SAY[x]} thousand som.`
-  return price(no, 'name', `Taomnomada: «${uz} — ${som(n)}». Mehmonga inglizça qanday aytasiz?`, options.map(say), options.findIndex(([w, x]) => w === word && x === n) + 1, `${say([word, n])} Avval narsa, keyin is va narx.`)
+  return price(no, 'name', `Boşqa kafe taomnomasida: «${uz} — ${som(n)}». Mehmonga inglizça qanday aytasiz?`, options.map(say), options.findIndex(([w, x]) => w === word && x === n) + 1, `${say([word, n])} Avval narsa, keyin is va narx.`)
 }
 /** Inglizça eşitilgan narx -> dadaga özbekça. */
 const toUzbek = (no: string, word: string, n: number, options: [string, number][]) =>
