@@ -17,7 +17,7 @@ import { G, L, NO_AUDIO, R, V, word } from './shared'
 
 export const vocab: VocabularyItem[] = [
   word('a2-v6-headache', 'headache', 'boş oğriği', 'A pain in your head.', '/ˈhedeɪk/', 'noun', 'health', 'I have a headache — I should drink some water.', 'Boşim oğriyapti — bir oz suv içişim kerak.'),
-  word('a2-v6-cough', 'cough', 'yötal; yötalmoq', 'To push air out of your throat with a sudden noise.', '/kɔːf/', 'noun', 'health', 'He has a bad cough and a sore throat.', 'Uning qattiq yötali va tomoği oğriyapti.'),
+  word('a2-v6-cough', 'cough', 'yötal', 'A sudden, loud push of air from your throat, often when you are ill.', '/kɔːf/', 'noun', 'health', 'He has a bad cough and a sore throat.', 'Uning qattiq yötali va tomoği oğriyapti.'),
   word('a2-v6-fever', 'fever', 'isitma, yuqori harorat', 'A body temperature that is higher than normal.', '/ˈfiːvər/', 'noun', 'health', 'If you have a fever, you must stay in bed.', 'Isitmangiz bölsa, yotib dam olişingiz şart.'),
   word('a2-v6-medicine', 'medicine', 'dori', 'Something you take to feel better when you are ill.', '/ˈmedɪsən/', 'noun', 'health', 'Take this medicine three times a day.', 'Bu dorini kuniga uç marta içing.'),
   word('a2-v6-pharmacy', 'pharmacy', 'dorixona', 'A shop where you can buy medicine.', '/ˈfɑːrməsi/', 'noun', 'health', 'There is a pharmacy next to the clinic.', 'Klinika yonida dorixona bor.'),
@@ -257,7 +257,7 @@ export const reading: ReadingPassage = {
       id: 'a2-ex-r6-05',
       kind: 'true-false-notgiven',
       instructionUz: 'Matnda bu haqda ma’lumot bormi?',
-      explanationUz: 'Şoxruxning qaysi sport turini yoqtirişi aytilmagan — notgiven.',
+      explanationUz: 'Şoxrux futbol öynaydimi, matnda aytilmagan — notgiven.',
       difficulty: 3,
       tags: ['true false notgiven'],
       passageId: 'a2-r6-text-01',
@@ -407,7 +407,7 @@ export const writing: WritingTask = {
   level: 'A2',
   genre: 'email',
   promptEn: 'Your friend writes: “I want to be healthier, but I don’t know how. I eat a lot of fast food and I never do sport.” Write a reply with advice. What should your friend do? What mustn’t they do?',
-  instructionUz: 'Döstingiz yozdi: “Soğlomroq bölmoqçiman, lekin qanday qilişni bilmayman. Köp fast-fud yeyman va heç sport qilmayman.” Unga maslahat bilan javob yozing: nima qilişi kerak, nima qilmasligi kerak. should, shouldn’t va must / mustn’t işlating.',
+  instructionUz: 'Döstingiz yozdi: “Soğlomroq bölmoqçiman, lekin qanday qilişni bilmayman. Köp fast-fud yeyman va heç sport qilmayman.” Unga maslahat bilan javob yozing: nima qilişi kerak, nima qilmasligi kerak. should, shouldn’t va must / mustn’t işlating, maslahatingiz sababini because bilan ayting.',
   minWords: 60,
   maxWords: 120,
   minutes: 20,

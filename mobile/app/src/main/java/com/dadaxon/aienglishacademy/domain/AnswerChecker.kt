@@ -139,7 +139,7 @@ private val FULL_FORMS: List<Pair<Regex, String>> =
         "\\b([a-z]+)'d (?=better\\b)".toRegex() to "$1 had ",
     )
 
-private fun fullForm(text: String): String = FULL_FORMS.fold(text) { s, (short, full) -> s.replace(short, full) }
+internal fun fullForm(text: String): String = FULL_FORMS.fold(text) { s, (short, full) -> s.replace(short, full) }
 
 private val AMBIGUOUS = "\\b([a-z]+)'([sd]) ".toRegex()
 private val STARTS_WITH_PARTICIPLE = "^$PARTICIPLE".toRegex()

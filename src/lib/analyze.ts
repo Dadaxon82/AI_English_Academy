@@ -10,6 +10,7 @@
  */
 
 import type { WritingTask } from '../content/types'
+import { fullForm } from './check'
 import type { CoreCriterionKey, SpeakingAnalysis, WritingAnalysis } from './types'
 
 const CRITERIA_UZ: Record<CoreCriterionKey, string> = {
@@ -175,9 +176,11 @@ function buildSuggestions(scores: Record<CoreCriterionKey, number>, task: Writin
 }
 
 function containsLoose(text: string, pattern: string): boolean {
-  const t = text.toLowerCase()
-  const p = pattern.toLowerCase()
-  if (t.includes(p)) return true
+  // Telefon klaviaturasi ’ qöyadi, öquvçi «I'm» örniga «I am» ham yozadi: ikkalasi bir xil.
+  const plain = (s: string) => s.toLowerCase().replace(/[’‘`]/g, "'")
+  const t = fullForm(plain(text))
+  const p = fullForm(plain(pattern))
+  if (plain(text).includes(plain(pattern)) || t.includes(p)) return true
   // So'zlarni tartibdagi oraliq bilan ham qidirish (a ... b).
   // ESKI BUG: qator boshiga `^` va oxiriga `$` qo'yilgani uchun naqsh faqat
   // matnning BOSHIDA va OXIRIDA to'g'ri kelganda ishlardi — "my family went

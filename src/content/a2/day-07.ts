@@ -145,7 +145,7 @@ export const grammar: GrammarTopic = {
       tags: ['some any'],
       source: 'Muzlatgiçda sut yöq.',
       sourceLang: 'uz',
-      accepted: ['There isn’t any milk in the fridge', "There isn't any milk in the fridge", 'There is no milk in the fridge'],
+      accepted: ['There isn’t any milk in the fridge', "There isn't any milk in the fridge", 'There is no milk in the fridge', 'There’s no milk in the fridge', 'We don’t have any milk in the fridge', 'We have no milk in the fridge', 'We haven’t got any milk in the fridge'],
     },
     {
       ...G,
@@ -182,7 +182,7 @@ export const reading: ReadingPassage = {
   provenance: 'original',
   paragraphs: [
     'Every Friday my grandmother cooks plov for the whole family, and last week she taught me her recipe. “You don’t need many ingredients,” she said, “but they must be fresh.” For eight people you need a kilo of rice, a kilo of meat, a kilo of yellow carrots, two big onions and a glass of oil. You also need some salt, a little cumin and a head of garlic.',
-    'First, heat the oil in a big kazan and fry the meat until it is brown. Then add the onions and the carrots, cut into long thin pieces. Don’t stir too much — the carrots should stay soft but not break. After that, add water, salt and cumin and cook for forty minutes on a low fire.',
+    'First, heat the oil in a big kazan and fry the meat until it is brown. Then add the onions and the carrots, cut into long thin pieces. Don’t stir too much — the carrots should become soft but not break. After that, add water, salt and cumin and cook for forty minutes on a low heat.',
     'Wash the rice three times and put it on top of the meat and carrots. Add enough water to cover the rice, put the garlic in the middle and close the kazan. Cook for twenty-five minutes. My first plov wasn’t perfect — I put too much water — but my grandmother said it was delicious anyway. Next Friday I am going to try again!',
   ],
   glossary: [
@@ -504,7 +504,7 @@ export const test: SectionTest = {
       explanationUz: 'Water — sanalmaydigan, ölçov bilan: two bottles of water.',
       difficulty: 2,
       question: 'Which sentence is correct?',
-      options: ['I bought two waters.', 'I bought two bottles of water.', 'I bought two bottle of waters.', 'I bought a waters.'],
+      options: ['I bought two water.', 'I bought two bottles of water.', 'I bought two bottle of waters.', 'I bought a waters.'],
       answerIndex: 1,
     },
     {

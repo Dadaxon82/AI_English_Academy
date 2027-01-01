@@ -182,9 +182,11 @@ private fun buildSuggestions(scores: Map<String, Double>, task: WritingTask): Li
 }
 
 private fun containsLoose(text: String, pattern: String): Boolean {
-    val t = text.lowercase(Locale.ROOT)
-    val p = pattern.lowercase(Locale.ROOT)
-    if (t.contains(p)) return true
+    // Telefon klaviaturasi ’ qöyadi, öquvçi «I'm» örniga «I am» ham yozadi: ikkalasi bir xil.
+    fun plain(s: String) = s.lowercase(Locale.ROOT).replace(Regex("[’‘`]"), "'")
+    val t = fullForm(plain(text))
+    val p = fullForm(plain(pattern))
+    if (plain(text).contains(plain(pattern)) || t.contains(p)) return true
     // So'zlarni tartibdagi oraliq bilan ham qidirish (a ... b).
     // ESKI BUG: qator boshiga `^` va oxiriga `$` qo'yilgani uchun naqsh faqat
     // matnning BOSHIDA va OXIRIDA to'g'ri kelganda ishlardi — "my family went

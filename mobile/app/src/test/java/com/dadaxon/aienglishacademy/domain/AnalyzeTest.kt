@@ -103,6 +103,19 @@ class AnalyzeTest {
     }
 
     @Test
+    fun `mustInclude qisqartma va telefon apostrofini taniydi`() {
+        for ((pattern, text) in listOf(
+            "didn't" to "I didn’t go out.",
+            "didn't" to "I did not go out.",
+            "i have" to "I’ve been to Khiva.",
+            "will" to "It won’t rain.",
+        )) {
+            val a = analyzeWriting(text, stubTask.copy(mustInclude = listOf(MustInclude(pattern, "Kerak."))))
+            assertEquals(text, emptyList<Nothing>(), a.errors.filter { it.kind == "content" })
+        }
+    }
+
+    @Test
     fun `mustInclude topilmasa content xatosi chiqadi`() {
         val a = analyzeWriting(cleanA1, stubTask.copy(mustInclude = listOf(MustInclude("my holiday travel", "Ta'til haqida."))))
         val content = a.errors.filter { it.kind == "content" }

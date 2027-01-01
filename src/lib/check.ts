@@ -108,7 +108,8 @@ const FULL_FORMS: readonly (readonly [RegExp, string])[] = [
   [/\b([a-z]+)'d (?=better\b)/g, '$1 had '],
 ]
 
-function fullForm(text: string): string {
+/** Qisqartmalarni yoyadi: «didn't» → «did not». Matn kiçik harfda va töğri apostrof bilan kelişi kerak. */
+export function fullForm(text: string): string {
   return FULL_FORMS.reduce((s, [short, full]) => s.replace(short, full), text)
 }
 

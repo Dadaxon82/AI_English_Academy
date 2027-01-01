@@ -23,12 +23,13 @@ TIMES = ROOT / 'src/content/listening-times.json'
 RATE = 24000
 GAP = 0.8
 # Model sekinlaştirilsa ham daqiqasiga 200 sözdan oşadi, boşlovçiga bu tez. Modelning özi va ffmpeg birga sekinlaştiradi.
-SPEED = {'A0': (0.72, 0.75), 'A1': (0.74, 0.8)}
+SPEED = {'A0': (0.72, 0.75), 'A1': (0.74, 0.8), 'A2': (0.8, 0.85)}
 F1, F2, M1, M2 = 'af_bella', 'af_heart', 'am_michael', 'am_puck'
 VOICES = {
     'Woman': F1, 'Nurse': F2, 'Kamila': F2, 'Teacher Nurina': F1, 'Madina': F2, 'Aziza': F1, 'Malika': F2, 'Mother': F1, 'Dilnoza': F1,
     'Man': M1, 'Seller': M1, 'Rustam': M1, 'Waiter': M1, 'Otabek': M2, 'Guard': M1, 'Samir': M2, 'Bekzod': M1, 'Sardor': M2, 'Farrukh': M1,
-    'Sanjar': M2, 'Tourist': M2, 'Local': M1,
+    'Sanjar': M2, 'Tourist': M2, 'Local': M1, 'Jasur': M1, 'Host': F1, 'Bobur': M1, 'Nodira': F1, 'Kamol': M2, 'Presenter': F1,
+    'Dilshod': M2, 'Doctor': M1, 'Nigora': F2,
 }
 # Özbekça ismlar Kokoro belgilarida: modelning öz luğatida yöq
 NAMES = {
@@ -36,8 +37,18 @@ NAMES = {
     'Farrukh': 'fɑɹˈuk', 'Dilnoza': 'dɪlnˈOzə', 'Aziza': 'əzˈizə', 'Malika': 'məlˈikə', 'Sardor': 'sɑɹdˈɔɹ', 'Tashkent': 'tæʃkˈɛnt',
     'Boni': 'bˈOni', 'Rustam': 'ɹustˈɑm', 'Otabek': 'ˈOtəbɛk', 'Javlon': 'ʤɑvlˈɔn', 'Usmonov': 'usmˈɑnəf', 'Gulnora': 'ɡulnˈɔɹə',
     'Saidova': 'sɑˈidəvə', 'Anvar': 'ɑnvˈɑɹ', 'Dilbar': 'dɪlbˈɑɹ', 'Akmal': 'ɑkmˈɑl', 'Lola': 'lˈOlə',
+    'Jasur': 'ʤɑsˈuɹ', 'Bobur': 'bˈObəɹ', 'Aliyev': 'ɑlˈijɛv', 'Böri': 'bˈʌɹi', 'Nodira': 'nOdˈiɹə', 'Kamol': 'kəmˈOl', 'Dilshod': 'dɪlʃˈOd',
+    'Nigora': 'nɪɡˈOɹə', 'Khorezm': 'kɔɹˈɛzəm', 'Registan': 'ɹˈɛʤɪstɑn', 'Samarkand': 'sˈæməɹkænd', 'Fergana': 'fəɹɡˈɑnə',
+    'Bukhara': 'bukˈɑɹə', 'Khiva': 'kˈivə', 'som': 'sˈOm',
+    # «read» bu yerda ötgan zamon, [red] deb öqiladi
+    'I read every': 'ˌI ɹˈɛd ˈɛvɹi',
 }
-NUMBERS = dict(zip('0 1 2 3 4 5 6 7 8 9 10 11 12 15 18'.split(), 'zero one two three four five six seven eight nine ten eleven twelve fifteen eighteen'.split()))
+ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
+TENS = '- - twenty thirty forty fifty sixty seventy eighty ninety'.split()
+
+
+def number(n):
+    return ONES[n] if n < 20 else ' '.join([TENS[n // 10], *([ONES[n % 10]] if n % 10 else [])]) if n < 100 else str(n)
 
 
 def spoken(text):
@@ -51,8 +62,8 @@ def spoken(text):
 def words(text):
     """Soliştiriş uçun: faqat sözlar, raqam söz bilan, ismlar hisobga olinmaydi (Whisper ularni har xil yozadi)."""
     text = re.sub(r'\b(' + '|'.join(NAMES) + r')\b', ' ', text.replace('’', "'"))
-    text = text.lower().replace('favorite', 'favourite').replace('okay', 'ok').replace('mom', 'mum').replace("o'clock", 'oclock').replace(':00', ' oclock').replace(':30', ' thirty').replace('-', ' ')
-    return [NUMBERS.get(w, w) for w in re.findall(r"[a-z']+|\d+", text)]
+    text = text.lower().replace('favorite', 'favourite').replace('okay', 'ok').replace('mom', 'mum').replace("o'clock", 'oclock').replace(':00', ' oclock').replace(':30', ' thirty').replace(',000', ' thousand').replace('°', ' degrees').replace('-', ' ')
+    return re.findall(r"[a-z']+|\d+", re.sub(r'\d+', lambda m: number(int(m[0])), text))
 
 
 def distance(a, b):
@@ -132,6 +143,7 @@ def test():
     assert spoken('J-A-V. It’s Bekzod.') == "J, A, V. It's [Bekzod](/bˈɛkzOd/)."
     assert spoken('nine-four, zero-eight') == 'nine four, zero eight'
     assert words('I am 12, Samir. At 8:00') == words("I am twelve. At eight o’clock")
+    assert words('38°, 40,000 som') == words('thirty-eight degrees, forty thousand')
     assert distance(['a', 'b', 'c'], ['a', 'c']) == 1 and distance([], ['a']) == 1
 
 
