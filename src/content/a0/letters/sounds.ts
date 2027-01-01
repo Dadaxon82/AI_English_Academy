@@ -19,8 +19,8 @@ const UZ: Record<string, string> = {
   catch: 'tutib olmoq', chair: 'stul', cheap: 'arzon', chess: 'şaxmat', chin: 'iyak', chip: 'çip', chop: 'töğramoq', cup: 'piyola', cut: 'kesmoq', day: 'kun',
   den: 'in, uya', fan: 'ventilyator', fish: 'baliq', fix: 'tuzatmoq', fox: 'tulki', fun: 'maroqli', hand: 'qöl', hat: 'şlyapa', hen: 'tovuq', hot: 'issiq',
   hut: 'kulba', jam: 'murabbo', leg: 'oyoq', lunch: 'tuşlik', man: 'erkak kişi', map: 'xarita', math: 'matematika', men: 'erkaklar', milk: 'sut', mud: 'loy',
-  net: 'tör', not: 'emas', nut: 'yonğoq', pan: 'tova', pen: 'ruçka', pin: 'töğnoğiç', pot: 'qozon', red: 'qizil', run: 'yugurmoq', she: 'u, ayol kişi',
-  sheep: 'qöy', shelf: 'tokça', ship: 'kema', shut: 'yopmoq', shop: 'döqon', sing: 'kuylamoq', sink: 'rakovina', sit: 'ötirmoq', six: 'olti', sun: 'quyoş',
+  net: 'tör', not: 'emas', pan: 'tova', pen: 'ruçka', pin: 'töğnoğiç', pot: 'qozon', red: 'qizil', run: 'yugurmoq', she: 'u, ayol kişi',
+  sheep: 'qöy', shelf: 'tokça', ship: 'kema', shut: 'yopmoq', shop: 'döqon', sing: 'kuylamoq', sink: 'rakovina', six: 'olti', sun: 'quyoş',
   ten: 'ön', thank: 'raxmat aytmoq', that: 'ana u', then: 'keyin', they: 'ular', thin: 'ingiçka', thing: 'narsa', think: 'öylamoq', this: 'bu', three: 'uç',
   tin: 'qalay', top: 'tepa', tree: 'daraxt', up: 'yuqoriga', vest: 'jilet', wash: 'yuvmoq', watch: 'qöl soati', west: 'ğarb', wet: 'höl',
 }
@@ -173,7 +173,7 @@ export const shortVowels = soundLesson({
   ],
   practice: (k) => [
     sample(k.same('w1', 'sun', 'bug', 'bag bug big')),
-    ask(k.vowel('w2', 'sit', 'i', 'a e i')),
+    ask(k.vowel('w2', 'pin', 'i', 'a e i')),
     ask(k.read('w3', 'big', 'bag big bug')),
     ask(k.same('w4', 'cat', 'bag', 'bed big bag')),
     listen('o va u', 'Uç sözni tinglang: hat (şlyapa), hot (issiq), hut (kulba). Undoşlari bir xil, unlisi har xil.', 'hat hot hut'),
@@ -181,7 +181,7 @@ export const shortVowels = soundLesson({
     ask(k.vowel('w6', 'cup', 'u', 'o u a')),
     recall('man men pan pen'),
     ask(k.read('w7', 'cut', 'cat cap cut')),
-    ask(k.pick('w8', 'nut', 'nut not cut')),
+    ask(k.pick('w8', 'hut', 'hut hot hat')),
   ],
   test: (k) => ({
     case: [k.same('t1', 'hat', 'pan', 'pen pan pin'), k.same('t1b', 'six', 'pin', 'pin pen pan'), k.same('t1c', 'men', 'pen', 'pan pin pen')],
@@ -189,7 +189,7 @@ export const shortVowels = soundLesson({
     sound: [k.vowel('t3', 'map', 'a', 'e a i'), k.vowel('t3b', 'red', 'e', 'a i e'), k.vowel('t3c', 'hot', 'o', 'o u a')],
     contrast: [k.pick('t4', 'man', 'men man map'), k.pick('t4b', 'hot', 'hot hat hut'), k.pick('t4c', 'pan', 'pen pin pan')],
   }),
-  recovery: (k) => [k.same('r1', 'fish', 'big', 'bag big'), k.read('r2', 'red', 'red map'), k.vowel('r3', 'bed', 'e', 'e u'), k.pick('r4', 'not', 'nut not')],
+  recovery: (k) => [k.same('r1', 'fish', 'big', 'bag big'), k.read('r2', 'red', 'red map'), k.vowel('r3', 'bed', 'e', 'e u'), k.pick('r4', 'not', 'net not')],
 })
 
 export const blend = soundLesson({
@@ -230,7 +230,7 @@ export const blend = soundLesson({
     ask(k.count('w4', 'milk', '2 3 4')),
     listen('Birinçi harf almaşdi', 'Uç sözni tinglang: sun (quyoş), run (yugurmoq), fun (maroqli). Faqat birinçi tovuş özgaradi.', 'sun run fun'),
     ask(k.swap('w5', 'cat', 'c', 'h', 'hot cut hat')),
-    ask(k.read('w6', 'net', 'ten nut net', 'n – e – t')),
+    ask(k.read('w6', 'net', 'ten not net', 'n – e – t')),
     recall('run fan top net'),
     ask(k.edge('w7', 'cup', 'end', 'p', 'p t b')),
     ask(k.swap('w8', 'pen', 'e', 'i', 'pan pin ten')),
@@ -239,7 +239,7 @@ export const blend = soundLesson({
     case: [k.count('t1', 'up', '2 3 4'), k.count('t1b', 'hand', '2 3 4'), k.count('t1c', 'bus', '2 3 4')],
     name: [k.read('t2', 'pot', 'top pot not', 'p – o – t'), k.read('t2b', 'fan', 'fan pan fun', 'f – a – n'), k.read('t2c', 'ten', 'net men ten', 't – e – n')],
     sound: [k.edge('t3', 'bed', 'end', 'd', 't d b'), k.edge('t3b', 'cat', 'end', 't', 't p d'), k.edge('t3c', 'man', 'end', 'n', 'm l n')],
-    contrast: [k.swap('t4', 'sun', 's', 'f', 'fan fun run'), k.swap('t4b', 'bag', 'a', 'i', 'big bug bad'), k.swap('t4c', 'hot', 'h', 'n', 'nut net not')],
+    contrast: [k.swap('t4', 'sun', 's', 'f', 'fan fun run'), k.swap('t4b', 'bag', 'a', 'i', 'big bug bad'), k.swap('t4c', 'hot', 'h', 'n', 'hut net not')],
   }),
   recovery: (k) => [k.count('r1', 'leg', '2 3'), k.read('r2', 'top', 'top pot', 't – o – p'), k.edge('r3', 'sun', 'end', 'n', 'n s'), k.swap('r4', 'man', 'a', 'e', 'map men')],
 })
@@ -297,7 +297,7 @@ export const shCh = soundLesson({
       k.choose('t1c', 'she', WHERE_SH, PLACE, 'Boşida', 'sh söz boşida.'),
     ],
     name: [k.read('t2', 'chip', 'ship chip chop'), k.read('t2b', 'cash', 'cash catch wash'), k.read('t2c', 'sheep', 'cheap ship sheep')],
-    sound: [k.edge('t3', 'shut', 'start', 'sh', 's sh ch'), k.edge('t3b', 'chess', 'start', 'ch', 'ch s sh'), k.edge('t3c', 'sit', 'start', 's', 'sh ch s')],
+    sound: [k.edge('t3', 'shut', 'start', 'sh', 's sh ch'), k.edge('t3b', 'chess', 'start', 'ch', 'ch s sh'), k.edge('t3c', 'six', 'start', 's', 'sh ch s')],
     contrast: [k.pick('t4', 'shop', 'chop shop chip'), k.pick('t4b', 'catch', 'cash wash catch'), k.pick('t4c', 'cheap', 'cheap sheep ship')],
   }),
   recovery: (k) => [
@@ -406,7 +406,7 @@ export const soundsFinal = soundLesson({
     ask(k.swap('w8', 'thin', 'th', 'ch', 'tin ship chin')),
   ],
   test: (k) => ({
-    case: [k.same('t1', 'net', 'bed', 'bad bed big'), k.same('t1b', 'mud', 'cup', 'cap pot cup'), k.same('t1c', 'fix', 'ship', 'ship shop sheep')],
+    case: [k.same('t1', 'net', 'bed', 'bad bed hot'), k.same('t1b', 'mud', 'cup', 'cap pot cup'), k.same('t1c', 'thin', 'pin', 'pin pen pan')],
     name: [k.read('t2', 'chin', 'thin chin ship'), k.read('t2b', 'hen', 'hand then hen'), k.read('t2c', 'mud', 'mud bad bug')],
     sound: [k.edge('t3', 'shelf', 'start', 'sh', 'ch sh th'), k.edge('t3b', 'math', 'end', 'th', 'th ch sh'), k.edge('t3c', 'catch', 'end', 'tch', 'sh th tch')],
     contrast: [k.swap('t4', 'bad', 'd', 'th', 'bed bath bag'), k.swap('t4b', 'shop', 'sh', 'ch', 'chip top chop'), k.swap('t4c', 'hen', 'h', 'th', 'then den thin')],
